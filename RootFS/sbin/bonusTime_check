@@ -1,0 +1,58 @@
+#!/bin/sh
+. /lib/functions.sh
+
+CONFIG_PCTL="homecare_avira"
+
+resetBonusTime()
+{
+	local section="$1"
+	local bonusTime
+	local ign_online
+	local ign_website
+
+	config_get bonusTime "$section" today_bonus_time
+	echo "##$bonusTime##$CONFIG_PCTL##$section"
+	if [ -n "$bonusTime" ]; then
+		uci set "$CONFIG_PCTL.$section.today_bonus_time"='0'
+	fi
+
+	#### Reset Ignore online/website request!!! ####
+	config_get ign_online "$section" ign_online
+	echo "##$ign_online##$CONFIG_PCTL##$section"
+	if [ -n "$ign_online" ]; then
+		uci set "$CONFIG_PCTL.$section.ign_online"='0'
+	fi
+
+	config_get ign_website "$section" ign_website
+	echo "##$ign_website##$CONFIG_PCTL##$section"
+	if [ -n "$ign_website" ]; then
+		uci set "$CONFIG_PCTL.$section.ign_website"='0'
+	fi
+	#### Reset Ignore online/website request!!! ####
+
+	config_get bonus_begin "$section" bonus_begin
+	config_get bonus_end "$section" bonus_end
+	config_get cross_day "$section" cross_day
+	if [ -n "$bonus_begin" -o -n "$bonus_end" ];then
+		if [ "$cross_day" == '1' ];then
+			uci set "$CONFIG_PCTL.$section.bonus_begin"='0'
+			uci set "$CONFIG_PCTL.$section.today_bonus_time"="$bonus_end"
+			uci set "$CONFIG_PCTL.$section.cross_day"='0'
+		else
+			uci set "$CONFIG_PCTL.$section.bonus_begin"='0'
+			uci set "$CONFIG_PCTL.$section.bonus_end"='0'
+		fi
+	fi
+}
+
+config_load $CONFIG_PCTL
+config_foreach resetBonusTime owner
+uci commit homecare_avira
+
+#save config to flash
+lua -e 'require("luci.sys.config").save_config_version(0)'
+lua -e 'require("luci.sys.config").save_config("homecare_avira")'
+
+#reload parental_control
+/etc/init.d/parental_control reload
+

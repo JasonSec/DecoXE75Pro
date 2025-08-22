@@ -1,0 +1,62 @@
+#!/bin/sh
+
+. /lib/functions.sh
+
+FDATA_MTD_NAME=factory_data
+FDATA_UBI_NAME=ubi_factory_data
+RTDATA_MTD_NAME=runtime_data
+RTDATA_UBI_NAME=ubi_runtime_data
+
+
+get_manu_data() {
+    cp -rf /fw_data/manu_data/* /tp_data/manu_data/
+    sync
+    echo "get manu data for first boot" > /dev/console
+}
+
+get_manu_conf() {
+    cp -rf /fw_data/user_data/* /tp_data/user_data/
+    sync
+    echo "get manu conf for manu up" > /dev/console
+}
+
+
+FDATA_MTD_INDEX=$(find_mtd_index ${FDATA_MTD_NAME})
+ubiattach -m $FDATA_MTD_INDEX -d 1
+FDATA_UBI_VOL=$(ubinfo -d 1 -a | grep -o ${FDATA_UBI_NAME})
+
+# Find / Create and Mount factory data partition
+if [ -n "$FDATA_UBI_VOL" ];then
+    echo "${FDATA_UBI_NAME} found, mounting..." > /dev/console
+    mount -t ubifs ubi1:${FDATA_UBI_VOL} /tp_data/manu_data -o sync
+else
+    echo "${FDATA_UBI_NAME} not found, creating..." > /dev/console
+    ubidetach -d 1
+    ubiformat /dev/mtd${FDATA_MTD_INDEX} -y
+    ubiattach -m $FDATA_MTD_INDEX -d 1
+    ubimkvol /dev/ubi1 -m -N ${FDATA_UBI_NAME}
+    mount -t ubifs ubi1:${FDATA_UBI_NAME} /tp_data/manu_data -o sync
+    get_manu_data
+fi
+
+# Find / Create and Mount runtime data partition
+RTDATA_MTD_INDEX=$(find_mtd_index ${RTDATA_MTD_NAME})
+ubiattach -m $RTDATA_MTD_INDEX -d 2
+RTDATA_UBI_VOL=$(ubinfo -d 2 -a | grep -o ${RTDATA_UBI_NAME})
+if [ -n "$RTDATA_UBI_VOL" ];then
+    echo "${RTDATA_UBI_NAME} found, mounting..." > /dev/console
+    mount -t ubifs ubi2:${RTDATA_UBI_VOL} /tp_data/user_data -o sync
+else
+    echo "${RTDATA_UBI_NAME} not found, creating..." > /dev/console
+    ubidetach -d 2
+    ubiformat /dev/mtd${RTDATA_MTD_INDEX} -y
+    ubiattach -m $RTDATA_MTD_INDEX -d 2
+    ubimkvol /dev/ubi2 -m -N ${RTDATA_UBI_NAME}
+    mount -t ubifs ubi2:${RTDATA_UBI_NAME} /tp_data/user_data -o sync
+    get_manu_conf
+fi
+
+
+if [ -e /sbin/check_tpenv ]; then
+    check_tpenv
+fi

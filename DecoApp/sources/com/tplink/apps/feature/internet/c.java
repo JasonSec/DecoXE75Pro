@@ -1,0 +1,324 @@
+package com.tplink.apps.feature.internet;
+
+public final class c {
+
+    public static final class a {
+        public static final int mp_wl_shape_rect_rounded_tab_bg = 2131232966;
+        public static final int mp_wl_svg_internet_backup_entrance = 2131232969;
+
+        private a() {
+        }
+    }
+
+    public static final class b {
+        public static final int advanced_connection_type_item = 2131296528;
+        public static final int advanced_default_gateway_item = 2131296536;
+        public static final int advanced_ipv4_disable_tip_tv = 2131296569;
+        public static final int advanced_ipv4_first_dns_item = 2131296570;
+        public static final int advanced_ipv4_ip_item = 2131296571;
+        public static final int advanced_ipv4_ping_card = 2131296572;
+        public static final int advanced_ipv4_ping_item = 2131296573;
+        public static final int advanced_ipv4_second_dns_item = 2131296574;
+        public static final int advanced_ipv4_server_detail = 2131296575;
+        public static final int advanced_ipv4_subnet_item = 2131296577;
+        public static final int advanced_ipv4_vpn_dns_item = 2131296578;
+        public static final int advanced_ipv4_vpn_ip_item = 2131296579;
+        public static final int advanced_ipv4_vpn_sec_conn_item = 2131296580;
+        public static final int advanced_ipv4_vpn_server_group = 2131296581;
+        public static final int advanced_ipv4_vpn_server_item = 2131296582;
+        public static final int advanced_ipv6_6to4_gateway_item = 2131296583;
+        public static final int advanced_ipv6_6to4_info_group = 2131296584;
+        public static final int advanced_ipv6_6to4_ip_item = 2131296585;
+        public static final int advanced_ipv6_6to4_mask_item = 2131296586;
+        public static final int advanced_ipv6_6to4_tunnel_item = 2131296587;
+        public static final int advanced_ipv6_configure_tip_tv = 2131296588;
+        public static final int advanced_ipv6_enable_card = 2131296590;
+        public static final int advanced_ipv6_enable_item = 2131296591;
+        public static final int advanced_ipv6_firewall_rule_card = 2131296592;
+        public static final int advanced_ipv6_firewall_rule_item = 2131296593;
+        public static final int advanced_ipv6_ip_info_group = 2131296594;
+        public static final int advanced_ipv6_lan_address_prefix_item = 2131296595;
+        public static final int advanced_ipv6_lan_detail = 2131296596;
+        public static final int advanced_ipv6_lan_ip_item = 2131296597;
+        public static final int advanced_ipv6_wan_detail = 2131296599;
+        public static final int advanced_ipv6_wan_first_dns_item = 2131296600;
+        public static final int advanced_ipv6_wan_ip_item = 2131296601;
+        public static final int advanced_ipv6_wan_second_dns_item = 2131296602;
+        public static final int advanced_lan_item = 2131296605;
+        public static final int advanced_mac_clone_tip_tv = 2131296619;
+        public static final int advanced_wan_item = 2131296685;
+        public static final int cc_mtu_size = 2131297437;
+        public static final int cl_mtu_size = 2131297557;
+        public static final int dns_address_auto_item = 2131298498;
+        public static final int dns_address_manual_input_card = 2131298499;
+        public static final int dns_address_manual_item = 2131298500;
+        public static final int dns_address_type_card = 2131298501;
+        public static final int ds_lite_aftp_name_card = 2131298561;
+        public static final int ds_lite_aftp_name_input = 2131298562;
+        public static final int ds_lite_aftp_type_card = 2131298563;
+        public static final int ds_lite_aftp_type_item = 2131298564;
+        public static final int ds_lite_layout = 2131298565;
+        public static final int ds_lite_tip_tv = 2131298566;
+        public static final int dynamic_dns_setting_card = 2131298587;
+        public static final int dynamic_dns_setting_item = 2131298588;
+        public static final int dynamic_ip_layout = 2131298589;
+        public static final int internet_backup_card = 2131299519;
+        public static final int internet_backup_iv = 2131299524;
+        public static final int internet_backup_tip = 2131299525;
+        public static final int internet_backup_title = 2131299528;
+        public static final int internet_connection_container = 2131299535;
+        public static final int internet_connection_tab_layout = 2131299536;
+        public static final int internet_connection_type_card = 2131299537;
+        public static final int internet_connection_type_item = 2131299539;
+        public static final int internet_connection_viewpager = 2131299542;
+        public static final int internet_ignore_ping_card = 2131299552;
+        public static final int internet_ignore_ping_item = 2131299553;
+        public static final int internet_ipv6_enable_card = 2131299559;
+        public static final int internet_ipv6_enable_item = 2131299560;
+        public static final int internet_profile_fragment_container = 2131299573;
+        public static final int internet_setting_cv = 2131299582;
+        public static final int internet_setting_item = 2131299583;
+        public static final int ipv6_assigned_type_card = 2131299780;
+        public static final int ipv6_assigned_type_item = 2131299781;
+        public static final int ipv6_detail_info_ll = 2131299787;
+        public static final int ipv6_dns_address_card = 2131299788;
+        public static final int ipv6_dns_address_item = 2131299789;
+        public static final int ipv6_pppoe_account_card = 2131299798;
+        public static final int ipv6_pppoe_password_input = 2131299799;
+        public static final int ipv6_pppoe_username_input = 2131299800;
+        public static final int ipv6_share_ipv4_session_item = 2131299804;
+        public static final int l2tp_ppt_layout = 2131299990;
+        public static final int l2tp_pptp_card = 2131299991;
+        public static final int l2tp_pptp_default_gateway_input = 2131299992;
+        public static final int l2tp_pptp_f_dns_input = 2131299993;
+        public static final int l2tp_pptp_ip_input = 2131299994;
+        public static final int l2tp_pptp_password_input = 2131299995;
+        public static final int l2tp_pptp_s_dns_input = 2131299996;
+        public static final int l2tp_pptp_secondary_card = 2131299997;
+        public static final int l2tp_pptp_secondary_connect_type_card = 2131299998;
+        public static final int l2tp_pptp_secondary_connect_type_item = 2131299999;
+        public static final int l2tp_pptp_subnet_mask_input = 2131300000;
+        public static final int l2tp_pptp_username_input = 2131300001;
+        public static final int l2tp_pptp_vpn_input = 2131300002;
+        public static final int mp_delete_profile_btn = 2131300706;
+        public static final int mp_internet_advance_cv = 2131300712;
+        public static final int mp_internet_advance_item = 2131300713;
+        public static final int mp_iptv_setting_tab_layout = 2131300725;
+        public static final int mp_iptv_setting_viewpager = 2131300726;
+        public static final int mp_iptv_vlan_id_tf = 2131300728;
+        public static final int mp_iptv_vlan_priority_tf = 2131300729;
+        public static final int mp_profile_connection_cv = 2131300734;
+        public static final int mp_profile_connection_switch = 2131300735;
+        public static final int mp_profile_iptv_vlan_cv = 2131300736;
+        public static final int mp_profile_name_cv = 2131300737;
+        public static final int mp_profile_name_item = 2131300738;
+        public static final int mp_profile_name_tf = 2131300739;
+        public static final int mp_top_bar = 2131300742;
+        public static final int mp_wl_add_profile_tv = 2131300748;
+        public static final int mp_wl_advance_mac_clone_cv = 2131300749;
+        public static final int mp_wl_advance_mac_clone_switch = 2131300750;
+        public static final int mp_wl_advance_mac_clone_tf = 2131300751;
+        public static final int mp_wl_advance_use_client_mac_cv = 2131300752;
+        public static final int mp_wl_advance_vlan_cv = 2131300753;
+        public static final int mp_wl_advance_vlan_switch = 2131300754;
+        public static final int mp_wl_multiwan_profile_rv = 2131300756;
+        public static final int mp_wl_param_rv = 2131300759;
+        public static final int mp_wl_profile_title_tv = 2131300760;
+        public static final int mp_wl_use_client_item = 2131300761;
+        public static final int mp_wl_vlan_id_tf = 2131300762;
+        public static final int mp_wl_vlan_priority_tf = 2131300763;
+        public static final int mtu_size = 2131300787;
+        public static final int mtu_size_tip = 2131300791;
+        public static final int pppoe_account_card = 2131301517;
+        public static final int pppoe_advanced_enable_card = 2131301520;
+        public static final int pppoe_advanced_enable_item = 2131301521;
+        public static final int pppoe_advanced_setting_card = 2131301522;
+        public static final int pppoe_advanced_setting_item = 2131301523;
+        public static final int pppoe_advanced_tips_tv = 2131301524;
+        public static final int pppoe_dns_setting_card = 2131301531;
+        public static final int pppoe_dns_setting_item = 2131301532;
+        public static final int pppoe_layout = 2131301533;
+        public static final int pppoe_password_input = 2131301536;
+        public static final int pppoe_server_name_input = 2131301537;
+        public static final int pppoe_service_info_card = 2131301538;
+        public static final int pppoe_service_name_input = 2131301539;
+        public static final int pppoe_username_input = 2131301540;
+        public static final int pptp_layout = 2131301549;
+        public static final int prefix_delegation_item = 2131301564;
+        public static final int primary_dns_input = 2131301571;
+        public static final int second_dns_input = 2131302202;
+        public static final int static_ip_default_gateway_input = 2131302870;
+        public static final int static_ip_f_dns_input = 2131302871;
+        public static final int static_ip_ip_input = 2131302872;
+        public static final int static_ip_layout = 2131302873;
+        public static final int static_ip_s_dns_input = 2131302874;
+        public static final int static_ip_subnet_mask_input = 2131302875;
+        public static final int toolbar = 2131303332;
+        public static final int wan_get_ipv6_address_item = 2131304152;
+
+        private b() {
+        }
+    }
+
+    /* renamed from: com.tplink.apps.feature.internet.c$c  reason: collision with other inner class name */
+    public static final class C0296c {
+        public static final int mp_wl_activity_internet_connection = 2131494007;
+        public static final int mp_wl_activity_multiwan_profile = 2131494012;
+        public static final int mp_wl_fragment_internet_ipv4_home = 2131494024;
+        public static final int mp_wl_fragment_internet_ipv6_home = 2131494025;
+        public static final int mp_wl_fragment_internet_profile_setting = 2131494026;
+        public static final int mp_wl_fragment_multiwan_dial_setting = 2131494046;
+        public static final int mp_wl_fragment_multiwan_internet_connection = 2131494047;
+        public static final int mp_wl_fragment_multiwan_ipv4_setting = 2131494048;
+        public static final int mp_wl_fragment_multiwan_ipv6_setting = 2131494049;
+        public static final int mp_wl_fragment_multiwan_no_dial_setting = 2131494050;
+        public static final int mp_wl_fragment_multiwan_param_select = 2131494051;
+        public static final int mp_wl_fragment_multiwan_pppoe_advance = 2131494052;
+        public static final int mp_wl_fragment_multiwan_profile_advanced = 2131494053;
+        public static final int mp_wl_fragment_multiwan_profile_name = 2131494054;
+        public static final int mp_wl_fragment_multiwan_wan_dns_address = 2131494055;
+        public static final int mp_wl_item_card_interval_view = 2131494064;
+        public static final int mp_wl_item_internet_profile_title = 2131494065;
+        public static final int mp_wl_layout_wan_setting_ds_lite = 2131494071;
+        public static final int mp_wl_layout_wan_setting_dynamic_ip = 2131494072;
+        public static final int mp_wl_layout_wan_setting_ipv6_dynamic_ip = 2131494073;
+        public static final int mp_wl_layout_wan_setting_ipv6_pppoe = 2131494074;
+        public static final int mp_wl_layout_wan_setting_l2tp_pptp = 2131494075;
+        public static final int mp_wl_layout_wan_setting_pppoe = 2131494076;
+        public static final int mp_wl_layout_wan_setting_static_ip = 2131494077;
+
+        private C0296c() {
+        }
+    }
+
+    public static final class d {
+        public static final int mp_wl_add = 2131957416;
+        public static final int mp_wl_add_profile = 2131957417;
+        public static final int mp_wl_address_prefix = 2131957421;
+        public static final int mp_wl_auto = 2131957461;
+        public static final int mp_wl_bridge = 2131957467;
+        public static final int mp_wl_common_advanced = 2131957471;
+        public static final int mp_wl_common_back = 2131957472;
+        public static final int mp_wl_common_discard = 2131957474;
+        public static final int mp_wl_common_discard_changes = 2131957475;
+        public static final int mp_wl_common_dns = 2131957476;
+        public static final int mp_wl_common_field_required = 2131957477;
+        public static final int mp_wl_common_ip_address = 2131957479;
+        public static final int mp_wl_common_ipv4 = 2131957481;
+        public static final int mp_wl_common_ipv6 = 2131957482;
+        public static final int mp_wl_common_keep_editing = 2131957483;
+        public static final int mp_wl_common_mac_address = 2131957485;
+        public static final int mp_wl_common_mac_clone = 2131957486;
+        public static final int mp_wl_common_settings = 2131957489;
+        public static final int mp_wl_common_vlan = 2131957490;
+        public static final int mp_wl_default_gateway = 2131957498;
+        public static final int mp_wl_delete_profile = 2131957499;
+        public static final int mp_wl_delete_profile_warning = 2131957500;
+        public static final int mp_wl_dhcp_server = 2131957527;
+        public static final int mp_wl_dial_up_internet_access = 2131957533;
+        public static final int mp_wl_dslite = 2131957563;
+        public static final int mp_wl_dynamic_ip = 2131957564;
+        public static final int mp_wl_enter_profile_name = 2131957566;
+        public static final int mp_wl_get_ipv6_address = 2131957567;
+        public static final int mp_wl_internet_backup_card_tip = 2131957568;
+        public static final int mp_wl_internet_backup_hybrid_backup_title = 2131957569;
+        public static final int mp_wl_internet_backup_title = 2131957570;
+        public static final int mp_wl_internet_connection = 2131957571;
+        public static final int mp_wl_internet_connection_disable_hint = 2131957572;
+        public static final int mp_wl_internet_connection_type = 2131957573;
+        public static final int mp_wl_internet_error_mac_existed = 2131957574;
+        public static final int mp_wl_internet_error_name_existed = 2131957575;
+        public static final int mp_wl_internet_error_profile_existed = 2131957576;
+        public static final int mp_wl_internet_error_reached_limit = 2131957577;
+        public static final int mp_wl_internet_error_used_for_iptv = 2131957578;
+        public static final int mp_wl_internet_error_used_for_voip = 2131957579;
+        public static final int mp_wl_internet_error_vlan_closed = 2131957580;
+        public static final int mp_wl_internet_error_vlan_existed = 2131957581;
+        public static final int mp_wl_internet_ipv4_connection = 2131957582;
+        public static final int mp_wl_internet_ipv6_connection = 2131957583;
+        public static final int mp_wl_internet_manager_disable_hint = 2131957584;
+        public static final int mp_wl_internet_no_profile_tip = 2131957585;
+        public static final int mp_wl_invaild_notice = 2131957587;
+        public static final int mp_wl_invalid_params_exceed_limit = 2131957588;
+        public static final int mp_wl_iptv_vlan_id = 2131957639;
+        public static final int mp_wl_iptv_vlan_priority = 2131957640;
+        public static final int mp_wl_ipv4_ds_lite_aftr_name = 2131957641;
+        public static final int mp_wl_ipv4_ds_lite_aftr_type = 2131957642;
+        public static final int mp_wl_ipv4_ignore_ping = 2131957643;
+        public static final int mp_wl_ipv4_mtu_size = 2131957644;
+        public static final int mp_wl_ipv4_mtu_size_tip = 2131957645;
+        public static final int mp_wl_ipv4_pri_dns_conflict_with_sec_dns = 2131957646;
+        public static final int mp_wl_ipv4_wan_dns_conflict_with_lan_dns = 2131957647;
+        public static final int mp_wl_ipv4_wan_ds_lite_note = 2131957648;
+        public static final int mp_wl_ipv4_wan_ip_conflict_with_lan_ip = 2131957649;
+        public static final int mp_wl_ipv6_6to4_gateway = 2131957650;
+        public static final int mp_wl_ipv6_6to4_ip = 2131957651;
+        public static final int mp_wl_ipv6_6to4_mask = 2131957652;
+        public static final int mp_wl_ipv6_6to4_tunnel = 2131957653;
+        public static final int mp_wl_ipv6_assigned_type = 2131957654;
+        public static final int mp_wl_ipv6_assigned_type_dhcpv6 = 2131957655;
+        public static final int mp_wl_ipv6_assigned_type_nd_proxy = 2131957656;
+        public static final int mp_wl_ipv6_assigned_type_slaac_rdnss = 2131957657;
+        public static final int mp_wl_ipv6_assigned_type_slaac_stateless_dhcp = 2131957658;
+        public static final int mp_wl_ipv6_firewall_rules = 2131957659;
+        public static final int mp_wl_ipv6_pppoe_username_empty = 2131957660;
+        public static final int mp_wl_ipv6_to_ipv4 = 2131957661;
+        public static final int mp_wl_l2tp = 2131957662;
+        public static final int mp_wl_l2tp_password_invalid = 2131957663;
+        public static final int mp_wl_l2tp_username_invalid = 2131957664;
+        public static final int mp_wl_lan_ip = 2131957669;
+        public static final int mp_wl_lan_port_count_maximum = 2131957672;
+        public static final int mp_wl_mac_clone_select_client = 2131957720;
+        public static final int mp_wl_mac_clone_use_client = 2131957721;
+        public static final int mp_wl_mac_clone_use_custom_tip = 2131957722;
+        public static final int mp_wl_manual = 2131957724;
+        public static final int mp_wl_menu_add = 2131957725;
+        public static final int mp_wl_menu_done = 2131957726;
+        public static final int mp_wl_mtu_invalid_params_with_range = 2131957727;
+        public static final int mp_wl_multiwan_custom_profile = 2131957728;
+        public static final int mp_wl_multiwan_internet_title = 2131957729;
+        public static final int mp_wl_multiwan_isp_profile = 2131957730;
+        public static final int mp_wl_nat = 2131957732;
+        public static final int mp_wl_new_profile = 2131957734;
+        public static final int mp_wl_non_address = 2131957737;
+        public static final int mp_wl_normal = 2131957738;
+        public static final int mp_wl_ocn = 2131957739;
+        public static final int mp_wl_pppoe = 2131957809;
+        public static final int mp_wl_pppoe_advanced_enable_illusion = 2131957810;
+        public static final int mp_wl_pppoe_advanced_server_name = 2131957811;
+        public static final int mp_wl_pppoe_advanced_service_name = 2131957812;
+        public static final int mp_wl_pppoe_password_invalid = 2131957813;
+        public static final int mp_wl_pppoe_service = 2131957814;
+        public static final int mp_wl_pppoe_username_invalid = 2131957815;
+        public static final int mp_wl_pptp = 2131957816;
+        public static final int mp_wl_pptp_password_invalid = 2131957817;
+        public static final int mp_wl_pptp_username_invalid = 2131957818;
+        public static final int mp_wl_prefix_delegation = 2131957819;
+        public static final int mp_wl_primary_dns = 2131957820;
+        public static final int mp_wl_profile_count_maximum = 2131957821;
+        public static final int mp_wl_profile_name = 2131957824;
+        public static final int mp_wl_profiles_count_maximum = 2131957825;
+        public static final int mp_wl_secondary_connection = 2131957828;
+        public static final int mp_wl_secondary_dns = 2131957829;
+        public static final int mp_wl_stateful = 2131957831;
+        public static final int mp_wl_stateless = 2131957832;
+        public static final int mp_wl_static_ip = 2131957833;
+        public static final int mp_wl_subnet_mask = 2131957834;
+        public static final int mp_wl_sync_ipv4_account = 2131957836;
+        public static final int mp_wl_v6_plus = 2131957843;
+        public static final int mp_wl_value_range_error = 2131957844;
+        public static final int mp_wl_vlan_id = 2131957845;
+        public static final int mp_wl_vlan_id_range = 2131957846;
+        public static final int mp_wl_vlan_priority = 2131957847;
+        public static final int mp_wl_vlan_priority_range = 2131957848;
+        public static final int mp_wl_vpn_server = 2131957854;
+        public static final int mp_wl_wan_setting_pppoe_tips = 2131957855;
+        public static final int mp_wl_working_mode_backup_5g = 2131957856;
+
+        private d() {
+        }
+    }
+
+    private c() {
+    }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="@dimen/tpds_all_dp_20" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:id="@+id/request_tip_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_20" android:layout_marginTop="@dimen/tpds_all_dp_16" android:layout_marginRight="@dimen/tpds_all_dp_20" android:text="@string/client_access_request_tip" android:layout_marginHorizontal="@dimen/tpds_all_dp_20" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/client_list_rv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/request_tip_tv" app:layout_constraintVertical_bias="0"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

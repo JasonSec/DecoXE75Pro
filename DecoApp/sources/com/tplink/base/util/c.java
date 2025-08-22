@@ -1,0 +1,10 @@
+package com.tplink.base.util;
+
+import com.tplink.base.entity.storage.database.DrawEntity;
+import java.util.Comparator;
+
+public final /* synthetic */ class c implements Comparator {
+    public final int compare(Object obj, Object obj2) {
+        return f.P((DrawEntity) obj, (DrawEntity) obj2);
+    }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>SPF/ICON40*40/smart watch</title>
+    <g id="SPF/ICON40*40/smart-watch" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M13,10 L13.8956329,7.60098334 C14.4795539,6.03690926 15.9734806,5 17.6429989,5 L22.3570011,5 C24.0265194,5 25.5204461,6.03690926 26.1043671,7.60098334 L27,10 L27,10" id="路径" stroke="#4ACBD6" stroke-width="2"></path>
+        <path d="M13,35 L13.8956329,32.6009833 C14.4795539,31.0369093 15.9734806,30 17.6429989,30 L22.3570011,30 C24.0265194,30 25.5204461,31.0369093 26.1043671,32.6009833 L27,35 L27,35" id="路径备份" stroke="#4ACBD6" stroke-width="2" transform="translate(20.000000, 32.500000) scale(1, -1) translate(-20.000000, -32.500000) "></path>
+        <rect id="Rectangle-13" stroke="#4ACBD6" stroke-width="2" x="10" y="10" width="20" height="20" rx="4"></rect>
+        <polyline id="路径-9" stroke="#4ACBD6" stroke-width="2" stroke-linecap="square" points="19.7519671 16.7908482 19.7519671 20.5151515 23.5104421 23.1272231"></polyline>
+    </g>
+</svg>

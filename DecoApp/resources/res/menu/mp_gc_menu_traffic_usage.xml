@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item android:icon="@drawable/mp_gc_svg_share_action_on_surface" android:id="@+id/mp_menu_traffic_usage_share" android:visible="false" android:orderInCategory="1" android:title="@string/mp_gc_traffic_usage_share" android:contentDescription="@string/mp_gc_traffic_usage_share" app:showAsAction="never"/>
+    <item android:icon="@drawable/mp_svg_nav_settings" android:id="@+id/mp_menu_traffic_usage_settings" android:visible="false" android:orderInCategory="2" android:title="@string/mp_gc_traffic_usage_detailed_settings" android:contentDescription="@string/mp_gc_traffic_usage_detailed_settings" app:showAsAction="never"/>
+    <item android:icon="@drawable/mp_gc_svg_share_action_on_surface" android:id="@+id/mp_menu_traffic_usage_share_only" android:title="@string/mp_gc_traffic_usage_share" android:contentDescription="@string/mp_gc_traffic_usage_share" app:showAsAction="always"/>
+</menu>

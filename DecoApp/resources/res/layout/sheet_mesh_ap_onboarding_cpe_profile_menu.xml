@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.card.MaterialCardView android:id="@+id/profile_cv" android:layout_width="match_parent" android:layout_height="wrap_content" style="?attr/materialCardViewStyle">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/profile_rv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+        </com.google.android.material.card.MaterialCardView>
+        <com.tplink.design.button.TPUnderlineButton android:id="@+id/help_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_12" android:text="@string/mesh_onboarding_wan_setting_cpe_could_not_find_isp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/location_cv" style="@style/Widget.Mesh.Button.TextButton"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

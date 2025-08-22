@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.tplink.design.list.TPThreeLineItemView android:id="@+id/item_three_line" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionLoadingEnable="true" app:itemEndIcon="@mipmap/ic_play" app:itemEndIconTint="?attr/colorPrimary" app:itemEndIconTintMode="9" app:layout_constraintTop_toTopOf="0">
+        <ImageView android:id="@+id/voice_tip_iv" android:visibility="visible" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginTop="15dp" android:src="@mipmap/ic_circle_small_error" android:layout_marginStart="6dp" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:tint="?attr/colorError"/>
+    </com.tplink.design.list.TPThreeLineItemView>
+</androidx.constraintlayout.widget.ConstraintLayout>

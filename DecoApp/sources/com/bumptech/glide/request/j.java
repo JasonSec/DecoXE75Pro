@@ -1,0 +1,288 @@
+package com.bumptech.glide.request;
+
+import androidx.annotation.GuardedBy;
+import androidx.annotation.Nullable;
+import com.bumptech.glide.request.RequestCoordinator;
+
+public class j implements RequestCoordinator, e {
+    @Nullable
+
+    /* renamed from: a  reason: collision with root package name */
+    private final RequestCoordinator f19711a;
+
+    /* renamed from: b  reason: collision with root package name */
+    private final Object f19712b;
+
+    /* renamed from: c  reason: collision with root package name */
+    private volatile e f19713c;
+
+    /* renamed from: d  reason: collision with root package name */
+    private volatile e f19714d;
+    @GuardedBy("requestLock")
+
+    /* renamed from: e  reason: collision with root package name */
+    private RequestCoordinator.RequestState f19715e;
+    @GuardedBy("requestLock")
+
+    /* renamed from: f  reason: collision with root package name */
+    private RequestCoordinator.RequestState f19716f;
+    @GuardedBy("requestLock")
+
+    /* renamed from: g  reason: collision with root package name */
+    private boolean f19717g;
+
+    public j(Object obj, @Nullable RequestCoordinator requestCoordinator) {
+        RequestCoordinator.RequestState requestState = RequestCoordinator.RequestState.CLEARED;
+        this.f19715e = requestState;
+        this.f19716f = requestState;
+        this.f19712b = obj;
+        this.f19711a = requestCoordinator;
+    }
+
+    @GuardedBy("requestLock")
+    private boolean k() {
+        RequestCoordinator requestCoordinator = this.f19711a;
+        return requestCoordinator == null || requestCoordinator.j(this);
+    }
+
+    @GuardedBy("requestLock")
+    private boolean l() {
+        RequestCoordinator requestCoordinator = this.f19711a;
+        return requestCoordinator == null || requestCoordinator.b(this);
+    }
+
+    @GuardedBy("requestLock")
+    private boolean m() {
+        RequestCoordinator requestCoordinator = this.f19711a;
+        return requestCoordinator == null || requestCoordinator.c(this);
+    }
+
+    public boolean a() {
+        boolean z10;
+        synchronized (this.f19712b) {
+            if (!this.f19714d.a()) {
+                if (!this.f19713c.a()) {
+                    z10 = false;
+                }
+            }
+            z10 = true;
+        }
+        return z10;
+    }
+
+    public boolean b(e eVar) {
+        boolean z10;
+        synchronized (this.f19712b) {
+            z10 = l() && eVar.equals(this.f19713c) && !a();
+        }
+        return z10;
+    }
+
+    public boolean c(e eVar) {
+        boolean z10;
+        synchronized (this.f19712b) {
+            z10 = m() && (eVar.equals(this.f19713c) || this.f19715e != RequestCoordinator.RequestState.SUCCESS);
+        }
+        return z10;
+    }
+
+    public void clear() {
+        synchronized (this.f19712b) {
+            this.f19717g = false;
+            RequestCoordinator.RequestState requestState = RequestCoordinator.RequestState.CLEARED;
+            this.f19715e = requestState;
+            this.f19716f = requestState;
+            this.f19714d.clear();
+            this.f19713c.clear();
+        }
+    }
+
+    public void d() {
+        RequestCoordinator.RequestState requestState;
+        RequestCoordinator.RequestState requestState2;
+        synchronized (this.f19712b) {
+            this.f19717g = true;
+            try {
+                if (!(this.f19715e == RequestCoordinator.RequestState.SUCCESS || this.f19716f == (requestState2 = RequestCoordinator.RequestState.RUNNING))) {
+                    this.f19716f = requestState2;
+                    this.f19714d.d();
+                }
+                if (this.f19717g && this.f19715e != (requestState = RequestCoordinator.RequestState.RUNNING)) {
+                    this.f19715e = requestState;
+                    this.f19713c.d();
+                }
+            } finally {
+                this.f19717g = false;
+            }
+        }
+    }
+
+    /* JADX WARNING: Code restructure failed: missing block: B:12:0x001d, code lost:
+        return;
+     */
+    /* Code decompiled incorrectly, please refer to instructions dump. */
+    public void e(com.bumptech.glide.request.e r3) {
+        /*
+            r2 = this;
+            java.lang.Object r0 = r2.f19712b
+            monitor-enter(r0)
+            com.bumptech.glide.request.e r1 = r2.f19713c     // Catch:{ all -> 0x001e }
+            boolean r3 = r3.equals(r1)     // Catch:{ all -> 0x001e }
+            if (r3 != 0) goto L_0x0011
+            com.bumptech.glide.request.RequestCoordinator$RequestState r3 = com.bumptech.glide.request.RequestCoordinator.RequestState.FAILED     // Catch:{ all -> 0x001e }
+            r2.f19716f = r3     // Catch:{ all -> 0x001e }
+            monitor-exit(r0)     // Catch:{ all -> 0x001e }
+            return
+        L_0x0011:
+            com.bumptech.glide.request.RequestCoordinator$RequestState r3 = com.bumptech.glide.request.RequestCoordinator.RequestState.FAILED     // Catch:{ all -> 0x001e }
+            r2.f19715e = r3     // Catch:{ all -> 0x001e }
+            com.bumptech.glide.request.RequestCoordinator r3 = r2.f19711a     // Catch:{ all -> 0x001e }
+            if (r3 == 0) goto L_0x001c
+            r3.e(r2)     // Catch:{ all -> 0x001e }
+        L_0x001c:
+            monitor-exit(r0)     // Catch:{ all -> 0x001e }
+            return
+        L_0x001e:
+            r3 = move-exception
+            monitor-exit(r0)     // Catch:{ all -> 0x001e }
+            throw r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.request.j.e(com.bumptech.glide.request.e):void");
+    }
+
+    public boolean f() {
+        boolean z10;
+        synchronized (this.f19712b) {
+            z10 = this.f19715e == RequestCoordinator.RequestState.CLEARED;
+        }
+        return z10;
+    }
+
+    /* JADX WARNING: Code restructure failed: missing block: B:15:0x002a, code lost:
+        return;
+     */
+    /* Code decompiled incorrectly, please refer to instructions dump. */
+    public void g(com.bumptech.glide.request.e r3) {
+        /*
+            r2 = this;
+            java.lang.Object r0 = r2.f19712b
+            monitor-enter(r0)
+            com.bumptech.glide.request.e r1 = r2.f19714d     // Catch:{ all -> 0x002b }
+            boolean r3 = r3.equals(r1)     // Catch:{ all -> 0x002b }
+            if (r3 == 0) goto L_0x0011
+            com.bumptech.glide.request.RequestCoordinator$RequestState r3 = com.bumptech.glide.request.RequestCoordinator.RequestState.SUCCESS     // Catch:{ all -> 0x002b }
+            r2.f19716f = r3     // Catch:{ all -> 0x002b }
+            monitor-exit(r0)     // Catch:{ all -> 0x002b }
+            return
+        L_0x0011:
+            com.bumptech.glide.request.RequestCoordinator$RequestState r3 = com.bumptech.glide.request.RequestCoordinator.RequestState.SUCCESS     // Catch:{ all -> 0x002b }
+            r2.f19715e = r3     // Catch:{ all -> 0x002b }
+            com.bumptech.glide.request.RequestCoordinator r3 = r2.f19711a     // Catch:{ all -> 0x002b }
+            if (r3 == 0) goto L_0x001c
+            r3.g(r2)     // Catch:{ all -> 0x002b }
+        L_0x001c:
+            com.bumptech.glide.request.RequestCoordinator$RequestState r3 = r2.f19716f     // Catch:{ all -> 0x002b }
+            boolean r3 = r3.isComplete()     // Catch:{ all -> 0x002b }
+            if (r3 != 0) goto L_0x0029
+            com.bumptech.glide.request.e r3 = r2.f19714d     // Catch:{ all -> 0x002b }
+            r3.clear()     // Catch:{ all -> 0x002b }
+        L_0x0029:
+            monitor-exit(r0)     // Catch:{ all -> 0x002b }
+            return
+        L_0x002b:
+            r3 = move-exception
+            monitor-exit(r0)     // Catch:{ all -> 0x002b }
+            throw r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.request.j.g(com.bumptech.glide.request.e):void");
+    }
+
+    public RequestCoordinator getRoot() {
+        RequestCoordinator root;
+        synchronized (this.f19712b) {
+            RequestCoordinator requestCoordinator = this.f19711a;
+            root = requestCoordinator != null ? requestCoordinator.getRoot() : this;
+        }
+        return root;
+    }
+
+    public boolean h() {
+        boolean z10;
+        synchronized (this.f19712b) {
+            z10 = this.f19715e == RequestCoordinator.RequestState.SUCCESS;
+        }
+        return z10;
+    }
+
+    /* JADX WARNING: Removed duplicated region for block: B:14:0x002d A[ORIG_RETURN, RETURN, SYNTHETIC] */
+    /* Code decompiled incorrectly, please refer to instructions dump. */
+    public boolean i(com.bumptech.glide.request.e r4) {
+        /*
+            r3 = this;
+            boolean r0 = r4 instanceof com.bumptech.glide.request.j
+            r1 = 0
+            if (r0 == 0) goto L_0x002e
+            com.bumptech.glide.request.j r4 = (com.bumptech.glide.request.j) r4
+            com.bumptech.glide.request.e r0 = r3.f19713c
+            if (r0 != 0) goto L_0x0010
+            com.bumptech.glide.request.e r0 = r4.f19713c
+            if (r0 != 0) goto L_0x002e
+            goto L_0x001a
+        L_0x0010:
+            com.bumptech.glide.request.e r0 = r3.f19713c
+            com.bumptech.glide.request.e r2 = r4.f19713c
+            boolean r0 = r0.i(r2)
+            if (r0 == 0) goto L_0x002e
+        L_0x001a:
+            com.bumptech.glide.request.e r0 = r3.f19714d
+            if (r0 != 0) goto L_0x0023
+            com.bumptech.glide.request.e r4 = r4.f19714d
+            if (r4 != 0) goto L_0x002e
+            goto L_0x002d
+        L_0x0023:
+            com.bumptech.glide.request.e r0 = r3.f19714d
+            com.bumptech.glide.request.e r4 = r4.f19714d
+            boolean r4 = r0.i(r4)
+            if (r4 == 0) goto L_0x002e
+        L_0x002d:
+            r1 = 1
+        L_0x002e:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.request.j.i(com.bumptech.glide.request.e):boolean");
+    }
+
+    public boolean isRunning() {
+        boolean z10;
+        synchronized (this.f19712b) {
+            z10 = this.f19715e == RequestCoordinator.RequestState.RUNNING;
+        }
+        return z10;
+    }
+
+    public boolean j(e eVar) {
+        boolean z10;
+        synchronized (this.f19712b) {
+            z10 = k() && eVar.equals(this.f19713c) && this.f19715e != RequestCoordinator.RequestState.PAUSED;
+        }
+        return z10;
+    }
+
+    public void n(e eVar, e eVar2) {
+        this.f19713c = eVar;
+        this.f19714d = eVar2;
+    }
+
+    public void pause() {
+        synchronized (this.f19712b) {
+            if (!this.f19716f.isComplete()) {
+                this.f19716f = RequestCoordinator.RequestState.PAUSED;
+                this.f19714d.pause();
+            }
+            if (!this.f19715e.isComplete()) {
+                this.f19715e = RequestCoordinator.RequestState.PAUSED;
+                this.f19713c.pause();
+            }
+        }
+    }
+}

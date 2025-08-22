@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/mp_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/security_item_interception_ccv" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" app:layout_constraintTop_toTopOf="0">
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/security_item_interception_lv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="3" app:itemTitle="@string/security_item_interception_title" app:layout_constraintTop_toTopOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.list.TPListSectionView android:id="@+id/security_item_title_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/parent_control_filter_content_allow_list" app:layout_constraintTop_toBottomOf="@+id/security_item_interception_ccv"/>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/whitelist_ccv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" app:layout_constraintTop_toBottomOf="@+id/security_item_title_tv">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/whitelist_rv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/add_website_ccv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" app:layout_constraintTop_toBottomOf="@+id/whitelist_ccv">
+                <com.tplink.design.list.TPSingleLineItemView android:gravity="left|center_vertical|center_horizontal|center|start" android:id="@+id/add_website_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/security_whitelist_add_item_tip" app:itemTitleTextColor="?attr/colorPrimary" app:layout_constraintTop_toTopOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <androidx.constraintlayout.widget.Group android:id="@+id/whitelist_enable_group" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" app:constraint_referenced_ids="add_website_ccv,whitelist_ccv,security_item_title_tv"/>
+            <TextView android:id="@+id/whitelist_feature_tip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginTop="16dp" android:layout_marginRight="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginBottom="16dp" android:text="@string/security_add_to_list_feature_tip" android:layout_marginHorizontal="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginVertical="16dp" app:layout_constraintTop_toBottomOf="@+id/add_website_ccv" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

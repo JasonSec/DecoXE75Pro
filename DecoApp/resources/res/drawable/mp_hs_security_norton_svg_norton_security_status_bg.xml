@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="306dp" android:width="306dp" android:autoMirrored="true" android:viewportWidth="306" android:viewportHeight="306">
+    <path android:fillColor="#00000000" android:pathData="M153,151m-108.75,0a108.75,108.75 0,1 1,217.5 0a108.75,108.75 0,1 1,-217.5 0" android:strokeColor="@drawable/$mp_hs_security_norton_svg_norton_security_status_bg__0" android:strokeWidth="2.5" android:strokeAlpha="0.64"/>
+    <path android:fillColor="#00000000" android:pathData="M152.5,150.5m-130.25,0a130.25,130.25 0,1 1,260.5 0a130.25,130.25 0,1 1,-260.5 0" android:strokeColor="@drawable/$mp_hs_security_norton_svg_norton_security_status_bg__1" android:strokeWidth="2.5" android:strokeAlpha="0.4"/>
+    <path android:fillColor="#00000000" android:pathData="M153,153m-151.61,0a151.61,151.61 0,1 1,303.22 0a151.61,151.61 0,1 1,-303.22 0" android:strokeColor="@drawable/$mp_hs_security_norton_svg_norton_security_status_bg__2" android:strokeWidth="2.7818" android:strokeAlpha="0.2"/>
+</vector>

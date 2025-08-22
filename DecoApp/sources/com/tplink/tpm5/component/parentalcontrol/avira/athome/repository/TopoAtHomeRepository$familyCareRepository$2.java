@@ -1,0 +1,22 @@
+package com.tplink.tpm5.component.parentalcontrol.avira.athome.repository;
+
+import com.tplink.libtpnetwork.mesh.context.base.t;
+import gm.a;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Lambda;
+
+@Metadata(d1 = {"\u0000\b\n\u0002\u0018\u0002\n\u0002\b\u0003\u0010\u0002\u001a\n \u0001*\u0004\u0018\u00010\u00000\u0000H\n¢\u0006\u0004\b\u0002\u0010\u0003"}, d2 = {"Lcom/tplink/tpm5/component/parentalcontrol/avira/athome/repository/u0;", "kotlin.jvm.PlatformType", "a", "()Lcom/tplink/tpm5/component/parentalcontrol/avira/athome/repository/u0;"}, k = 3, mv = {1, 7, 1})
+final class TopoAtHomeRepository$familyCareRepository$2 extends Lambda implements a<u0> {
+    final /* synthetic */ TopoAtHomeRepository this$0;
+
+    /* JADX INFO: super call moved to the top of the method (can break code semantics) */
+    TopoAtHomeRepository$familyCareRepository$2(TopoAtHomeRepository topoAtHomeRepository) {
+        super(0);
+        this.this$0 = topoAtHomeRepository;
+    }
+
+    /* renamed from: a */
+    public final u0 invoke() {
+        return (u0) t.a(this.this$0.f75330i, u0.class);
+    }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:paddingBottom="@dimen/tpds_all_dp_30" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/common_select_cv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="0" style="?attr/materialCardViewStyle">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/list_rv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+    </com.tplink.design.card.TPConstraintCardView>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/dns_manual_card" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/common_select_cv" app:layout_constraintVertical_bias="0" style="?attr/materialCardViewStyle">
+        <com.tplink.design.text.TPTextField android:id="@+id/primary_dns_input" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/advanced_primary_dns" app:placeholderText="@string/common_required"/>
+        <com.tplink.design.text.TPTextField android:id="@+id/second_dns_input" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/advanced_alternate_dns" app:layout_constraintTop_toBottomOf="@+id/primary_dns_input" app:placeholderText="@string/common_optional"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

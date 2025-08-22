@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <com.tplink.design.text.TPTextField android:id="@+id/scene_name_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_20" android:layout_marginTop="@dimen/tpds_all_dp_10" android:layout_marginRight="@dimen/tpds_all_dp_20" android:hint="@string/qos_scene_name" android:maxLength="20" android:layout_marginHorizontal="@dimen/tpds_all_dp_20" app:boxStrokeWidth="0dp" app:boxStrokeWidthFocused="0dp" app:endIconMode="2" app:errorEnabled="false" app:errorHideAuto="true" app:layout_constraintTop_toBottomOf="@+id/toolbar" style="@style/Widget.TPDesign.TextInputLayout.SingleLine">
+        <requestFocus/>
+    </com.tplink.design.text.TPTextField>
+</androidx.constraintlayout.widget.ConstraintLayout>

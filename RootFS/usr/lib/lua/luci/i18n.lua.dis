@@ -1,0 +1,209 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/i18n.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.i18n"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.util"
+    7 [-]: CALL      R0 2 1       ;  := R0(R1)
+    8 [-]: GETGLOBAL R0 K4        ; R0 := require
+    9 [-]: LOADK     R1 K6        ; R1 := "luci.template.parser"
+   10 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+   11 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+   12 [-]: SETGLOBAL R1 K7        ; table := R1
+   13 [-]: GETGLOBAL R1 K9        ; R1 := luci
+   14 [-]: GETTABLE  R1 R1 K10    ; R1 := R1["util"]
+   15 [-]: GETTABLE  R1 R1 K11    ; R1 := R1["libpath"]
+   16 [-]: CALL      R1 1 2       ; R1 := R1()
+   17 [-]: LOADK     R2 K12       ; R2 := "/i18n/"
+   18 [-]: CONCAT    R1 R1 R2     ; R1 := concat(R1 to R2)
+   19 [-]: SETGLOBAL R1 K8        ; i18ndir := R1
+   20 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+   21 [-]: SETGLOBAL R1 K13       ; loaded := R1
+   22 [-]: GETGLOBAL R1 K9        ; R1 := luci
+   23 [-]: GETTABLE  R1 R1 K10    ; R1 := R1["util"]
+   24 [-]: GETTABLE  R1 R1 K15    ; R1 := R1["threadlocal"]
+   25 [-]: CALL      R1 1 2       ; R1 := R1()
+   26 [-]: SETGLOBAL R1 K14       ; context := R1
+   27 [-]: LOADK     R1 K17       ; R1 := "en"
+   28 [-]: SETGLOBAL R1 K16       ; default := R1
+   29 [-]: CLOSURE   R1 0         ; R1 := closure(Function #0_0)
+   30 [-]: SETGLOBAL R1 K18       ; clear := R1
+   31 [-]: CLOSURE   R1 1         ; R1 := closure(Function #0_1)
+   32 [-]: SETGLOBAL R1 K19       ; load := R1
+   33 [-]: CLOSURE   R1 2         ; R1 := closure(Function #0_2)
+   34 [-]: SETGLOBAL R1 K20       ; loadc := R1
+   35 [-]: CLOSURE   R1 3         ; R1 := closure(Function #0_3)
+   36 [-]: MOVE      R0 R0        ; R0 := R0
+   37 [-]: SETGLOBAL R1 K21       ; setlanguage := R1
+   38 [-]: CLOSURE   R1 4         ; R1 := closure(Function #0_4)
+   39 [-]: MOVE      R0 R0        ; R0 := R0
+   40 [-]: SETGLOBAL R1 K22       ; translate := R1
+   41 [-]: CLOSURE   R1 5         ; R1 := closure(Function #0_5)
+   42 [-]: SETGLOBAL R1 K23       ; translatef := R1
+   43 [-]: CLOSURE   R1 6         ; R1 := closure(Function #0_6)
+   44 [-]: SETGLOBAL R1 K24       ; string := R1
+   45 [-]: CLOSURE   R1 7         ; R1 := closure(Function #0_7)
+   46 [-]: SETGLOBAL R1 K25       ; stringf := R1
+   47 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 40
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 48
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 55
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 60
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := context
+    1 [-]: SELF      R2 R0 K2     ; R3 := R0; R2 := R0["gsub"]
+    2 [-]: LOADK     R4 K3        ; R4 := "_"
+    3 [-]: LOADK     R5 K4        ; R5 := "-"
+    4 [-]: CALL      R2 4 2       ; R2 := R2(R3 to R5)
+    5 [-]: SETTABLE  R1 K1 R2     ; R1["lang"] := R2
+    6 [-]: GETGLOBAL R1 K0        ; R1 := context
+    7 [-]: GETGLOBAL R2 K0        ; R2 := context
+    8 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["lang"]
+    9 [-]: SELF      R2 R2 K6     ; R3 := R2; R2 := R2["match"]
+   10 [-]: LOADK     R4 K7        ; R4 := "^([a-z][a-z])_"
+   11 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+   12 [-]: SETTABLE  R1 K5 R2     ; R1["parent"] := R2
+   13 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   14 [-]: GETTABLE  R1 R1 K8     ; R1 := R1["load_catalog"]
+   15 [-]: GETGLOBAL R2 K0        ; R2 := context
+   16 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["lang"]
+   17 [-]: GETGLOBAL R3 K9        ; R3 := i18ndir
+   18 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+   19 [-]: TEST      R1 1         ; if not R1 then goto 21 else goto 34
+   20 [-]: JMP       13           ; PC += 13 (goto 34)
+   21 [-]: GETGLOBAL R1 K0        ; R1 := context
+   22 [-]: GETTABLE  R1 R1 K5     ; R1 := R1["parent"]
+   23 [-]: TEST      R1 0         ; if R1 then goto 25 else goto 34
+   24 [-]: JMP       9            ; PC += 9 (goto 34)
+   25 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   26 [-]: GETTABLE  R1 R1 K8     ; R1 := R1["load_catalog"]
+   27 [-]: GETGLOBAL R2 K0        ; R2 := context
+   28 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["parent"]
+   29 [-]: GETGLOBAL R3 K9        ; R3 := i18ndir
+   30 [-]: CALL      R1 3 1       ;  := R1(R2 to R3)
+   31 [-]: GETGLOBAL R1 K0        ; R1 := context
+   32 [-]: GETTABLE  R1 R1 K5     ; R1 := R1["parent"]
+   33 [-]: RETURN    R1 2         ; return R1
+   34 [-]: GETGLOBAL R1 K0        ; R1 := context
+   35 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["lang"]
+   36 [-]: RETURN    R1 2         ; return R1
+   37 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 75
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["translate"]
+    2 [-]: MOVE      R2 R0        ; R2 := R0
+    3 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    4 [-]: TEST      R1 1         ; if not R1 then goto 6 else goto 7
+    5 [-]: JMP       1            ; PC += 1 (goto 7)
+    6 [-]: MOVE      R1 R0        ; R1 := R0
+    7 [-]: RETURN    R1 2         ; return R1
+    8 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 83
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       3
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := tostring
+    1 [-]: GETGLOBAL R3 K1        ; R3 := translate
+    2 [-]: MOVE      R4 R0        ; R4 := R0
+    3 [-]: CALL      R3 2 0       ; R3 to top := R3(R4)
+    4 [-]: CALL      R2 0 2       ; R2 := R2(R3 to top)
+    5 [-]: SELF      R2 R2 K2     ; R3 := R2; R2 := R2["format"]
+    6 [-]: VARARG    R4 0         ; R4 to top := ...
+    7 [-]: TAILCALL  R2 0 0       ; R2 to top := R2(R3 to top)
+    8 [-]: RETURN    R2 0         ; return R2 to top
+    9 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 92
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := tostring
+    1 [-]: GETGLOBAL R2 K1        ; R2 := translate
+    2 [-]: MOVE      R3 R0        ; R3 := R0
+    3 [-]: CALL      R2 2 0       ; R2 to top := R2(R3)
+    4 [-]: TAILCALL  R1 0 0       ; R1 to top := R1(R2 to top)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 102
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       3
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := tostring
+    1 [-]: GETGLOBAL R3 K1        ; R3 := translate
+    2 [-]: MOVE      R4 R0        ; R4 := R0
+    3 [-]: CALL      R3 2 0       ; R3 to top := R3(R4)
+    4 [-]: CALL      R2 0 2       ; R2 := R2(R3 to top)
+    5 [-]: SELF      R2 R2 K2     ; R3 := R2; R2 := R2["format"]
+    6 [-]: VARARG    R4 0         ; R4 to top := ...
+    7 [-]: TAILCALL  R2 0 0       ; R2 to top := R2(R3 to top)
+    8 [-]: RETURN    R2 0         ; return R2 to top
+    9 [-]: RETURN    R0 1         ; return 
+
+

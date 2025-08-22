@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="0dp" android:fillViewport="true" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        <androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="@dimen/tpds_all_dp_16" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.google.android.material.card.MaterialCardView android:id="@+id/smart_dhcp_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_10" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="?attr/materialCardViewStyle">
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/smart_dhcp_status_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionChecked="true" app:itemActionMode="3" app:itemDivider="false" app:itemTitle="@string/advanced_smart_dhcp_title"/>
+            </com.google.android.material.card.MaterialCardView>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_16" android:layout_marginTop="@dimen/tpds_all_dp_10" android:layout_marginRight="@dimen/tpds_all_dp_16" android:text="@string/advanced_smart_dhcp_illusion" android:layout_marginHorizontal="@dimen/tpds_all_dp_16" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/smart_dhcp_cv" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

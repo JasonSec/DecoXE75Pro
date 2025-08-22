@@ -1,0 +1,20 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/store.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.util"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K2        ; R1 := module
+    4 [-]: LOADK     R2 K3        ; R2 := "luci.store"
+    5 [-]: GETTABLE  R3 R0 K4     ; R3 := R0["threadlocal"]
+    6 [-]: CALL      R1 3 1       ;  := R1(R2 to R3)
+    7 [-]: RETURN    R0 1         ; return 
+
+

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <group android:id="@+id/menu_controller">
+        <item android:icon="0x7f080e14" android:id="@+id/menu_item_dc" android:title="@string/tools_menu_dc" android:checkable="true"/>
+        <item android:icon="0x7f080e16" android:id="@+id/menu_item_share" android:title="@string/tools_menu_share" android:checkable="true"/>
+        <item android:icon="0x7f080e13" android:id="@+id/menu_item_about" android:title="@string/tools_menu_about" android:checkable="true"/>
+        <item android:icon="0x7f080e15" android:id="@+id/menu_item_feedback" android:title="@string/tools_menu_feedback" android:checkable="true"/>
+    </group>
+</menu>

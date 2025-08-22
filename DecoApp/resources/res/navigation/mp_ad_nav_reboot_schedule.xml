@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/nav_reboot_schedule" app:startDestination="@+id/rebootScheduleFragment">
+    <fragment android:name="com.tplink.apps.feature.advanced.more.rebootschedule.view.RebootScheduleFragment" android:id="@+id/rebootScheduleFragment">
+        <action android:id="@+id/action_rebootScheduleFragment_to_repeatFragment" app:destination="@+id/repeatFragment"/>
+    </fragment>
+    <fragment android:name="com.tplink.apps.feature.advanced.more.rebootschedule.view.RepeatFragment" android:id="@+id/repeatFragment"/>
+</navigation>

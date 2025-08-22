@@ -1,0 +1,18 @@
+package com.tplink.apps.data.security.homeshield.repository;
+
+import gm.l;
+import ol.g;
+
+public final /* synthetic */ class z implements g {
+
+    /* renamed from: a  reason: collision with root package name */
+    public final /* synthetic */ l f29164a;
+
+    public /* synthetic */ z(l lVar) {
+        this.f29164a = lVar;
+    }
+
+    public final void accept(Object obj) {
+        AntivirusIntegratedCloudRepository.N1(this.f29164a, obj);
+    }
+}

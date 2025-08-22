@@ -1,0 +1,255 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./deco_on_off_iface.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  10
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "deco_on_off_iface"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "ubus"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.tools.debug"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.json"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   15 [-]: LOADNIL   R4 R5        ; R4 to R5 := nil
+   16 [-]: CLOSURE   R6 0         ; R6 := closure(Function #0_0)
+   17 [-]: MOVE      R0 R3        ; R0 := R3
+   18 [-]: MOVE      R0 R1        ; R0 := R1
+   19 [-]: SETGLOBAL R6 K8        ; module_dbg := R6
+   20 [-]: CLOSURE   R6 1         ; R6 := closure(Function #0_1)
+   21 [-]: MOVE      R0 R4        ; R0 := R4
+   22 [-]: SETGLOBAL R6 K9        ; inform_online_event_to_all := R6
+   23 [-]: CLOSURE   R6 2         ; R6 := closure(Function #0_2)
+   24 [-]: MOVE      R0 R5        ; R0 := R5
+   25 [-]: SETGLOBAL R6 K10       ; inform_offline_event_to_all := R6
+   26 [-]: CLOSURE   R6 3         ; R6 := closure(Function #0_3)
+   27 [-]: MOVE      R0 R0        ; R0 := R0
+   28 [-]: MOVE      R0 R2        ; R0 := R2
+   29 [-]: SETGLOBAL R6 K11       ; link_pri_cb := R6
+   30 [-]: CLOSURE   R6 4         ; R6 := closure(Function #0_4)
+   31 [-]: MOVE      R0 R0        ; R0 := R0
+   32 [-]: MOVE      R0 R2        ; R0 := R2
+   33 [-]: SETGLOBAL R6 K12       ; topology_cb := R6
+   34 [-]: NEWTABLE  R6 2 0       ; R6 := {} (size = 2,0)
+   35 [-]: NEWTABLE  R7 0 3       ; R7 := {} (size = 0,3)
+   36 [-]: SETTABLE  R7 K13 K14   ; R7["event_name"] := "link_priority_on"
+   37 [-]: SETTABLE  R7 K15 K16   ; R7["enabled"] := true
+   38 [-]: GETGLOBAL R8 K11       ; R8 := link_pri_cb
+   39 [-]: SETTABLE  R7 K17 R8    ; R7["cb"] := R8
+   40 [-]: NEWTABLE  R8 0 3       ; R8 := {} (size = 0,3)
+   41 [-]: SETTABLE  R8 K13 K18   ; R8["event_name"] := "topology_on"
+   42 [-]: SETTABLE  R8 K15 K16   ; R8["enabled"] := true
+   43 [-]: GETGLOBAL R9 K12       ; R9 := topology_cb
+   44 [-]: SETTABLE  R8 K17 R9    ; R8["cb"] := R9
+   45 [-]: SETLIST   R6 2 1       ; R6[0] to R6[1] := R7 to R8 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=6, b=2, c=1, FPF=50
+   46 [-]: MOVE      R4 R6        ; R4 := R6
+   47 [-]: NEWTABLE  R6 2 0       ; R6 := {} (size = 2,0)
+   48 [-]: NEWTABLE  R7 0 3       ; R7 := {} (size = 0,3)
+   49 [-]: SETTABLE  R7 K13 K19   ; R7["event_name"] := "link_priority_off"
+   50 [-]: SETTABLE  R7 K15 K16   ; R7["enabled"] := true
+   51 [-]: GETGLOBAL R8 K11       ; R8 := link_pri_cb
+   52 [-]: SETTABLE  R7 K17 R8    ; R7["cb"] := R8
+   53 [-]: NEWTABLE  R8 0 3       ; R8 := {} (size = 0,3)
+   54 [-]: SETTABLE  R8 K13 K20   ; R8["event_name"] := "topology_off"
+   55 [-]: SETTABLE  R8 K15 K16   ; R8["enabled"] := true
+   56 [-]: GETGLOBAL R9 K12       ; R9 := topology_cb
+   57 [-]: SETTABLE  R8 K17 R9    ; R8["cb"] := R9
+   58 [-]: SETLIST   R6 2 1       ; R6[0] to R6[1] := R7 to R8 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=6, b=2, c=1, FPF=50
+   59 [-]: MOVE      R5 R6        ; R5 := R6
+   60 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 14
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: EQ        0 R1 K0      ; if R1 == true then goto 3 else goto 6
+    2 [-]: JMP       3            ; PC += 3 (goto 6)
+    3 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    4 [-]: MOVE      R2 R0        ; R2 := R0
+    5 [-]: CALL      R1 2 1       ;  := R1(R2)
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 20
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := pairs
+    1 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    2 [-]: CALL      R1 2 4       ; R1 to R3 := R1(R2)
+    3 [-]: JMP       7            ; PC += 7 (goto 11)
+    4 [-]: GETTABLE  R6 R5 K1     ; R6 := R5["enabled"]
+    5 [-]: EQ        0 R6 K2      ; if R6 == true then goto 7 else goto 11
+    6 [-]: JMP       4            ; PC += 4 (goto 11)
+    7 [-]: GETTABLE  R6 R5 K3     ; R6 := R5["cb"]
+    8 [-]: MOVE      R7 R0        ; R7 := R0
+    9 [-]: LOADBOOL  R8 1 0       ; R8 := true
+   10 [-]: CALL      R6 3 1       ;  := R6(R7 to R8)
+   11 [-]: TFORLOOP  R1 2         ; R4 to R5 := R1(R2,R3); if R4 ~= nil then R3 := R4 else goto 13
+   12 [-]: JMP       -9           ; PC += -9 (goto 4)
+   13 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 28
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := pairs
+    1 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    2 [-]: CALL      R1 2 4       ; R1 to R3 := R1(R2)
+    3 [-]: JMP       7            ; PC += 7 (goto 11)
+    4 [-]: GETTABLE  R6 R5 K1     ; R6 := R5["enabled"]
+    5 [-]: EQ        0 R6 K2      ; if R6 == true then goto 7 else goto 11
+    6 [-]: JMP       4            ; PC += 4 (goto 11)
+    7 [-]: GETTABLE  R6 R5 K3     ; R6 := R5["cb"]
+    8 [-]: MOVE      R7 R0        ; R7 := R0
+    9 [-]: LOADBOOL  R8 0 0       ; R8 := false
+   10 [-]: CALL      R6 3 1       ;  := R6(R7 to R8)
+   11 [-]: TFORLOOP  R1 2         ; R4 to R5 := R1(R2,R3); if R4 ~= nil then R3 := R4 else goto 13
+   12 [-]: JMP       -9           ; PC += -9 (goto 4)
+   13 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 49
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    1 [-]: EQ        0 R1 K0      ; if R1 == true then goto 3 else goto 7
+    2 [-]: JMP       4            ; PC += 4 (goto 7)
+    3 [-]: SETTABLE  R2 K1 R0     ; R2["new_online_devId"] := R0
+    4 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+    5 [-]: SETTABLE  R2 K2 R3     ; R2["new_offline_devId"] := R3
+    6 [-]: JMP       3            ; PC += 3 (goto 10)
+    7 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+    8 [-]: SETTABLE  R2 K1 R3     ; R2["new_online_devId"] := R3
+    9 [-]: SETTABLE  R2 K2 R0     ; R2["new_offline_devId"] := R0
+   10 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   11 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["connect"]
+   12 [-]: CALL      R3 1 2       ; R3 := R3()
+   13 [-]: SELF      R4 R3 K4     ; R5 := R3; R4 := R3["send"]
+   14 [-]: LOADK     R6 K5        ; R6 := "online_devId_list"
+   15 [-]: MOVE      R7 R2        ; R7 := R2
+   16 [-]: CALL      R4 4 1       ;  := R4(R5 to R7)
+   17 [-]: GETGLOBAL R4 K6        ; R4 := module_dbg
+   18 [-]: LOADK     R5 K7        ; R5 := "send msg to nrd"
+   19 [-]: GETUPVAL  R6 U1        ; R6 := U1
+   20 [-]: GETTABLE  R6 R6 K8     ; R6 := R6["encode"]
+   21 [-]: MOVE      R7 R2        ; R7 := R2
+   22 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   23 [-]: CONCAT    R5 R5 R6     ; R5 := concat(R5 to R6)
+   24 [-]: CALL      R4 2 1       ;  := R4(R5)
+   25 [-]: SELF      R4 R3 K9     ; R5 := R3; R4 := R3["close"]
+   26 [-]: CALL      R4 2 1       ;  := R4(R5)
+   27 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 66
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  19
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := require
+    1 [-]: LOADK     R3 K1        ; R3 := "luci.model.uci"
+    2 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    3 [-]: GETTABLE  R3 R2 K2     ; R3 := R2["cursor_state"]
+    4 [-]: CALL      R3 1 2       ; R3 := R3()
+    5 [-]: SELF      R4 R3 K3     ; R5 := R3; R4 := R3["get"]
+    6 [-]: LOADK     R6 K4        ; R6 := "repacd"
+    7 [-]: LOADK     R7 K4        ; R7 := "repacd"
+    8 [-]: LOADK     R8 K5        ; R8 := "DeviceType"
+    9 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+   10 [-]: EQ        1 R4 K6      ; if R4 ~= "RE" then goto 12 else goto 13
+   11 [-]: JMP       1            ; PC += 1 (goto 13)
+   12 [-]: RETURN    R0 1         ; return 
+   13 [-]: GETGLOBAL R5 K0        ; R5 := require
+   14 [-]: LOADK     R6 K7        ; R6 := "luci.model.sync"
+   15 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   16 [-]: GETTABLE  R6 R5 K8     ; R6 := R5["get_device_id"]
+   17 [-]: CALL      R6 1 2       ; R6 := R6()
+   18 [-]: LEN       R7 R0        ; R7 := #R0
+   19 [-]: EQ        0 R7 K9      ; if R7 == Unknown_Type_Error then goto 21 else goto 25
+   20 [-]: JMP       4            ; PC += 4 (goto 25)
+   21 [-]: GETTABLE  R7 R0 K9     ; R7 := R0[Unknown_Type_Error]
+   22 [-]: EQ        0 R7 R6      ; if R7 == R6 then goto 24 else goto 25
+   23 [-]: JMP       1            ; PC += 1 (goto 25)
+   24 [-]: RETURN    R0 1         ; return 
+   25 [-]: GETTABLE  R7 R2 K10    ; R7 := R2["cursor"]
+   26 [-]: CALL      R7 1 2       ; R7 := R7()
+   27 [-]: LOADBOOL  R8 0 0       ; R8 := false
+   28 [-]: GETGLOBAL R9 K11       ; R9 := pairs
+   29 [-]: MOVE      R10 R0       ; R10 := R0
+   30 [-]: CALL      R9 2 4       ; R9 to R11 := R9(R10)
+   31 [-]: JMP       9            ; PC += 9 (goto 41)
+   32 [-]: SELF      R14 R7 K3    ; R15 := R7; R14 := R7["get"]
+   33 [-]: LOADK     R16 K12      ; R16 := "bind_device_list"
+   34 [-]: MOVE      R17 R13      ; R17 := R13
+   35 [-]: LOADK     R18 K13      ; R18 := "mac"
+   36 [-]: CALL      R14 5 2      ; R14 := R14(R15 to R18)
+   37 [-]: EQ        1 R14 K14    ; if R14 ~= nil then goto 39 else goto 41
+   38 [-]: JMP       2            ; PC += 2 (goto 41)
+   39 [-]: LOADBOOL  R8 1 0       ; R8 := true
+   40 [-]: JMP       2            ; PC += 2 (goto 43)
+   41 [-]: TFORLOOP  R9 2         ; R12 to R13 := R9(R10,R11); if R12 ~= nil then R11 := R12 else goto 43
+   42 [-]: JMP       -11          ; PC += -11 (goto 32)
+   43 [-]: EQ        1 R8 K15     ; if R8 ~= true then goto 45 else goto 46
+   44 [-]: JMP       1            ; PC += 1 (goto 46)
+   45 [-]: RETURN    R0 1         ; return 
+   46 [-]: GETUPVAL  R9 U0        ; R9 := U0
+   47 [-]: GETTABLE  R9 R9 K16    ; R9 := R9["connect"]
+   48 [-]: CALL      R9 1 2       ; R9 := R9()
+   49 [-]: NEWTABLE  R10 0 0      ; R10 := {} (size = 0,0)
+   50 [-]: EQ        0 R1 K15     ; if R1 == true then goto 52 else goto 56
+   51 [-]: JMP       4            ; PC += 4 (goto 56)
+   52 [-]: SETTABLE  R10 K17 R0   ; R10["new_online_devId"] := R0
+   53 [-]: NEWTABLE  R11 0 0      ; R11 := {} (size = 0,0)
+   54 [-]: SETTABLE  R10 K18 R11  ; R10["new_offline_devId"] := R11
+   55 [-]: JMP       3            ; PC += 3 (goto 59)
+   56 [-]: NEWTABLE  R11 0 0      ; R11 := {} (size = 0,0)
+   57 [-]: SETTABLE  R10 K17 R11  ; R10["new_online_devId"] := R11
+   58 [-]: SETTABLE  R10 K18 R0   ; R10["new_offline_devId"] := R0
+   59 [-]: SELF      R11 R9 K19   ; R12 := R9; R11 := R9["send"]
+   60 [-]: LOADK     R13 K20      ; R13 := "topology_change"
+   61 [-]: MOVE      R14 R10      ; R14 := R10
+   62 [-]: CALL      R11 4 1      ;  := R11(R12 to R14)
+   63 [-]: GETGLOBAL R11 K21      ; R11 := module_dbg
+   64 [-]: LOADK     R12 K22      ; R12 := "send msg to awn, online/offline dev id = "
+   65 [-]: GETUPVAL  R13 U1       ; R13 := U1
+   66 [-]: GETTABLE  R13 R13 K23  ; R13 := R13["encode"]
+   67 [-]: MOVE      R14 R10      ; R14 := R10
+   68 [-]: CALL      R13 2 2      ; R13 := R13(R14)
+   69 [-]: CONCAT    R12 R12 R13  ; R12 := concat(R12 to R13)
+   70 [-]: CALL      R11 2 1      ;  := R11(R12)
+   71 [-]: SELF      R11 R9 K24   ; R12 := R9; R11 := R9["close"]
+   72 [-]: CALL      R11 2 1      ;  := R11(R12)
+   73 [-]: RETURN    R0 1         ; return 
+
+

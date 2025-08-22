@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="40dp" android:width="40dp" android:viewportWidth="40" android:viewportHeight="40">
+    <path android:fillColor="@drawable/$svg_time__0" android:pathData="M8,0L32,0A8,8 0,0 1,40 8L40,32A8,8 0,0 1,32 40L8,40A8,8 0,0 1,0 32L0,8A8,8 0,0 1,8 0z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="0"/>
+    <path android:fillColor="#ffffff" android:pathData="M20,9C13.926,9 9,13.926 9,20C9,26.074 13.924,31 20,31C26.076,31 31,26.076 31,20C31,13.926 26.076,9 20,9L20,9ZM22.884,21.116L19.815,21.116C19.2,21.116 18.7,20.616 18.7,20L18.7,14.17C18.7,13.554 19.2,13.054 19.815,13.054C20.431,13.054 20.931,13.554 20.931,14.17L20.931,18.887L22.884,18.887C23.5,18.887 24,19.387 24,20.002C24,20.618 23.5,21.116 22.884,21.116Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="0"/>
+</vector>

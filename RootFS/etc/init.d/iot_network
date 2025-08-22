@@ -1,0 +1,101 @@
+#!/bin/sh /etc/rc.common
+
+START=99
+STOP=99
+USE_PROCD=1
+DEBUG_OUTOUT=1
+DEBUG_LEVEL=6
+
+# . /lib/iot_network/iot_eth.sh
+. /lib/iot_network/client_isolate.sh
+
+myself="iot_network"
+
+iot_net_echo() {
+    if [ "$DEBUG_OUTOUT" -gt 0 ]; then
+        logger -p $DEBUG_LEVEL "${1} $2"
+    fi
+}
+
+start_service() {
+    iot_net_echo iot_network "start_service " 
+    /etc/init.d/$myself reload
+}
+
+service_triggers() {
+    procd_open_trigger
+    # procd_add_config_trigger "config.change" "iot_wifi" /etc/init.d/$myself reload "wifi"
+    # procd_add_config_trigger "config.change" "bind_device_list" /etc/init.d/$myself reload "bind"
+    procd_add_config_trigger "config.change" "client_mgmt" /etc/init.d/$myself reload "client"
+    # procd_add_config_trigger "config.change" "iptv_v2" /etc/init.d/$myself reload "iptv"
+    procd_close_trigger
+}
+
+reload_service() {
+    # device_id=$(getfirm DEV_ID)
+    # config_load bind_device_list
+    # config_get device_type $device_id role "RE"
+    # config_clear
+
+    config_load iot_wifi
+    # config_get iot_vlan_id iot vlan_id "0"
+    # config_get iot_vlan_enable iot vlan_enable "0"
+    # config_get iot_enable iot enable "0"
+    config_get client_isolate iot client_isolation "0"
+    config_clear
+
+    config_load sysmode
+    config_get system_mode sysmode mode "Router"
+    config_clear
+
+    # if [ "$1" == "wifi" ]; then
+    #     iot_net_echo iot_network "wifi config change, check vlan "
+    #     if [ "$iot_vlan_id" != "0" -a "$iot_vlan_enable" != "0" ]; then
+    #         iot_net_echo iot_network "iot vlan enable, iot_vlan id is ${iot_vlan_id}"
+    #         local old_vlan_id=`cat /tmp/iot_vlan_id`
+    #         if [ "$old_vlan_id" != "$iot_vlan_id" ]; then
+    #             iot_net_echo iot_network "iot vlan id has changed ${old_vlan_id} -> ${iot_vlan_id}"
+    #             switch_iot_config $device_type $iot_vlan_id $system_mode
+    #             /etc/init.d/apsd restart
+    #         fi
+    #     fi
+
+    # elif [ "$1" == "bind" ] || [ "$1" == "iptv" ] || [ "$1" == "wan" ]; then
+    #     iot_net_echo iot_network "bind_device_list or iptv config change "
+    #     if [ "$iot_vlan_id" != "0" -a "$iot_vlan_enable" != "0" ]; then
+    #         switch_iot_config $device_type $iot_vlan_id $system_mode
+    #         /etc/init.d/apsd restart
+    #     fi
+
+    # elif [ "$1" == "client" ]; then
+    #     iot_net_echo iot_network "reload client add client isolat table"
+
+    # fi
+
+    # check client isolate flag
+    if [ -f /proc/tpbr_filter/iot_isolate ]; then
+        local cur_client_isolate=$(cat /proc/tpbr_filter/iot_isolate)
+    else
+        local cur_client_isolate=$(cat /proc/hyfi_filter/iot_isolate)
+    fi
+    if [[ "$system_mode" != "AP" ]]; then
+        if [[ "$cur_client_isolate" != "$client_isolate" ]]; then
+            if [ -f /proc/tpbr_filter/iot_isolate ]; then
+                echo $client_isolate > /proc/tpbr_filter/iot_isolate
+            else
+                echo $client_isolate > /proc/hyfi_filter/iot_isolate
+            fi
+        fi
+    else
+        if [ "$cur_client_isolate" != "0" ]; then
+            if [ -f /proc/tpbr_filter/iot_isolate ]; then
+                echo 0 > /proc/tpbr_filter/iot_isolate
+            else
+                echo 0 > /proc/hyfi_filter/iot_isolate
+            fi
+        fi
+    fi
+
+    # check client isolate list
+    client_isolate_config_all $system_mode $client_isolate
+}

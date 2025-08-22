@@ -1,0 +1,1413 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/openvpn.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  29
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.openvpn"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "nixio"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.sys"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.http"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.ltn12"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "luci.model.uci"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: GETGLOBAL R5 K4        ; R5 := require
+   21 [-]: LOADK     R6 K10       ; R6 := "luci.model.vpn"
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: GETGLOBAL R6 K4        ; R6 := require
+   24 [-]: LOADK     R7 K11       ; R7 := "luci.model.checktypes"
+   25 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   26 [-]: GETGLOBAL R7 K4        ; R7 := require
+   27 [-]: LOADK     R8 K12       ; R8 := "luci.tools.debug"
+   28 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   29 [-]: GETGLOBAL R8 K4        ; R8 := require
+   30 [-]: LOADK     R9 K13       ; R9 := "luci.json"
+   31 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   32 [-]: GETGLOBAL R9 K4        ; R9 := require
+   33 [-]: LOADK     R10 K12      ; R10 := "luci.tools.debug"
+   34 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   35 [-]: GETGLOBAL R10 K4       ; R10 := require
+   36 [-]: LOADK     R11 K14      ; R11 := "luci.model.controller"
+   37 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   38 [-]: GETGLOBAL R11 K4       ; R11 := require
+   39 [-]: LOADK     R12 K15      ; R12 := "luci.fs"
+   40 [-]: CALL      R11 2 2      ; R11 := R11(R12)
+   41 [-]: GETGLOBAL R12 K4       ; R12 := require
+   42 [-]: LOADK     R13 K10      ; R13 := "luci.model.vpn"
+   43 [-]: CALL      R12 2 2      ; R12 := R12(R13)
+   44 [-]: GETGLOBAL R13 K4       ; R13 := require
+   45 [-]: LOADK     R14 K16      ; R14 := "luci.model.subprocess"
+   46 [-]: CALL      R13 2 2      ; R13 := R13(R14)
+   47 [-]: GETTABLE  R14 R4 K17   ; R14 := R4["cursor"]
+   48 [-]: CALL      R14 1 2      ; R14 := R14()
+   49 [-]: LOADK     R15 K18      ; R15 := "/etc/openvpn/client.conf"
+   50 [-]: LOADK     R16 K19      ; R16 := "openvpn"
+   51 [-]: LOADK     R17 K19      ; R17 := "openvpn"
+   52 [-]: LOADK     R18 K20      ; R18 := "/etc/openvpn/"
+   53 [-]: CLOSURE   R19 0        ; R19 := closure(Function #0_0)
+   54 [-]: SETGLOBAL R19 K21      ; file_exists := R19
+   55 [-]: CLOSURE   R19 1        ; R19 := closure(Function #0_1)
+   56 [-]: CLOSURE   R20 2        ; R20 := closure(Function #0_2)
+   57 [-]: MOVE      R0 R14       ; R0 := R14
+   58 [-]: MOVE      R0 R16       ; R0 := R16
+   59 [-]: MOVE      R0 R17       ; R0 := R17
+   60 [-]: CLOSURE   R21 3        ; R21 := closure(Function #0_3)
+   61 [-]: MOVE      R0 R14       ; R0 := R14
+   62 [-]: MOVE      R0 R16       ; R0 := R16
+   63 [-]: MOVE      R0 R5        ; R0 := R5
+   64 [-]: SETGLOBAL R21 K22      ; openvpn_server_get := R21
+   65 [-]: CLOSURE   R21 4        ; R21 := closure(Function #0_4)
+   66 [-]: MOVE      R0 R14       ; R0 := R14
+   67 [-]: MOVE      R0 R16       ; R0 := R16
+   68 [-]: MOVE      R0 R17       ; R0 := R17
+   69 [-]: MOVE      R0 R6        ; R0 := R6
+   70 [-]: MOVE      R0 R12       ; R0 := R12
+   71 [-]: MOVE      R0 R1        ; R0 := R1
+   72 [-]: MOVE      R0 R5        ; R0 := R5
+   73 [-]: CLOSURE   R22 5        ; R22 := closure(Function #0_5)
+   74 [-]: MOVE      R0 R9        ; R0 := R9
+   75 [-]: MOVE      R0 R17       ; R0 := R17
+   76 [-]: MOVE      R0 R14       ; R0 := R14
+   77 [-]: MOVE      R0 R16       ; R0 := R16
+   78 [-]: MOVE      R0 R12       ; R0 := R12
+   79 [-]: MOVE      R0 R6        ; R0 := R6
+   80 [-]: MOVE      R0 R8        ; R0 := R8
+   81 [-]: SETGLOBAL R22 K23      ; openvpn_server_set := R22
+   82 [-]: CLOSURE   R22 6        ; R22 := closure(Function #0_6)
+   83 [-]: MOVE      R0 R9        ; R0 := R9
+   84 [-]: MOVE      R0 R14       ; R0 := R14
+   85 [-]: MOVE      R0 R16       ; R0 := R16
+   86 [-]: SETGLOBAL R22 K24      ; openvpn_server_add := R22
+   87 [-]: CLOSURE   R22 7        ; R22 := closure(Function #0_7)
+   88 [-]: MOVE      R0 R14       ; R0 := R14
+   89 [-]: MOVE      R0 R16       ; R0 := R16
+   90 [-]: MOVE      R0 R19       ; R0 := R19
+   91 [-]: MOVE      R0 R5        ; R0 := R5
+   92 [-]: MOVE      R0 R18       ; R0 := R18
+   93 [-]: SETGLOBAL R22 K25      ; openvpn_server_remove := R22
+   94 [-]: CLOSURE   R22 8        ; R22 := closure(Function #0_8)
+   95 [-]: MOVE      R0 R9        ; R0 := R9
+   96 [-]: MOVE      R0 R14       ; R0 := R14
+   97 [-]: MOVE      R0 R16       ; R0 := R16
+   98 [-]: MOVE      R0 R1        ; R0 := R1
+   99 [-]: MOVE      R0 R5        ; R0 := R5
+  100 [-]: MOVE      R0 R17       ; R0 := R17
+  101 [-]: SETGLOBAL R22 K26      ; openvpn_server_update := R22
+  102 [-]: CLOSURE   R22 9        ; R22 := closure(Function #0_9)
+  103 [-]: MOVE      R0 R7        ; R0 := R7
+  104 [-]: CLOSURE   R23 10       ; R23 := closure(Function #0_10)
+  105 [-]: MOVE      R0 R14       ; R0 := R14
+  106 [-]: MOVE      R0 R16       ; R0 := R16
+  107 [-]: MOVE      R0 R22       ; R0 := R22
+  108 [-]: MOVE      R0 R0        ; R0 := R0
+  109 [-]: MOVE      R0 R7        ; R0 := R7
+  110 [-]: MOVE      R0 R1        ; R0 := R1
+  111 [-]: SETGLOBAL R23 K27      ; openvpn_generate_cert := R23
+  112 [-]: CLOSURE   R23 11       ; R23 := closure(Function #0_11)
+  113 [-]: MOVE      R0 R0        ; R0 := R0
+  114 [-]: MOVE      R0 R7        ; R0 := R7
+  115 [-]: MOVE      R0 R19       ; R0 := R19
+  116 [-]: MOVE      R0 R22       ; R0 := R22
+  117 [-]: MOVE      R0 R14       ; R0 := R14
+  118 [-]: MOVE      R0 R16       ; R0 := R16
+  119 [-]: MOVE      R0 R1        ; R0 := R1
+  120 [-]: CLOSURE   R24 12       ; R24 := closure(Function #0_12)
+  121 [-]: MOVE      R0 R1        ; R0 := R1
+  122 [-]: MOVE      R0 R15       ; R0 := R15
+  123 [-]: MOVE      R0 R0        ; R0 := R0
+  124 [-]: MOVE      R0 R5        ; R0 := R5
+  125 [-]: CLOSURE   R25 13       ; R25 := closure(Function #0_13)
+  126 [-]: MOVE      R0 R11       ; R0 := R11
+  127 [-]: SETGLOBAL R25 K28      ; load_openvpn_cert := R25
+  128 [-]: CLOSURE   R25 14       ; R25 := closure(Function #0_14)
+  129 [-]: MOVE      R0 R23       ; R0 := R23
+  130 [-]: MOVE      R0 R24       ; R0 := R24
+  131 [-]: MOVE      R0 R5        ; R0 := R5
+  132 [-]: MOVE      R0 R18       ; R0 := R18
+  133 [-]: MOVE      R0 R14       ; R0 := R14
+  134 [-]: SETGLOBAL R25 K29      ; openvpn_get_cert := R25
+  135 [-]: NEWTABLE  R25 0 2      ; R25 := {} (size = 0,2)
+  136 [-]: NEWTABLE  R26 0 4      ; R26 := {} (size = 0,4)
+  137 [-]: NEWTABLE  R27 0 1      ; R27 := {} (size = 0,1)
+  138 [-]: GETGLOBAL R28 K22      ; R28 := openvpn_server_get
+  139 [-]: SETTABLE  R27 K32 R28  ; R27["cb"] := R28
+  140 [-]: SETTABLE  R26 K31 R27  ; R26["read"] := R27
+  141 [-]: NEWTABLE  R27 0 1      ; R27 := {} (size = 0,1)
+  142 [-]: GETGLOBAL R28 K24      ; R28 := openvpn_server_add
+  143 [-]: SETTABLE  R27 K32 R28  ; R27["cb"] := R28
+  144 [-]: SETTABLE  R26 K33 R27  ; R26["insert"] := R27
+  145 [-]: NEWTABLE  R27 0 1      ; R27 := {} (size = 0,1)
+  146 [-]: GETGLOBAL R28 K25      ; R28 := openvpn_server_remove
+  147 [-]: SETTABLE  R27 K32 R28  ; R27["cb"] := R28
+  148 [-]: SETTABLE  R26 K34 R27  ; R26["remove"] := R27
+  149 [-]: NEWTABLE  R27 0 1      ; R27 := {} (size = 0,1)
+  150 [-]: GETGLOBAL R28 K26      ; R28 := openvpn_server_update
+  151 [-]: SETTABLE  R27 K32 R28  ; R27["cb"] := R28
+  152 [-]: SETTABLE  R26 K35 R27  ; R26["update"] := R27
+  153 [-]: SETTABLE  R25 K30 R26  ; R25["server"] := R26
+  154 [-]: NEWTABLE  R26 0 2      ; R26 := {} (size = 0,2)
+  155 [-]: NEWTABLE  R27 0 1      ; R27 := {} (size = 0,1)
+  156 [-]: GETGLOBAL R28 K27      ; R28 := openvpn_generate_cert
+  157 [-]: SETTABLE  R27 K32 R28  ; R27["cb"] := R28
+  158 [-]: SETTABLE  R26 K37 R27  ; R26["set"] := R27
+  159 [-]: NEWTABLE  R27 0 1      ; R27 := {} (size = 0,1)
+  160 [-]: GETGLOBAL R28 K29      ; R28 := openvpn_get_cert
+  161 [-]: SETTABLE  R27 K32 R28  ; R27["cb"] := R28
+  162 [-]: SETTABLE  R26 K38 R27  ; R26["get"] := R27
+  163 [-]: SETTABLE  R25 K36 R26  ; R25["cert"] := R26
+  164 [-]: CLOSURE   R26 15       ; R26 := closure(Function #0_15)
+  165 [-]: MOVE      R0 R9        ; R0 := R9
+  166 [-]: MOVE      R0 R10       ; R0 := R10
+  167 [-]: MOVE      R0 R25       ; R0 := R25
+  168 [-]: SETGLOBAL R26 K39      ; dispatch := R26
+  169 [-]: CLOSURE   R26 16       ; R26 := closure(Function #0_16)
+  170 [-]: MOVE      R0 R10       ; R0 := R10
+  171 [-]: SETGLOBAL R26 K40      ; openvpn_index := R26
+  172 [-]: CLOSURE   R26 17       ; R26 := closure(Function #0_17)
+  173 [-]: SETGLOBAL R26 K41      ; index := R26
+  174 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 36
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := io
+    1 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["open"]
+    2 [-]: MOVE      R2 R0        ; R2 := R0
+    3 [-]: LOADK     R3 K2        ; R3 := "rb"
+    4 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+    5 [-]: TEST      R1 0         ; if R1 then goto 7 else goto 9
+    6 [-]: JMP       2            ; PC += 2 (goto 9)
+    7 [-]: SELF      R2 R1 K3     ; R3 := R1; R2 := R1["close"]
+    8 [-]: CALL      R2 2 1       ;  := R2(R3)
+    9 [-]: EQ        0 R1 K4      ; if R1 == nil then goto 11 else goto 12
+   10 [-]: JMP       1            ; PC += 1 (goto 12)
+   11 [-]: LOADBOOL  R2 0 1       ; R2 := false; goto 13
+   12 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   13 [-]: RETURN    R2 2         ; return R2
+   14 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 46
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: RETURN    R0 1         ; return 
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K1        ; R2 := "luci.model.crypto"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: EQ        0 R0 K2      ; if R0 == "remove" then goto 8 else goto 13
+    7 [-]: JMP       5            ; PC += 5 (goto 13)
+    8 [-]: GETGLOBAL R2 K3        ; R2 := os
+    9 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["execute"]
+   10 [-]: LOADK     R3 K5        ; R3 := "/usr/sbin/build-ovpn-crt remove >/dev/null 2>&1"
+   11 [-]: CALL      R2 2 1       ;  := R2(R3)
+   12 [-]: JMP       6            ; PC += 6 (goto 19)
+   13 [-]: EQ        0 R0 K6      ; if R0 == "update" then goto 15 else goto 19
+   14 [-]: JMP       4            ; PC += 4 (goto 19)
+   15 [-]: GETGLOBAL R2 K3        ; R2 := os
+   16 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["execute"]
+   17 [-]: LOADK     R3 K7        ; R3 := "cp -f /tmp/etc/openvpn/* /etc/openvpn/ >/dev/null 2>&1"
+   18 [-]: CALL      R2 2 1       ;  := R2(R3)
+   19 [-]: GETGLOBAL R2 K3        ; R2 := os
+   20 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["execute"]
+   21 [-]: LOADK     R3 K8        ; R3 := "cd /etc/openvpn/;ls | grep -v \'crt.sed\' | xargs tar -czf /tmp/openvpn-cert.tar >/dev/null 2>&1"
+   22 [-]: CALL      R2 2 1       ;  := R2(R3)
+   23 [-]: GETTABLE  R2 R1 K9     ; R2 := R1["enc_file_entry"]
+   24 [-]: LOADK     R3 K10       ; R3 := "/tmp/openvpn-cert.tar"
+   25 [-]: LOADK     R4 K11       ; R4 := "/tmp/openvpn-cert.cry"
+   26 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   27 [-]: GETGLOBAL R2 K3        ; R2 := os
+   28 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["execute"]
+   29 [-]: LOADK     R3 K12       ; R3 := "nvrammanager -w /tmp/openvpn-cert.cry -p certificate >/dev/null 2>&1"
+   30 [-]: CALL      R2 2 1       ;  := R2(R3)
+   31 [-]: GETGLOBAL R2 K3        ; R2 := os
+   32 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["execute"]
+   33 [-]: LOADK     R3 K13       ; R3 := "rm -f /tmp/openvpn-cert.tar /tmp/openvpn-cert.cry >/dev/null 2>&1"
+   34 [-]: CALL      R2 2 1       ;  := R2(R3)
+   35 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 69
+; #Upvalues:       3
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: SELF      R0 R0 K0     ; R1 := R0; R0 := R0["get"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: LOADK     R3 K1        ; R3 := "server"
+    4 [-]: CALL      R0 4 2       ; R0 := R0(R1 to R3)
+    5 [-]: GETUPVAL  R1 U2        ; R1 := U2
+    6 [-]: EQ        1 R0 R1      ; if R0 ~= R1 then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    9 [-]: LOADK     R2 K2        ; R2 := "invalid uci config"
+   10 [-]: RETURN    R1 3         ; return R1 to R2
+   11 [-]: GETGLOBAL R1 K4        ; R1 := file_exists
+   12 [-]: LOADK     R2 K5        ; R2 := "/etc/openvpn/ca.crt"
+   13 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   14 [-]: EQ        0 K3 R1      ; if false == R1 then goto 16 else goto 18
+   15 [-]: JMP       2            ; PC += 2 (goto 18)
+   16 [-]: GETGLOBAL R1 K6        ; R1 := load_openvpn_cert
+   17 [-]: CALL      R1 1 1       ;  := R1()
+   18 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   19 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["get"]
+   20 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   21 [-]: LOADK     R4 K1        ; R4 := "server"
+   22 [-]: LOADK     R5 K1        ; R5 := "server"
+   23 [-]: CALL      R1 5 2       ; R1 := R1(R2 to R5)
+   24 [-]: LOADNIL   R2 R3        ; R2 to R3 := nil
+   25 [-]: SELF      R4 R1 K7     ; R5 := R1; R4 := R1["match"]
+   26 [-]: LOADK     R6 K8        ; R6 := "(%d+%.%d+%.%d+%.%d+)%s(%d+%.%d+%.%d+%.%d+)"
+   27 [-]: CALL      R4 3 3       ; R4 to R5 := R4(R5 to R6)
+   28 [-]: MOVE      R3 R5        ; R3 := R5
+   29 [-]: MOVE      R2 R4        ; R2 := R4
+   30 [-]: TEST      R2 0         ; if R2 then goto 32 else goto 34
+   31 [-]: JMP       2            ; PC += 2 (goto 34)
+   32 [-]: TEST      R3 1         ; if not R3 then goto 34 else goto 37
+   33 [-]: JMP       3            ; PC += 3 (goto 37)
+   34 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   35 [-]: LOADK     R5 K2        ; R5 := "invalid uci config"
+   36 [-]: RETURN    R4 3         ; return R4 to R5
+   37 [-]: NEWTABLE  R4 0 7       ; R4 := {} (size = 0,7)
+   38 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   39 [-]: SELF      R5 R5 K0     ; R6 := R5; R5 := R5["get"]
+   40 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   41 [-]: LOADK     R8 K1        ; R8 := "server"
+   42 [-]: LOADK     R9 K9        ; R9 := "enabled"
+   43 [-]: CALL      R5 5 2       ; R5 := R5(R6 to R9)
+   44 [-]: SETTABLE  R4 K9 R5     ; R4["enabled"] := R5
+   45 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   46 [-]: SELF      R5 R5 K0     ; R6 := R5; R5 := R5["get"]
+   47 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   48 [-]: LOADK     R8 K1        ; R8 := "server"
+   49 [-]: LOADK     R9 K10       ; R9 := "proto"
+   50 [-]: CALL      R5 5 2       ; R5 := R5(R6 to R9)
+   51 [-]: SETTABLE  R4 K10 R5    ; R4["proto"] := R5
+   52 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   53 [-]: SELF      R5 R5 K0     ; R6 := R5; R5 := R5["get"]
+   54 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   55 [-]: LOADK     R8 K1        ; R8 := "server"
+   56 [-]: LOADK     R9 K11       ; R9 := "port"
+   57 [-]: CALL      R5 5 2       ; R5 := R5(R6 to R9)
+   58 [-]: SETTABLE  R4 K11 R5    ; R4["port"] := R5
+   59 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   60 [-]: SELF      R5 R5 K0     ; R6 := R5; R5 := R5["get"]
+   61 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   62 [-]: LOADK     R8 K1        ; R8 := "server"
+   63 [-]: LOADK     R9 K12       ; R9 := "access"
+   64 [-]: CALL      R5 5 2       ; R5 := R5(R6 to R9)
+   65 [-]: SETTABLE  R4 K12 R5    ; R4["access"] := R5
+   66 [-]: SETTABLE  R4 K13 R2    ; R4["serverip"] := R2
+   67 [-]: SETTABLE  R4 K14 R3    ; R4["mask"] := R3
+   68 [-]: GETGLOBAL R5 K4        ; R5 := file_exists
+   69 [-]: LOADK     R6 K5        ; R6 := "/etc/openvpn/ca.crt"
+   70 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   71 [-]: SETTABLE  R4 K15 R5    ; R4["cert_exist"] := R5
+   72 [-]: RETURN    R4 2         ; return R4
+   73 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 104
+; #Upvalues:       3
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  14
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: SELF      R0 R0 K0     ; R1 := R0; R0 := R0["get"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: LOADK     R3 K1        ; R3 := "server"
+    4 [-]: CALL      R0 4 2       ; R0 := R0(R1 to R3)
+    5 [-]: EQ        1 R0 K2      ; if R0 ~= "openvpn" then goto 7 else goto 10
+    6 [-]: JMP       3            ; PC += 3 (goto 10)
+    7 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    8 [-]: LOADK     R2 K3        ; R2 := "invalid uci config"
+    9 [-]: RETURN    R1 3         ; return R1 to R2
+   10 [-]: GETGLOBAL R1 K5        ; R1 := file_exists
+   11 [-]: LOADK     R2 K6        ; R2 := "/etc/openvpn/ca.crt"
+   12 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   13 [-]: EQ        0 K4 R1      ; if false == R1 then goto 15 else goto 17
+   14 [-]: JMP       2            ; PC += 2 (goto 17)
+   15 [-]: GETGLOBAL R1 K7        ; R1 := load_openvpn_cert
+   16 [-]: CALL      R1 1 1       ;  := R1()
+   17 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   18 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["get"]
+   19 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   20 [-]: LOADK     R4 K1        ; R4 := "server"
+   21 [-]: LOADK     R5 K8        ; R5 := "hidden"
+   22 [-]: CALL      R1 5 2       ; R1 := R1(R2 to R5)
+   23 [-]: EQ        0 R1 K9      ; if R1 == "yes" then goto 25 else goto 27
+   24 [-]: JMP       2            ; PC += 2 (goto 27)
+   25 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   26 [-]: RETURN    R2 2         ; return R2
+   27 [-]: LOADNIL   R2 R3        ; R2 to R3 := nil
+   28 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   29 [-]: SELF      R4 R4 K0     ; R5 := R4; R4 := R4["get"]
+   30 [-]: GETUPVAL  R6 U1        ; R6 := U1
+   31 [-]: LOADK     R7 K1        ; R7 := "server"
+   32 [-]: LOADK     R8 K1        ; R8 := "server"
+   33 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+   34 [-]: TEST      R4 1         ; if not R4 then goto 36 else goto 39
+   35 [-]: JMP       3            ; PC += 3 (goto 39)
+   36 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   37 [-]: LOADK     R6 K10       ; R6 := "invalid uci config server"
+   38 [-]: RETURN    R5 3         ; return R5 to R6
+   39 [-]: SELF      R5 R4 K11    ; R6 := R4; R5 := R4["match"]
+   40 [-]: LOADK     R7 K12       ; R7 := "(%d+%.%d+%.%d+%.%d+)%s(%d+%.%d+%.%d+%.%d+)"
+   41 [-]: CALL      R5 3 3       ; R5 to R6 := R5(R6 to R7)
+   42 [-]: MOVE      R3 R6        ; R3 := R6
+   43 [-]: MOVE      R2 R5        ; R2 := R5
+   44 [-]: TEST      R2 0         ; if R2 then goto 46 else goto 48
+   45 [-]: JMP       2            ; PC += 2 (goto 48)
+   46 [-]: TEST      R3 1         ; if not R3 then goto 48 else goto 51
+   47 [-]: JMP       3            ; PC += 3 (goto 51)
+   48 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   49 [-]: LOADK     R6 K3        ; R6 := "invalid uci config"
+   50 [-]: RETURN    R5 3         ; return R5 to R6
+   51 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   52 [-]: GETTABLE  R5 R5 K13    ; R5 := R5["get_vpn_clients"]
+   53 [-]: LOADK     R6 K2        ; R6 := "openvpn"
+   54 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   55 [-]: NEWTABLE  R6 0 0       ; R6 := {} (size = 0,0)
+   56 [-]: GETGLOBAL R7 K14       ; R7 := ipairs
+   57 [-]: MOVE      R8 R5        ; R8 := R5
+   58 [-]: CALL      R7 2 4       ; R7 to R9 := R7(R8)
+   59 [-]: JMP       10           ; PC += 10 (goto 70)
+   60 [-]: NEWTABLE  R12 0 3      ; R12 := {} (size = 0,3)
+   61 [-]: GETTABLE  R13 R11 K15  ; R13 := R11["remote_ip"]
+   62 [-]: SETTABLE  R12 K15 R13  ; R12["remote_ip"] := R13
+   63 [-]: GETTABLE  R13 R11 K17  ; R13 := R11["ipaddr"]
+   64 [-]: SETTABLE  R12 K16 R13  ; R12["ip"] := R13
+   65 [-]: GETTABLE  R13 R11 K19  ; R13 := R11["connid"]
+   66 [-]: SETTABLE  R12 K18 R13  ; R12["conn_id"] := R13
+   67 [-]: LEN       R13 R6       ; R13 := #R6
+   68 [-]: ADD       R13 R13 K20  ; R13 := R13 + Unknown_Type_Error
+   69 [-]: SETTABLE  R6 R13 R12   ; R6[R13] := R12
+   70 [-]: TFORLOOP  R7 2         ; R10 to R11 := R7(R8,R9); if R10 ~= nil then R9 := R10 else goto 72
+   71 [-]: JMP       -12          ; PC += -12 (goto 60)
+   72 [-]: NEWTABLE  R7 0 9       ; R7 := {} (size = 0,9)
+   73 [-]: GETUPVAL  R8 U0        ; R8 := U0
+   74 [-]: SELF      R8 R8 K0     ; R9 := R8; R8 := R8["get"]
+   75 [-]: GETUPVAL  R10 U1       ; R10 := U1
+   76 [-]: LOADK     R11 K1       ; R11 := "server"
+   77 [-]: LOADK     R12 K21      ; R12 := "name"
+   78 [-]: CALL      R8 5 2       ; R8 := R8(R9 to R12)
+   79 [-]: SETTABLE  R7 K21 R8    ; R7["name"] := R8
+   80 [-]: SETTABLE  R7 K22 R0    ; R7["type"] := R0
+   81 [-]: GETUPVAL  R8 U0        ; R8 := U0
+   82 [-]: SELF      R8 R8 K0     ; R9 := R8; R8 := R8["get"]
+   83 [-]: GETUPVAL  R10 U1       ; R10 := U1
+   84 [-]: LOADK     R11 K1       ; R11 := "server"
+   85 [-]: LOADK     R12 K24      ; R12 := "enabled"
+   86 [-]: CALL      R8 5 2       ; R8 := R8(R9 to R12)
+   87 [-]: EQ        1 R8 K25     ; if R8 ~= "on" then goto 89 else goto 90
+   88 [-]: JMP       1            ; PC += 1 (goto 90)
+   89 [-]: LOADBOOL  R8 0 1       ; R8 := false; goto 91
+   90 [-]: LOADBOOL  R8 1 0       ; R8 := true
+   91 [-]: SETTABLE  R7 K23 R8    ; R7["enable"] := R8
+   92 [-]: GETUPVAL  R8 U0        ; R8 := U0
+   93 [-]: SELF      R8 R8 K0     ; R9 := R8; R8 := R8["get"]
+   94 [-]: GETUPVAL  R10 U1       ; R10 := U1
+   95 [-]: LOADK     R11 K1       ; R11 := "server"
+   96 [-]: LOADK     R12 K27      ; R12 := "proto"
+   97 [-]: CALL      R8 5 2       ; R8 := R8(R9 to R12)
+   98 [-]: SETTABLE  R7 K26 R8    ; R7["protocol"] := R8
+   99 [-]: GETUPVAL  R8 U0        ; R8 := U0
+  100 [-]: SELF      R8 R8 K0     ; R9 := R8; R8 := R8["get"]
+  101 [-]: GETUPVAL  R10 U1       ; R10 := U1
+  102 [-]: LOADK     R11 K1       ; R11 := "server"
+  103 [-]: LOADK     R12 K29      ; R12 := "access"
+  104 [-]: CALL      R8 5 2       ; R8 := R8(R9 to R12)
+  105 [-]: SETTABLE  R7 K28 R8    ; R7["client_access_type"] := R8
+  106 [-]: GETGLOBAL R8 K31       ; R8 := tonumber
+  107 [-]: GETUPVAL  R9 U0        ; R9 := U0
+  108 [-]: SELF      R9 R9 K0     ; R10 := R9; R9 := R9["get"]
+  109 [-]: GETUPVAL  R11 U1       ; R11 := U1
+  110 [-]: LOADK     R12 K1       ; R12 := "server"
+  111 [-]: LOADK     R13 K30      ; R13 := "port"
+  112 [-]: CALL      R9 5 0       ; R9 to top := R9(R10 to R13)
+  113 [-]: CALL      R8 0 2       ; R8 := R8(R9 to top)
+  114 [-]: SETTABLE  R7 K30 R8    ; R7["port"] := R8
+  115 [-]: SETTABLE  R7 K32 R2    ; R7["subnet"] := R2
+  116 [-]: SETTABLE  R7 K33 R3    ; R7["mask"] := R3
+  117 [-]: SETTABLE  R7 K34 R6    ; R7["client_list"] := R6
+  118 [-]: RETURN    R7 2         ; return R7
+  119 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 160
+; #Upvalues:       7
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  15
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["get"]
+    2 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    3 [-]: LOADK     R4 K1        ; R4 := "server"
+    4 [-]: CALL      R1 4 2       ; R1 := R1(R2 to R4)
+    5 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    6 [-]: SELF      R2 R2 K0     ; R3 := R2; R2 := R2["get"]
+    7 [-]: GETUPVAL  R4 U1        ; R4 := U1
+    8 [-]: LOADK     R5 K1        ; R5 := "server"
+    9 [-]: LOADK     R6 K2        ; R6 := "port"
+   10 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   11 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   12 [-]: SELF      R3 R3 K0     ; R4 := R3; R3 := R3["get"]
+   13 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   14 [-]: LOADK     R6 K1        ; R6 := "server"
+   15 [-]: LOADK     R7 K3        ; R7 := "proto"
+   16 [-]: CALL      R3 5 2       ; R3 := R3(R4 to R7)
+   17 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   18 [-]: SELF      R4 R4 K0     ; R5 := R4; R4 := R4["get"]
+   19 [-]: GETUPVAL  R6 U1        ; R6 := U1
+   20 [-]: LOADK     R7 K1        ; R7 := "server"
+   21 [-]: LOADK     R8 K4        ; R8 := "access"
+   22 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+   23 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   24 [-]: EQ        1 R1 R5      ; if R1 ~= R5 then goto 26 else goto 29
+   25 [-]: JMP       3            ; PC += 3 (goto 29)
+   26 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   27 [-]: LOADK     R6 K5        ; R6 := "invalid uci config"
+   28 [-]: RETURN    R5 3         ; return R5 to R6
+   29 [-]: GETGLOBAL R5 K6        ; R5 := tonumber
+   30 [-]: GETTABLE  R6 R0 K2     ; R6 := R0["port"]
+   31 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   32 [-]: GETTABLE  R6 R0 K7     ; R6 := R0["enabled"]
+   33 [-]: EQ        1 R6 K8      ; if R6 ~= "on" then goto 35 else goto 41
+   34 [-]: JMP       6            ; PC += 6 (goto 41)
+   35 [-]: GETTABLE  R6 R0 K7     ; R6 := R0["enabled"]
+   36 [-]: EQ        1 R6 K9      ; if R6 ~= "off" then goto 38 else goto 41
+   37 [-]: JMP       3            ; PC += 3 (goto 41)
+   38 [-]: LOADBOOL  R6 0 0       ; R6 := false
+   39 [-]: LOADK     R7 K10       ; R7 := "invalid enabled"
+   40 [-]: RETURN    R6 3         ; return R6 to R7
+   41 [-]: GETTABLE  R6 R0 K3     ; R6 := R0["proto"]
+   42 [-]: EQ        1 R6 K11     ; if R6 ~= "tcp" then goto 44 else goto 50
+   43 [-]: JMP       6            ; PC += 6 (goto 50)
+   44 [-]: GETTABLE  R6 R0 K3     ; R6 := R0["proto"]
+   45 [-]: EQ        1 R6 K12     ; if R6 ~= "udp" then goto 47 else goto 50
+   46 [-]: JMP       3            ; PC += 3 (goto 50)
+   47 [-]: LOADBOOL  R6 0 0       ; R6 := false
+   48 [-]: LOADK     R7 K13       ; R7 := "invalid proto"
+   49 [-]: RETURN    R6 3         ; return R6 to R7
+   50 [-]: LT        1 R5 K14     ; if R5 >= Unknown_Type_Error then goto 52 else goto 54
+   51 [-]: JMP       2            ; PC += 2 (goto 54)
+   52 [-]: LT        0 K15 R5     ; if Unknown_Type_Error < R5 then goto 54 else goto 61
+   53 [-]: JMP       7            ; PC += 7 (goto 61)
+   54 [-]: LOADBOOL  R6 0 0       ; R6 := false
+   55 [-]: LOADK     R7 K16       ; R7 := "invalid port "
+   56 [-]: GETGLOBAL R8 K17       ; R8 := tostring
+   57 [-]: GETTABLE  R9 R0 K2     ; R9 := R0["port"]
+   58 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   59 [-]: CONCAT    R7 R7 R8     ; R7 := concat(R7 to R8)
+   60 [-]: RETURN    R6 3         ; return R6 to R7
+   61 [-]: GETUPVAL  R6 U3        ; R6 := U3
+   62 [-]: GETTABLE  R6 R6 K18    ; R6 := R6["check_ipv4"]
+   63 [-]: GETTABLE  R7 R0 K19    ; R7 := R0["serverip"]
+   64 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   65 [-]: TEST      R6 0         ; if R6 then goto 67 else goto 74
+   66 [-]: JMP       7            ; PC += 7 (goto 74)
+   67 [-]: GETUPVAL  R6 U3        ; R6 := U3
+   68 [-]: GETTABLE  R6 R6 K20    ; R6 := R6["check_netmask"]
+   69 [-]: GETTABLE  R7 R0 K21    ; R7 := R0["mask"]
+   70 [-]: LOADBOOL  R8 0 0       ; R8 := false
+   71 [-]: CALL      R6 3 2       ; R6 := R6(R7 to R8)
+   72 [-]: TEST      R6 1         ; if not R6 then goto 74 else goto 77
+   73 [-]: JMP       3            ; PC += 3 (goto 77)
+   74 [-]: LOADBOOL  R6 0 0       ; R6 := false
+   75 [-]: LOADK     R7 K22       ; R7 := "invalid vpn subnet"
+   76 [-]: RETURN    R6 3         ; return R6 to R7
+   77 [-]: GETTABLE  R6 R0 K4     ; R6 := R0["access"]
+   78 [-]: EQ        1 R6 K23     ; if R6 ~= "home" then goto 80 else goto 86
+   79 [-]: JMP       6            ; PC += 6 (goto 86)
+   80 [-]: GETTABLE  R6 R0 K4     ; R6 := R0["access"]
+   81 [-]: EQ        1 R6 K24     ; if R6 ~= "internet" then goto 83 else goto 86
+   82 [-]: JMP       3            ; PC += 3 (goto 86)
+   83 [-]: LOADBOOL  R6 0 0       ; R6 := false
+   84 [-]: LOADK     R7 K25       ; R7 := "invalid access type"
+   85 [-]: RETURN    R6 3         ; return R6 to R7
+   86 [-]: GETUPVAL  R6 U4        ; R6 := U4
+   87 [-]: GETTABLE  R6 R6 K26    ; R6 := R6["check_vpnserver_conf"]
+   88 [-]: CALL      R6 1 1       ;  := R6()
+   89 [-]: NEWTABLE  R6 0 0       ; R6 := {} (size = 0,0)
+   90 [-]: GETGLOBAL R7 K27       ; R7 := table
+   91 [-]: GETTABLE  R7 R7 K28    ; R7 := R7["insert"]
+   92 [-]: MOVE      R8 R6        ; R8 := R6
+   93 [-]: MOVE      R9 R5        ; R9 := R5
+   94 [-]: CALL      R7 3 1       ;  := R7(R8 to R9)
+   95 [-]: GETUPVAL  R7 U4        ; R7 := U4
+   96 [-]: GETTABLE  R7 R7 K29    ; R7 := R7["check_vpn_port_is_valid"]
+   97 [-]: GETTABLE  R8 R0 K3     ; R8 := R0["proto"]
+   98 [-]: MOVE      R9 R6        ; R9 := R6
+   99 [-]: CALL      R7 3 2       ; R7 := R7(R8 to R9)
+  100 [-]: TEST      R7 1         ; if not R7 then goto 102 else goto 105
+  101 [-]: JMP       3            ; PC += 3 (goto 105)
+  102 [-]: LOADK     R7 K30       ; R7 := Unknown_Type_Error
+  103 [-]: LOADK     R8 K31       ; R8 := "VPN server port cannot be same with port forwarding port."
+  104 [-]: RETURN    R7 3         ; return R7 to R8
+  105 [-]: NEWTABLE  R7 0 5       ; R7 := {} (size = 0,5)
+  106 [-]: GETTABLE  R8 R0 K7     ; R8 := R0["enabled"]
+  107 [-]: SETTABLE  R7 K7 R8     ; R7["enabled"] := R8
+  108 [-]: GETTABLE  R8 R0 K3     ; R8 := R0["proto"]
+  109 [-]: SETTABLE  R7 K3 R8     ; R7["proto"] := R8
+  110 [-]: SETTABLE  R7 K2 R5     ; R7["port"] := R5
+  111 [-]: GETTABLE  R8 R0 K19    ; R8 := R0["serverip"]
+  112 [-]: LOADK     R9 K32       ; R9 := " "
+  113 [-]: GETTABLE  R10 R0 K21   ; R10 := R0["mask"]
+  114 [-]: CONCAT    R8 R8 R10    ; R8 := concat(R8 to R10)
+  115 [-]: SETTABLE  R7 K1 R8     ; R7["server"] := R8
+  116 [-]: GETTABLE  R8 R0 K4     ; R8 := R0["access"]
+  117 [-]: SETTABLE  R7 K4 R8     ; R7["access"] := R8
+  118 [-]: GETUPVAL  R8 U0        ; R8 := U0
+  119 [-]: SELF      R8 R8 K33    ; R9 := R8; R8 := R8["section"]
+  120 [-]: GETUPVAL  R10 U1       ; R10 := U1
+  121 [-]: LOADK     R11 K34      ; R11 := "openvpn"
+  122 [-]: LOADK     R12 K1       ; R12 := "server"
+  123 [-]: MOVE      R13 R7       ; R13 := R7
+  124 [-]: CALL      R8 6 1       ;  := R8(R9 to R13)
+  125 [-]: GETUPVAL  R8 U0        ; R8 := U0
+  126 [-]: SELF      R8 R8 K35    ; R9 := R8; R8 := R8["commit"]
+  127 [-]: GETUPVAL  R10 U1       ; R10 := U1
+  128 [-]: CALL      R8 3 1       ;  := R8(R9 to R10)
+  129 [-]: GETUPVAL  R8 U5        ; R8 := U5
+  130 [-]: GETTABLE  R8 R8 K36    ; R8 := R8["fork_call"]
+  131 [-]: LOADK     R9 K37       ; R9 := "/etc/init.d/openvpn stop"
+  132 [-]: CALL      R8 2 1       ;  := R8(R9)
+  133 [-]: GETUPVAL  R8 U5        ; R8 := U5
+  134 [-]: GETTABLE  R8 R8 K36    ; R8 := R8["fork_call"]
+  135 [-]: LOADK     R9 K38       ; R9 := "fw openvpn_block "
+  136 [-]: MOVE      R10 R3       ; R10 := R3
+  137 [-]: LOADK     R11 K32      ; R11 := " "
+  138 [-]: MOVE      R12 R2       ; R12 := R2
+  139 [-]: LOADK     R13 K32      ; R13 := " "
+  140 [-]: MOVE      R14 R4       ; R14 := R4
+  141 [-]: CONCAT    R9 R9 R14    ; R9 := concat(R9 to R14)
+  142 [-]: CALL      R8 2 1       ;  := R8(R9)
+  143 [-]: GETTABLE  R8 R0 K7     ; R8 := R0["enabled"]
+  144 [-]: EQ        0 R8 K8      ; if R8 == "on" then goto 146 else goto 161
+  145 [-]: JMP       15           ; PC += 15 (goto 161)
+  146 [-]: GETUPVAL  R8 U5        ; R8 := U5
+  147 [-]: GETTABLE  R8 R8 K36    ; R8 := R8["fork_call"]
+  148 [-]: LOADK     R9 K39       ; R9 := "/etc/init.d/openvpn start"
+  149 [-]: CALL      R8 2 1       ;  := R8(R9)
+  150 [-]: GETUPVAL  R8 U5        ; R8 := U5
+  151 [-]: GETTABLE  R8 R8 K36    ; R8 := R8["fork_call"]
+  152 [-]: LOADK     R9 K40       ; R9 := "fw openvpn_access "
+  153 [-]: GETTABLE  R10 R0 K3    ; R10 := R0["proto"]
+  154 [-]: LOADK     R11 K32      ; R11 := " "
+  155 [-]: GETTABLE  R12 R0 K2    ; R12 := R0["port"]
+  156 [-]: LOADK     R13 K32      ; R13 := " "
+  157 [-]: GETTABLE  R14 R0 K4    ; R14 := R0["access"]
+  158 [-]: CONCAT    R9 R9 R14    ; R9 := concat(R9 to R14)
+  159 [-]: CALL      R8 2 1       ;  := R8(R9)
+  160 [-]: JMP       7            ; PC += 7 (goto 168)
+  161 [-]: GETTABLE  R8 R0 K7     ; R8 := R0["enabled"]
+  162 [-]: EQ        0 R8 K9      ; if R8 == "off" then goto 164 else goto 168
+  163 [-]: JMP       4            ; PC += 4 (goto 168)
+  164 [-]: GETUPVAL  R8 U6        ; R8 := U6
+  165 [-]: GETTABLE  R8 R8 K41    ; R8 := R8["vpn_disconn_all"]
+  166 [-]: GETUPVAL  R9 U2        ; R9 := U2
+  167 [-]: CALL      R8 2 1       ;  := R8(R9)
+  168 [-]: LOADK     R8 K42       ; R8 := Unknown_Type_Error
+  169 [-]: RETURN    R8 2         ; return R8
+  170 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 227
+; #Upvalues:       7
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["print"]
+    2 [-]: LOADK     R2 K1        ; R2 := "===openvpn_server_set"
+    3 [-]: CALL      R1 2 1       ;  := R1(R2)
+    4 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["type"]
+    5 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    6 [-]: EQ        1 R1 R2      ; if R1 ~= R2 then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    9 [-]: LOADK     R2 K3        ; R2 := "invalid params"
+   10 [-]: RETURN    R1 3         ; return R1 to R2
+   11 [-]: GETTABLE  R1 R0 K5     ; R1 := R0["protocol"]
+   12 [-]: EQ        1 K4 R1      ; if nil ~= R1 then goto 14 else goto 26
+   13 [-]: JMP       12           ; PC += 12 (goto 26)
+   14 [-]: GETTABLE  R1 R0 K6     ; R1 := R0["client_access_type"]
+   15 [-]: EQ        1 K4 R1      ; if nil ~= R1 then goto 17 else goto 26
+   16 [-]: JMP       9            ; PC += 9 (goto 26)
+   17 [-]: GETTABLE  R1 R0 K7     ; R1 := R0["port"]
+   18 [-]: EQ        1 K4 R1      ; if nil ~= R1 then goto 20 else goto 26
+   19 [-]: JMP       6            ; PC += 6 (goto 26)
+   20 [-]: GETTABLE  R1 R0 K8     ; R1 := R0["subnet"]
+   21 [-]: EQ        1 K4 R1      ; if nil ~= R1 then goto 23 else goto 26
+   22 [-]: JMP       3            ; PC += 3 (goto 26)
+   23 [-]: GETTABLE  R1 R0 K9     ; R1 := R0["mask"]
+   24 [-]: EQ        0 K4 R1      ; if nil == R1 then goto 26 else goto 29
+   25 [-]: JMP       3            ; PC += 3 (goto 29)
+   26 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   27 [-]: LOADK     R2 K3        ; R2 := "invalid params"
+   28 [-]: RETURN    R1 3         ; return R1 to R2
+   29 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   30 [-]: SELF      R1 R1 K10    ; R2 := R1; R1 := R1["get"]
+   31 [-]: GETUPVAL  R3 U3        ; R3 := U3
+   32 [-]: LOADK     R4 K11       ; R4 := "server"
+   33 [-]: CALL      R1 4 2       ; R1 := R1(R2 to R4)
+   34 [-]: EQ        1 R1 K12     ; if R1 ~= "openvpn" then goto 36 else goto 39
+   35 [-]: JMP       3            ; PC += 3 (goto 39)
+   36 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   37 [-]: LOADK     R3 K13       ; R3 := "invalid uci config"
+   38 [-]: RETURN    R2 3         ; return R2 to R3
+   39 [-]: GETTABLE  R2 R0 K5     ; R2 := R0["protocol"]
+   40 [-]: EQ        1 R2 K14     ; if R2 ~= "tcp" then goto 42 else goto 48
+   41 [-]: JMP       6            ; PC += 6 (goto 48)
+   42 [-]: GETTABLE  R2 R0 K5     ; R2 := R0["protocol"]
+   43 [-]: EQ        1 R2 K15     ; if R2 ~= "udp" then goto 45 else goto 48
+   44 [-]: JMP       3            ; PC += 3 (goto 48)
+   45 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   46 [-]: LOADK     R3 K16       ; R3 := "invalid protocol"
+   47 [-]: RETURN    R2 3         ; return R2 to R3
+   48 [-]: GETTABLE  R2 R0 K6     ; R2 := R0["client_access_type"]
+   49 [-]: EQ        1 R2 K17     ; if R2 ~= "home" then goto 51 else goto 57
+   50 [-]: JMP       6            ; PC += 6 (goto 57)
+   51 [-]: GETTABLE  R2 R0 K6     ; R2 := R0["client_access_type"]
+   52 [-]: EQ        1 R2 K18     ; if R2 ~= "internet" then goto 54 else goto 57
+   53 [-]: JMP       3            ; PC += 3 (goto 57)
+   54 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   55 [-]: LOADK     R3 K19       ; R3 := "invalid access type"
+   56 [-]: RETURN    R2 3         ; return R2 to R3
+   57 [-]: GETGLOBAL R2 K20       ; R2 := tonumber
+   58 [-]: GETTABLE  R3 R0 K7     ; R3 := R0["port"]
+   59 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   60 [-]: LT        1 R2 K21     ; if R2 >= Unknown_Type_Error then goto 62 else goto 64
+   61 [-]: JMP       2            ; PC += 2 (goto 64)
+   62 [-]: LT        0 K22 R2     ; if Unknown_Type_Error < R2 then goto 64 else goto 71
+   63 [-]: JMP       7            ; PC += 7 (goto 71)
+   64 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   65 [-]: LOADK     R4 K23       ; R4 := "invalid port "
+   66 [-]: GETGLOBAL R5 K24       ; R5 := tostring
+   67 [-]: GETTABLE  R6 R0 K7     ; R6 := R0["port"]
+   68 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   69 [-]: CONCAT    R4 R4 R5     ; R4 := concat(R4 to R5)
+   70 [-]: RETURN    R3 3         ; return R3 to R4
+   71 [-]: GETTABLE  R3 R0 K25    ; R3 := R0["enable"]
+   72 [-]: TEST      R3 0         ; if R3 then goto 74 else goto 121
+   73 [-]: JMP       47           ; PC += 47 (goto 121)
+   74 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   75 [-]: GETGLOBAL R4 K26       ; R4 := table
+   76 [-]: GETTABLE  R4 R4 K27    ; R4 := R4["insert"]
+   77 [-]: MOVE      R5 R3        ; R5 := R3
+   78 [-]: MOVE      R6 R2        ; R6 := R2
+   79 [-]: CALL      R4 3 1       ;  := R4(R5 to R6)
+   80 [-]: GETUPVAL  R4 U4        ; R4 := U4
+   81 [-]: GETTABLE  R4 R4 K28    ; R4 := R4["check_vpn_port_is_valid"]
+   82 [-]: GETTABLE  R5 R0 K5     ; R5 := R0["protocol"]
+   83 [-]: MOVE      R6 R3        ; R6 := R3
+   84 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   85 [-]: TEST      R4 1         ; if not R4 then goto 87 else goto 90
+   86 [-]: JMP       3            ; PC += 3 (goto 90)
+   87 [-]: LOADK     R4 K29       ; R4 := Unknown_Type_Error
+   88 [-]: LOADK     R5 K30       ; R5 := "VPN server port cannot be same with port forwarding port."
+   89 [-]: RETURN    R4 3         ; return R4 to R5
+   90 [-]: GETUPVAL  R4 U5        ; R4 := U5
+   91 [-]: GETTABLE  R4 R4 K31    ; R4 := R4["check_ipv4"]
+   92 [-]: GETTABLE  R5 R0 K8     ; R5 := R0["subnet"]
+   93 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   94 [-]: TEST      R4 0         ; if R4 then goto 96 else goto 103
+   95 [-]: JMP       7            ; PC += 7 (goto 103)
+   96 [-]: GETUPVAL  R4 U5        ; R4 := U5
+   97 [-]: GETTABLE  R4 R4 K32    ; R4 := R4["check_netmask"]
+   98 [-]: GETTABLE  R5 R0 K9     ; R5 := R0["mask"]
+   99 [-]: LOADBOOL  R6 0 0       ; R6 := false
+  100 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+  101 [-]: TEST      R4 1         ; if not R4 then goto 103 else goto 106
+  102 [-]: JMP       3            ; PC += 3 (goto 106)
+  103 [-]: LOADBOOL  R4 0 0       ; R4 := false
+  104 [-]: LOADK     R5 K33       ; R5 := "invalid vpn subnet"
+  105 [-]: RETURN    R4 3         ; return R4 to R5
+  106 [-]: NEWTABLE  R4 0 0       ; R4 := {} (size = 0,0)
+  107 [-]: SETTABLE  R4 K34 K12   ; R4["vpntype"] := "openvpn"
+  108 [-]: GETTABLE  R5 R0 K8     ; R5 := R0["subnet"]
+  109 [-]: SETTABLE  R4 K35 R5    ; R4["ip"] := R5
+  110 [-]: GETTABLE  R5 R0 K9     ; R5 := R0["mask"]
+  111 [-]: SETTABLE  R4 K9 R5     ; R4["mask"] := R5
+  112 [-]: GETUPVAL  R5 U4        ; R5 := U4
+  113 [-]: GETTABLE  R5 R5 K36    ; R5 := R5["check_vpnserver_pool_valid"]
+  114 [-]: MOVE      R6 R4        ; R6 := R4
+  115 [-]: CALL      R5 2 4       ; R5 to R7 := R5(R6)
+  116 [-]: EQ        0 R5 K37     ; if R5 == false then goto 118 else goto 121
+  117 [-]: JMP       3            ; PC += 3 (goto 121)
+  118 [-]: MOVE      R8 R6        ; R8 := R6
+  119 [-]: MOVE      R9 R7        ; R9 := R7
+  120 [-]: RETURN    R8 3         ; return R8 to R9
+  121 [-]: GETUPVAL  R3 U4        ; R3 := U4
+  122 [-]: GETTABLE  R3 R3 K38    ; R3 := R3["check_vpnserver_conf"]
+  123 [-]: CALL      R3 1 1       ;  := R3()
+  124 [-]: NEWTABLE  R3 0 6       ; R3 := {} (size = 0,6)
+  125 [-]: GETTABLE  R4 R0 K39    ; R4 := R0["name"]
+  126 [-]: SETTABLE  R3 K39 R4    ; R3["name"] := R4
+  127 [-]: GETTABLE  R4 R0 K25    ; R4 := R0["enable"]
+  128 [-]: TEST      R4 0         ; if R4 then goto 130 else goto 133
+  129 [-]: JMP       3            ; PC += 3 (goto 133)
+  130 [-]: LOADK     R4 K41       ; R4 := "on"
+  131 [-]: TEST      R4 1         ; if not R4 then goto 133 else goto 134
+  132 [-]: JMP       1            ; PC += 1 (goto 134)
+  133 [-]: LOADK     R4 K42       ; R4 := "off"
+  134 [-]: SETTABLE  R3 K40 R4    ; R3["enabled"] := R4
+  135 [-]: GETTABLE  R4 R0 K5     ; R4 := R0["protocol"]
+  136 [-]: SETTABLE  R3 K43 R4    ; R3["proto"] := R4
+  137 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["client_access_type"]
+  138 [-]: SETTABLE  R3 K44 R4    ; R3["access"] := R4
+  139 [-]: SETTABLE  R3 K7 R2     ; R3["port"] := R2
+  140 [-]: GETTABLE  R4 R0 K8     ; R4 := R0["subnet"]
+  141 [-]: LOADK     R5 K45       ; R5 := " "
+  142 [-]: GETTABLE  R6 R0 K9     ; R6 := R0["mask"]
+  143 [-]: CONCAT    R4 R4 R6     ; R4 := concat(R4 to R6)
+  144 [-]: SETTABLE  R3 K11 R4    ; R3["server"] := R4
+  145 [-]: GETUPVAL  R4 U2        ; R4 := U2
+  146 [-]: SELF      R4 R4 K46    ; R5 := R4; R4 := R4["section"]
+  147 [-]: GETUPVAL  R6 U3        ; R6 := U3
+  148 [-]: LOADK     R7 K12       ; R7 := "openvpn"
+  149 [-]: LOADK     R8 K11       ; R8 := "server"
+  150 [-]: MOVE      R9 R3        ; R9 := R3
+  151 [-]: CALL      R4 6 1       ;  := R4(R5 to R9)
+  152 [-]: GETUPVAL  R4 U2        ; R4 := U2
+  153 [-]: SELF      R4 R4 K47    ; R5 := R4; R4 := R4["set"]
+  154 [-]: GETUPVAL  R6 U3        ; R6 := U3
+  155 [-]: LOADK     R7 K48       ; R7 := "settings"
+  156 [-]: LOADK     R8 K49       ; R8 := "cert_ready"
+  157 [-]: LOADK     R9 K50       ; R9 := "no"
+  158 [-]: CALL      R4 6 1       ;  := R4(R5 to R9)
+  159 [-]: GETUPVAL  R4 U2        ; R4 := U2
+  160 [-]: SELF      R4 R4 K51    ; R5 := R4; R4 := R4["commit"]
+  161 [-]: GETUPVAL  R6 U3        ; R6 := U3
+  162 [-]: CALL      R4 3 1       ;  := R4(R5 to R6)
+  163 [-]: GETUPVAL  R4 U0        ; R4 := U0
+  164 [-]: GETTABLE  R4 R4 K0     ; R4 := R4["print"]
+  165 [-]: GETUPVAL  R5 U6        ; R5 := U6
+  166 [-]: GETTABLE  R5 R5 K52    ; R5 := R5["encode"]
+  167 [-]: MOVE      R6 R3        ; R6 := R3
+  168 [-]: CALL      R5 2 0       ; R5 to top := R5(R6)
+  169 [-]: CALL      R4 0 1       ;  := R4(R5 to top)
+  170 [-]: LOADBOOL  R4 1 0       ; R4 := true
+  171 [-]: RETURN    R4 2         ; return R4
+  172 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 298
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["print"]
+    2 [-]: LOADK     R2 K1        ; R2 := "===openvpn_server_add"
+    3 [-]: CALL      R1 2 1       ;  := R1(R2)
+    4 [-]: GETGLOBAL R1 K2        ; R1 := openvpn_server_set
+    5 [-]: MOVE      R2 R0        ; R2 := R0
+    6 [-]: CALL      R1 2 3       ; R1 to R2 := R1(R2)
+    7 [-]: EQ        0 R1 K3      ; if R1 == true then goto 9 else goto 23
+    8 [-]: JMP       14           ; PC += 14 (goto 23)
+    9 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   10 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["set"]
+   11 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   12 [-]: LOADK     R6 K5        ; R6 := "server"
+   13 [-]: LOADK     R7 K6        ; R7 := "hidden"
+   14 [-]: LOADK     R8 K7        ; R8 := "no"
+   15 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   16 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   17 [-]: SELF      R3 R3 K8     ; R4 := R3; R3 := R3["commit"]
+   18 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   19 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+   20 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   21 [-]: RETURN    R3 2         ; return R3
+   22 [-]: JMP       3            ; PC += 3 (goto 26)
+   23 [-]: MOVE      R3 R1        ; R3 := R1
+   24 [-]: MOVE      R4 R2        ; R4 := R2
+   25 [-]: RETURN    R3 3         ; return R3 to R4
+   26 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 312
+; #Upvalues:       5
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["set"]
+    2 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    3 [-]: LOADK     R4 K1        ; R4 := "server"
+    4 [-]: LOADK     R5 K2        ; R5 := "hidden"
+    5 [-]: LOADK     R6 K3        ; R6 := "yes"
+    6 [-]: CALL      R1 6 1       ;  := R1(R2 to R6)
+    7 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    8 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["set"]
+    9 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   10 [-]: LOADK     R4 K1        ; R4 := "server"
+   11 [-]: LOADK     R5 K4        ; R5 := "enabled"
+   12 [-]: LOADK     R6 K5        ; R6 := "off"
+   13 [-]: CALL      R1 6 1       ;  := R1(R2 to R6)
+   14 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   15 [-]: SELF      R1 R1 K6     ; R2 := R1; R1 := R1["commit"]
+   16 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   17 [-]: CALL      R1 3 1       ;  := R1(R2 to R3)
+   18 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   19 [-]: LOADK     R2 K7        ; R2 := "remove"
+   20 [-]: CALL      R1 2 1       ;  := R1(R2)
+   21 [-]: GETUPVAL  R1 U3        ; R1 := U3
+   22 [-]: GETTABLE  R1 R1 K8     ; R1 := R1["get_certs_md5_value"]
+   23 [-]: GETUPVAL  R2 U4        ; R2 := U4
+   24 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   25 [-]: TEST      R1 0         ; if R1 then goto 27 else goto 38
+   26 [-]: JMP       11           ; PC += 11 (goto 38)
+   27 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   28 [-]: SELF      R2 R2 K0     ; R3 := R2; R2 := R2["set"]
+   29 [-]: LOADK     R4 K9        ; R4 := "vpn"
+   30 [-]: LOADK     R5 K10       ; R5 := "config"
+   31 [-]: LOADK     R6 K11       ; R6 := "cert_ver"
+   32 [-]: MOVE      R7 R1        ; R7 := R1
+   33 [-]: CALL      R2 6 1       ;  := R2(R3 to R7)
+   34 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   35 [-]: SELF      R2 R2 K6     ; R3 := R2; R2 := R2["commit"]
+   36 [-]: LOADK     R4 K9        ; R4 := "vpn"
+   37 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   38 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   39 [-]: RETURN    R2 2         ; return R2
+   40 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_8
+; Defined at line: 329
+; #Upvalues:       6
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  13
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["print"]
+    2 [-]: LOADK     R2 K1        ; R2 := "===openvpn_server_update"
+    3 [-]: CALL      R1 2 1       ;  := R1(R2)
+    4 [-]: GETGLOBAL R1 K2        ; R1 := openvpn_server_set
+    5 [-]: MOVE      R2 R0        ; R2 := R0
+    6 [-]: CALL      R1 2 3       ; R1 to R2 := R1(R2)
+    7 [-]: EQ        1 R1 K3      ; if R1 ~= true then goto 9 else goto 12
+    8 [-]: JMP       3            ; PC += 3 (goto 12)
+    9 [-]: MOVE      R3 R1        ; R3 := R1
+   10 [-]: MOVE      R4 R2        ; R4 := R2
+   11 [-]: RETURN    R3 3         ; return R3 to R4
+   12 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   13 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["get"]
+   14 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   15 [-]: LOADK     R6 K5        ; R6 := "server"
+   16 [-]: LOADK     R7 K6        ; R7 := "port"
+   17 [-]: CALL      R3 5 2       ; R3 := R3(R4 to R7)
+   18 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   19 [-]: SELF      R4 R4 K4     ; R5 := R4; R4 := R4["get"]
+   20 [-]: GETUPVAL  R6 U2        ; R6 := U2
+   21 [-]: LOADK     R7 K5        ; R7 := "server"
+   22 [-]: LOADK     R8 K7        ; R8 := "proto"
+   23 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+   24 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   25 [-]: SELF      R5 R5 K4     ; R6 := R5; R5 := R5["get"]
+   26 [-]: GETUPVAL  R7 U2        ; R7 := U2
+   27 [-]: LOADK     R8 K5        ; R8 := "server"
+   28 [-]: LOADK     R9 K8        ; R9 := "access"
+   29 [-]: CALL      R5 5 2       ; R5 := R5(R6 to R9)
+   30 [-]: GETUPVAL  R6 U3        ; R6 := U3
+   31 [-]: GETTABLE  R6 R6 K9     ; R6 := R6["fork_call"]
+   32 [-]: LOADK     R7 K10       ; R7 := "fw openvpn_block "
+   33 [-]: MOVE      R8 R4        ; R8 := R4
+   34 [-]: LOADK     R9 K11       ; R9 := " "
+   35 [-]: MOVE      R10 R3       ; R10 := R3
+   36 [-]: LOADK     R11 K11      ; R11 := " "
+   37 [-]: MOVE      R12 R5       ; R12 := R5
+   38 [-]: CONCAT    R7 R7 R12    ; R7 := concat(R7 to R12)
+   39 [-]: CALL      R6 2 1       ;  := R6(R7)
+   40 [-]: GETTABLE  R6 R0 K12    ; R6 := R0["enable"]
+   41 [-]: EQ        0 R6 K13     ; if R6 == "on" then goto 43 else goto 54
+   42 [-]: JMP       11           ; PC += 11 (goto 54)
+   43 [-]: GETUPVAL  R6 U3        ; R6 := U3
+   44 [-]: GETTABLE  R6 R6 K9     ; R6 := R6["fork_call"]
+   45 [-]: LOADK     R7 K14       ; R7 := "fw openvpn_access "
+   46 [-]: GETTABLE  R8 R0 K15    ; R8 := R0["protocol"]
+   47 [-]: LOADK     R9 K11       ; R9 := " "
+   48 [-]: GETTABLE  R10 R0 K6    ; R10 := R0["port"]
+   49 [-]: LOADK     R11 K11      ; R11 := " "
+   50 [-]: GETTABLE  R12 R0 K16   ; R12 := R0["client_access_type"]
+   51 [-]: CONCAT    R7 R7 R12    ; R7 := concat(R7 to R12)
+   52 [-]: CALL      R6 2 1       ;  := R6(R7)
+   53 [-]: JMP       7            ; PC += 7 (goto 61)
+   54 [-]: GETTABLE  R6 R0 K12    ; R6 := R0["enable"]
+   55 [-]: EQ        0 R6 K17     ; if R6 == "off" then goto 57 else goto 61
+   56 [-]: JMP       4            ; PC += 4 (goto 61)
+   57 [-]: GETUPVAL  R6 U4        ; R6 := U4
+   58 [-]: GETTABLE  R6 R6 K18    ; R6 := R6["vpn_disconn_all"]
+   59 [-]: GETUPVAL  R7 U5        ; R7 := U5
+   60 [-]: CALL      R6 2 1       ;  := R6(R7)
+   61 [-]: LOADBOOL  R6 1 0       ; R6 := true
+   62 [-]: RETURN    R6 2         ; return R6
+   63 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_9
+; Defined at line: 356
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := io
+    1 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["open"]
+    2 [-]: LOADK     R2 K2        ; R2 := "/tmp/generate_status.lua"
+    3 [-]: LOADK     R3 K3        ; R3 := "w"
+    4 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+    5 [-]: EQ        0 R1 K4      ; if R1 == nil then goto 7 else goto 13
+    6 [-]: JMP       6            ; PC += 6 (goto 13)
+    7 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    8 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["print"]
+    9 [-]: LOADK     R3 K6        ; R3 := "open file /tmp/generate_status.lua failed!"
+   10 [-]: CALL      R2 2 1       ;  := R2(R3)
+   11 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   12 [-]: RETURN    R2 2         ; return R2
+   13 [-]: LOADK     R2 K7        ; R2 := "check_status = {cert_status=\"%s\"}\n"
+   14 [-]: SELF      R3 R1 K8     ; R4 := R1; R3 := R1["write"]
+   15 [-]: GETGLOBAL R5 K9        ; R5 := string
+   16 [-]: GETTABLE  R5 R5 K10    ; R5 := R5["format"]
+   17 [-]: MOVE      R6 R2        ; R6 := R2
+   18 [-]: MOVE      R7 R0        ; R7 := R0
+   19 [-]: CALL      R5 3 0       ; R5 to top := R5(R6 to R7)
+   20 [-]: CALL      R3 0 1       ;  := R3(R4 to top)
+   21 [-]: SELF      R3 R1 K11    ; R4 := R1; R3 := R1["close"]
+   22 [-]: CALL      R3 2 1       ;  := R3(R4)
+   23 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_10
+; Defined at line: 371
+; #Upvalues:       6
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: SELF      R0 R0 K0     ; R1 := R0; R0 := R0["get"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: LOADK     R3 K1        ; R3 := "settings"
+    4 [-]: LOADK     R4 K2        ; R4 := "cert_ready"
+    5 [-]: CALL      R0 5 2       ; R0 := R0(R1 to R4)
+    6 [-]: EQ        0 R0 K3      ; if R0 == "yes" then goto 8 else goto 20
+    7 [-]: JMP       12           ; PC += 12 (goto 20)
+    8 [-]: GETGLOBAL R1 K5        ; R1 := file_exists
+    9 [-]: LOADK     R2 K6        ; R2 := "/etc/openvpn/ca.crt"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: EQ        0 K4 R1      ; if false == R1 then goto 13 else goto 15
+   12 [-]: JMP       2            ; PC += 2 (goto 15)
+   13 [-]: GETGLOBAL R1 K7        ; R1 := load_openvpn_cert
+   14 [-]: CALL      R1 1 1       ;  := R1()
+   15 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   16 [-]: LOADK     R2 K8        ; R2 := "success"
+   17 [-]: CALL      R1 2 1       ;  := R1(R2)
+   18 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   19 [-]: RETURN    R1 2         ; return R1
+   20 [-]: GETUPVAL  R1 U3        ; R1 := U3
+   21 [-]: GETTABLE  R1 R1 K9     ; R1 := R1["fs"]
+   22 [-]: GETTABLE  R1 R1 K10    ; R1 := R1["access"]
+   23 [-]: LOADK     R2 K11       ; R2 := "/tmp/cert_generate.status"
+   24 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   25 [-]: TEST      R1 0         ; if R1 then goto 27 else goto 54
+   26 [-]: JMP       27           ; PC += 27 (goto 54)
+   27 [-]: GETGLOBAL R1 K12       ; R1 := io
+   28 [-]: GETTABLE  R1 R1 K13    ; R1 := R1["open"]
+   29 [-]: LOADK     R2 K11       ; R2 := "/tmp/cert_generate.status"
+   30 [-]: LOADK     R3 K14       ; R3 := "r"
+   31 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+   32 [-]: EQ        0 R1 K15     ; if R1 == nil then goto 34 else goto 40
+   33 [-]: JMP       6            ; PC += 6 (goto 40)
+   34 [-]: GETUPVAL  R2 U4        ; R2 := U4
+   35 [-]: GETTABLE  R2 R2 K16    ; R2 := R2["print"]
+   36 [-]: LOADK     R3 K17       ; R3 := "open file /tmp/cert_generate.status failed!"
+   37 [-]: CALL      R2 2 1       ;  := R2(R3)
+   38 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   39 [-]: RETURN    R2 2         ; return R2
+   40 [-]: SELF      R2 R1 K18    ; R3 := R1; R2 := R1["read"]
+   41 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   42 [-]: SELF      R3 R1 K19    ; R4 := R1; R3 := R1["close"]
+   43 [-]: CALL      R3 2 1       ;  := R3(R4)
+   44 [-]: TEST      R2 0         ; if R2 then goto 46 else goto 54
+   45 [-]: JMP       8            ; PC += 8 (goto 54)
+   46 [-]: EQ        0 R2 K20     ; if R2 == "generating" then goto 48 else goto 54
+   47 [-]: JMP       6            ; PC += 6 (goto 54)
+   48 [-]: GETUPVAL  R3 U4        ; R3 := U4
+   49 [-]: GETTABLE  R3 R3 K21    ; R3 := R3["printf"]
+   50 [-]: LOADK     R4 K22       ; R4 := "wait for current generating..."
+   51 [-]: CALL      R3 2 1       ;  := R3(R4)
+   52 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   53 [-]: RETURN    R3 2         ; return R3
+   54 [-]: LOADK     R1 K23       ; R1 := "\t\tfor pid in `pidof build-ovpn-crt`; do \n\t\t\tkill $pid\n\t\tdone\n\t\tfor pid in `pidof build-dh`; do \n\t\t\tkill $pid\n\t\tdone\n\t\tfor pid in `pidof openssl`; do \n\t\t\tkill $pid\n\t\tdone\n\t"
+   55 [-]: GETGLOBAL R2 K24       ; R2 := os
+   56 [-]: GETTABLE  R2 R2 K25    ; R2 := R2["execute"]
+   57 [-]: MOVE      R3 R1        ; R3 := R1
+   58 [-]: CALL      R2 2 1       ;  := R2(R3)
+   59 [-]: GETUPVAL  R2 U4        ; R2 := U4
+   60 [-]: GETTABLE  R2 R2 K21    ; R2 := R2["printf"]
+   61 [-]: LOADK     R3 K26       ; R3 := "============generate certificate..."
+   62 [-]: CALL      R2 2 1       ;  := R2(R3)
+   63 [-]: GETGLOBAL R2 K24       ; R2 := os
+   64 [-]: GETTABLE  R2 R2 K25    ; R2 := R2["execute"]
+   65 [-]: LOADK     R3 K27       ; R3 := "rm -f /tmp/cert_generate.status >/dev/null 2>&1"
+   66 [-]: CALL      R2 2 1       ;  := R2(R3)
+   67 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   68 [-]: LOADK     R3 K20       ; R3 := "generating"
+   69 [-]: CALL      R2 2 1       ;  := R2(R3)
+   70 [-]: GETUPVAL  R2 U5        ; R2 := U5
+   71 [-]: GETTABLE  R2 R2 K28    ; R2 := R2["fork_exec"]
+   72 [-]: LOADK     R3 K29       ; R3 := "/usr/sbin/build-ovpn-crt rebuild"
+   73 [-]: CALL      R2 2 1       ;  := R2(R3)
+   74 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   75 [-]: RETURN    R2 2         ; return R2
+   76 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_11
+; Defined at line: 424
+; #Upvalues:       7
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["fs"]
+    2 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["access"]
+    3 [-]: LOADK     R2 K2        ; R2 := "/tmp/cert_generate.status"
+    4 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    5 [-]: TEST      R1 0         ; if R1 then goto 7 else goto 66
+    6 [-]: JMP       59           ; PC += 59 (goto 66)
+    7 [-]: GETGLOBAL R1 K3        ; R1 := io
+    8 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["open"]
+    9 [-]: LOADK     R2 K2        ; R2 := "/tmp/cert_generate.status"
+   10 [-]: LOADK     R3 K5        ; R3 := "r"
+   11 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+   12 [-]: EQ        0 R1 K6      ; if R1 == nil then goto 14 else goto 20
+   13 [-]: JMP       6            ; PC += 6 (goto 20)
+   14 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   15 [-]: GETTABLE  R2 R2 K7     ; R2 := R2["print"]
+   16 [-]: LOADK     R3 K8        ; R3 := "open file /tmp/cert_generate.status failed:"
+   17 [-]: CALL      R2 2 1       ;  := R2(R3)
+   18 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   19 [-]: RETURN    R2 2         ; return R2
+   20 [-]: SELF      R2 R1 K9     ; R3 := R1; R2 := R1["read"]
+   21 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   22 [-]: SELF      R3 R1 K10    ; R4 := R1; R3 := R1["close"]
+   23 [-]: CALL      R3 2 1       ;  := R3(R4)
+   24 [-]: TEST      R2 1         ; if not R2 then goto 26 else goto 29
+   25 [-]: JMP       3            ; PC += 3 (goto 29)
+   26 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   27 [-]: RETURN    R3 2         ; return R3
+   28 [-]: JMP       37           ; PC += 37 (goto 66)
+   29 [-]: EQ        0 R2 K11     ; if R2 == "success" then goto 31 else goto 66
+   30 [-]: JMP       35           ; PC += 35 (goto 66)
+   31 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   32 [-]: LOADK     R4 K12       ; R4 := "update"
+   33 [-]: CALL      R3 2 1       ;  := R3(R4)
+   34 [-]: GETUPVAL  R3 U3        ; R3 := U3
+   35 [-]: LOADK     R4 K11       ; R4 := "success"
+   36 [-]: CALL      R3 2 1       ;  := R3(R4)
+   37 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   38 [-]: GETTABLE  R3 R3 K13    ; R3 := R3["printf"]
+   39 [-]: LOADK     R4 K14       ; R4 := "============generate certificate  finish !!!"
+   40 [-]: CALL      R3 2 1       ;  := R3(R4)
+   41 [-]: NEWTABLE  R3 0 1       ; R3 := {} (size = 0,1)
+   42 [-]: SETTABLE  R3 K15 K16   ; R3["cert_ready"] := "yes"
+   43 [-]: GETUPVAL  R4 U4        ; R4 := U4
+   44 [-]: SELF      R4 R4 K17    ; R5 := R4; R4 := R4["section"]
+   45 [-]: GETUPVAL  R6 U5        ; R6 := U5
+   46 [-]: LOADK     R7 K18       ; R7 := "settings"
+   47 [-]: LOADK     R8 K18       ; R8 := "settings"
+   48 [-]: MOVE      R9 R3        ; R9 := R3
+   49 [-]: CALL      R4 6 1       ;  := R4(R5 to R9)
+   50 [-]: GETUPVAL  R4 U4        ; R4 := U4
+   51 [-]: SELF      R4 R4 K19    ; R5 := R4; R4 := R4["commit"]
+   52 [-]: GETUPVAL  R6 U5        ; R6 := U5
+   53 [-]: CALL      R4 3 1       ;  := R4(R5 to R6)
+   54 [-]: GETUPVAL  R4 U4        ; R4 := U4
+   55 [-]: SELF      R4 R4 K20    ; R5 := R4; R4 := R4["get"]
+   56 [-]: GETUPVAL  R6 U5        ; R6 := U5
+   57 [-]: LOADK     R7 K21       ; R7 := "server"
+   58 [-]: LOADK     R8 K22       ; R8 := "enabled"
+   59 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+   60 [-]: EQ        0 R4 K23     ; if R4 == "on" then goto 62 else goto 66
+   61 [-]: JMP       4            ; PC += 4 (goto 66)
+   62 [-]: GETUPVAL  R5 U6        ; R5 := U6
+   63 [-]: GETTABLE  R5 R5 K24    ; R5 := R5["fork_exec"]
+   64 [-]: LOADK     R6 K25       ; R6 := "/etc/init.d/openvpn restart"
+   65 [-]: CALL      R5 2 1       ;  := R5(R6)
+   66 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   67 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["fs"]
+   68 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["access"]
+   69 [-]: LOADK     R2 K26       ; R2 := "/tmp/generate_status.lua"
+   70 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   71 [-]: TEST      R1 0         ; if R1 then goto 73 else goto 80
+   72 [-]: JMP       7            ; PC += 7 (goto 80)
+   73 [-]: GETGLOBAL R1 K27       ; R1 := dofile
+   74 [-]: LOADK     R2 K26       ; R2 := "/tmp/generate_status.lua"
+   75 [-]: CALL      R1 2 1       ;  := R1(R2)
+   76 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   77 [-]: GETGLOBAL R2 K28       ; R2 := check_status
+   78 [-]: RETURN    R1 3         ; return R1 to R2
+   79 [-]: JMP       2            ; PC += 2 (goto 82)
+   80 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   81 [-]: RETURN    R1 2         ; return R1
+   82 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_12
+; Defined at line: 467
+; #Upvalues:       4
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: LOADNIL   R2 R2        ; R2 := nil
+    2 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    3 [-]: GETTABLE  R3 R3 K0     ; R3 := R3["fork_call"]
+    4 [-]: LOADK     R4 K1        ; R4 := "/usr/sbin/build-ovpn-crt"
+    5 [-]: CALL      R3 2 1       ;  := R3(R4)
+    6 [-]: GETGLOBAL R3 K3        ; R3 := file_exists
+    7 [-]: GETUPVAL  R4 U1        ; R4 := U1
+    8 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    9 [-]: EQ        0 K2 R3      ; if false == R3 then goto 11 else goto 14
+   10 [-]: JMP       3            ; PC += 3 (goto 14)
+   11 [-]: LOADK     R3 K4        ; R3 := Unknown_Type_Error
+   12 [-]: LOADK     R4 K5        ; R4 := "certificate file not exists"
+   13 [-]: RETURN    R3 3         ; return R3 to R4
+   14 [-]: GETGLOBAL R3 K6        ; R3 := io
+   15 [-]: GETTABLE  R3 R3 K7     ; R3 := R3["open"]
+   16 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   17 [-]: LOADK     R5 K8        ; R5 := "r"
+   18 [-]: CALL      R3 3 2       ; R3 := R3(R4 to R5)
+   19 [-]: MOVE      R0 R3        ; R0 := R3
+   20 [-]: TEST      R0 0         ; if R0 then goto 22 else goto 28
+   21 [-]: JMP       6            ; PC += 6 (goto 28)
+   22 [-]: SELF      R3 R0 K9     ; R4 := R0; R3 := R0["read"]
+   23 [-]: LOADK     R5 K10       ; R5 := "*all"
+   24 [-]: CALL      R3 3 2       ; R3 := R3(R4 to R5)
+   25 [-]: MOVE      R2 R3        ; R2 := R3
+   26 [-]: SELF      R3 R0 K11    ; R4 := R0; R3 := R0["close"]
+   27 [-]: CALL      R3 2 1       ;  := R3(R4)
+   28 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   29 [-]: GETTABLE  R3 R3 K13    ; R3 := R3["bin"]
+   30 [-]: GETTABLE  R3 R3 K14    ; R3 := R3["b64encode"]
+   31 [-]: MOVE      R4 R2        ; R4 := R2
+   32 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   33 [-]: SETTABLE  R1 K12 R3    ; R1["cert"] := R3
+   34 [-]: GETUPVAL  R3 U3        ; R3 := U3
+   35 [-]: GETTABLE  R3 R3 K15    ; R3 := R3["get_cert_md5_value"]
+   36 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   37 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   38 [-]: SETTABLE  R1 K16 R3    ; R1["md5"] := R3
+   39 [-]: RETURN    R1 2         ; return R1
+   40 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_13
+; Defined at line: 495
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := os
+    1 [-]: GETTABLE  R0 R0 K1     ; R0 := R0["execute"]
+    2 [-]: LOADK     R1 K2        ; R1 := "nvrammanager -r /tmp/openvpn-cert.cry -p certificate >/dev/null 2>&1"
+    3 [-]: CALL      R0 2 1       ;  := R0(R1)
+    4 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    5 [-]: GETTABLE  R0 R0 K3     ; R0 := R0["stat"]
+    6 [-]: LOADK     R1 K4        ; R1 := "/tmp/openvpn-cert.cry"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETTABLE  R0 R0 K5     ; R0 := R0["size"]
+    9 [-]: EQ        0 R0 K6      ; if R0 == Unknown_Type_Error then goto 11 else goto 17
+   10 [-]: JMP       6            ; PC += 6 (goto 17)
+   11 [-]: GETGLOBAL R1 K0        ; R1 := os
+   12 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["execute"]
+   13 [-]: LOADK     R2 K7        ; R2 := "rm -f /tmp/openvpn-cert.cry >/dev/null 2>&1"
+   14 [-]: CALL      R1 2 1       ;  := R1(R2)
+   15 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   16 [-]: RETURN    R1 2         ; return R1
+   17 [-]: GETGLOBAL R1 K8        ; R1 := require
+   18 [-]: LOADK     R2 K9        ; R2 := "luci.model.crypto"
+   19 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   20 [-]: GETTABLE  R2 R1 K10    ; R2 := R1["dec_file_entry"]
+   21 [-]: LOADK     R3 K4        ; R3 := "/tmp/openvpn-cert.cry"
+   22 [-]: LOADK     R4 K11       ; R4 := "/tmp/openvpn-cert.tar"
+   23 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   24 [-]: GETGLOBAL R2 K0        ; R2 := os
+   25 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["execute"]
+   26 [-]: LOADK     R3 K12       ; R3 := "tar -xzf /tmp/openvpn-cert.tar -C /etc/openvpn >/dev/null 2>&1"
+   27 [-]: CALL      R2 2 1       ;  := R2(R3)
+   28 [-]: GETGLOBAL R2 K0        ; R2 := os
+   29 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["execute"]
+   30 [-]: LOADK     R3 K13       ; R3 := "rm -f /tmp/openvpn-cert.cry  /tmp/openvpn-cert.tar >/dev/null 2>&1"
+   31 [-]: CALL      R2 2 1       ;  := R2(R3)
+   32 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_14
+; Defined at line: 509
+; #Upvalues:       5
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: CALL      R1 1 3       ; R1 to R2 := R1()
+    3 [-]: EQ        0 K0 R1      ; if true == R1 then goto 5 else goto 10
+    4 [-]: JMP       5            ; PC += 5 (goto 10)
+    5 [-]: TEST      R2 0         ; if R2 then goto 7 else goto 10
+    6 [-]: JMP       3            ; PC += 3 (goto 10)
+    7 [-]: GETTABLE  R3 R2 K1     ; R3 := R2["cert_status"]
+    8 [-]: TEST      R3 1         ; if not R3 then goto 10 else goto 13
+    9 [-]: JMP       3            ; PC += 3 (goto 13)
+   10 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   11 [-]: LOADK     R4 K2        ; R4 := "Get openvpn cert status fail."
+   12 [-]: RETURN    R3 3         ; return R3 to R4
+   13 [-]: GETTABLE  R3 R2 K1     ; R3 := R2["cert_status"]
+   14 [-]: SETTABLE  R0 K1 R3     ; R0["cert_status"] := R3
+   15 [-]: GETTABLE  R3 R2 K1     ; R3 := R2["cert_status"]
+   16 [-]: EQ        0 R3 K3      ; if R3 == "generating" then goto 18 else goto 20
+   17 [-]: JMP       2            ; PC += 2 (goto 20)
+   18 [-]: RETURN    R0 2         ; return R0
+   19 [-]: JMP       33           ; PC += 33 (goto 53)
+   20 [-]: GETTABLE  R3 R2 K1     ; R3 := R2["cert_status"]
+   21 [-]: EQ        0 R3 K4      ; if R3 == "success" then goto 23 else goto 53
+   22 [-]: JMP       30           ; PC += 30 (goto 53)
+   23 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   24 [-]: CALL      R3 1 2       ; R3 := R3()
+   25 [-]: GETTABLE  R4 R3 K5     ; R4 := R3["cert"]
+   26 [-]: SETTABLE  R0 K5 R4     ; R0["cert"] := R4
+   27 [-]: GETTABLE  R4 R3 K6     ; R4 := R3["md5"]
+   28 [-]: SETTABLE  R0 K6 R4     ; R0["md5"] := R4
+   29 [-]: GETUPVAL  R4 U2        ; R4 := U2
+   30 [-]: GETTABLE  R4 R4 K7     ; R4 := R4["get_certs_md5_value"]
+   31 [-]: GETUPVAL  R5 U3        ; R5 := U3
+   32 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   33 [-]: TEST      R4 0         ; if R4 then goto 35 else goto 46
+   34 [-]: JMP       11           ; PC += 11 (goto 46)
+   35 [-]: GETUPVAL  R5 U4        ; R5 := U4
+   36 [-]: SELF      R5 R5 K8     ; R6 := R5; R5 := R5["set"]
+   37 [-]: LOADK     R7 K9        ; R7 := "vpn"
+   38 [-]: LOADK     R8 K10       ; R8 := "config"
+   39 [-]: LOADK     R9 K11       ; R9 := "cert_ver"
+   40 [-]: MOVE      R10 R4       ; R10 := R4
+   41 [-]: CALL      R5 6 1       ;  := R5(R6 to R10)
+   42 [-]: GETUPVAL  R5 U4        ; R5 := U4
+   43 [-]: SELF      R5 R5 K12    ; R6 := R5; R5 := R5["commit"]
+   44 [-]: LOADK     R7 K9        ; R7 := "vpn"
+   45 [-]: CALL      R5 3 1       ;  := R5(R6 to R7)
+   46 [-]: GETTABLE  R5 R0 K5     ; R5 := R0["cert"]
+   47 [-]: TEST      R5 0         ; if R5 then goto 49 else goto 53
+   48 [-]: JMP       4            ; PC += 4 (goto 53)
+   49 [-]: GETTABLE  R5 R0 K6     ; R5 := R0["md5"]
+   50 [-]: TEST      R5 0         ; if R5 then goto 52 else goto 53
+   51 [-]: JMP       1            ; PC += 1 (goto 53)
+   52 [-]: RETURN    R0 2         ; return R0
+   53 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   54 [-]: LOADK     R4 K13       ; R4 := "Get openvpn cert fail."
+   55 [-]: RETURN    R3 3         ; return R3 to R4
+   56 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_15
+; Defined at line: 580
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["dumptable"]
+    2 [-]: MOVE      R2 R0        ; R2 := R0
+    3 [-]: CALL      R1 2 1       ;  := R1(R2)
+    4 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    5 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["simple_dispatch"]
+    6 [-]: GETUPVAL  R2 U2        ; R2 := U2
+    7 [-]: MOVE      R3 R0        ; R3 := R0
+    8 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    9 [-]: RETURN    R1 0         ; return R1 to top
+   10 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_16
+; Defined at line: 592
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["_index"]
+    2 [-]: GETGLOBAL R1 K1        ; R1 := dispatch
+    3 [-]: TAILCALL  R0 2 0       ; R0 to top := R0(R1)
+    4 [-]: RETURN    R0 0         ; return R0 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_17
+; Defined at line: 596
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := entry
+    1 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+    2 [-]: LOADK     R2 K1        ; R2 := "admin"
+    3 [-]: LOADK     R3 K2        ; R3 := "openvpn"
+    4 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+    5 [-]: GETGLOBAL R2 K3        ; R2 := call
+    6 [-]: LOADK     R3 K4        ; R3 := "openvpn_index"
+    7 [-]: CALL      R2 2 0       ; R2 to top := R2(R3)
+    8 [-]: CALL      R0 0 2       ; R0 := R0(R1 to top)
+    9 [-]: SETTABLE  R0 K5 K6     ; R0["leaf"] := true
+   10 [-]: RETURN    R0 1         ; return 
+
+

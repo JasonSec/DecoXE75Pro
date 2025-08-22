@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/mp_toolbar" layout="@layout/mp_toolbar"/>
+    <com.tplink.design.layout.TPRefreshLayout android:id="@+id/mp_refresh_layout" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <com.tplink.design.indicator.TPLoadingIndicator android:id="@+id/mp_loading_indicator" style="@style/Widget.TPDesign.RefreshLayout.Header"/>
+        <androidx.core.widget.NestedScrollView android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                <com.tplink.design.card.TPConstraintCardView android:id="@+id/mp_iptv_enable_cv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="0" style="@style/Widget.TPDesign.CardView">
+                    <com.tplink.design.list.TPSingleLineItemView android:id="@+id/mp_iptv_enable_switch" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionChecked="false" app:itemActionLoadingEnable="true" app:itemActionMode="3" app:itemDivider="false" app:itemTitle="@string/mp_wl_common_iptv"/>
+                </com.tplink.design.card.TPConstraintCardView>
+                <com.google.android.material.tabs.TabLayout android:id="@+id/iptv_connection_tab_layout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" app:layout_constraintTop_toBottomOf="@+id/mp_iptv_enable_cv" app:tabMode="1" style="@style/Widget.TPDesign.TabLayout.Transparent"/>
+                <androidx.viewpager2.widget.ViewPager2 android:id="@+id/iptv_connection_viewpager" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/iptv_connection_tab_layout"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+    </com.tplink.design.layout.TPRefreshLayout>
+</LinearLayout>

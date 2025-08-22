@@ -1,0 +1,10 @@
+#!/bin/sh
+
+if [ "$POINT" == "END" -a "$DSTMODE" == "FAP" ]; then
+	/etc/init.d/safesearch stop || logger "[safesearch] hotplug: not running, need not to stop"
+	/etc/init.d/safesearch start && logger "[safesearch] hotplug: mode switch to FAP, start"
+	logger "[safesearch] hotplug: mode switch to FAP end"
+elif [ "$POINT" = "END" -a "$DSTMODE" = "RE" ]; then
+	/etc/init.d/safesearch stop && logger "[safesearch] hotplug: mode switch to RE, stop"
+	logger "[safesearch] hotplug: mode switch to RE end"
+fi

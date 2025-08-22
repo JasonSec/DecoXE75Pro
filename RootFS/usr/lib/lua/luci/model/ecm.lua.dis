@@ -1,0 +1,249 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/ecm.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.ecm"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.uci"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.tools.debug"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.json"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["cursor"]
+   15 [-]: CALL      R3 1 2       ; R3 := R3()
+   16 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_0)
+   17 [-]: MOVE      R0 R3        ; R0 := R3
+   18 [-]: SETGLOBAL R4 K9        ; get_ecm := R4
+   19 [-]: CLOSURE   R4 1         ; R4 := closure(Function #0_1)
+   20 [-]: SETGLOBAL R4 K10       ; is_ecm_support := R4
+   21 [-]: CLOSURE   R4 2         ; R4 := closure(Function #0_2)
+   22 [-]: MOVE      R0 R3        ; R0 := R3
+   23 [-]: SETGLOBAL R4 K11       ; set_ecm := R4
+   24 [-]: CLOSURE   R4 3         ; R4 := closure(Function #0_3)
+   25 [-]: SETGLOBAL R4 K12       ; set_ecm_sfe := R4
+   26 [-]: CLOSURE   R4 4         ; R4 := closure(Function #0_4)
+   27 [-]: SETGLOBAL R4 K13       ; set_ecm_nss := R4
+   28 [-]: CLOSURE   R4 5         ; R4 := closure(Function #0_5)
+   29 [-]: MOVE      R0 R3        ; R0 := R3
+   30 [-]: MOVE      R0 R1        ; R0 := R1
+   31 [-]: SETGLOBAL R4 K14       ; detect_ecm_status := R4
+   32 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 15
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: SELF      R0 R0 K0     ; R1 := R0; R0 := R0["get"]
+    2 [-]: LOADK     R2 K1        ; R2 := "ecm"
+    3 [-]: LOADK     R3 K2        ; R3 := "global"
+    4 [-]: LOADK     R4 K3        ; R4 := "acceleration_engine"
+    5 [-]: TAILCALL  R0 5 0       ; R0 to top := R0(R1 to R4)
+    6 [-]: RETURN    R0 0         ; return R0 to top
+    7 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 19
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := get_ecm
+    1 [-]: CALL      R0 1 2       ; R0 := R0()
+    2 [-]: EQ        0 R0 K1      ; if R0 == nil then goto 4 else goto 5
+    3 [-]: JMP       1            ; PC += 1 (goto 5)
+    4 [-]: LOADBOOL  R0 0 1       ; R0 := false; goto 6
+    5 [-]: LOADBOOL  R0 1 0       ; R0 := true
+    6 [-]: RETURN    R0 2         ; return R0
+    7 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 23
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := get_ecm
+    1 [-]: CALL      R1 1 2       ; R1 := R1()
+    2 [-]: EQ        1 R1 K1      ; if R1 ~= nil then goto 4 else goto 6
+    3 [-]: JMP       2            ; PC += 2 (goto 6)
+    4 [-]: EQ        0 R1 R0      ; if R1 == R0 then goto 6 else goto 8
+    5 [-]: JMP       2            ; PC += 2 (goto 8)
+    6 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    7 [-]: RETURN    R2 2         ; return R2
+    8 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    9 [-]: SELF      R2 R2 K2     ; R3 := R2; R2 := R2["set"]
+   10 [-]: LOADK     R4 K3        ; R4 := "ecm"
+   11 [-]: LOADK     R5 K4        ; R5 := "global"
+   12 [-]: LOADK     R6 K5        ; R6 := "acceleration_engine"
+   13 [-]: MOVE      R7 R0        ; R7 := R0
+   14 [-]: CALL      R2 6 1       ;  := R2(R3 to R7)
+   15 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   16 [-]: SELF      R2 R2 K6     ; R3 := R2; R2 := R2["commit"]
+   17 [-]: LOADK     R4 K3        ; R4 := "ecm"
+   18 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   19 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   20 [-]: RETURN    R2 2         ; return R2
+   21 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 33
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := set_ecm
+    1 [-]: LOADK     R1 K1        ; R1 := "sfe"
+    2 [-]: TAILCALL  R0 2 0       ; R0 to top := R0(R1)
+    3 [-]: RETURN    R0 0         ; return R0 to top
+    4 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 37
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := set_ecm
+    1 [-]: LOADK     R1 K1        ; R1 := "nss"
+    2 [-]: TAILCALL  R0 2 0       ; R0 to top := R0(R1)
+    3 [-]: RETURN    R0 0         ; return R0 to top
+    4 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 41
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  13
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.sync"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K2        ; R2 := "luci.sys.config"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: GETGLOBAL R2 K0        ; R2 := require
+    7 [-]: LOADK     R3 K3        ; R3 := "luci.model.locker"
+    8 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    9 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["Locker"]
+   10 [-]: GETTABLE  R3 R0 K5     ; R3 := R0["read_group_info"]
+   11 [-]: CALL      R3 1 2       ; R3 := R3()
+   12 [-]: GETGLOBAL R4 K6        ; R4 := is_ecm_support
+   13 [-]: CALL      R4 1 2       ; R4 := R4()
+   14 [-]: TEST      R4 1         ; if not R4 then goto 16 else goto 18
+   15 [-]: JMP       2            ; PC += 2 (goto 18)
+   16 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   17 [-]: RETURN    R4 2         ; return R4
+   18 [-]: MOVE      R4 R2        ; R4 := R2
+   19 [-]: GETTABLE  R5 R0 K7     ; R5 := R0["CONFIG_LOCK"]
+   20 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   21 [-]: SELF      R5 R4 K8     ; R6 := R4; R5 := R4["lock"]
+   22 [-]: CALL      R5 2 1       ;  := R5(R6)
+   23 [-]: GETGLOBAL R5 K0        ; R5 := require
+   24 [-]: LOADK     R6 K9        ; R6 := "luci.model.mode"
+   25 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   26 [-]: LOADNIL   R6 R6        ; R6 := nil
+   27 [-]: GETTABLE  R7 R5 K10    ; R7 := R5["is_model_support"]
+   28 [-]: LOADK     R8 K11       ; R8 := "parental_control"
+   29 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   30 [-]: TEST      R7 0         ; if R7 then goto 32 else goto 38
+   31 [-]: JMP       6            ; PC += 6 (goto 38)
+   32 [-]: GETGLOBAL R7 K0        ; R7 := require
+   33 [-]: LOADK     R8 K12       ; R8 := "luci.model.parental_control"
+   34 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   35 [-]: GETTABLE  R8 R7 K13    ; R8 := R7["Parentctl"]
+   36 [-]: CALL      R8 1 2       ; R8 := R8()
+   37 [-]: MOVE      R6 R8        ; R6 := R8
+   38 [-]: GETGLOBAL R7 K0        ; R7 := require
+   39 [-]: LOADK     R8 K14       ; R8 := "luci.model.app_clientmgmt"
+   40 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   41 [-]: GETUPVAL  R8 U0        ; R8 := U0
+   42 [-]: SELF      R8 R8 K15    ; R9 := R8; R8 := R8["get"]
+   43 [-]: LOADK     R10 K16      ; R10 := "qos_v2"
+   44 [-]: LOADK     R11 K17      ; R11 := "settings"
+   45 [-]: LOADK     R12 K18      ; R12 := "enable"
+   46 [-]: CALL      R8 5 2       ; R8 := R8(R9 to R12)
+   47 [-]: TEST      R8 1         ; if not R8 then goto 49 else goto 50
+   48 [-]: JMP       1            ; PC += 1 (goto 50)
+   49 [-]: LOADK     R8 K19       ; R8 := "off"
+   50 [-]: LOADNIL   R9 R9        ; R9 := nil
+   51 [-]: TEST      R3 0         ; if R3 then goto 53 else goto 59
+   52 [-]: JMP       6            ; PC += 6 (goto 59)
+   53 [-]: GETTABLE  R10 R3 K20   ; R10 := R3["role"]
+   54 [-]: TEST      R10 0        ; if R10 then goto 56 else goto 59
+   55 [-]: JMP       3            ; PC += 3 (goto 59)
+   56 [-]: GETTABLE  R10 R3 K20   ; R10 := R3["role"]
+   57 [-]: EQ        1 R10 K21    ; if R10 ~= "AP" then goto 59 else goto 63
+   58 [-]: JMP       4            ; PC += 4 (goto 63)
+   59 [-]: GETGLOBAL R10 K22      ; R10 := set_ecm_nss
+   60 [-]: CALL      R10 1 2      ; R10 := R10()
+   61 [-]: MOVE      R9 R10       ; R9 := R10
+   62 [-]: JMP       23           ; PC += 23 (goto 86)
+   63 [-]: EQ        0 R8 K23     ; if R8 == "on" then goto 65 else goto 73
+   64 [-]: JMP       8            ; PC += 8 (goto 73)
+   65 [-]: GETTABLE  R10 R7 K24   ; R10 := R7["is_qos_need"]
+   66 [-]: CALL      R10 1 2      ; R10 := R10()
+   67 [-]: TEST      R10 0        ; if R10 then goto 69 else goto 73
+   68 [-]: JMP       4            ; PC += 4 (goto 73)
+   69 [-]: GETGLOBAL R10 K25      ; R10 := set_ecm_sfe
+   70 [-]: CALL      R10 1 2      ; R10 := R10()
+   71 [-]: MOVE      R9 R10       ; R9 := R10
+   72 [-]: JMP       13           ; PC += 13 (goto 86)
+   73 [-]: TEST      R6 0         ; if R6 then goto 75 else goto 83
+   74 [-]: JMP       8            ; PC += 8 (goto 83)
+   75 [-]: SELF      R10 R6 K26   ; R11 := R6; R10 := R6["is_active"]
+   76 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   77 [-]: TEST      R10 0        ; if R10 then goto 79 else goto 83
+   78 [-]: JMP       4            ; PC += 4 (goto 83)
+   79 [-]: GETGLOBAL R10 K25      ; R10 := set_ecm_sfe
+   80 [-]: CALL      R10 1 2      ; R10 := R10()
+   81 [-]: MOVE      R9 R10       ; R9 := R10
+   82 [-]: JMP       3            ; PC += 3 (goto 86)
+   83 [-]: GETGLOBAL R10 K22      ; R10 := set_ecm_nss
+   84 [-]: CALL      R10 1 2      ; R10 := R10()
+   85 [-]: MOVE      R9 R10       ; R9 := R10
+   86 [-]: TEST      R9 0         ; if R9 then goto 88 else goto 99
+   87 [-]: JMP       11           ; PC += 11 (goto 99)
+   88 [-]: GETGLOBAL R10 K0       ; R10 := require
+   89 [-]: LOADK     R11 K27      ; R11 := "luci.sys"
+   90 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   91 [-]: GETUPVAL  R11 U1       ; R11 := U1
+   92 [-]: GETTABLE  R11 R11 K28  ; R11 := R11["print"]
+   93 [-]: LOADK     R12 K29      ; R12 := "ecm.lua detect_ecm_status retstart ecm"
+   94 [-]: CALL      R11 2 1      ;  := R11(R12)
+   95 [-]: GETTABLE  R11 R10 K30  ; R11 := R10["fork_call"]
+   96 [-]: LOADK     R12 K31      ; R12 := "/etc/init.d/qca-nss-ecm restart &"
+   97 [-]: CALL      R11 2 1      ;  := R11(R12)
+   98 [-]: RETURN    R0 1         ; return 
+   99 [-]: SELF      R10 R4 K32   ; R11 := R4; R10 := R4["close"]
+  100 [-]: CALL      R10 2 1      ;  := R10(R11)
+  101 [-]: RETURN    R0 1         ; return 
+
+

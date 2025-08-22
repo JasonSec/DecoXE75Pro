@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:id="@+id/filter_description_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/tpds_card_view_tip_spacing" android:text="@string/parent_control_filter_content_tip" android:layout_marginStart="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginEnd="@dimen/tpds_card_view_tip_margin_horizontal" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+            <com.google.android.material.card.MaterialCardView android:id="@+id/filter_cv" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.CardView">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/filter_rv" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="true" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@+id/white_list_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="20dp" style="@style/Widget.TPDesign.CardView">
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/item_allow_list" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/parent_control_filter_content_allow_list"/>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

@@ -1,0 +1,27 @@
+#!/bin/sh
+
+/etc/init.d/conn-indicator stop
+/etc/init.d/nrd stop
+if [ -f /etc/init.d/bandwidth_control ]; then
+    /etc/init.d/bandwidth_control stop
+fi
+
+sleep 1
+
+local tipc_refcnt=$(lsmod | grep "^tipc" | awk '{printf $3}')
+if [ tipc_refcnt != '0' ]; then
+    echo "TIPC ref count: $tipc_refcnt, clean it up!" > /dev/console
+    insmod cleanup_tipc
+fi
+rmmod tipc
+if [ tipc_refcnt != '0' ]; then
+    rmmod cleanup_tipc
+fi
+modprobe tipc
+
+if [ -f /etc/init.d/bandwidth_control ]; then
+    /etc/init.d/bandwidth_control start
+fi
+/etc/init.d/nrd start
+/etc/init.d/conn-indicator start
+

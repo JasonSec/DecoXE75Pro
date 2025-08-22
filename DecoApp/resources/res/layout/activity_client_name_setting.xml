@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/mp_toolbar"/>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/client_type_ccv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" style="?attr/materialCardViewStyle">
+        <com.tplink.design.text.TPTextField android:id="@+id/edit_device_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/device_clients_name_title" android:maxLength="128" app:boxStrokeWidth="0dp" app:boxStrokeWidthFocused="0dp" style="@style/Widget.TPDesign.TextInputLayout.NoTitle">
+            <requestFocus/>
+        </com.tplink.design.text.TPTextField>
+    </com.tplink.design.card.TPConstraintCardView>
+</LinearLayout>

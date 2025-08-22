@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<level-list xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item android:maxLevel="1">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/mp_text_color_secondary_alpha_40"/>
+        </shape>
+    </item>
+    <item android:maxLevel="2">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorError"/>
+        </shape>
+    </item>
+    <item android:maxLevel="3">
+        <shape android:shape="rectangle">
+            <solid android:color="#ffcb00"/>
+        </shape>
+    </item>
+    <item android:maxLevel="4">
+        <shape android:shape="rectangle">
+            <solid android:color="#1fe066"/>
+        </shape>
+    </item>
+</level-list>

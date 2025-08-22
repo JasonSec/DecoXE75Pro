@@ -1,0 +1,673 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/tools/parttbl.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "nixio"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K2        ; R2 := "luci.tools.debug"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: GETGLOBAL R2 K3        ; R2 := module
+    7 [-]: LOADK     R3 K4        ; R3 := "luci.tools.parttbl"
+    8 [-]: GETGLOBAL R4 K5        ; R4 := package
+    9 [-]: GETTABLE  R4 R4 K6     ; R4 := R4["seeall"]
+   10 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   11 [-]: CLOSURE   R2 0         ; R2 := closure(Function #0_0)
+   12 [-]: SETGLOBAL R2 K7        ; str_to_num := R2
+   13 [-]: CLOSURE   R2 1         ; R2 := closure(Function #0_1)
+   14 [-]: SETGLOBAL R2 K8        ; strcmp := R2
+   15 [-]: CLOSURE   R2 2         ; R2 := closure(Function #0_2)
+   16 [-]: SETGLOBAL R2 K9        ; print_lua_table := R2
+   17 [-]: CLOSURE   R2 3         ; R2 := closure(Function #0_3)
+   18 [-]: SETGLOBAL R2 K10       ; parttbl_check := R2
+   19 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 31
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: LOADK     R1 K0        ; R1 := Unknown_Type_Error
+    1 [-]: GETGLOBAL R2 K1        ; R2 := string
+    2 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["len"]
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    5 [-]: LOADK     R3 K3        ; R3 := Unknown_Type_Error
+    6 [-]: MOVE      R4 R2        ; R4 := R2
+    7 [-]: LOADK     R5 K3        ; R5 := Unknown_Type_Error
+    8 [-]: FORPREP   R3 9         ; R3 -= R5; pc += 9 (goto 18)
+    9 [-]: GETGLOBAL R7 K1        ; R7 := string
+   10 [-]: GETTABLE  R7 R7 K4     ; R7 := R7["byte"]
+   11 [-]: MOVE      R8 R0        ; R8 := R0
+   12 [-]: MOVE      R9 R6        ; R9 := R6
+   13 [-]: CALL      R7 3 2       ; R7 := R7(R8 to R9)
+   14 [-]: SUB       R8 R6 K3     ; R8 := R6 - Unknown_Type_Error
+   15 [-]: POW       R8 K5 R8     ; R8 := Unknown_Type_Error ^ R8
+   16 [-]: MUL       R7 R7 R8     ; R7 := R7 * R8
+   17 [-]: ADD       R1 R1 R7     ; R1 := R1 + R7
+   18 [-]: FORLOOP   R3 -10       ; R3 += R5; if R3 <= R4 then R6 := R3; PC += -10 , goto 9 end
+   19 [-]: RETURN    R1 2         ; return R1
+   20 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 42
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := string
+    1 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["find"]
+    2 [-]: MOVE      R3 R0        ; R3 := R0
+    3 [-]: MOVE      R4 R1        ; R4 := R1
+    4 [-]: TAILCALL  R2 3 0       ; R2 to top := R2(R3 to R4)
+    5 [-]: RETURN    R2 0         ; return R2 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 46
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  15
+
+    0 [-]: TEST      R1 1         ; if not R1 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R1 K0        ; R1 := Unknown_Type_Error
+    3 [-]: GETGLOBAL R2 K1        ; R2 := pairs
+    4 [-]: MOVE      R3 R0        ; R3 := R0
+    5 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+    6 [-]: JMP       72           ; PC += 72 (goto 79)
+    7 [-]: GETGLOBAL R7 K2        ; R7 := type
+    8 [-]: MOVE      R8 R5        ; R8 := R5
+    9 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   10 [-]: EQ        0 R7 K3      ; if R7 == "string" then goto 12 else goto 18
+   11 [-]: JMP       6            ; PC += 6 (goto 18)
+   12 [-]: GETGLOBAL R7 K3        ; R7 := string
+   13 [-]: GETTABLE  R7 R7 K4     ; R7 := R7["format"]
+   14 [-]: LOADK     R8 K5        ; R8 := "%q"
+   15 [-]: MOVE      R9 R5        ; R9 := R5
+   16 [-]: CALL      R7 3 2       ; R7 := R7(R8 to R9)
+   17 [-]: MOVE      R5 R7        ; R5 := R7
+   18 [-]: LOADK     R7 K6        ; R7 := ""
+   19 [-]: GETGLOBAL R8 K2        ; R8 := type
+   20 [-]: MOVE      R9 R6        ; R9 := R6
+   21 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   22 [-]: EQ        0 R8 K7      ; if R8 == "table" then goto 24 else goto 25
+   23 [-]: JMP       1            ; PC += 1 (goto 25)
+   24 [-]: LOADK     R7 K8        ; R7 := "{"
+   25 [-]: GETGLOBAL R8 K3        ; R8 := string
+   26 [-]: GETTABLE  R8 R8 K9     ; R8 := R8["rep"]
+   27 [-]: LOADK     R9 K10       ; R9 := "    "
+   28 [-]: MOVE      R10 R1       ; R10 := R1
+   29 [-]: CALL      R8 3 2       ; R8 := R8(R9 to R10)
+   30 [-]: MOVE      R9 R8        ; R9 := R8
+   31 [-]: LOADK     R10 K12      ; R10 := "["
+   32 [-]: MOVE      R11 R5       ; R11 := R5
+   33 [-]: LOADK     R12 K13      ; R12 := "]"
+   34 [-]: LOADK     R13 K14      ; R13 := " = "
+   35 [-]: MOVE      R14 R7       ; R14 := R7
+   36 [-]: CONCAT    R9 R9 R14    ; R9 := concat(R9 to R14)
+   37 [-]: SETGLOBAL R9 K11       ; formatting := R9
+   38 [-]: GETGLOBAL R9 K2        ; R9 := type
+   39 [-]: MOVE      R10 R6       ; R10 := R6
+   40 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   41 [-]: EQ        0 R9 K7      ; if R9 == "table" then goto 43 else goto 56
+   42 [-]: JMP       13           ; PC += 13 (goto 56)
+   43 [-]: GETGLOBAL R9 K15       ; R9 := print
+   44 [-]: GETGLOBAL R10 K11      ; R10 := formatting
+   45 [-]: CALL      R9 2 1       ;  := R9(R10)
+   46 [-]: GETGLOBAL R9 K16       ; R9 := print_lua_table
+   47 [-]: MOVE      R10 R6       ; R10 := R6
+   48 [-]: ADD       R11 R1 K17   ; R11 := R1 + Unknown_Type_Error
+   49 [-]: CALL      R9 3 1       ;  := R9(R10 to R11)
+   50 [-]: GETGLOBAL R9 K15       ; R9 := print
+   51 [-]: MOVE      R10 R8       ; R10 := R8
+   52 [-]: LOADK     R11 K18      ; R11 := "},"
+   53 [-]: CONCAT    R10 R10 R11  ; R10 := concat(R10 to R11)
+   54 [-]: CALL      R9 2 1       ;  := R9(R10)
+   55 [-]: JMP       23           ; PC += 23 (goto 79)
+   56 [-]: LOADK     R9 K6        ; R9 := ""
+   57 [-]: GETGLOBAL R10 K2       ; R10 := type
+   58 [-]: MOVE      R11 R6       ; R11 := R6
+   59 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   60 [-]: EQ        0 R10 K3     ; if R10 == "string" then goto 62 else goto 69
+   61 [-]: JMP       7            ; PC += 7 (goto 69)
+   62 [-]: GETGLOBAL R10 K3       ; R10 := string
+   63 [-]: GETTABLE  R10 R10 K4   ; R10 := R10["format"]
+   64 [-]: LOADK     R11 K5       ; R11 := "%q"
+   65 [-]: MOVE      R12 R6       ; R12 := R6
+   66 [-]: CALL      R10 3 2      ; R10 := R10(R11 to R12)
+   67 [-]: MOVE      R9 R10       ; R9 := R10
+   68 [-]: JMP       4            ; PC += 4 (goto 73)
+   69 [-]: GETGLOBAL R10 K19      ; R10 := tostring
+   70 [-]: MOVE      R11 R6       ; R11 := R6
+   71 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   72 [-]: MOVE      R9 R10       ; R9 := R10
+   73 [-]: GETGLOBAL R10 K15      ; R10 := print
+   74 [-]: GETGLOBAL R11 K11      ; R11 := formatting
+   75 [-]: MOVE      R12 R9       ; R12 := R9
+   76 [-]: LOADK     R13 K20      ; R13 := ","
+   77 [-]: CONCAT    R11 R11 R13  ; R11 := concat(R11 to R13)
+   78 [-]: CALL      R10 2 1      ;  := R10(R11)
+   79 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 81
+   80 [-]: JMP       -74          ; PC += -74 (goto 7)
+   81 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 74
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  43
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := io
+    1 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["open"]
+    2 [-]: MOVE      R3 R0        ; R3 := R0
+    3 [-]: LOADK     R4 K2        ; R4 := "r"
+    4 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+    5 [-]: GETGLOBAL R3 K0        ; R3 := io
+    6 [-]: GETTABLE  R3 R3 K1     ; R3 := R3["open"]
+    7 [-]: MOVE      R4 R1        ; R4 := R1
+    8 [-]: LOADK     R5 K2        ; R5 := "r"
+    9 [-]: CALL      R3 3 2       ; R3 := R3(R4 to R5)
+   10 [-]: SELF      R4 R2 K3     ; R5 := R2; R4 := R2["read"]
+   11 [-]: LOADK     R6 K4        ; R6 := "*all"
+   12 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   13 [-]: SELF      R5 R3 K3     ; R6 := R3; R5 := R3["read"]
+   14 [-]: LOADK     R7 K4        ; R7 := "*all"
+   15 [-]: CALL      R5 3 2       ; R5 := R5(R6 to R7)
+   16 [-]: GETGLOBAL R6 K5        ; R6 := string
+   17 [-]: GETTABLE  R6 R6 K6     ; R6 := R6["sub"]
+   18 [-]: MOVE      R7 R4        ; R7 := R4
+   19 [-]: LOADK     R8 K7        ; R8 := Unknown_Type_Error
+   20 [-]: LOADK     R9 K8        ; R9 := Unknown_Type_Error
+   21 [-]: CALL      R6 4 2       ; R6 := R6(R7 to R9)
+   22 [-]: GETGLOBAL R7 K5        ; R7 := string
+   23 [-]: GETTABLE  R7 R7 K6     ; R7 := R7["sub"]
+   24 [-]: MOVE      R8 R4        ; R8 := R4
+   25 [-]: LOADK     R9 K9        ; R9 := Unknown_Type_Error
+   26 [-]: LOADK     R10 K10      ; R10 := Unknown_Type_Error
+   27 [-]: CALL      R7 4 2       ; R7 := R7(R8 to R10)
+   28 [-]: GETGLOBAL R8 K5        ; R8 := string
+   29 [-]: GETTABLE  R8 R8 K6     ; R8 := R8["sub"]
+   30 [-]: MOVE      R9 R4        ; R9 := R4
+   31 [-]: LOADK     R10 K11      ; R10 := Unknown_Type_Error
+   32 [-]: LOADK     R11 K12      ; R11 := Unknown_Type_Error
+   33 [-]: CALL      R8 4 2       ; R8 := R8(R9 to R11)
+   34 [-]: GETGLOBAL R9 K5        ; R9 := string
+   35 [-]: GETTABLE  R9 R9 K6     ; R9 := R9["sub"]
+   36 [-]: MOVE      R10 R4       ; R10 := R4
+   37 [-]: LOADK     R11 K13      ; R11 := Unknown_Type_Error
+   38 [-]: LOADK     R12 K13      ; R12 := Unknown_Type_Error
+   39 [-]: CALL      R9 4 2       ; R9 := R9(R10 to R12)
+   40 [-]: GETGLOBAL R10 K5       ; R10 := string
+   41 [-]: GETTABLE  R10 R10 K6   ; R10 := R10["sub"]
+   42 [-]: MOVE      R11 R5       ; R11 := R5
+   43 [-]: LOADK     R12 K7       ; R12 := Unknown_Type_Error
+   44 [-]: LOADK     R13 K8       ; R13 := Unknown_Type_Error
+   45 [-]: CALL      R10 4 2      ; R10 := R10(R11 to R13)
+   46 [-]: GETGLOBAL R11 K5       ; R11 := string
+   47 [-]: GETTABLE  R11 R11 K6   ; R11 := R11["sub"]
+   48 [-]: MOVE      R12 R5       ; R12 := R5
+   49 [-]: LOADK     R13 K9       ; R13 := Unknown_Type_Error
+   50 [-]: LOADK     R14 K10      ; R14 := Unknown_Type_Error
+   51 [-]: CALL      R11 4 2      ; R11 := R11(R12 to R14)
+   52 [-]: GETGLOBAL R12 K5       ; R12 := string
+   53 [-]: GETTABLE  R12 R12 K6   ; R12 := R12["sub"]
+   54 [-]: MOVE      R13 R5       ; R13 := R5
+   55 [-]: LOADK     R14 K11      ; R14 := Unknown_Type_Error
+   56 [-]: LOADK     R15 K12      ; R15 := Unknown_Type_Error
+   57 [-]: CALL      R12 4 2      ; R12 := R12(R13 to R15)
+   58 [-]: GETGLOBAL R13 K5       ; R13 := string
+   59 [-]: GETTABLE  R13 R13 K6   ; R13 := R13["sub"]
+   60 [-]: MOVE      R14 R5       ; R14 := R5
+   61 [-]: LOADK     R15 K13      ; R15 := Unknown_Type_Error
+   62 [-]: LOADK     R16 K13      ; R16 := Unknown_Type_Error
+   63 [-]: CALL      R13 4 2      ; R13 := R13(R14 to R16)
+   64 [-]: LOADK     R14 K14      ; R14 := Unknown_Type_Error
+   65 [-]: LOADK     R15 K14      ; R15 := Unknown_Type_Error
+   66 [-]: LOADK     R16 K7       ; R16 := Unknown_Type_Error
+   67 [-]: LOADK     R17 K14      ; R17 := Unknown_Type_Error
+   68 [-]: LOADNIL   R18 R19      ; R18 to R19 := nil
+   69 [-]: NEWTABLE  R20 0 0      ; R20 := {} (size = 0,0)
+   70 [-]: NEWTABLE  R21 0 0      ; R21 := {} (size = 0,0)
+   71 [-]: NEWTABLE  R22 0 0      ; R22 := {} (size = 0,0)
+   72 [-]: NEWTABLE  R23 0 0      ; R23 := {} (size = 0,0)
+   73 [-]: GETGLOBAL R24 K5       ; R24 := string
+   74 [-]: GETTABLE  R24 R24 K15  ; R24 := R24["byte"]
+   75 [-]: MOVE      R25 R9       ; R25 := R9
+   76 [-]: CALL      R24 2 2      ; R24 := R24(R25)
+   77 [-]: SUB       R9 R24 K7    ; R9 := R24 - Unknown_Type_Error
+   78 [-]: GETGLOBAL R24 K5       ; R24 := string
+   79 [-]: GETTABLE  R24 R24 K15  ; R24 := R24["byte"]
+   80 [-]: MOVE      R25 R13      ; R25 := R13
+   81 [-]: CALL      R24 2 2      ; R24 := R24(R25)
+   82 [-]: SUB       R13 R24 K7   ; R13 := R24 - Unknown_Type_Error
+   83 [-]: SETGLOBAL R13 K16      ; tmp_new_sum := R13
+   84 [-]: GETGLOBAL R24 K17      ; R24 := strcmp
+   85 [-]: MOVE      R25 R4       ; R25 := R4
+   86 [-]: MOVE      R26 R5       ; R26 := R5
+   87 [-]: CALL      R24 3 2      ; R24 := R24(R25 to R26)
+   88 [-]: EQ        1 R24 K18    ; if R24 ~= nil then goto 90 else goto 92
+   89 [-]: JMP       2            ; PC += 2 (goto 92)
+   90 [-]: SETTABLE  R20 K19 K7   ; R20["same"] := Unknown_Type_Error
+   91 [-]: JMP       1            ; PC += 1 (goto 93)
+   92 [-]: SETTABLE  R20 K19 K14  ; R20["same"] := Unknown_Type_Error
+   93 [-]: GETGLOBAL R24 K17      ; R24 := strcmp
+   94 [-]: MOVE      R25 R6       ; R25 := R6
+   95 [-]: MOVE      R26 R10      ; R26 := R10
+   96 [-]: CALL      R24 3 2      ; R24 := R24(R25 to R26)
+   97 [-]: EQ        1 R24 K18    ; if R24 ~= nil then goto 99 else goto 101
+   98 [-]: JMP       2            ; PC += 2 (goto 101)
+   99 [-]: SETTABLE  R20 K20 K7   ; R20["magic"] := Unknown_Type_Error
+  100 [-]: JMP       1            ; PC += 1 (goto 102)
+  101 [-]: SETTABLE  R20 K20 K14  ; R20["magic"] := Unknown_Type_Error
+  102 [-]: GETGLOBAL R24 K17      ; R24 := strcmp
+  103 [-]: MOVE      R25 R7       ; R25 := R7
+  104 [-]: MOVE      R26 R11      ; R26 := R11
+  105 [-]: CALL      R24 3 2      ; R24 := R24(R25 to R26)
+  106 [-]: EQ        1 R24 K18    ; if R24 ~= nil then goto 108 else goto 110
+  107 [-]: JMP       2            ; PC += 2 (goto 110)
+  108 [-]: SETTABLE  R20 K21 K7   ; R20["flash_size"] := Unknown_Type_Error
+  109 [-]: JMP       1            ; PC += 1 (goto 111)
+  110 [-]: SETTABLE  R20 K21 K14  ; R20["flash_size"] := Unknown_Type_Error
+  111 [-]: GETGLOBAL R24 K17      ; R24 := strcmp
+  112 [-]: MOVE      R25 R8       ; R25 := R8
+  113 [-]: MOVE      R26 R12      ; R26 := R12
+  114 [-]: CALL      R24 3 2      ; R24 := R24(R25 to R26)
+  115 [-]: EQ        1 R24 K18    ; if R24 ~= nil then goto 117 else goto 119
+  116 [-]: JMP       2            ; PC += 2 (goto 119)
+  117 [-]: SETTABLE  R20 K22 K7   ; R20["version"] := Unknown_Type_Error
+  118 [-]: JMP       1            ; PC += 1 (goto 120)
+  119 [-]: SETTABLE  R20 K22 K14  ; R20["version"] := Unknown_Type_Error
+  120 [-]: LE        0 K14 R9     ; if Unknown_Type_Error <= R9 then goto 122 else goto 386
+  121 [-]: JMP       264          ; PC += 264 (goto 386)
+  122 [-]: GETGLOBAL R24 K5       ; R24 := string
+  123 [-]: GETTABLE  R24 R24 K6   ; R24 := R24["sub"]
+  124 [-]: MOVE      R25 R4       ; R25 := R4
+  125 [-]: MUL       R26 R9 K23   ; R26 := R9 * Unknown_Type_Error
+  126 [-]: ADD       R26 K24 R26  ; R26 := Unknown_Type_Error + R26
+  127 [-]: MUL       R27 R9 K23   ; R27 := R9 * Unknown_Type_Error
+  128 [-]: ADD       R27 K23 R27  ; R27 := Unknown_Type_Error + R27
+  129 [-]: CALL      R24 4 2      ; R24 := R24(R25 to R27)
+  130 [-]: GETGLOBAL R25 K5       ; R25 := string
+  131 [-]: GETTABLE  R25 R25 K6   ; R25 := R25["sub"]
+  132 [-]: MOVE      R26 R4       ; R26 := R4
+  133 [-]: MUL       R27 R9 K23   ; R27 := R9 * Unknown_Type_Error
+  134 [-]: ADD       R27 K25 R27  ; R27 := Unknown_Type_Error + R27
+  135 [-]: MUL       R28 R9 K23   ; R28 := R9 * Unknown_Type_Error
+  136 [-]: ADD       R28 K26 R28  ; R28 := Unknown_Type_Error + R28
+  137 [-]: CALL      R25 4 2      ; R25 := R25(R26 to R28)
+  138 [-]: GETGLOBAL R26 K5       ; R26 := string
+  139 [-]: GETTABLE  R26 R26 K6   ; R26 := R26["sub"]
+  140 [-]: MOVE      R27 R4       ; R27 := R4
+  141 [-]: MUL       R28 R9 K23   ; R28 := R9 * Unknown_Type_Error
+  142 [-]: ADD       R28 K27 R28  ; R28 := Unknown_Type_Error + R28
+  143 [-]: MUL       R29 R9 K23   ; R29 := R9 * Unknown_Type_Error
+  144 [-]: ADD       R29 K28 R29  ; R29 := Unknown_Type_Error + R29
+  145 [-]: CALL      R26 4 2      ; R26 := R26(R27 to R29)
+  146 [-]: GETGLOBAL R27 K5       ; R27 := string
+  147 [-]: GETTABLE  R27 R27 K29  ; R27 := R27["find"]
+  148 [-]: MOVE      R28 R24      ; R28 := R24
+  149 [-]: LOADK     R29 K30      ; R29 := "0:boardinfo\000"
+  150 [-]: CALL      R27 3 2      ; R27 := R27(R28 to R29)
+  151 [-]: EQ        1 R27 K18    ; if R27 ~= nil then goto 153 else goto 161
+  152 [-]: JMP       8            ; PC += 8 (goto 161)
+  153 [-]: GETGLOBAL R27 K32      ; R27 := str_to_num
+  154 [-]: MOVE      R28 R25      ; R28 := R25
+  155 [-]: CALL      R27 2 2      ; R27 := R27(R28)
+  156 [-]: GETGLOBAL R28 K32      ; R28 := str_to_num
+  157 [-]: MOVE      R29 R26      ; R29 := R26
+  158 [-]: CALL      R28 2 2      ; R28 := R28(R29)
+  159 [-]: ADD       R27 R27 R28  ; R27 := R27 + R28
+  160 [-]: SETGLOBAL R27 K31      ; boardinfo_end := R27
+  161 [-]: SETGLOBAL R13 K16      ; tmp_new_sum := R13
+  162 [-]: GETGLOBAL R27 K16      ; R27 := tmp_new_sum
+  163 [-]: LE        0 K14 R27    ; if Unknown_Type_Error <= R27 then goto 165 else goto 346
+  164 [-]: JMP       181          ; PC += 181 (goto 346)
+  165 [-]: GETGLOBAL R27 K5       ; R27 := string
+  166 [-]: GETTABLE  R27 R27 K6   ; R27 := R27["sub"]
+  167 [-]: MOVE      R28 R5       ; R28 := R5
+  168 [-]: GETGLOBAL R29 K16      ; R29 := tmp_new_sum
+  169 [-]: MUL       R29 R29 K23  ; R29 := R29 * Unknown_Type_Error
+  170 [-]: ADD       R29 K24 R29  ; R29 := Unknown_Type_Error + R29
+  171 [-]: GETGLOBAL R30 K16      ; R30 := tmp_new_sum
+  172 [-]: MUL       R30 R30 K23  ; R30 := R30 * Unknown_Type_Error
+  173 [-]: ADD       R30 K23 R30  ; R30 := Unknown_Type_Error + R30
+  174 [-]: CALL      R27 4 2      ; R27 := R27(R28 to R30)
+  175 [-]: EQ        0 R14 K14    ; if R14 == Unknown_Type_Error then goto 177 else goto 185
+  176 [-]: JMP       8            ; PC += 8 (goto 185)
+  177 [-]: GETGLOBAL R28 K5       ; R28 := string
+  178 [-]: GETTABLE  R28 R28 K29  ; R28 := R28["find"]
+  179 [-]: MOVE      R29 R27      ; R29 := R27
+  180 [-]: LOADK     R30 K33      ; R30 := "0:HLOS\000"
+  181 [-]: CALL      R28 3 2      ; R28 := R28(R29 to R30)
+  182 [-]: EQ        1 R28 K18    ; if R28 ~= nil then goto 184 else goto 185
+  183 [-]: JMP       1            ; PC += 1 (goto 185)
+  184 [-]: LOADK     R14 K7       ; R14 := Unknown_Type_Error
+  185 [-]: EQ        0 R15 K14    ; if R15 == Unknown_Type_Error then goto 187 else goto 195
+  186 [-]: JMP       8            ; PC += 8 (goto 195)
+  187 [-]: GETGLOBAL R28 K5       ; R28 := string
+  188 [-]: GETTABLE  R28 R28 K29  ; R28 := R28["find"]
+  189 [-]: MOVE      R29 R27      ; R29 := R27
+  190 [-]: LOADK     R30 K34      ; R30 := "0:rootfs\000"
+  191 [-]: CALL      R28 3 2      ; R28 := R28(R29 to R30)
+  192 [-]: EQ        1 R28 K18    ; if R28 ~= nil then goto 194 else goto 195
+  193 [-]: JMP       1            ; PC += 1 (goto 195)
+  194 [-]: LOADK     R15 K7       ; R15 := Unknown_Type_Error
+  195 [-]: GETGLOBAL R28 K17      ; R28 := strcmp
+  196 [-]: MOVE      R29 R24      ; R29 := R24
+  197 [-]: MOVE      R30 R27      ; R30 := R27
+  198 [-]: CALL      R28 3 2      ; R28 := R28(R29 to R30)
+  199 [-]: EQ        1 R28 K18    ; if R28 ~= nil then goto 201 else goto 342
+  200 [-]: JMP       141          ; PC += 141 (goto 342)
+  201 [-]: GETGLOBAL R28 K16      ; R28 := tmp_new_sum
+  202 [-]: SETTABLE  R22 R28 K7   ; R22[R28] := Unknown_Type_Error
+  203 [-]: NEWTABLE  R28 0 0      ; R28 := {} (size = 0,0)
+  204 [-]: SETGLOBAL R28 K35      ; part_diff := R28
+  205 [-]: GETGLOBAL R28 K5       ; R28 := string
+  206 [-]: GETTABLE  R28 R28 K6   ; R28 := R28["sub"]
+  207 [-]: MOVE      R29 R5       ; R29 := R5
+  208 [-]: GETGLOBAL R30 K16      ; R30 := tmp_new_sum
+  209 [-]: MUL       R30 R30 K23  ; R30 := R30 * Unknown_Type_Error
+  210 [-]: ADD       R30 K25 R30  ; R30 := Unknown_Type_Error + R30
+  211 [-]: GETGLOBAL R31 K16      ; R31 := tmp_new_sum
+  212 [-]: MUL       R31 R31 K23  ; R31 := R31 * Unknown_Type_Error
+  213 [-]: ADD       R31 K26 R31  ; R31 := Unknown_Type_Error + R31
+  214 [-]: CALL      R28 4 2      ; R28 := R28(R29 to R31)
+  215 [-]: GETGLOBAL R29 K5       ; R29 := string
+  216 [-]: GETTABLE  R29 R29 K6   ; R29 := R29["sub"]
+  217 [-]: MOVE      R30 R5       ; R30 := R5
+  218 [-]: GETGLOBAL R31 K16      ; R31 := tmp_new_sum
+  219 [-]: MUL       R31 R31 K23  ; R31 := R31 * Unknown_Type_Error
+  220 [-]: ADD       R31 K27 R31  ; R31 := Unknown_Type_Error + R31
+  221 [-]: GETGLOBAL R32 K16      ; R32 := tmp_new_sum
+  222 [-]: MUL       R32 R32 K23  ; R32 := R32 * Unknown_Type_Error
+  223 [-]: ADD       R32 K28 R32  ; R32 := Unknown_Type_Error + R32
+  224 [-]: CALL      R29 4 2      ; R29 := R29(R30 to R32)
+  225 [-]: GETGLOBAL R30 K17      ; R30 := strcmp
+  226 [-]: MOVE      R31 R25      ; R31 := R25
+  227 [-]: MOVE      R32 R28      ; R32 := R28
+  228 [-]: CALL      R30 3 2      ; R30 := R30(R31 to R32)
+  229 [-]: EQ        1 R30 K18    ; if R30 ~= nil then goto 231 else goto 238
+  230 [-]: JMP       7            ; PC += 7 (goto 238)
+  231 [-]: GETGLOBAL R30 K17      ; R30 := strcmp
+  232 [-]: MOVE      R31 R26      ; R31 := R26
+  233 [-]: MOVE      R32 R29      ; R32 := R29
+  234 [-]: CALL      R30 3 2      ; R30 := R30(R31 to R32)
+  235 [-]: EQ        1 R30 K18    ; if R30 ~= nil then goto 237 else goto 238
+  236 [-]: JMP       1            ; PC += 1 (goto 238)
+  237 [-]: JMP       108          ; PC += 108 (goto 346)
+  238 [-]: GETGLOBAL R30 K35      ; R30 := part_diff
+  239 [-]: SETTABLE  R30 K36 R27  ; R30["name"] := R27
+  240 [-]: GETGLOBAL R30 K35      ; R30 := part_diff
+  241 [-]: GETGLOBAL R31 K32      ; R31 := str_to_num
+  242 [-]: MOVE      R32 R25      ; R32 := R25
+  243 [-]: CALL      R31 2 2      ; R31 := R31(R32)
+  244 [-]: SETTABLE  R30 K37 R31  ; R30["old_offset"] := R31
+  245 [-]: GETGLOBAL R30 K35      ; R30 := part_diff
+  246 [-]: GETGLOBAL R31 K32      ; R31 := str_to_num
+  247 [-]: MOVE      R32 R26      ; R32 := R26
+  248 [-]: CALL      R31 2 2      ; R31 := R31(R32)
+  249 [-]: SETTABLE  R30 K38 R31  ; R30["old_size"] := R31
+  250 [-]: GETGLOBAL R30 K35      ; R30 := part_diff
+  251 [-]: GETGLOBAL R31 K32      ; R31 := str_to_num
+  252 [-]: MOVE      R32 R28      ; R32 := R28
+  253 [-]: CALL      R31 2 2      ; R31 := R31(R32)
+  254 [-]: SETTABLE  R30 K39 R31  ; R30["new_offset"] := R31
+  255 [-]: GETGLOBAL R30 K35      ; R30 := part_diff
+  256 [-]: GETGLOBAL R31 K32      ; R31 := str_to_num
+  257 [-]: MOVE      R32 R29      ; R32 := R29
+  258 [-]: CALL      R31 2 2      ; R31 := R31(R32)
+  259 [-]: SETTABLE  R30 K40 R31  ; R30["new_size"] := R31
+  260 [-]: LEN       R30 R21      ; R30 := #R21
+  261 [-]: ADD       R30 R30 K7   ; R30 := R30 + Unknown_Type_Error
+  262 [-]: GETGLOBAL R31 K35      ; R31 := part_diff
+  263 [-]: SETTABLE  R21 R30 R31  ; R21[R30] := R31
+  264 [-]: GETGLOBAL R30 K5       ; R30 := string
+  265 [-]: GETTABLE  R30 R30 K29  ; R30 := R30["find"]
+  266 [-]: MOVE      R31 R27      ; R31 := R27
+  267 [-]: LOADK     R32 K34      ; R32 := "0:rootfs\000"
+  268 [-]: CALL      R30 3 2      ; R30 := R30(R31 to R32)
+  269 [-]: EQ        1 R30 K18    ; if R30 ~= nil then goto 271 else goto 346
+  270 [-]: JMP       75           ; PC += 75 (goto 346)
+  271 [-]: LOADK     R16 K14      ; R16 := Unknown_Type_Error
+  272 [-]: GETGLOBAL R30 K32      ; R30 := str_to_num
+  273 [-]: MOVE      R31 R25      ; R31 := R25
+  274 [-]: CALL      R30 2 2      ; R30 := R30(R31)
+  275 [-]: GETGLOBAL R31 K32      ; R31 := str_to_num
+  276 [-]: MOVE      R32 R26      ; R32 := R26
+  277 [-]: CALL      R31 2 2      ; R31 := R31(R32)
+  278 [-]: ADD       R31 R30 R31  ; R31 := R30 + R31
+  279 [-]: MOVE      R32 R13      ; R32 := R13
+  280 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  281 [-]: LE        0 K14 R32    ; if Unknown_Type_Error <= R32 then goto 283 else goto 340
+  282 [-]: JMP       57           ; PC += 57 (goto 340)
+  283 [-]: GETGLOBAL R34 K5       ; R34 := string
+  284 [-]: GETTABLE  R34 R34 K6   ; R34 := R34["sub"]
+  285 [-]: MOVE      R35 R5       ; R35 := R5
+  286 [-]: MUL       R36 R32 K23  ; R36 := R32 * Unknown_Type_Error
+  287 [-]: ADD       R36 K24 R36  ; R36 := Unknown_Type_Error + R36
+  288 [-]: MUL       R37 R32 K23  ; R37 := R32 * Unknown_Type_Error
+  289 [-]: ADD       R37 K23 R37  ; R37 := Unknown_Type_Error + R37
+  290 [-]: CALL      R34 4 2      ; R34 := R34(R35 to R37)
+  291 [-]: GETGLOBAL R35 K5       ; R35 := string
+  292 [-]: GETTABLE  R35 R35 K6   ; R35 := R35["sub"]
+  293 [-]: MOVE      R36 R5       ; R36 := R5
+  294 [-]: MUL       R37 R32 K23  ; R37 := R32 * Unknown_Type_Error
+  295 [-]: ADD       R37 K25 R37  ; R37 := Unknown_Type_Error + R37
+  296 [-]: MUL       R38 R32 K23  ; R38 := R32 * Unknown_Type_Error
+  297 [-]: ADD       R38 K26 R38  ; R38 := Unknown_Type_Error + R38
+  298 [-]: CALL      R35 4 2      ; R35 := R35(R36 to R38)
+  299 [-]: GETGLOBAL R36 K5       ; R36 := string
+  300 [-]: GETTABLE  R36 R36 K6   ; R36 := R36["sub"]
+  301 [-]: MOVE      R37 R5       ; R37 := R5
+  302 [-]: MUL       R38 R32 K23  ; R38 := R32 * Unknown_Type_Error
+  303 [-]: ADD       R38 K27 R38  ; R38 := Unknown_Type_Error + R38
+  304 [-]: MUL       R39 R32 K23  ; R39 := R32 * Unknown_Type_Error
+  305 [-]: ADD       R39 K28 R39  ; R39 := Unknown_Type_Error + R39
+  306 [-]: CALL      R36 4 2      ; R36 := R36(R37 to R39)
+  307 [-]: GETGLOBAL R37 K32      ; R37 := str_to_num
+  308 [-]: MOVE      R38 R35      ; R38 := R35
+  309 [-]: CALL      R37 2 2      ; R37 := R37(R38)
+  310 [-]: GETGLOBAL R38 K32      ; R38 := str_to_num
+  311 [-]: MOVE      R39 R36      ; R39 := R36
+  312 [-]: CALL      R38 2 2      ; R38 := R38(R39)
+  313 [-]: ADD       R38 R38 R37  ; R38 := R38 + R37
+  314 [-]: LE        1 R31 R37    ; if R31 > R37 then goto 316 else goto 338
+  315 [-]: JMP       22           ; PC += 22 (goto 338)
+  316 [-]: LE        1 R38 R30    ; if R38 > R30 then goto 318 else goto 338
+  317 [-]: JMP       20           ; PC += 20 (goto 338)
+  318 [-]: NEWTABLE  R39 0 0      ; R39 := {} (size = 0,0)
+  319 [-]: SETTABLE  R39 K36 R34  ; R39["name"] := R34
+  320 [-]: GETGLOBAL R40 K32      ; R40 := str_to_num
+  321 [-]: MOVE      R41 R35      ; R41 := R35
+  322 [-]: CALL      R40 2 2      ; R40 := R40(R41)
+  323 [-]: SETTABLE  R39 K41 R40  ; R39["offset"] := R40
+  324 [-]: GETGLOBAL R40 K32      ; R40 := str_to_num
+  325 [-]: MOVE      R41 R36      ; R41 := R36
+  326 [-]: CALL      R40 2 2      ; R40 := R40(R41)
+  327 [-]: SETTABLE  R39 K42 R40  ; R39["size"] := R40
+  328 [-]: GETGLOBAL R40 K5       ; R40 := string
+  329 [-]: GETTABLE  R40 R40 K29  ; R40 := R40["find"]
+  330 [-]: MOVE      R41 R34      ; R41 := R34
+  331 [-]: LOADK     R42 K34      ; R42 := "0:rootfs\000"
+  332 [-]: CALL      R40 3 2      ; R40 := R40(R41 to R42)
+  333 [-]: EQ        0 R40 K18    ; if R40 == nil then goto 335 else goto 338
+  334 [-]: JMP       3            ; PC += 3 (goto 338)
+  335 [-]: LEN       R40 R33      ; R40 := #R33
+  336 [-]: ADD       R40 R40 K7   ; R40 := R40 + Unknown_Type_Error
+  337 [-]: SETTABLE  R33 R40 R39  ; R33[R40] := R39
+  338 [-]: SUB       R32 R32 K7   ; R32 := R32 - Unknown_Type_Error
+  339 [-]: JMP       -59          ; PC += -59 (goto 281)
+  340 [-]: SETTABLE  R20 K43 R33  ; R20["rootfs_theif"] := R33
+  341 [-]: JMP       4            ; PC += 4 (goto 346)
+  342 [-]: GETGLOBAL R28 K16      ; R28 := tmp_new_sum
+  343 [-]: SUB       R28 R28 K7   ; R28 := R28 - Unknown_Type_Error
+  344 [-]: SETGLOBAL R28 K16      ; tmp_new_sum := R28
+  345 [-]: JMP       -184         ; PC += -184 (goto 162)
+  346 [-]: GETGLOBAL R27 K16      ; R27 := tmp_new_sum
+  347 [-]: EQ        0 R27 K14    ; if R27 == Unknown_Type_Error then goto 349 else goto 371
+  348 [-]: JMP       22           ; PC += 22 (goto 371)
+  349 [-]: NEWTABLE  R27 0 0      ; R27 := {} (size = 0,0)
+  350 [-]: SETGLOBAL R27 K35      ; part_diff := R27
+  351 [-]: GETGLOBAL R27 K35      ; R27 := part_diff
+  352 [-]: SETTABLE  R27 K36 R24  ; R27["name"] := R24
+  353 [-]: GETGLOBAL R27 K35      ; R27 := part_diff
+  354 [-]: GETGLOBAL R28 K32      ; R28 := str_to_num
+  355 [-]: MOVE      R29 R25      ; R29 := R25
+  356 [-]: CALL      R28 2 2      ; R28 := R28(R29)
+  357 [-]: SETTABLE  R27 K37 R28  ; R27["old_offset"] := R28
+  358 [-]: GETGLOBAL R27 K35      ; R27 := part_diff
+  359 [-]: GETGLOBAL R28 K32      ; R28 := str_to_num
+  360 [-]: MOVE      R29 R26      ; R29 := R26
+  361 [-]: CALL      R28 2 2      ; R28 := R28(R29)
+  362 [-]: SETTABLE  R27 K38 R28  ; R27["old_size"] := R28
+  363 [-]: GETGLOBAL R27 K35      ; R27 := part_diff
+  364 [-]: SETTABLE  R27 K39 K18  ; R27["new_offset"] := nil
+  365 [-]: GETGLOBAL R27 K35      ; R27 := part_diff
+  366 [-]: SETTABLE  R27 K40 K18  ; R27["new_size"] := nil
+  367 [-]: LEN       R27 R21      ; R27 := #R21
+  368 [-]: ADD       R27 R27 K7   ; R27 := R27 + Unknown_Type_Error
+  369 [-]: GETGLOBAL R28 K35      ; R28 := part_diff
+  370 [-]: SETTABLE  R21 R27 R28  ; R21[R27] := R28
+  371 [-]: GETGLOBAL R27 K17      ; R27 := strcmp
+  372 [-]: MOVE      R28 R24      ; R28 := R24
+  373 [-]: LOADK     R29 K33      ; R29 := "0:HLOS\000"
+  374 [-]: CALL      R27 3 2      ; R27 := R27(R28 to R29)
+  375 [-]: EQ        1 R27 K18    ; if R27 ~= nil then goto 377 else goto 377
+  376 [-]: JMP       0            ; PC += 0 (goto 377)
+  377 [-]: GETGLOBAL R27 K17      ; R27 := strcmp
+  378 [-]: MOVE      R28 R24      ; R28 := R24
+  379 [-]: LOADK     R29 K34      ; R29 := "0:rootfs\000"
+  380 [-]: CALL      R27 3 2      ; R27 := R27(R28 to R29)
+  381 [-]: EQ        1 R27 K18    ; if R27 ~= nil then goto 383 else goto 384
+  382 [-]: JMP       1            ; PC += 1 (goto 384)
+  383 [-]: MOVE      R18 R25      ; R18 := R25
+  384 [-]: SUB       R9 R9 K7     ; R9 := R9 - Unknown_Type_Error
+  385 [-]: JMP       -266         ; PC += -266 (goto 120)
+  386 [-]: LE        0 K14 R13    ; if Unknown_Type_Error <= R13 then goto 388 else goto 482
+  387 [-]: JMP       94           ; PC += 94 (goto 482)
+  388 [-]: GETGLOBAL R24 K5       ; R24 := string
+  389 [-]: GETTABLE  R24 R24 K6   ; R24 := R24["sub"]
+  390 [-]: MOVE      R25 R5       ; R25 := R5
+  391 [-]: MUL       R26 R13 K23  ; R26 := R13 * Unknown_Type_Error
+  392 [-]: ADD       R26 K24 R26  ; R26 := Unknown_Type_Error + R26
+  393 [-]: MUL       R27 R13 K23  ; R27 := R13 * Unknown_Type_Error
+  394 [-]: ADD       R27 K23 R27  ; R27 := Unknown_Type_Error + R27
+  395 [-]: CALL      R24 4 2      ; R24 := R24(R25 to R27)
+  396 [-]: GETGLOBAL R25 K5       ; R25 := string
+  397 [-]: GETTABLE  R25 R25 K6   ; R25 := R25["sub"]
+  398 [-]: MOVE      R26 R5       ; R26 := R5
+  399 [-]: MUL       R27 R13 K23  ; R27 := R13 * Unknown_Type_Error
+  400 [-]: ADD       R27 K25 R27  ; R27 := Unknown_Type_Error + R27
+  401 [-]: MUL       R28 R13 K23  ; R28 := R13 * Unknown_Type_Error
+  402 [-]: ADD       R28 K26 R28  ; R28 := Unknown_Type_Error + R28
+  403 [-]: CALL      R25 4 2      ; R25 := R25(R26 to R28)
+  404 [-]: GETGLOBAL R26 K5       ; R26 := string
+  405 [-]: GETTABLE  R26 R26 K6   ; R26 := R26["sub"]
+  406 [-]: MOVE      R27 R5       ; R27 := R5
+  407 [-]: MUL       R28 R13 K23  ; R28 := R13 * Unknown_Type_Error
+  408 [-]: ADD       R28 K27 R28  ; R28 := Unknown_Type_Error + R28
+  409 [-]: MUL       R29 R13 K23  ; R29 := R13 * Unknown_Type_Error
+  410 [-]: ADD       R29 K28 R29  ; R29 := Unknown_Type_Error + R29
+  411 [-]: CALL      R26 4 2      ; R26 := R26(R27 to R29)
+  412 [-]: NEWTABLE  R27 0 0      ; R27 := {} (size = 0,0)
+  413 [-]: SETTABLE  R27 K36 R24  ; R27["name"] := R24
+  414 [-]: GETGLOBAL R28 K32      ; R28 := str_to_num
+  415 [-]: MOVE      R29 R25      ; R29 := R25
+  416 [-]: CALL      R28 2 2      ; R28 := R28(R29)
+  417 [-]: SETTABLE  R27 K41 R28  ; R27["offset"] := R28
+  418 [-]: GETGLOBAL R28 K32      ; R28 := str_to_num
+  419 [-]: MOVE      R29 R26      ; R29 := R26
+  420 [-]: CALL      R28 2 2      ; R28 := R28(R29)
+  421 [-]: SETTABLE  R27 K42 R28  ; R27["size"] := R28
+  422 [-]: LEN       R28 R23      ; R28 := #R23
+  423 [-]: ADD       R28 R28 K7   ; R28 := R28 + Unknown_Type_Error
+  424 [-]: SETTABLE  R23 R28 R27  ; R23[R28] := R27
+  425 [-]: GETTABLE  R28 R22 R13  ; R28 := R22[R13]
+  426 [-]: EQ        1 R28 K7     ; if R28 ~= Unknown_Type_Error then goto 428 else goto 480
+  427 [-]: JMP       52           ; PC += 52 (goto 480)
+  428 [-]: GETGLOBAL R28 K5       ; R28 := string
+  429 [-]: GETTABLE  R28 R28 K6   ; R28 := R28["sub"]
+  430 [-]: MOVE      R29 R5       ; R29 := R5
+  431 [-]: GETGLOBAL R30 K16      ; R30 := tmp_new_sum
+  432 [-]: MUL       R30 R30 K23  ; R30 := R30 * Unknown_Type_Error
+  433 [-]: ADD       R30 K24 R30  ; R30 := Unknown_Type_Error + R30
+  434 [-]: GETGLOBAL R31 K16      ; R31 := tmp_new_sum
+  435 [-]: MUL       R31 R31 K23  ; R31 := R31 * Unknown_Type_Error
+  436 [-]: ADD       R31 K23 R31  ; R31 := Unknown_Type_Error + R31
+  437 [-]: CALL      R28 4 2      ; R28 := R28(R29 to R31)
+  438 [-]: EQ        0 R14 K14    ; if R14 == Unknown_Type_Error then goto 440 else goto 448
+  439 [-]: JMP       8            ; PC += 8 (goto 448)
+  440 [-]: GETGLOBAL R29 K5       ; R29 := string
+  441 [-]: GETTABLE  R29 R29 K29  ; R29 := R29["find"]
+  442 [-]: MOVE      R30 R28      ; R30 := R28
+  443 [-]: LOADK     R31 K33      ; R31 := "0:HLOS\000"
+  444 [-]: CALL      R29 3 2      ; R29 := R29(R30 to R31)
+  445 [-]: EQ        1 R29 K18    ; if R29 ~= nil then goto 447 else goto 448
+  446 [-]: JMP       1            ; PC += 1 (goto 448)
+  447 [-]: LOADK     R14 K7       ; R14 := Unknown_Type_Error
+  448 [-]: EQ        0 R15 K14    ; if R15 == Unknown_Type_Error then goto 450 else goto 458
+  449 [-]: JMP       8            ; PC += 8 (goto 458)
+  450 [-]: GETGLOBAL R29 K5       ; R29 := string
+  451 [-]: GETTABLE  R29 R29 K29  ; R29 := R29["find"]
+  452 [-]: MOVE      R30 R28      ; R30 := R28
+  453 [-]: LOADK     R31 K34      ; R31 := "0:rootfs\000"
+  454 [-]: CALL      R29 3 2      ; R29 := R29(R30 to R31)
+  455 [-]: EQ        1 R29 K18    ; if R29 ~= nil then goto 457 else goto 458
+  456 [-]: JMP       1            ; PC += 1 (goto 458)
+  457 [-]: LOADK     R15 K7       ; R15 := Unknown_Type_Error
+  458 [-]: NEWTABLE  R29 0 0      ; R29 := {} (size = 0,0)
+  459 [-]: SETGLOBAL R29 K35      ; part_diff := R29
+  460 [-]: GETGLOBAL R29 K35      ; R29 := part_diff
+  461 [-]: SETTABLE  R29 K36 R24  ; R29["name"] := R24
+  462 [-]: GETGLOBAL R29 K35      ; R29 := part_diff
+  463 [-]: SETTABLE  R29 K37 K18  ; R29["old_offset"] := nil
+  464 [-]: GETGLOBAL R29 K35      ; R29 := part_diff
+  465 [-]: SETTABLE  R29 K38 K18  ; R29["old_size"] := nil
+  466 [-]: GETGLOBAL R29 K35      ; R29 := part_diff
+  467 [-]: GETGLOBAL R30 K32      ; R30 := str_to_num
+  468 [-]: MOVE      R31 R25      ; R31 := R25
+  469 [-]: CALL      R30 2 2      ; R30 := R30(R31)
+  470 [-]: SETTABLE  R29 K39 R30  ; R29["new_offset"] := R30
+  471 [-]: GETGLOBAL R29 K35      ; R29 := part_diff
+  472 [-]: GETGLOBAL R30 K32      ; R30 := str_to_num
+  473 [-]: MOVE      R31 R26      ; R31 := R26
+  474 [-]: CALL      R30 2 2      ; R30 := R30(R31)
+  475 [-]: SETTABLE  R29 K40 R30  ; R29["new_size"] := R30
+  476 [-]: LEN       R29 R21      ; R29 := #R21
+  477 [-]: ADD       R29 R29 K7   ; R29 := R29 + Unknown_Type_Error
+  478 [-]: GETGLOBAL R30 K35      ; R30 := part_diff
+  479 [-]: SETTABLE  R21 R29 R30  ; R21[R29] := R30
+  480 [-]: SUB       R13 R13 K7   ; R13 := R13 - Unknown_Type_Error
+  481 [-]: JMP       -96          ; PC += -96 (goto 386)
+  482 [-]: SETTABLE  R20 K44 R21  ; R20["diff"] := R21
+  483 [-]: SETTABLE  R20 K45 R23  ; R20["part"] := R23
+  484 [-]: SETTABLE  R20 K46 R15  ; R20["rootfs"] := R15
+  485 [-]: SETTABLE  R20 K47 R14  ; R20["kernel"] := R14
+  486 [-]: SETTABLE  R20 K48 R16  ; R20["rootfs_same"] := R16
+  487 [-]: GETGLOBAL R24 K31      ; R24 := boardinfo_end
+  488 [-]: SETTABLE  R20 K31 R24  ; R20["boardinfo_end"] := R24
+  489 [-]: SELF      R24 R2 K49   ; R25 := R2; R24 := R2["close"]
+  490 [-]: CALL      R24 2 1      ;  := R24(R25)
+  491 [-]: SELF      R24 R3 K49   ; R25 := R3; R24 := R3["close"]
+  492 [-]: CALL      R24 2 1      ;  := R24(R25)
+  493 [-]: RETURN    R20 2        ; return R20
+  494 [-]: RETURN    R0 1         ; return 
+
+

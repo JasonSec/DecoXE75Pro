@@ -1,0 +1,27 @@
+#========================================
+# Block DNS server TLS traffic
+#========================================
+
+#----------------------------------------
+# Detail      : Secure DNS server setting for Windows 11
+# Reference   : https://learn.microsoft.com/en-us/windows-server/networking/dns/doh-client-support
+# Update Time : 2023 Jan 13
+#----------------------------------------
+# Cloudflare 	
++ 1.1.1.1
++ 1.0.0.1
++ 2606:4700:4700::1111
++ 2606:4700:4700::1001
+
+# Google
++ 8.8.8.8
++ 8.8.4.4
++ 2001:4860:4860::8888
++ 2001:4860:4860::8844
+
+# Quad 9
++ 9.9.9.9
++ 149.112.112.112
++ 2620:fe::fe
++ 2620:fe::fe:9
+

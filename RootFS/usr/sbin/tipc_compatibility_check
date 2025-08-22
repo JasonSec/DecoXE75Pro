@@ -1,0 +1,68 @@
+#!/usr/bin/lua
+
+-- revised for m5, Liushuaiwei, 2018-02-27
+
+local uci   = require "luci.model.uci"
+local dbg   = require "luci.tools.debug"
+local sys   = require "luci.sys"
+
+local uci_r = uci.cursor()
+
+local TIPC_CONFIG_CHECK = "/var/run/tipc_compatiblity.lock"
+local RWLocker = require("luci.model.locker").RWLocker
+local sync = require "luci.model.sync"
+
+-- add lock
+local locker = RWLocker(TIPC_CONFIG_CHECK)
+locker:wlock()
+
+local reset = false
+local sync_ver = uci_r:get("sync", "config", "version")
+local config_sync_ver = uci_r:get("sync", "config", "sync_version")
+
+local group = sync.read_group_info()
+
+if not config_sync_ver or not group.role then
+    dbg.print("=======:TIPC device is update from old version wait role info set  =========")
+    locker:ulock()
+    return 0
+end
+
+local factorymode = uci_r:get("wifi", "ap", "factorymode") or "0"
+if factorymode and factorymode == "1" then
+    dbg.print("manager permission will not change due to factorymode")
+	return 0
+end
+
+if tonumber(sync_ver) == 0 then
+	if not group or not group.gid or group.gid == "" then
+        dbg.print("=======:TIPC device is reset now  =========")
+        locker:ulock()
+        return 0
+	end
+end
+
+local my_devid = (sys.exec("getfirm DEV_ID")):trim()
+local list_node= uci_r:get("tipc_list", my_devid, "node")
+
+
+local tipc_config = require "luci.model.tipc_config"
+if tipc_config.check_tipc_enable() and list_node then
+    dbg.print("===== TIPC have already enabled ====")
+    locker:ulock()
+    return 0
+end
+
+
+dbg.print("=======:TIPC device need to be compatibility update =========")
+
+local role = sync.get_role()
+
+if role == "AP" then
+    tipc_config.set_tipc_config()
+    locker:ulock()
+    return 0
+end
+
+locker:ulock()
+return 0

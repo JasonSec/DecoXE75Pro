@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="160dp" android:width="160dp" android:viewportWidth="160" android:viewportHeight="160">
+    <path android:fillColor="#1d2529" android:pathData="M62,12L98,12A14,14 0,0 1,112 26L112,134A14,14 0,0 1,98 148L62,148A14,14 0,0 1,48 134L48,26A14,14 0,0 1,62 12z"/>
+    <path android:fillColor="#00000000" android:pathData="M80,48m-19,0a19,19 0,1 1,38 0a19,19 0,1 1,-38 0" android:strokeColor="#b4c2c9" android:strokeWidth="10"/>
+    <path android:fillColor="#b4c2c9" android:pathData="M68,96m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" android:strokeAlpha="0.5" android:fillAlpha="0.5"/>
+    <path android:fillColor="#b4c2c9" android:pathData="M68,120m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" android:strokeAlpha="0.5" android:fillAlpha="0.5"/>
+    <path android:fillColor="#b4c2c9" android:pathData="M92,96m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" android:strokeAlpha="0.5" android:fillAlpha="0.5"/>
+    <path android:fillColor="#b4c2c9" android:pathData="M92,112L92,112A8,8 0,0 1,100 120L100,120A8,8 0,0 1,92 128L92,128A8,8 0,0 1,84 120L84,120A8,8 0,0 1,92 112z" android:strokeAlpha="0.5" android:fillAlpha="0.5"/>
+</vector>

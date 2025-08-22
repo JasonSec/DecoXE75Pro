@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>SPF/ICON40*40/scanner</title>
+    <g id="SPF/ICON40*40/scanner" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-2" transform="translate(5.000000, 5.037472)">
+            <rect id="形状结合" stroke="#4ACBD6" stroke-width="2" x="1" y="14.9625279" width="28" height="13" rx="4"></rect>
+            <rect id="Rectangle-Copy-9" stroke="#4ACBD6" stroke-width="2" fill="#E9EFF2" transform="translate(17.500000, 11.962528) rotate(-180.000000) translate(-17.500000, -11.962528) " x="10" y="11.9625279" width="15" height="1"></rect>
+            <rect id="矩形" fill="#4ACBD6" x="7" y="28.9625279" width="4" height="1"></rect>
+            <rect id="矩形备份" fill="#4ACBD6" x="19" y="28.9625279" width="4" height="1"></rect>
+            <line x1="-3.0983926" y1="7.82234035" x2="15.67993" y2="10.0180321" id="路径-10" stroke="#4ACBD6" stroke-width="2" transform="translate(6.290769, 8.920186) rotate(116.000000) translate(-6.290769, -8.920186) "></line>
+        </g>
+    </g>
+</svg>

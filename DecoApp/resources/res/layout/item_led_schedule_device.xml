@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.tplink.design.list.TPTwoLineItemView android:id="@+id/schedule_device" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="0"/>
+    <TextView android:id="@+id/schedule_not_support_device_tip" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" android:layout_marginBottom="@dimen/tpds_all_dp_16" android:text="@string/led_schedule_not_support_tip" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toTopOf="0" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

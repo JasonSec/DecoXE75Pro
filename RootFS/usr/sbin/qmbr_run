@@ -1,0 +1,13 @@
+#!/bin/sh
+
+while true
+do
+	if [ "$(ps | grep Qcmbr | grep -v grep)" == "" ]; then
+		echo "@@@@@@@run qcmbr" > /dev/console
+		wifi down
+		sleep 2
+		/etc/init.d/qcmbr restart
+	fi
+	sleep 5
+done
+

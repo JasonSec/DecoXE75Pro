@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#3deef1f5"/>
+        </shape>
+    </item>
+    <item android:left="@dimen/tpds_all_dp_36" android:top="@dimen/tpds_all_dp_36" android:right="@dimen/tpds_all_dp_36" android:bottom="@dimen/tpds_all_dp_36">
+        <shape android:shape="oval">
+            <solid android:color="#29ffffff"/>
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,106 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/smart_home/speedTest.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.smart_home_controller"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K2        ; R2 := "luci.controller.admin.mobile_app.device"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    7 [-]: LOADK     R3 K3        ; R3 := "speedtest"
+    8 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_0)
+    9 [-]: SETTABLE  R2 K4 R4     ; R2["version"] := R4
+   10 [-]: CLOSURE   R4 1         ; R4 := closure(Function #0_1)
+   11 [-]: CLOSURE   R5 2         ; R5 := closure(Function #0_2)
+   12 [-]: NEWTABLE  R6 0 2       ; R6 := {} (size = 0,2)
+   13 [-]: NEWTABLE  R7 0 4       ; R7 := {} (size = 0,4)
+   14 [-]: SETTABLE  R7 K6 R1     ; R7["ctl"] := R1
+   15 [-]: SETTABLE  R7 K7 R3     ; R7["form"] := R3
+   16 [-]: SETTABLE  R7 K8 K9     ; R7["oper"] := "read"
+   17 [-]: SETTABLE  R7 K10 R4    ; R7["cb"] := R4
+   18 [-]: SETTABLE  R6 K5 R7     ; R6["query"] := R7
+   19 [-]: NEWTABLE  R7 0 3       ; R7 := {} (size = 0,3)
+   20 [-]: SETTABLE  R7 K6 R1     ; R7["ctl"] := R1
+   21 [-]: SETTABLE  R7 K7 R3     ; R7["form"] := R3
+   22 [-]: SETTABLE  R7 K8 K12    ; R7["oper"] := "write"
+   23 [-]: SETTABLE  R6 K11 R7    ; R6["runSpeedTest"] := R7
+   24 [-]: CLOSURE   R7 3         ; R7 := closure(Function #0_3)
+   25 [-]: MOVE      R0 R0        ; R0 := R0
+   26 [-]: MOVE      R0 R6        ; R0 := R6
+   27 [-]: SETTABLE  R2 K13 R7    ; R2["dispatch"] := R7
+   28 [-]: RETURN    R2 2         ; return R2
+   29 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 14
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: LOADK     R0 K0        ; R0 := "1.0"
+    1 [-]: RETURN    R0 2         ; return R0
+    2 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 18
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETGLOBAL R2 K1        ; R2 := tonumber
+    2 [-]: GETTABLE  R3 R0 K2     ; R3 := R0["up_speed"]
+    3 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    4 [-]: SETTABLE  R1 K0 R2     ; R1["latestUploadKbps"] := R2
+    5 [-]: GETGLOBAL R2 K1        ; R2 := tonumber
+    6 [-]: GETTABLE  R3 R0 K4     ; R3 := R0["down_speed"]
+    7 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    8 [-]: SETTABLE  R1 K3 R2     ; R1["latestDownloadKbps"] := R2
+    9 [-]: GETTABLE  R2 R0 K6     ; R2 := R0["last_speed_test_time"]
+   10 [-]: SETTABLE  R1 K5 R2     ; R1["latestTestTime"] := R2
+   11 [-]: GETTABLE  R2 R0 K7     ; R2 := R0["status"]
+   12 [-]: SETTABLE  R1 K7 R2     ; R1["status"] := R2
+   13 [-]: RETURN    R1 2         ; return R1
+   14 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 27
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: RETURN    R1 2         ; return R1
+    2 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 46
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+

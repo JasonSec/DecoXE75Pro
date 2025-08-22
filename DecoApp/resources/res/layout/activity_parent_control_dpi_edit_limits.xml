@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.google.android.material.card.MaterialCardView android:id="@+id/switch_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" style="@style/Widget.TPDesign.CardView">
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/enable_sw" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="3" app:itemDivider="false" app:itemTitle="@string/advanced_notify_enable"/>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@+id/time_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" style="@style/Widget.TPDesign.CardView">
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/time_tw" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemContent="" app:itemDivider="false" app:itemTitle="@string/parent_control_limits"/>
+            </com.google.android.material.card.MaterialCardView>
+            <com.tplink.design.text.TPTextView android:id="@+id/categories_and_apps_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing_width" android:text="@string/parent_control_categories_and_apps" android:layout_marginStart="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginEnd="@dimen/tpds_card_view_tip_margin_horizontal" app:markAsAccessibilityHeader="true" style="@style/Widget.TPDesign.TextView.Secondary.Body2"/>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/category_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing" style="@style/Widget.TPDesign.CardView">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/category_rv" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="true" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintTop_toTopOf="0"/>
+                <com.tplink.design.divider.MaterialDivider android:id="@+id/divider" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/tpds_list_item_spacing_horizontal" app:layout_constraintTop_toBottomOf="@+id/category_rv"/>
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/edit_tw" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/parent_control_edit_list" app:itemTitleTextColor="?attr/colorPrimary" app:layout_constraintTop_toBottomOf="@+id/divider"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <Button android:textColor="?attr/colorError" android:id="@+id/delete_btn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" android:layout_marginBottom="@dimen/tpds_all_dp_20" android:text="@string/parent_control_delete_limit" style="@style/Widget.TPDesign.Button.CardView"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

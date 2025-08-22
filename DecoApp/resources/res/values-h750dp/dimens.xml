@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="tpds_bottom_navigation_height">@dimen/tpds_all_dp_64</dimen>
+    <dimen name="tpds_bottom_navigation_item_padding_bottom">@dimen/tpds_all_dp_12</dimen>
+    <dimen name="tpds_bottom_navigation_item_padding_top">@dimen/tpds_all_dp_8</dimen>
+    <dimen name="tpds_bottom_navigation_label_padding">@dimen/tpds_all_dp_10</dimen>
+    <dimen name="tpds_bottom_navigation_margin">@dimen/tpds_all_dp_2</dimen>
+</resources>

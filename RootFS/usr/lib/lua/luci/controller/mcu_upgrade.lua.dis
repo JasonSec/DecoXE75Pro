@@ -1,0 +1,122 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/mcu_upgrade.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  6
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.mcu_upgrade"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.controller"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.tools.debug"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: CLOSURE   R2 0         ; R2 := closure(Function #0_0)
+   12 [-]: SETGLOBAL R2 K7        ; mcu_upgrade_check := R2
+   13 [-]: NEWTABLE  R2 0 1       ; R2 := {} (size = 0,1)
+   14 [-]: NEWTABLE  R3 0 1       ; R3 := {} (size = 0,1)
+   15 [-]: NEWTABLE  R4 0 1       ; R4 := {} (size = 0,1)
+   16 [-]: GETGLOBAL R5 K7        ; R5 := mcu_upgrade_check
+   17 [-]: SETTABLE  R4 K10 R5    ; R4["cb"] := R5
+   18 [-]: SETTABLE  R3 K9 R4     ; R3["check"] := R4
+   19 [-]: SETTABLE  R2 K8 R3     ; R2["mcu_upgrade"] := R3
+   20 [-]: CLOSURE   R3 1         ; R3 := closure(Function #0_1)
+   21 [-]: MOVE      R0 R0        ; R0 := R0
+   22 [-]: MOVE      R0 R2        ; R0 := R2
+   23 [-]: SETGLOBAL R3 K11       ; dispatch := R3
+   24 [-]: CLOSURE   R3 2         ; R3 := closure(Function #0_2)
+   25 [-]: MOVE      R0 R0        ; R0 := R0
+   26 [-]: SETGLOBAL R3 K12       ; _index := R3
+   27 [-]: CLOSURE   R3 3         ; R3 := closure(Function #0_3)
+   28 [-]: SETGLOBAL R3 K13       ; index := R3
+   29 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 16
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := os
+    1 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["execute"]
+    2 [-]: LOADK     R2 K2        ; R2 := "mcu_update_finish"
+    3 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    4 [-]: EQ        0 R1 K3      ; if R1 == Unknown_Type_Error then goto 6 else goto 16
+    5 [-]: JMP       10           ; PC += 10 (goto 16)
+    6 [-]: LOADK     R0 K4        ; R0 := "yes"
+    7 [-]: GETGLOBAL R2 K0        ; R2 := os
+    8 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["execute"]
+    9 [-]: LOADK     R3 K5        ; R3 := "nvram unset upgrade_flag"
+   10 [-]: CALL      R2 2 1       ;  := R2(R3)
+   11 [-]: GETGLOBAL R2 K0        ; R2 := os
+   12 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["execute"]
+   13 [-]: LOADK     R3 K6        ; R3 := "nvram commit"
+   14 [-]: CALL      R2 2 1       ;  := R2(R3)
+   15 [-]: JMP       1            ; PC += 1 (goto 17)
+   16 [-]: LOADK     R0 K7        ; R0 := "no"
+   17 [-]: NEWTABLE  R2 0 1       ; R2 := {} (size = 0,1)
+   18 [-]: SETTABLE  R2 K8 R0     ; R2["mcu_finish"] := R0
+   19 [-]: RETURN    R2 2         ; return R2
+   20 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 41
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 45
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["_index"]
+    2 [-]: GETGLOBAL R1 K1        ; R1 := dispatch
+    3 [-]: TAILCALL  R0 2 0       ; R0 to top := R0(R1)
+    4 [-]: RETURN    R0 0         ; return R0 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 49
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := entry
+    1 [-]: NEWTABLE  R1 1 0       ; R1 := {} (size = 1,0)
+    2 [-]: LOADK     R2 K1        ; R2 := "mcu_upgrade"
+    3 [-]: SETLIST   R1 1 1       ; R1[0] := R2 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=1, c=1, FPF=50
+    4 [-]: GETGLOBAL R2 K2        ; R2 := call
+    5 [-]: LOADK     R3 K3        ; R3 := "_index"
+    6 [-]: CALL      R2 2 0       ; R2 to top := R2(R3)
+    7 [-]: CALL      R0 0 2       ; R0 := R0(R1 to top)
+    8 [-]: SETTABLE  R0 K4 K5     ; R0["leaf"] := true
+    9 [-]: RETURN    R0 1         ; return 
+
+

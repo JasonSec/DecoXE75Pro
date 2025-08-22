@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:background="?android:attr/colorBackground" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/region_choose_layout" layout="@layout/layout_mesh_ap_onboarding_dsl_region"/>
+    <include android:id="@+id/dsl_mode_layout" android:visibility="gone" layout="@layout/layout_mesh_ap_onboarding_dsl_mode"/>
+    <include android:id="@+id/dsl_wan_setting_layout" android:visibility="gone" layout="@layout/layout_mesh_ap_onboarding_wan_setting_dsl"/>
+</LinearLayout>

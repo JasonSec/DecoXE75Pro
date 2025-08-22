@@ -1,0 +1,33 @@
+#!/bin/sh
+
+if [ "$POINT" == "END" -a "$DSTMODE" == "FAP" ]; then
+	# /etc/init.d/url_class stop &
+	# /etc/init.d/avirasentinelfull stop &
+	# /etc/init.d/avirasentinellite stop &
+	# /etc/init.d/aviraserviceselector stop &
+	# /etc/init.d/avirawatchdog stop &
+	# /etc/init.d/cloud_report stop &
+	# /etc/init.d/family_time stop &
+	# /etc/init.d/parental_control stop &
+	# sleep 5
+	echo "parental-control_avira: Restart the avira homecare" > /dev/console
+	/etc/init.d/parental_control start &
+	/etc/init.d/family_time start &
+	# /etc/init.d/avirawatchdog start &
+	# /etc/init.d/aviraserviceselector start &
+	# /etc/init.d/url_class start &
+	/etc/init.d/aviraservicemaster start &
+	/etc/init.d/cloud_report start &
+	lua /usr/sbin/homecare_check
+elif [ "$POINT" = "END" -a "$DSTMODE" = "RE" ]; then
+	echo "parental-control_avira: stop the avira homecare" > /dev/console
+	# /etc/init.d/url_class stop &
+	# /etc/init.d/avirawatchdog stop &
+	# /etc/init.d/aviraserviceselector stop &
+	/etc/init.d/aviraservicemaster stop &
+	/etc/init.d/avirasentinelfull stop &
+	/etc/init.d/avirasentinellite stop &
+	/etc/init.d/cloud_report stop &
+	/etc/init.d/family_time stop &
+	/etc/init.d/parental_control stop &
+fi

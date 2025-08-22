@@ -1,0 +1,169 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2008-2010 OpenWrt.org
+
+START=47
+
+USE_PROCD=1
+PC_LIBDIR=/lib/parental_control
+. $PC_LIBDIR/core_check.sh
+
+
+
+pc() {
+	. $PC_LIBDIR/core.sh
+	fw_$1
+}
+
+insmod_modules() {
+
+	if [ -z "$(grep blockingx /proc/modules)" ]; then
+		insmod blockingx
+	fi
+
+	if [ -z "$(grep xt_pctl /proc/modules)" ]; then
+		insmod xt_pctl
+	fi
+}
+
+
+accel_support_enable() {
+    # only for bcm fcache now
+    [ -e /proc/fcache/ ] && {
+      if [ -z "$(grep avira_kctl /proc/modules)" ]; then
+
+        # enable accel support
+
+        local linux_ver
+        linux_ver=$(grep -o "Linux version [0-9A-Za-z_.-]*" /proc/version | grep -o "[0-9A-Za-z_.-]*$")
+
+        if [[ -f /lib/modules/$linux_ver/avira_kctl.ko ]]; then
+            insmod /lib/modules/$linux_ver/avira_kctl.ko
+        fi
+
+        # modify cpu affinity
+        if [[ x"$(uci_get_state avira info enable)" != x"on" ]]; then
+            uci_revert_state avira info enable
+            uci_set_state avira info enable "on"
+        fi
+
+        if [[ -f /etc/init.d/bcm_cpu_affinity ]]; then
+            /etc/init.d/bcm_cpu_affinity start
+        fi
+      fi
+    }
+}
+
+
+accel_support_disable() {
+    # only for bcm fcache now
+    [ -e /proc/fcache/ ] && {
+        # disable accel support
+        grep avira_kctl /proc/modules && rmmod avira_kctl
+
+        # modify cpu affinity
+        if [[ x"$(uci_get_state avira info enable)" = x"on" ]]; then
+            uci_revert_state avira info enable
+        fi
+
+        if [[ -f /etc/init.d/bcm_cpu_affinity ]]; then
+            /etc/init.d/bcm_cpu_affinity start
+        fi
+    }
+}
+
+start_service() {
+	local ret
+
+	procd_open_instance
+	procd_set_param command echo "Parent Control config trigger start!" > /dev/console
+	procd_close_instance
+
+	# not to aotoload blocking/xt_pctl to save memory for wltest wl.ko
+	if [ -f /tmp/g_factorymode ]; then
+		return
+	fi
+
+	insmod_modules
+
+	## Set default config
+	local sec_enable=`uci -q get homecare_avira.settings.sec_enable`
+	if [ x"$sec_enable" == x"" ]; then
+		uci set homecare_avira.settings='global'
+		uci set homecare_avira.settings.sec_enable='false'
+		uci commit
+	fi
+
+	ret=$(check_all)
+	if [ "$ret" == "0" ];then
+		echo "===parental_control_avira=== no need to start" > /dev/console
+		return
+	fi
+
+	ret=$(should_load_avira_kctl)
+	if [ "$ret" == "0" ];then
+		echo "===parental_control_avira=== no need to load avira_kctl.ko" > /dev/console
+	elif [ "$ret" == "1" ];then
+		accel_support_enable
+	fi
+
+	pc start
+	
+	#add by wanghao
+	if [ -f "/tmp/elapsedTime_flag" ]; then
+		echo "=========== downloading elapsedTime ============" > /dev/console
+	else
+		touch /tmp/elapsedTime_flag
+		lua /usr/sbin/report_download_elapsedTime &
+	fi
+	#add end
+
+
+}
+
+stop_service() {
+	local ret
+	pc stop
+	ret=$(is_pctl_paid)
+	if [ "$ret" == "0" ];then
+		accel_support_disable
+	fi
+
+}
+
+
+restart_service() {
+	lock /var/run/pctl.lock
+	trap "" INT TERM ABRT QUIT ALRM 
+	local ret
+	ret=$(check_all)
+	if [ "$ret" == "0" ]; then
+		echo "===parental_control_avira=== no need to start" > /dev/console
+		stop_service	
+		trap - INT TERM ABRT QUIT ALRM
+		lock -u /var/run/pctl.lock	
+		return
+	elif [ "$ret" == "1" ]; then
+		local state=$(should_load_avira_kctl)
+		if [ "$state" == "1" ];then
+			accel_support_enable
+		elif [ "$state" == "0" ];then
+			echo "===parental_control_avira=== restart : no need to load avira_kctl.ko" > /dev/console
+			accel_support_disable
+		fi
+		pc restart
+
+	fi
+	trap - INT TERM ABRT QUIT ALRM
+	lock -u /var/run/pctl.lock
+}
+
+# reload() {
+# 	restart_service
+# }
+
+reload_service() {
+	restart_service
+}
+service_triggers(){
+	procd_add_reload_trigger  "homecare_avira" "client_mgmt"
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:id="@+id/custom_time_ll" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/weekday_content_cv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/weekday_content_tv" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/weekday_content_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/parent_control_time_control_workday" app:layout_constraintTop_toTopOf="0"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/weekend_content_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemContent="@string/common_off" app:itemDivider="false" app:itemTitle="@string/family_care_time_mode_weekends" app:layout_constraintTop_toBottomOf="@+id/weekday_content_item"/>
+    </com.tplink.design.card.TPConstraintCardView>
+    <com.google.android.material.card.MaterialCardView android:id="@+id/weekday_set_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:layout_constraintTop_toBottomOf="@+id/weekday_content_cv" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/item_weekday_set" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/parent_control_bedtime_set_weekdays" app:itemTitleTextColor="?attr/colorPrimary" app:layout_constraintTop_toTopOf="0"/>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

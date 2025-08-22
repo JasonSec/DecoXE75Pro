@@ -1,0 +1,847 @@
+#========================================
+# Redirect Youtube domain names
+#========================================
+
+#----------------------------------------
+# Detail      : CNAME rules for Youtube restriction
+# Reference   : https://support.google.com/a/answer/6214622
+# Update Time : 2022 Nov 28
+#----------------------------------------
++ www.youtube.com 0x2 A -> CNAME restrictmoderate.youtube.com
++ www.youtube.com 0x2 AAAA -> CNAME restrictmoderate.youtube.com
++ m.youtube.com 0x2 A -> CNAME restrictmoderate.youtube.com
++ m.youtube.com 0x2 AAAA -> CNAME restrictmoderate.youtube.com
++ youtubei.googleapis.com 0x2 A -> CNAME restrictmoderate.youtube.com
++ youtubei.googleapis.com 0x2 AAAA -> CNAME restrictmoderate.youtube.com
++ youtube.googleapis.com 0x2 A -> CNAME restrictmoderate.youtube.com
++ youtube.googleapis.com 0x2 AAAA -> CNAME restrictmoderate.youtube.com
++ www.youtube-nocookie.com 0x2 A -> CNAME restrictmoderate.youtube.com
++ www.youtube-nocookie.com 0x2 AAAA -> CNAME restrictmoderate.youtube.com
+
+
+#========================================
+# Redirect Safesearch domain names
+#========================================
+
+#----------------------------------------
+# Detail      : CNAME rules for Bing safe search
+# Reference   : https://support.microsoft.com/en-us/topic/block-adult-content-with-safesearch-946059ed-992b-46a0-944a-28e8fb8f1814
+# Update Time : 2022 Nov 28
+#----------------------------------------
++ www.bing.com 0x1 A -> CNAME strict.bing.com
++ www.bing.com 0x1 AAAA -> CNAME strict.bing.com
+#----------------------------------------
+# Detail      : CNAME rules for DuckDuckGo safe search
+# Reference   : https://help.duckduckgo.com/duckduckgo-help-pages/features/safe-search/
+# Update Time : 2022 Nov 28
+#----------------------------------------
++ duckduckgo.com 0x1 A -> CNAME safe.duckduckgo.com
++ duckduckgo.com 0x1 AAAA -> CNAME safe.duckduckgo.com
++ www.duckduckgo.com 0x1 A -> CNAME safe.duckduckgo.com
++ www.duckduckgo.com 0x1 AAAA -> CNAME safe.duckduckgo.com
+#---------------------------------------------------------------
+# Detail       : CNAME rules for Google safe search (other domains)
+# Reference    : https://support.google.com/websearch/answer/186669 https://www.google.com/supported_domains
+# Update (UTC) : 2022-11-28 07:36:04.619537
+# Rule Version : 0.0.1
+#---------------------------------------------------------------
++ www.google.com 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ad 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ad 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ae 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ae 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.af 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.af 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.ag 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.ag 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.ai 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.ai 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.al 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.al 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.am 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.am 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.ao 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.ao 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.ar 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.ar 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.as 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.as 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.at 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.at 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.au 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.au 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.az 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.az 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ba 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ba 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.bd 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.bd 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.be 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.be 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.bf 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.bf 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.bg 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.bg 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.bh 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.bh 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.bi 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.bi 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.bj 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.bj 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.bn 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.bn 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.bo 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.bo 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.br 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.br 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.bs 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.bs 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.bt 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.bt 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.bw 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.bw 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.by 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.by 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.bz 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.bz 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ca 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ca 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.cd 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.cd 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.cf 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.cf 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.cg 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.cg 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ch 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ch 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ci 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ci 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.ck 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.ck 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.cl 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.cl 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.cm 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.cm 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.cn 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.cn 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.co 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.co 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.cr 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.cr 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.cu 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.cu 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.cv 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.cv 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.cy 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.cy 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.cz 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.cz 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.de 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.de 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.dj 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.dj 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.dk 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.dk 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.dm 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.dm 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.do 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.do 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.dz 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.dz 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.ec 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.ec 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ee 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ee 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.eg 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.eg 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.es 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.es 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.et 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.et 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.fi 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.fi 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.fj 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.fj 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.fm 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.fm 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.fr 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.fr 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ga 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ga 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ge 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ge 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.gg 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.gg 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.gh 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.gh 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.gi 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.gi 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.gl 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.gl 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.gm 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.gm 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.gr 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.gr 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.gt 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.gt 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.gy 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.gy 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.hk 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.hk 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.hn 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.hn 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.hr 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.hr 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ht 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ht 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.hu 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.hu 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.id 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.id 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ie 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ie 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.il 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.il 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.im 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.im 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.in 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.in 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.iq 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.iq 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.is 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.is 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.it 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.it 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.je 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.je 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.jm 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.jm 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.jo 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.jo 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.jp 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.jp 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.ke 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.ke 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.kh 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.kh 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ki 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ki 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.kg 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.kg 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.kr 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.kr 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.kw 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.kw 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.kz 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.kz 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.la 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.la 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.lb 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.lb 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.li 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.li 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.lk 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.lk 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.ls 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.ls 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.lt 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.lt 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.lu 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.lu 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.lv 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.lv 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.ly 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.ly 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.ma 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.ma 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.md 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.md 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.me 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.me 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.mg 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.mg 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.mk 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.mk 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ml 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ml 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.mm 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.mm 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.mn 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.mn 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ms 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ms 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.mt 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.mt 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.mu 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.mu 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.mv 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.mv 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.mw 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.mw 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.mx 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.mx 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.my 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.my 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.mz 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.mz 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.na 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.na 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.ng 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.ng 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.ni 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.ni 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ne 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ne 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.nl 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.nl 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.no 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.no 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.np 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.np 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.nr 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.nr 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.nu 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.nu 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.nz 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.nz 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.om 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.om 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.pa 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.pa 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.pe 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.pe 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.pg 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.pg 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.ph 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.ph 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.pk 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.pk 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.pl 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.pl 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.pn 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.pn 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.pr 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.pr 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ps 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ps 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.pt 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.pt 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.py 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.py 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.qa 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.qa 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ro 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ro 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ru 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ru 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.rw 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.rw 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.sa 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.sa 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.sb 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.sb 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.sc 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.sc 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.se 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.se 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.sg 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.sg 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.sh 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.sh 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.si 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.si 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.sk 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.sk 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.sl 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.sl 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.sn 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.sn 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.so 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.so 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.sm 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.sm 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.sr 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.sr 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.st 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.st 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.sv 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.sv 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.td 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.td 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.tg 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.tg 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.th 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.th 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.tj 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.tj 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.tl 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.tl 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.tm 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.tm 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.tn 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.tn 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.to 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.to 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.tr 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.tr 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.tt 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.tt 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.tw 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.tw 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.tz 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.tz 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.ua 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.ua 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.ug 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.ug 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.uk 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.uk 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.uy 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.uy 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.uz 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.uz 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.vc 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.vc 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.ve 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.ve 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.vg 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.vg 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.vi 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.vi 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.com.vn 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.com.vn 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.vu 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.vu 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.ws 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.ws 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.rs 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.rs 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.za 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.za 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.zm 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.zm 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.co.zw 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.co.zw 0x1 AAAA -> CNAME forcesafesearch.google.com
++ www.google.cat 0x1 A -> CNAME forcesafesearch.google.com
++ www.google.cat 0x1 AAAA -> CNAME forcesafesearch.google.com
+
+
+#========================================
+# Block DoH/DoT servers domain name
+#========================================
+
+#----------------------------------------
+# Detail      : Block Firefox DoH Canary domain
+# Reference   : https://support.mozilla.org/en-US/kb/canary-domain-use-application-dnsnet
+# Update Time : 2022 Nov 28
+#----------------------------------------
++ use-application-dns.net 0x3 -> NXDOMAIN
+#----------------------------------------
+# Detail      : Block access to iCloud+ Private Relay
+# Reference   : https://developer.apple.com/support/prepare-your-network-for-icloud-private-relay/
+# Update Time : 2022 Nov 28
+#----------------------------------------
++ mask.icloud.com 0x3 -> NXDOMAIN
++ mask-h2.icloud.com 0x3 -> NXDOMAIN
+#----------------------------------------
+# Detail      : Block Discovery of Designated Resolvers (DDR) on iOS 16.0.0 and later version
+# Reference   : https://datatracker.ietf.org/doc/draft-ietf-add-ddr/10/
+# Update Time : 2022 Nov 28
+#----------------------------------------
++ _dns.resolver.arpa 0x3 -> NXDOMAIN
+#----------------------------------------
+# Detail      : Block vendor private DNS server (no official document found)
+# Reference   : None 
+# Update Time : 2022 Nov 28
+#----------------------------------------
++ cloudflare-dns.com 0x3 -> NXDOMAIN
++ mozilla.cloudflare-dns.com 0x3 -> NXDOMAIN
++ dns.google 0x3 -> NXDOMAIN
++ dns.quad9.net 0x3 -> NXDOMAIN
++ firefox.dns.nextdns.io 0x3 -> NXDOMAIN
++ steering.nextdns.io 0x3 -> NXDOMAIN
++ security-filter-dns.cleanbrowsing.org 0x3 -> NXDOMAIN
++ family-filter-dns.cleanbrowsing.org 0x3 -> NXDOMAIN
++ adult-filter-dns.cleanbrowsing.org 0x3 -> NXDOMAIN
++ httpdns.huaweicloud.com 0x3 -> NXDOMAIN
++ mask-t.apple-dns.net 0x3 -> NXDOMAIN
++ mask.apple-dns.net 0x3 -> NXDOMAIN
+#---------------------------------------------------------------
+# Detail       : Block DoH server domain names
+# Reference    : https://github.com/curl/curl/wiki/DNS-over-HTTPS
+# Update (UTC) : 2022-11-28 07:05:11.912938
+# Rule Version : 0.0.1
+#---------------------------------------------------------------
++ dns-nyc.aaflalo.me 0x3 -> NXDOMAIN
++ abel.waringer-atg.de 0x3 -> NXDOMAIN
++ res-acst3.absolight.net 0x3 -> NXDOMAIN
++ dns.adguard.com 0x3 -> NXDOMAIN
++ dns-family.adguard.com 0x3 -> NXDOMAIN
++ unfiltered.adguard-dns.com 0x3 -> NXDOMAIN
++ ns.aguaslindasweb.com.br 0x3 -> NXDOMAIN
++ doh.nl.ahadns.net 0x3 -> NXDOMAIN
++ doh.la.ahadns.net 0x3 -> NXDOMAIN
++ aihe.app 0x3 -> NXDOMAIN
++ dnsnl.alekberg.net 0x3 -> NXDOMAIN
++ dnsse.alekberg.net 0x3 -> NXDOMAIN
++ dns.alidns.com 0x3 -> NXDOMAIN
++ dns.almir1904.eu 0x3 -> NXDOMAIN
++ dns.aa.net.uk 0x3 -> NXDOMAIN
++ nsec.arnor.org 0x3 -> NXDOMAIN
++ dns.artikel10.org 0x3 -> NXDOMAIN
++ dns.b612.me 0x3 -> NXDOMAIN
++ dns.infosec.xyz 0x3 -> NXDOMAIN
++ awan.ftp.sh 0x3 -> NXDOMAIN
++ sg-dns1.bancuh.com 0x3 -> NXDOMAIN
++ fr-dns1.bancuh.com 0x3 -> NXDOMAIN
++ jp-dns1.bancuh.com 0x3 -> NXDOMAIN
++ dns.bebasid.com 0x3 -> NXDOMAIN
++ dns.belnet.be 0x3 -> NXDOMAIN
++ dns.bitdefender.net 0x3 -> NXDOMAIN
++ doh-ch.blahdns.com 0x3 -> NXDOMAIN
++ doh-sg.blahdns.com 0x3 -> NXDOMAIN
++ doh-fi.blahdns.com 0x3 -> NXDOMAIN
++ doh-jp.blahdns.com 0x3 -> NXDOMAIN
++ doh-de.blahdns.com 0x3 -> NXDOMAIN
++ dns.blokada.org 0x3 -> NXDOMAIN
++ dns.bofh.in 0x3 -> NXDOMAIN
++ adblock.borjalopez.eu 0x3 -> NXDOMAIN
++ dns.brahma.world 0x3 -> NXDOMAIN
++ doh1.b-cdn.net 0x3 -> NXDOMAIN
++ www.c-dns.com 0x3 -> NXDOMAIN
++ dns.ceai.com.tw 0x3 -> NXDOMAIN
++ chaos-system.de 0x3 -> NXDOMAIN
++ doh-01.spectrum.com 0x3 -> NXDOMAIN
++ doh-02.spectrum.com 0x3 -> NXDOMAIN
++ c.cicitt.ch 0x3 -> NXDOMAIN
++ private.canadianshield.cira.ca 0x3 -> NXDOMAIN
++ protected.canadianshield.cira.ca 0x3 -> NXDOMAIN
++ family.canadianshield.cira.ca 0x3 -> NXDOMAIN
++ doh.opendns.com 0x3 -> NXDOMAIN
++ doh.familyshield.opendns.com 0x3 -> NXDOMAIN
++ dns.clanless.ovh 0x3 -> NXDOMAIN
++ cloudflare-dns.com 0x3 -> NXDOMAIN
++ mozilla.cloudflare-dns.com 0x3 -> NXDOMAIN
++ security.cloudflare-dns.com 0x3 -> NXDOMAIN
++ family.cloudflare-dns.com 0x3 -> NXDOMAIN
++ dns64.cloudflare-dns.com 0x3 -> NXDOMAIN
++ ca.doh.cloudveil.org 0x3 -> NXDOMAIN
++ us.doh.cloudveil.org 0x3 -> NXDOMAIN
++ dns.colorfreedom.org 0x3 -> NXDOMAIN
++ doh.xfinity.com 0x3 -> NXDOMAIN
++ dns.circl.lu 0x3 -> NXDOMAIN
++ dns.comss.one 0x3 -> NXDOMAIN
++ dns1.conne.net 0x3 -> NXDOMAIN
++ dotdns.cryptroute.com 0x3 -> NXDOMAIN
++ odvr.nic.cz 0x3 -> NXDOMAIN
++ dns.daw.dev 0x3 -> NXDOMAIN
++ ns.00dani.me 0x3 -> NXDOMAIN
++ doh.datahata.by 0x3 -> NXDOMAIN
++ mail.data.haus 0x3 -> NXDOMAIN
++ dns.david888.com 0x3 -> NXDOMAIN
++ dns.decloudus.com 0x3 -> NXDOMAIN
++ adguard.dekonix.ru 0x3 -> NXDOMAIN
++ dns.digitale-gesellschaft.ch 0x3 -> NXDOMAIN
++ doh.disconnect.app 0x3 -> NXDOMAIN
++ dns.digitalsize.net 0x3 -> NXDOMAIN
++ dns.flatuslifir.is 0x3 -> NXDOMAIN
++ dnslow.me 0x3 -> NXDOMAIN
++ dns.pub 0x3 -> NXDOMAIN
++ doh.dns.sb 0x3 -> NXDOMAIN
++ doh.dnscrypt.uk 0x3 -> NXDOMAIN
++ v.dnscrypt.uk 0x3 -> NXDOMAIN
++ dns-doh.dnsforfamily.com 0x3 -> NXDOMAIN
++ dnsforge.de 0x3 -> NXDOMAIN
++ dns.dnshome.de 0x3 -> NXDOMAIN
++ doh.li 0x3 -> NXDOMAIN
++ dnsenc.com 0x3 -> NXDOMAIN
++ dukun.de 0x3 -> NXDOMAIN
++ dns.dyn1.de 0x3 -> NXDOMAIN
++ dnscache.e-utp.net 0x3 -> NXDOMAIN
++ edgy-dns.com 0x3 -> NXDOMAIN
++ dns.emiliyan.com 0x3 -> NXDOMAIN
++ dns.elemental.software 0x3 -> NXDOMAIN
++ dns.eddi.net 0x3 -> NXDOMAIN
++ dns.zzuhacker.cn 0x3 -> NXDOMAIN
++ dns.fancyorg.at 0x3 -> NXDOMAIN
++ doh.ffmuc.net 0x3 -> NXDOMAIN
++ dns01.flm9.net 0x3 -> NXDOMAIN
++ ns1.flodns.net 0x3 -> NXDOMAIN
++ dns.froth.zone 0x3 -> NXDOMAIN
++ fuchur.pentament.de 0x3 -> NXDOMAIN
++ doh.funtopia.tv 0x3 -> NXDOMAIN
++ doh.funil.de 0x3 -> NXDOMAIN
++ doh.futa.gg 0x3 -> NXDOMAIN
++ dns.google 0x3 -> NXDOMAIN
++ dns64.dns.google 0x3 -> NXDOMAIN
++ 8888.google 0x3 -> NXDOMAIN
++ dns.ginovs.nl 0x3 -> NXDOMAIN
++ dns.grqu.de 0x3 -> NXDOMAIN
++ cluster-0.gac.edu 0x3 -> NXDOMAIN
++ cluster-1.gac.edu 0x3 -> NXDOMAIN
++ dns.hanmey.de 0x3 -> NXDOMAIN
++ query.hdns.io 0x3 -> NXDOMAIN
++ himedns.com 0x3 -> NXDOMAIN
++ dns.hinet.net 0x3 -> NXDOMAIN
++ hitian.me 0x3 -> NXDOMAIN
++ pihole2.hoerli.net 0x3 -> NXDOMAIN
++ dns.hostux.net 0x3 -> NXDOMAIN
++ hshh.org 0x3 -> NXDOMAIN
++ doth.huque.com 0x3 -> NXDOMAIN
++ ordns.he.net 0x3 -> NXDOMAIN
++ opennic.i2pd.xyz 0x3 -> NXDOMAIN
++ dns.ihaveacloud.com 0x3 -> NXDOMAIN
++ buc-m2.illmods.com 0x3 -> NXDOMAIN
++ dns.indust.me 0x3 -> NXDOMAIN
++ qlf-doh.inria.fr 0x3 -> NXDOMAIN
++ doh.ibr.cs.tu-bs.de 0x3 -> NXDOMAIN
++ doh.iucc.ac.il 0x3 -> NXDOMAIN
++ public.dns.iij.jp 0x3 -> NXDOMAIN
++ dns1.in-berlin.de 0x3 -> NXDOMAIN
++ dns.ipv6dns.com 0x3 -> NXDOMAIN
++ irre.li 0x3 -> NXDOMAIN
++ jabber-germany.de 0x3 -> NXDOMAIN
++ jackyes.ovh 0x3 -> NXDOMAIN
++ doh.jeroenhd.nl 0x3 -> NXDOMAIN
++ adguard.jfchenier.ca 0x3 -> NXDOMAIN
++ dns.hahnjo.de 0x3 -> NXDOMAIN
++ jp.tiar.app 0x3 -> NXDOMAIN
++ jp.tiarap.org 0x3 -> NXDOMAIN
++ dns.kamilszczepanski.com 0x3 -> NXDOMAIN
++ dns.kawa.tf 0x3 -> NXDOMAIN
++ dns.kernel-error.de 0x3 -> NXDOMAIN
++ dns.kescher.at 0x3 -> NXDOMAIN
++ dns.k3nny.fr 0x3 -> NXDOMAIN
++ dns.kosan.moe 0x3 -> NXDOMAIN
++ xray.krnl.eu 0x3 -> NXDOMAIN
++ kswro.web.id 0x3 -> NXDOMAIN
++ doh.lacontrevoie.fr 0x3 -> NXDOMAIN
++ dns.lars-lehmann.net 0x3 -> NXDOMAIN
++ lastentarvike.fi 0x3 -> NXDOMAIN
++ eu1.dns.lavate.ch 0x3 -> NXDOMAIN
++ doh.libredns.gr 0x3 -> NXDOMAIN
++ dns.lightmaster.pw 0x3 -> NXDOMAIN
++ sby-doh.limotelu.org 0x3 -> NXDOMAIN
++ masters-of-cloud.de 0x3 -> NXDOMAIN
++ br.servers.legat.ml 0x3 -> NXDOMAIN
++ dns.maybe.icu 0x3 -> NXDOMAIN
++ chewbacca.meganerd.nl 0x3 -> NXDOMAIN
++ dns.melalandia.tk 0x3 -> NXDOMAIN
++ testaghome.meshkov.info 0x3 -> NXDOMAIN
++ doh.micronets.in 0x3 -> NXDOMAIN
++ dns.truong.fi 0x3 -> NXDOMAIN
++ dnstls.mobik.com 0x3 -> NXDOMAIN
++ dns.molinero.dev 0x3 -> NXDOMAIN
++ zrh1-ns01.monzoon.net 0x3 -> NXDOMAIN
++ www.morbitzer.de 0x3 -> NXDOMAIN
++ doh.mullvad.net 0x3 -> NXDOMAIN
++ adblock.doh.mullvad.net 0x3 -> NXDOMAIN
++ dns.murgi.de 0x3 -> NXDOMAIN
++ blackhole.myon.lu 0x3 -> NXDOMAIN
++ dns.ndo.dev 0x3 -> NXDOMAIN
++ adguard.ender.fr 0x3 -> NXDOMAIN
++ nebula.tru.io 0x3 -> NXDOMAIN
++ cube.neubsi.at 0x3 -> NXDOMAIN
++ doh.luigi.nexific.it 0x3 -> NXDOMAIN
++ doh.lv 0x3 -> NXDOMAIN
++ doh.nic.lv 0x3 -> NXDOMAIN
++ adguard.nielsvoorn.nl 0x3 -> NXDOMAIN
++ doh.niyawe.de 0x3 -> NXDOMAIN
++ dns.njal.la 0x3 -> NXDOMAIN
++ resolver.noaddns.com 0x3 -> NXDOMAIN
++ pi1.node15.com 0x3 -> NXDOMAIN
++ dns.novg.net 0x3 -> NXDOMAIN
++ dns.npe.bz 0x3 -> NXDOMAIN
++ nsc.torgues.net 0x3 -> NXDOMAIN
++ dns.nullgate.net 0x3 -> NXDOMAIN
++ adguard.onlyfriends.info 0x3 -> NXDOMAIN
++ jp2.ooroot.com 0x3 -> NXDOMAIN
++ sg2.ooroot.com 0x3 -> NXDOMAIN
++ hk2.ooroot.com 0x3 -> NXDOMAIN
++ tw2.ooroot.com 0x3 -> NXDOMAIN
++ kr2.ooroot.com 0x3 -> NXDOMAIN
++ a-bld.sys-adm.in 0x3 -> NXDOMAIN
++ bld.sys-adm.in 0x3 -> NXDOMAIN
++ ns1.opennameserver.org 0x3 -> NXDOMAIN
++ ns2.opennameserver.org 0x3 -> NXDOMAIN
++ ns3.opennameserver.org 0x3 -> NXDOMAIN
++ dns.paesa.es 0x3 -> NXDOMAIN
++ kronos.plan9-dns.com 0x3 -> NXDOMAIN
++ pluton.plan9-dns.com 0x3 -> NXDOMAIN
++ helios.plan9-dns.com 0x3 -> NXDOMAIN
++ pope.cnblw.me 0x3 -> NXDOMAIN
++ doh.port53.dk 0x3 -> NXDOMAIN
++ puredns.org 0x3 -> NXDOMAIN
++ vpsus3.pzhg.me 0x3 -> NXDOMAIN
++ at.pzhg.me 0x3 -> NXDOMAIN
++ dns.quad9.net 0x3 -> NXDOMAIN
++ dns9.quad9.net 0x3 -> NXDOMAIN
++ dns10.quad9.net 0x3 -> NXDOMAIN
++ dns11.quad9.net 0x3 -> NXDOMAIN
++ doh.qis.io 0x3 -> NXDOMAIN
++ doh.360.cn 0x3 -> NXDOMAIN
++ dns.rafn.is 0x3 -> NXDOMAIN
++ rayneau.fr 0x3 -> NXDOMAIN
++ dns.reckoningslug.name 0x3 -> NXDOMAIN
++ kaitain.restena.lu 0x3 -> NXDOMAIN
++ basic.rethinkdns.com 0x3 -> NXDOMAIN
++ doh.rezhajul.io 0x3 -> NXDOMAIN
++ ricko.is 0x3 -> NXDOMAIN
++ dns.rin.sh 0x3 -> NXDOMAIN
++ resolver.r0cket.net 0x3 -> NXDOMAIN
++ dns.rubyfish.cn 0x3 -> NXDOMAIN
++ dns1.ryan-palmer.com 0x3 -> NXDOMAIN
++ doh.safesurfer.io 0x3 -> NXDOMAIN
++ dns.sellan.fr 0x3 -> NXDOMAIN
++ do.shimul.me 0x3 -> NXDOMAIN
++ dns.silen.org 0x3 -> NXDOMAIN
++ dns.slinkyman.net 0x3 -> NXDOMAIN
++ clientdns3.softcom.net 0x3 -> NXDOMAIN
++ spacedns.org 0x3 -> NXDOMAIN
++ dns.startupstack.tech 0x3 -> NXDOMAIN
++ muli.stusta.mhn.de 0x3 -> NXDOMAIN
++ esel.stusta.mhn.de 0x3 -> NXDOMAIN
++ dns.surfshark.com 0x3 -> NXDOMAIN
++ dns.switch.ch 0x3 -> NXDOMAIN
++ dns.syaifullah.com 0x3 -> NXDOMAIN
++ doh.syshero.org 0x3 -> NXDOMAIN
++ dns.telekom.de 0x3 -> NXDOMAIN
++ uk.teradns.org 0x3 -> NXDOMAIN
++ de.teradns.org 0x3 -> NXDOMAIN
++ ny.teradns.org 0x3 -> NXDOMAIN
++ tx.teradns.org 0x3 -> NXDOMAIN
++ sg.teradns.org 0x3 -> NXDOMAIN
++ dns.tesem.dog 0x3 -> NXDOMAIN
++ cloud.tezoi.com 0x3 -> NXDOMAIN
++ doh.tiar.app 0x3 -> NXDOMAIN
++ doh.tiarap.org 0x3 -> NXDOMAIN
++ timmes.nl 0x3 -> NXDOMAIN
++ dns.tls-data.de 0x3 -> NXDOMAIN
++ doh.totoro.pub 0x3 -> NXDOMAIN
++ dns.twnic.tw 0x3 -> NXDOMAIN
++ dns.therifleman.name 0x3 -> NXDOMAIN
++ dns.t53.de 0x3 -> NXDOMAIN
++ ueni.dyndns.org 0x3 -> NXDOMAIN
++ ines.zfn.uni-bremen.de 0x3 -> NXDOMAIN
++ galileo.math.unipd.it 0x3 -> NXDOMAIN
++ anycast.uncensoreddns.org 0x3 -> NXDOMAIN
++ anycast.censurfridns.dk 0x3 -> NXDOMAIN
++ unicast.uncensoreddns.org 0x3 -> NXDOMAIN
++ unicast.censurfridns.dk 0x3 -> NXDOMAIN
++ adfree.usableprivacy.net 0x3 -> NXDOMAIN
++ tor.vasi.li 0x3 -> NXDOMAIN
++ dns.vinnyp.xyz 0x3 -> NXDOMAIN
++ dns.vinokurov.tk 0x3 -> NXDOMAIN
++ dns.warpnine.de 0x3 -> NXDOMAIN
++ dns.wevpn.com 0x3 -> NXDOMAIN
++ dns-weblock.wevpn.com 0x3 -> NXDOMAIN
++ doh.wewitro.net 0x3 -> NXDOMAIN
++ iris.woozeno.eu 0x3 -> NXDOMAIN
++ 1.xhr0no.my 0x3 -> NXDOMAIN
++ doh.xcom.pro 0x3 -> NXDOMAIN
++ yarp.lefolgoc.net 0x3 -> NXDOMAIN
++ wyx.cloud 0x3 -> NXDOMAIN
++ your-dns.run 0x3 -> NXDOMAIN
++ dns.ypbind.de 0x3 -> NXDOMAIN
++ dns.zfsystem.tech 0x3 -> NXDOMAIN
++ zougloub.eu 0x3 -> NXDOMAIN
++ dns.7vpn.com 0x3 -> NXDOMAIN
++ doh.crypto.sx 0x3 -> NXDOMAIN
++ ibuki.cgnat.net 0x3 -> NXDOMAIN
++ doh-2.seby.io 0x3 -> NXDOMAIN
+#---------------------------------------------------------------
+# Detail       : Block DoH server domain names
+# Reference    : https://dnscrypt.info/public-servers/
+# Update (UTC) : 2022-11-28 07:05:15.722796
+# Rule Version : 0.0.1
+#---------------------------------------------------------------
++ doh.pl.ahadns.net 0x3 -> NXDOMAIN
++ a.passcloud.xyz 0x3 -> NXDOMAIN
++ dns11.quad9.net 0x3 -> NXDOMAIN
++ dns-doh-no-safe-search.dnsforfamily.com 0x3 -> NXDOMAIN
++ doh.tiar.app 0x3 -> NXDOMAIN
++ freedns.controld.com 0x3 -> NXDOMAIN
++ dns.circl.lu 0x3 -> NXDOMAIN
++ doh.bortzmeyer.fr 0x3 -> NXDOMAIN
++ doh.nl.ahadns.net 0x3 -> NXDOMAIN
++ family.puredns.org 0x3 -> NXDOMAIN
++ dns2.dnscrypt.ca 0x3 -> NXDOMAIN
++ dns.twnic.tw 0x3 -> NXDOMAIN
++ dns.therifleman.name 0x3 -> NXDOMAIN
++ doh-2.seby.io 0x3 -> NXDOMAIN
++ jp.tiar.app 0x3 -> NXDOMAIN
++ doh.libredns.gr 0x3 -> NXDOMAIN
++ doh-ipv6.crypto.sx 0x3 -> NXDOMAIN
++ doh.safesurfer.io 0x3 -> NXDOMAIN
++ dns.dnswarden.com 0x3 -> NXDOMAIN
++ doh.dnscrypt.uk 0x3 -> NXDOMAIN
++ helios.plan9-dns.com 0x3 -> NXDOMAIN
++ doh.ffmuc.net 0x3 -> NXDOMAIN
++ chewbacca.meganerd.nl 0x3 -> NXDOMAIN
++ dns12.quad9.net 0x3 -> NXDOMAIN
++ odoh-target-noads-se.alekberg.net 0x3 -> NXDOMAIN
++ dns9.quad9.net 0x3 -> NXDOMAIN
++ odoh-target-noads.alekberg.net 0x3 -> NXDOMAIN
++ doh.cleanbrowsing.org 0x3 -> NXDOMAIN
++ kronos.plan9-dns.com 0x3 -> NXDOMAIN
++ dns.digitalsize.net 0x3 -> NXDOMAIN
++ dns.nextdns.io 0x3 -> NXDOMAIN
++ doh-fi.blahdns.com 0x3 -> NXDOMAIN
++ dnslow.me 0x3 -> NXDOMAIN
++ doh.tiarap.org 0x3 -> NXDOMAIN
++ doh.appliedprivacy.net 0x3 -> NXDOMAIN
++ dns.alidns.com 0x3 -> NXDOMAIN
++ dns-doh.dnsforfamily.com 0x3 -> NXDOMAIN
++ dnscache.e-utp.net 0x3 -> NXDOMAIN
++ dns-family.adguard.com 0x3 -> NXDOMAIN
++ doh.la.ahadns.net 0x3 -> NXDOMAIN
++ doh.chi.ahadns.net 0x3 -> NXDOMAIN
++ jp.tiarap.org 0x3 -> NXDOMAIN
++ odoh.cloudflare-dns.com 0x3 -> NXDOMAIN
++ dnsse-noads.alekberg.net 0x3 -> NXDOMAIN
++ dns.brahma.world 0x3 -> NXDOMAIN
++ doh-jp.blahdns.com 0x3 -> NXDOMAIN
++ puredns.org 0x3 -> NXDOMAIN
++ dnsnl-noads.alekberg.net 0x3 -> NXDOMAIN
++ security.cloudflare-dns.com 0x3 -> NXDOMAIN
++ doh.crypto.sx 0x3 -> NXDOMAIN
++ odoh.crypto.sx 0x3 -> NXDOMAIN
++ dnsnl.alekberg.net 0x3 -> NXDOMAIN
++ dns1.ryan-palmer.com 0x3 -> NXDOMAIN
++ unicast.uncensoreddns.org 0x3 -> NXDOMAIN
++ dns10.quad9.net 0x3 -> NXDOMAIN
++ anycast.dns.nextdns.io 0x3 -> NXDOMAIN
++ dns1.dnscrypt.ca 0x3 -> NXDOMAIN
++ dns.digitale-gesellschaft.ch 0x3 -> NXDOMAIN
++ public.dns.iij.jp 0x3 -> NXDOMAIN
++ anycast.uncensoreddns.org 0x3 -> NXDOMAIN
++ doh.opendns.com 0x3 -> NXDOMAIN
++ family.cloudflare-dns.com 0x3 -> NXDOMAIN
++ doh.ny.ahadns.net 0x3 -> NXDOMAIN
++ adfree.usableprivacy.net 0x3 -> NXDOMAIN
++ dns2.ipv6.dnscrypt.ca 0x3 -> NXDOMAIN
++ dns.google 0x3 -> NXDOMAIN
++ ibksturm.synology.me 0x3 -> NXDOMAIN
++ dns.quad9.net 0x3 -> NXDOMAIN
++ pluton.plan9-dns.com 0x3 -> NXDOMAIN
++ dnsforge.de 0x3 -> NXDOMAIN
++ doh.seby.io 0x3 -> NXDOMAIN
++ dns.njal.la 0x3 -> NXDOMAIN
++ doh.sb 0x3 -> NXDOMAIN
++ dnsse.alekberg.net 0x3 -> NXDOMAIN
++ ordns.he.net 0x3 -> NXDOMAIN
++ doh.mullvad.net 0x3 -> NXDOMAIN
++ dns.switch.ch 0x3 -> NXDOMAIN
++ odoh-target-se.alekberg.net 0x3 -> NXDOMAIN
++ dns1.ipv6.dnscrypt.ca 0x3 -> NXDOMAIN
++ dns-unfiltered.adguard.com 0x3 -> NXDOMAIN
++ dns.bebasid.com 0x3 -> NXDOMAIN
++ v.dnscrypt.uk 0x3 -> NXDOMAIN
++ odoh-target.alekberg.net 0x3 -> NXDOMAIN
++ sby-doh.limotelu.org 0x3 -> NXDOMAIN
++ dns.adguard.com 0x3 -> NXDOMAIN
++ adblock.doh.mullvad.net 0x3 -> NXDOMAIN
++ dns.cloudflare.com 0x3 -> NXDOMAIN
++ dohtrial.att.net 0x3 -> NXDOMAIN
+

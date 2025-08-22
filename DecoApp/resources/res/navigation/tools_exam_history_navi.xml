@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/sdn_admin_navi" app:startDestination="@+id/historyListFragment">
+    <fragment android:label="ExamHistoryListShareFragment" android:name="com.tplink.lib.networktoolsbox.ui.wireless_examine.view.ExamHistoryListShareFragment" android:id="@+id/historyListFragment">
+        <action android:id="@+id/action_historyList_to_historyDetail" app:destination="@+id/historyDetailFragment" app:enterAnim="@anim/nav_default_enter_anim" app:exitAnim="@anim/nav_default_exit_anim"/>
+    </fragment>
+    <fragment android:label="ExamHistoryDetailShareFragment" android:name="com.tplink.lib.networktoolsbox.ui.wireless_examine.view.ExamHistoryDetailShareFragment" android:id="@+id/historyDetailFragment"/>
+</navigation>

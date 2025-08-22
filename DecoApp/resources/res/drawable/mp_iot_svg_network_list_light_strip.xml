@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="44dp" android:width="44dp" android:viewportWidth="44" android:viewportHeight="44">
+    <path android:fillColor="#eefcfe" android:pathData="M22,0L22,0A22,22 0,0 1,44 22L44,22A22,22 0,0 1,22 44L22,44A22,22 0,0 1,0 22L0,22A22,22 0,0 1,22 0z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="#4dc2fe" android:pathData="M18.943,11L34.987,20.263L34.987,20.263L31.197,26.827C30.645,27.783 29.422,28.111 28.465,27.559L14.153,19.296C13.197,18.743 12.869,17.52 13.421,16.564L16.211,11.732C16.763,10.775 17.986,10.448 18.943,11Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="@drawable/$mp_iot_svg_network_list_light_strip__0" android:pathData="M11,20.263L35,20.263L35,20.263L35,28.526C35,29.631 34.105,30.526 33,30.526L11,30.526C9.895,30.526 9,29.631 9,28.526L9,22.263C9,21.159 9.895,20.263 11,20.263Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="#ffffff" android:pathData="M13.105,25.737m-2.053,0a2.053,2.053 0,1 1,4.105 0a2.053,2.053 0,1 1,-4.105 0" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="0"/>
+    <path android:fillColor="#ffffff" android:pathData="M22,25.737m-2.053,0a2.053,2.053 0,1 1,4.105 0a2.053,2.053 0,1 1,-4.105 0" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="0"/>
+    <path android:fillColor="#ffffff" android:pathData="M30.895,25.737m-2.053,0a2.053,2.053 0,1 1,4.105 0a2.053,2.053 0,1 1,-4.105 0" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="0"/>
+</vector>

@@ -1,0 +1,482 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/wireless_common.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  4
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: GETGLOBAL R1 K0        ; R1 := require
+    2 [-]: LOADK     R2 K1        ; R2 := "luci.model.subprocess"
+    3 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    4 [-]: GETGLOBAL R2 K0        ; R2 := require
+    5 [-]: LOADK     R3 K2        ; R3 := "luci.tools.debug"
+    6 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    7 [-]: CLOSURE   R3 0         ; R3 := closure(Function #0_0)
+    8 [-]: MOVE      R0 R1        ; R0 := R1
+    9 [-]: SETTABLE  R0 K3 R3     ; R0["get_support_channel_5g"] := R3
+   10 [-]: CLOSURE   R3 1         ; R3 := closure(Function #0_1)
+   11 [-]: MOVE      R0 R1        ; R0 := R1
+   12 [-]: SETTABLE  R0 K4 R3     ; R0["get_support_channel_2g"] := R3
+   13 [-]: CLOSURE   R3 2         ; R3 := closure(Function #0_2)
+   14 [-]: MOVE      R0 R1        ; R0 := R1
+   15 [-]: SETTABLE  R0 K5 R3     ; R0["get_support_channel_5g_2"] := R3
+   16 [-]: CLOSURE   R3 3         ; R3 := closure(Function #0_3)
+   17 [-]: MOVE      R0 R1        ; R0 := R1
+   18 [-]: SETTABLE  R0 K6 R3     ; R0["get_support_channel_6g"] := R3
+   19 [-]: CLOSURE   R3 4         ; R3 := closure(Function #0_4)
+   20 [-]: MOVE      R0 R0        ; R0 := R0
+   21 [-]: SETTABLE  R0 K7 R3     ; R0["is_channel_support_5G"] := R3
+   22 [-]: CLOSURE   R3 5         ; R3 := closure(Function #0_5)
+   23 [-]: MOVE      R0 R0        ; R0 := R0
+   24 [-]: SETTABLE  R0 K8 R3     ; R0["is_channel_support_2G"] := R3
+   25 [-]: CLOSURE   R3 6         ; R3 := closure(Function #0_6)
+   26 [-]: MOVE      R0 R0        ; R0 := R0
+   27 [-]: SETTABLE  R0 K9 R3     ; R0["is_channel_support_5G2"] := R3
+   28 [-]: CLOSURE   R3 7         ; R3 := closure(Function #0_7)
+   29 [-]: MOVE      R0 R0        ; R0 := R0
+   30 [-]: SETTABLE  R0 K10 R3    ; R0["is_channel_support_6G"] := R3
+   31 [-]: CLOSURE   R3 8         ; R3 := closure(Function #0_8)
+   32 [-]: MOVE      R0 R1        ; R0 := R1
+   33 [-]: SETTABLE  R0 K11 R3    ; R0["get_channel"] := R3
+   34 [-]: CLOSURE   R3 9         ; R3 := closure(Function #0_9)
+   35 [-]: MOVE      R0 R1        ; R0 := R1
+   36 [-]: SETTABLE  R0 K12 R3    ; R0["scan_special_ssid"] := R3
+   37 [-]: CLOSURE   R3 10        ; R3 := closure(Function #0_10)
+   38 [-]: SETTABLE  R0 K13 R3    ; R0["ssid_exist"] := R3
+   39 [-]: CLOSURE   R3 11        ; R3 := closure(Function #0_11)
+   40 [-]: SETTABLE  R0 K14 R3    ; R0["scan_user_ssid"] := R3
+   41 [-]: RETURN    R0 2         ; return R0
+   42 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 13
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["call_output"]
+    2 [-]: NEWTABLE  R1 3 0       ; R1 := {} (size = 3,0)
+    3 [-]: LOADK     R2 K1        ; R2 := "iwlist"
+    4 [-]: LOADK     R3 K2        ; R3 := "ath12"
+    5 [-]: LOADK     R4 K3        ; R4 := "channel"
+    6 [-]: SETLIST   R1 3 1       ; R1[0] to R1[2] := R2 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=3, c=1, FPF=50
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    9 [-]: GETGLOBAL R2 K4        ; R2 := string
+   10 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["gmatch"]
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: LOADK     R4 K6        ; R4 := "Channel%s*([%d]+)%s*"
+   13 [-]: CALL      R2 3 4       ; R2 to R4 := R2(R3 to R4)
+   14 [-]: JMP       6            ; PC += 6 (goto 21)
+   15 [-]: LEN       R6 R1        ; R6 := #R1
+   16 [-]: ADD       R6 R6 K7     ; R6 := R6 + Unknown_Type_Error
+   17 [-]: GETGLOBAL R7 K8        ; R7 := tonumber
+   18 [-]: MOVE      R8 R5        ; R8 := R5
+   19 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   20 [-]: SETTABLE  R1 R6 R7     ; R1[R6] := R7
+   21 [-]: TFORLOOP  R2 1         ; R5 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 23
+   22 [-]: JMP       -8           ; PC += -8 (goto 15)
+   23 [-]: RETURN    R1 2         ; return R1
+   24 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 22
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["call_output"]
+    2 [-]: NEWTABLE  R1 3 0       ; R1 := {} (size = 3,0)
+    3 [-]: LOADK     R2 K1        ; R2 := "iwlist"
+    4 [-]: LOADK     R3 K2        ; R3 := "ath02"
+    5 [-]: LOADK     R4 K3        ; R4 := "channel"
+    6 [-]: SETLIST   R1 3 1       ; R1[0] to R1[2] := R2 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=3, c=1, FPF=50
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    9 [-]: GETGLOBAL R2 K4        ; R2 := string
+   10 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["gmatch"]
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: LOADK     R4 K6        ; R4 := "Channel%s*([%d]+)%s*"
+   13 [-]: CALL      R2 3 4       ; R2 to R4 := R2(R3 to R4)
+   14 [-]: JMP       6            ; PC += 6 (goto 21)
+   15 [-]: LEN       R6 R1        ; R6 := #R1
+   16 [-]: ADD       R6 R6 K7     ; R6 := R6 + Unknown_Type_Error
+   17 [-]: GETGLOBAL R7 K8        ; R7 := tonumber
+   18 [-]: MOVE      R8 R5        ; R8 := R5
+   19 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   20 [-]: SETTABLE  R1 R6 R7     ; R1[R6] := R7
+   21 [-]: TFORLOOP  R2 1         ; R5 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 23
+   22 [-]: JMP       -8           ; PC += -8 (goto 15)
+   23 [-]: RETURN    R1 2         ; return R1
+   24 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 31
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["call_output"]
+    2 [-]: NEWTABLE  R1 3 0       ; R1 := {} (size = 3,0)
+    3 [-]: LOADK     R2 K1        ; R2 := "iwlist"
+    4 [-]: LOADK     R3 K2        ; R3 := "ath22"
+    5 [-]: LOADK     R4 K3        ; R4 := "channel"
+    6 [-]: SETLIST   R1 3 1       ; R1[0] to R1[2] := R2 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=3, c=1, FPF=50
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    9 [-]: GETGLOBAL R2 K4        ; R2 := string
+   10 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["gmatch"]
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: LOADK     R4 K6        ; R4 := "Channel%s*([%d]+)%s*"
+   13 [-]: CALL      R2 3 4       ; R2 to R4 := R2(R3 to R4)
+   14 [-]: JMP       6            ; PC += 6 (goto 21)
+   15 [-]: LEN       R6 R1        ; R6 := #R1
+   16 [-]: ADD       R6 R6 K7     ; R6 := R6 + Unknown_Type_Error
+   17 [-]: GETGLOBAL R7 K8        ; R7 := tonumber
+   18 [-]: MOVE      R8 R5        ; R8 := R5
+   19 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   20 [-]: SETTABLE  R1 R6 R7     ; R1[R6] := R7
+   21 [-]: TFORLOOP  R2 1         ; R5 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 23
+   22 [-]: JMP       -8           ; PC += -8 (goto 15)
+   23 [-]: RETURN    R1 2         ; return R1
+   24 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 40
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["call_output"]
+    2 [-]: NEWTABLE  R1 3 0       ; R1 := {} (size = 3,0)
+    3 [-]: LOADK     R2 K1        ; R2 := "iwlist"
+    4 [-]: LOADK     R3 K2        ; R3 := "ath22"
+    5 [-]: LOADK     R4 K3        ; R4 := "channel"
+    6 [-]: SETLIST   R1 3 1       ; R1[0] to R1[2] := R2 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=3, c=1, FPF=50
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    9 [-]: GETGLOBAL R2 K4        ; R2 := string
+   10 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["gmatch"]
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: LOADK     R4 K6        ; R4 := "Channel%s*([%d]+)%s*"
+   13 [-]: CALL      R2 3 4       ; R2 to R4 := R2(R3 to R4)
+   14 [-]: JMP       6            ; PC += 6 (goto 21)
+   15 [-]: LEN       R6 R1        ; R6 := #R1
+   16 [-]: ADD       R6 R6 K7     ; R6 := R6 + Unknown_Type_Error
+   17 [-]: GETGLOBAL R7 K8        ; R7 := tonumber
+   18 [-]: MOVE      R8 R5        ; R8 := R5
+   19 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   20 [-]: SETTABLE  R1 R6 R7     ; R1[R6] := R7
+   21 [-]: TFORLOOP  R2 1         ; R5 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 23
+   22 [-]: JMP       -8           ; PC += -8 (goto 15)
+   23 [-]: RETURN    R1 2         ; return R1
+   24 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 49
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["get_support_channel_5g"]
+    2 [-]: CALL      R1 1 2       ; R1 := R1()
+    3 [-]: GETGLOBAL R2 K1        ; R2 := ipairs
+    4 [-]: MOVE      R3 R1        ; R3 := R1
+    5 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+    6 [-]: JMP       10           ; PC += 10 (goto 17)
+    7 [-]: GETGLOBAL R7 K2        ; R7 := tonumber
+    8 [-]: MOVE      R8 R0        ; R8 := R0
+    9 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   10 [-]: GETGLOBAL R8 K2        ; R8 := tonumber
+   11 [-]: MOVE      R9 R6        ; R9 := R6
+   12 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   13 [-]: EQ        0 R7 R8      ; if R7 == R8 then goto 15 else goto 17
+   14 [-]: JMP       2            ; PC += 2 (goto 17)
+   15 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   16 [-]: RETURN    R7 2         ; return R7
+   17 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 19
+   18 [-]: JMP       -12          ; PC += -12 (goto 7)
+   19 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   20 [-]: RETURN    R2 2         ; return R2
+   21 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 59
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["get_support_channel_2g"]
+    2 [-]: CALL      R1 1 2       ; R1 := R1()
+    3 [-]: GETGLOBAL R2 K1        ; R2 := ipairs
+    4 [-]: MOVE      R3 R1        ; R3 := R1
+    5 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+    6 [-]: JMP       10           ; PC += 10 (goto 17)
+    7 [-]: GETGLOBAL R7 K2        ; R7 := tonumber
+    8 [-]: MOVE      R8 R0        ; R8 := R0
+    9 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   10 [-]: GETGLOBAL R8 K2        ; R8 := tonumber
+   11 [-]: MOVE      R9 R6        ; R9 := R6
+   12 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   13 [-]: EQ        0 R7 R8      ; if R7 == R8 then goto 15 else goto 17
+   14 [-]: JMP       2            ; PC += 2 (goto 17)
+   15 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   16 [-]: RETURN    R7 2         ; return R7
+   17 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 19
+   18 [-]: JMP       -12          ; PC += -12 (goto 7)
+   19 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   20 [-]: RETURN    R2 2         ; return R2
+   21 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 69
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["get_support_channel_5g_2"]
+    2 [-]: CALL      R1 1 2       ; R1 := R1()
+    3 [-]: GETGLOBAL R2 K1        ; R2 := ipairs
+    4 [-]: MOVE      R3 R1        ; R3 := R1
+    5 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+    6 [-]: JMP       10           ; PC += 10 (goto 17)
+    7 [-]: GETGLOBAL R7 K2        ; R7 := tonumber
+    8 [-]: MOVE      R8 R0        ; R8 := R0
+    9 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   10 [-]: GETGLOBAL R8 K2        ; R8 := tonumber
+   11 [-]: MOVE      R9 R6        ; R9 := R6
+   12 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   13 [-]: EQ        0 R7 R8      ; if R7 == R8 then goto 15 else goto 17
+   14 [-]: JMP       2            ; PC += 2 (goto 17)
+   15 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   16 [-]: RETURN    R7 2         ; return R7
+   17 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 19
+   18 [-]: JMP       -12          ; PC += -12 (goto 7)
+   19 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   20 [-]: RETURN    R2 2         ; return R2
+   21 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 79
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["get_support_channel_6g"]
+    2 [-]: CALL      R1 1 2       ; R1 := R1()
+    3 [-]: GETGLOBAL R2 K1        ; R2 := ipairs
+    4 [-]: MOVE      R3 R1        ; R3 := R1
+    5 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+    6 [-]: JMP       10           ; PC += 10 (goto 17)
+    7 [-]: GETGLOBAL R7 K2        ; R7 := tonumber
+    8 [-]: MOVE      R8 R0        ; R8 := R0
+    9 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   10 [-]: GETGLOBAL R8 K2        ; R8 := tonumber
+   11 [-]: MOVE      R9 R6        ; R9 := R6
+   12 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   13 [-]: EQ        0 R7 R8      ; if R7 == R8 then goto 15 else goto 17
+   14 [-]: JMP       2            ; PC += 2 (goto 17)
+   15 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   16 [-]: RETURN    R7 2         ; return R7
+   17 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 19
+   18 [-]: JMP       -12          ; PC += -12 (goto 7)
+   19 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   20 [-]: RETURN    R2 2         ; return R2
+   21 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_8
+; Defined at line: 89
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["call_output"]
+    2 [-]: NEWTABLE  R1 3 0       ; R1 := {} (size = 3,0)
+    3 [-]: LOADK     R2 K1        ; R2 := "iwlist"
+    4 [-]: LOADK     R3 K2        ; R3 := "ath12"
+    5 [-]: LOADK     R4 K3        ; R4 := "channel"
+    6 [-]: SETLIST   R1 3 1       ; R1[0] to R1[2] := R2 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=3, c=1, FPF=50
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: SELF      R0 R0 K4     ; R1 := R0; R0 := R0["match"]
+    9 [-]: LOADK     R2 K5        ; R2 := "%(Channel%s*([%d]+)%)"
+   10 [-]: CALL      R0 3 2       ; R0 := R0(R1 to R2)
+   11 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   12 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["call_output"]
+   13 [-]: NEWTABLE  R2 3 0       ; R2 := {} (size = 3,0)
+   14 [-]: LOADK     R3 K1        ; R3 := "iwlist"
+   15 [-]: LOADK     R4 K6        ; R4 := "ath02"
+   16 [-]: LOADK     R5 K3        ; R5 := "channel"
+   17 [-]: SETLIST   R2 3 1       ; R2[0] to R2[2] := R3 to R5 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=3, c=1, FPF=50
+   18 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   19 [-]: SELF      R1 R1 K4     ; R2 := R1; R1 := R1["match"]
+   20 [-]: LOADK     R3 K5        ; R3 := "%(Channel%s*([%d]+)%)"
+   21 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+   22 [-]: LOADNIL   R2 R2        ; R2 := nil
+   23 [-]: GETGLOBAL R3 K7        ; R3 := require
+   24 [-]: LOADK     R4 K8        ; R4 := "luci.model.mode"
+   25 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   26 [-]: GETTABLE  R4 R3 K9     ; R4 := R3["is_tri_band_support"]
+   27 [-]: CALL      R4 1 2       ; R4 := R4()
+   28 [-]: LOADNIL   R5 R5        ; R5 := nil
+   29 [-]: EQ        0 R4 K10     ; if R4 == true then goto 31 else goto 62
+   30 [-]: JMP       31           ; PC += 31 (goto 62)
+   31 [-]: GETTABLE  R6 R3 K11    ; R6 := R3["is_band_6g_support"]
+   32 [-]: CALL      R6 1 2       ; R6 := R6()
+   33 [-]: EQ        0 R6 K10     ; if R6 == true then goto 35 else goto 48
+   34 [-]: JMP       13           ; PC += 13 (goto 48)
+   35 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   36 [-]: GETTABLE  R6 R6 K0     ; R6 := R6["call_output"]
+   37 [-]: NEWTABLE  R7 3 0       ; R7 := {} (size = 3,0)
+   38 [-]: LOADK     R8 K1        ; R8 := "iwlist"
+   39 [-]: LOADK     R9 K12       ; R9 := "ath22"
+   40 [-]: LOADK     R10 K3       ; R10 := "channel"
+   41 [-]: SETLIST   R7 3 1       ; R7[0] to R7[2] := R8 to R10 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=7, b=3, c=1, FPF=50
+   42 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   43 [-]: SELF      R6 R6 K4     ; R7 := R6; R6 := R6["match"]
+   44 [-]: LOADK     R8 K5        ; R8 := "%(Channel%s*([%d]+)%)"
+   45 [-]: CALL      R6 3 2       ; R6 := R6(R7 to R8)
+   46 [-]: MOVE      R2 R6        ; R2 := R6
+   47 [-]: JMP       14           ; PC += 14 (goto 62)
+   48 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   49 [-]: GETTABLE  R6 R6 K0     ; R6 := R6["call_output"]
+   50 [-]: NEWTABLE  R7 3 0       ; R7 := {} (size = 3,0)
+   51 [-]: LOADK     R8 K1        ; R8 := "iwlist"
+   52 [-]: LOADK     R9 K12       ; R9 := "ath22"
+   53 [-]: LOADK     R10 K3       ; R10 := "channel"
+   54 [-]: SETLIST   R7 3 1       ; R7[0] to R7[2] := R8 to R10 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=7, b=3, c=1, FPF=50
+   55 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   56 [-]: SELF      R6 R6 K4     ; R7 := R6; R6 := R6["match"]
+   57 [-]: LOADK     R8 K5        ; R8 := "%(Channel%s*([%d]+)%)"
+   58 [-]: CALL      R6 3 2       ; R6 := R6(R7 to R8)
+   59 [-]: TESTSET   R5 R6 1      ; if R6 then R5 := R6 ; goto 62 else goto 61
+   60 [-]: JMP       1            ; PC += 1 (goto 62)
+   61 [-]: LOADK     R5 K13       ; R5 := "0"
+   62 [-]: NEWTABLE  R6 0 0       ; R6 := {} (size = 0,0)
+   63 [-]: SETTABLE  R6 K14 R0    ; R6["5g"] := R0
+   64 [-]: SETTABLE  R6 K15 R1    ; R6["2g"] := R1
+   65 [-]: EQ        0 R4 K10     ; if R4 == true then goto 67 else goto 74
+   66 [-]: JMP       7            ; PC += 7 (goto 74)
+   67 [-]: GETTABLE  R7 R3 K11    ; R7 := R3["is_band_6g_support"]
+   68 [-]: CALL      R7 1 2       ; R7 := R7()
+   69 [-]: EQ        0 R7 K10     ; if R7 == true then goto 71 else goto 73
+   70 [-]: JMP       2            ; PC += 2 (goto 73)
+   71 [-]: SETTABLE  R6 K16 R2    ; R6["6g"] := R2
+   72 [-]: JMP       1            ; PC += 1 (goto 74)
+   73 [-]: SETTABLE  R6 K17 R5    ; R6["5g_2"] := R5
+   74 [-]: RETURN    R6 2         ; return R6
+   75 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_9
+; Defined at line: 119
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  17
+
+    0 [-]: LOADBOOL  R3 0 0       ; R3 := false
+    1 [-]: GETGLOBAL R4 K0        ; R4 := pairs
+    2 [-]: MOVE      R5 R0        ; R5 := R0
+    3 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+    4 [-]: JMP       27           ; PC += 27 (goto 32)
+    5 [-]: GETTABLE  R9 R1 R7     ; R9 := R1[R7]
+    6 [-]: TEST      R9 0         ; if R9 then goto 8 else goto 32
+    7 [-]: JMP       24           ; PC += 24 (goto 32)
+    8 [-]: GETTABLE  R9 R0 R7     ; R9 := R0[R7]
+    9 [-]: TEST      R9 0         ; if R9 then goto 11 else goto 32
+   10 [-]: JMP       21           ; PC += 21 (goto 32)
+   11 [-]: GETUPVAL  R9 U0        ; R9 := U0
+   12 [-]: GETTABLE  R9 R9 K1     ; R9 := R9["call_output"]
+   13 [-]: NEWTABLE  R10 6 0      ; R10 := {} (size = 6,0)
+   14 [-]: LOADK     R11 K2       ; R11 := "wlanconfig"
+   15 [-]: GETTABLE  R12 R1 R7    ; R12 := R1[R7]
+   16 [-]: LOADK     R13 K3       ; R13 := "scan"
+   17 [-]: LOADK     R14 K4       ; R14 := "-c"
+   18 [-]: LOADK     R15 K5       ; R15 := "1"
+   19 [-]: GETTABLE  R16 R0 R7    ; R16 := R0[R7]
+   20 [-]: SETLIST   R10 6 1      ; R10[0] to R10[5] := R11 to R16 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=10, b=6, c=1, FPF=50
+   21 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   22 [-]: SELF      R10 R9 K6    ; R11 := R9; R10 := R9["gmatch"]
+   23 [-]: LOADK     R12 K7       ; R12 := "ESSID:([%C]+)%s+BSSID:[%w:]+%s+CHANNEL:%s*([%d]+)%s"
+   24 [-]: CALL      R10 3 4      ; R10 to R12 := R10(R11 to R12)
+   25 [-]: JMP       4            ; PC += 4 (goto 30)
+   26 [-]: EQ        0 R13 R2     ; if R13 == R2 then goto 28 else goto 30
+   27 [-]: JMP       2            ; PC += 2 (goto 30)
+   28 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   29 [-]: JMP       2            ; PC += 2 (goto 32)
+   30 [-]: TFORLOOP  R10 2        ; R13 to R14 := R10(R11,R12); if R13 ~= nil then R12 := R13 else goto 32
+   31 [-]: JMP       -6           ; PC += -6 (goto 26)
+   32 [-]: TFORLOOP  R4 2         ; R7 to R8 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 34
+   33 [-]: JMP       -29          ; PC += -29 (goto 5)
+   34 [-]: RETURN    R3 2         ; return R3
+   35 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_10
+; Defined at line: 140
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: NEWTABLE  R2 0 2       ; R2 := {} (size = 0,2)
+    1 [-]: SETTABLE  R2 K0 K1     ; R2["exist"] := false
+    2 [-]: SETTABLE  R2 K2 K3     ; R2["channel"] := Unknown_Type_Error
+    3 [-]: SELF      R3 R0 K4     ; R4 := R0; R3 := R0["gmatch"]
+    4 [-]: LOADK     R5 K5        ; R5 := "ESSID:\"([%C]+)\"%s+Mode:Master%s+Frequency:%d%.[%d]+%s+GHz%s+%(Channel%s*([%d]+)%)"
+    5 [-]: CALL      R3 3 4       ; R3 to R5 := R3(R4 to R5)
+    6 [-]: JMP       5            ; PC += 5 (goto 12)
+    7 [-]: EQ        0 R6 R1      ; if R6 == R1 then goto 9 else goto 12
+    8 [-]: JMP       3            ; PC += 3 (goto 12)
+    9 [-]: SETTABLE  R2 K2 R7     ; R2["channel"] := R7
+   10 [-]: SETTABLE  R2 K0 K6     ; R2["exist"] := true
+   11 [-]: JMP       2            ; PC += 2 (goto 14)
+   12 [-]: TFORLOOP  R3 2         ; R6 to R7 := R3(R4,R5); if R6 ~= nil then R5 := R6 else goto 14
+   13 [-]: JMP       -7           ; PC += -7 (goto 7)
+   14 [-]: RETURN    R2 2         ; return R2
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_11
+; Defined at line: 153
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    1 [-]: RETURN    R2 2         ; return R2
+    2 [-]: RETURN    R0 1         ; return 
+
+

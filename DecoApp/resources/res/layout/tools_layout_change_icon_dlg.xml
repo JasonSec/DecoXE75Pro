@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:gravity="center_vertical" android:id="@+id/dlg_take_photo" android:background="@color/tools_color_bottom_sheet_card_background" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/tools_take_photo" android:paddingStart="20dp" style="@style/Widget.NetworkTools.TextView.Primary.Body1"/>
+    <TextView android:gravity="center_vertical" android:id="@+id/dlg_chose_album" android:background="@color/tools_color_bottom_sheet_card_background" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/tools_choose_from_photos" android:paddingStart="20dp" style="@style/Widget.NetworkTools.TextView.Primary.Body1"/>
+</LinearLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/internal_ip_custom_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" app:layout_constraintTop_toTopOf="0" style="?attr/materialCardViewStyle">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/internal_ip_custom_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemDivider="false" app:itemStartIcon="@drawable/svg_device_custom" app:itemTitle="@string/location_custom"/>
+        <com.tplink.design.text.TPTextField android:id="@+id/internal_ip_custom_input" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/internal_ip_custom_item" app:placeholderText="@string/advanced_ipv6_firewall_client_enter_ip"/>
+    </com.tplink.design.card.TPConstraintCardView>
+    <com.tplink.design.list.TPListSectionView android:id="@+id/firewall_client_list_sv" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/advanced_ipv6_firewall_select_client" app:layout_constraintTop_toBottomOf="@+id/internal_ip_custom_card"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

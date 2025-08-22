@@ -1,0 +1,24 @@
+#!/bin/sh /etc/rc.common
+#
+# Copyright (c) 2017 Qualcomm Technologies, Inc.
+#
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+
+START=98
+
+start_diag_app()
+{
+	local serverip=`grep -oh "serverip.*#"  /proc/cmdline  | awk -F '#' '{print $2}'`
+	#/usr/sbin/diag_socket_app -a $serverip &
+	/usr/sbin/diag_socket_app -a 192.168.0.100 &
+	ftm -n &
+	echo "/usr/sbin/diag_socket_app started" > /dev/console
+}
+
+start() {
+	#is_ftm=`grep wifi_ftm_mode /proc/cmdline | wc -l`
+	local cal_flags=`/sbin/is_cal`
+	[ "$cal_flags" = "false" ] && start_diag_app
+}
+

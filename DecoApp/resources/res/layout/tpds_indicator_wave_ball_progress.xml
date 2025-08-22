@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <com.tplink.design.indicator.TPWaveBallProgressView android:id="@+id/progress_wave_ball" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/tpds_all_dp_120" android:minHeight="@dimen/tpds_all_dp_120" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <TextView android:gravity="center" android:id="@+id/progress_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" android:layout_below="@+id/progress_wave_ball" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/progress_wave_ball" app:layout_constraintVertical_bias="0" style="@style/Widget.TPDesign.TextView.Highlight.Subtitle2"/>
+</merge>

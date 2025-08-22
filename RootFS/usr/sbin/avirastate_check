@@ -1,0 +1,54 @@
+#!/bin/sh
+
+retry_count=15
+
+AVIRAMASTER_PROG="/etc/init.d/aviraservicemaster"
+AVIRAMASTER_PROG_START="$AVIRAMASTER_PROG start"
+AVIRAMASTER_PROG_STOP="$AVIRAMASTER_PROG stop"
+
+mode=$(uci get sysmode.sysmode.mode)
+bind_status=$(uci get cloud_config.device_status.bind_status)
+need_unbind=$(uci get cloud_config.device_status.need_unbind)
+if [ "x$mode" != "xRouter" -o "$bind_status" != "1" -o "$need_unbind" != "0" ]; then
+	rm /tmp/avirastate_checking
+	return
+fi
+
+while [ $((retry_count)) -gt 0 ]
+do
+	service=$(uci get avira.info.service)
+
+	if [ -n "$service" ]; then
+		break
+	fi
+
+	echo "### avirastate_checking $retry_count times ###" > /dev/console
+
+	ps_selector=$(ps|grep avira/aviraserviceselector|grep -v grep 2>/dev/null)
+	ps_sentinel=$(ps|grep avira/avirasentinel|grep -v grep 2>/dev/null)
+
+	if [ -n "$ps_sentinel" ]; then
+		ps_sentinelfull=$(ps|grep avira/avirasentinelfull|grep -v grep 2>/dev/null)
+		if [ -n "$ps_sentinelfull" ]; then
+			uci set avira.info.service="start"
+		else
+			uci set avira.info.service="stop"
+		fi
+		uci commit
+		lua -e 'require("luci.sys.config").saveconfig("device-config")'
+
+		$AVIRAMASTER_PROG_STOP
+		$AVIRAMASTER_PROG_START
+		break
+	fi
+
+	if [ -z "$service" ] && [ -z "$ps_selector" ]; then
+		/etc/init.d/aviraserviceselector restart
+		/etc/init.d/avirawatchdog restart
+	fi
+
+	retry_count=$((retry_count-1))
+	sleep 120
+done
+
+rm /tmp/avirastate_checking

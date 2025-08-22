@@ -1,0 +1,56 @@
+#!/bin/sh
+
+. /lib/functions.sh
+
+IPSEC_CLIENT_TUNNEL=L2TP-VPNC-PSK
+DORMANT_TIME=60
+CONSOLE=/dev/console
+ipmark="peer-ip:"
+connmark="ESTABLISHED"
+connection="L2TP-VPNC-PSK"
+DEBUG_OUTOUT=1
+DEBUG_LEVEL=6
+
+ipsec_client_debug() {
+	echo "$*" > $CONSOLE
+	if [ "$DEBUG_OUTOUT" -gt 0 ]; then
+		logger -p $DEBUG_LEVEL "IPsec-ctun: $*"
+	fi
+}
+
+while true; do
+
+	sleep $DORMANT_TIME
+
+	config_load vpn
+	config_get enabled client enabled
+	config_get vpntype client vpntype
+	config_get ipsec client ipsec
+	config_get ipsecServerIP client ipsecServerIP
+
+	if [ "$enabled" != "on" -o "$vpntype" != "l2tpvpn" -o "$ipsec" != "1" ]; then
+		ipsec_client_debug "l2tp/ipsec vpn client not running"
+		continue;
+	fi
+
+#config_load network
+
+	status=$(lua -e 'inetm = require "luci.model.internet"; inet=inetm.Internet(); print(inet:conn_state("vpn"))')
+
+	if [ "$status" != "connected" ];then
+		ipsec_info=$(ipsec status $connection|grep $connmark|grep $ipsecServerIP)
+		words=$(expr length "$ipsec_info")
+		ipsec_client_debug $0 ="$ipsec_info"= ="$words"=
+
+		#ugly
+		if [ $words -eq 0 -o "$word" = "0" ]; then
+			ipsec_client_debug "$ipsecServerIP haven't got ipsec tunnel with us, disconnect"
+			ipsec_client_debug "manually bring up tunnel $IPSEC_CLIENT_TUNNEL"
+			ipsec stroke up-nb $IPSEC_CLIENT_TUNNEL
+		else
+			ipsec_client_debug "$ipsecServerIP have got ipsec tunnel with us" ="$ipsec_info"=  ="$words"=
+			ipsec_client_debug "redial l2tp connection"
+			source /etc/hotplug.d/ipsec/01-user && start_xl2tpd_client
+		fi
+	fi
+done

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.tplink.design.topbar.TPTopBar android:id="@+id/mp_top_bar" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="0"/>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/mp_profile_name_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" app:layout_constraintTop_toBottomOf="@+id/mp_top_bar" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.text.TPTextField android:id="@+id/mp_profile_name_tf" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/mp_wl_profile_name" app:editTextHint="@string/mp_wl_enter_profile_name" app:endIconMode="2"/>
+    </com.tplink.design.card.TPConstraintCardView>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/mp_profile_connection_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" app:layout_constraintTop_toBottomOf="@+id/mp_profile_name_cv" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/mp_profile_connection_switch" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionChecked="true" app:itemActionMode="3" app:itemDivider="false" app:itemTitle="@string/mp_wl_dial_up_internet_access"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/nav_qos_info_graph" app:startDestination="@+id/fragment_select_category">
+    <fragment android:label="DpiQosSelectCategoryFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosSceneSettingFragment" android:id="@+id/fragment_select_category">
+        <action android:id="@+id/action_fragmentSelectCategory_to_fragmentSelectCategory" app:destination="@+id/fragment_qos_app_category" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="DpiQosSelectCategoryFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosSelectCategoryFragment" android:id="@+id/fragment_qos_app_category">
+        <action android:id="@+id/action_fragmentAppCategory_to_fragmentSelectApp" app:destination="@+id/fragment_qos_app" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragmentAppCategory_to_fragmentSceneInformation" app:destination="@+id/fragment_qos_information" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="DpiQosSelectAppFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosSelectAppFragment" android:id="@+id/fragment_qos_app"/>
+    <fragment android:label="DpiQosSceneInfoFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosSceneInfoFragment" android:id="@+id/fragment_qos_information"/>
+</navigation>

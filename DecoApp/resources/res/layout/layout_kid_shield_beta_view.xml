@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.tplink.design.text.TPTextViewDrawable android:textSize="@dimen/tpds_all_dp_14" android:ellipsize="end" android:gravity="center" android:id="@+id/kid_tab_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/on_the_go_title" android:maxLines="1" android:drawablePadding="@dimen/tpds_all_dp_6" app:layout_constrainedWidth="true" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/TextAppearance.TPDesign.TabLayout.TabText"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <androidx.fragment.app.FragmentContainerView android:id="@+id/advanced_ll" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16"/>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/malicious_content_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" style="@style/Widget.TPDesign.CardView">
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/malicious_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDescription="@string/kid_shield_web_filter_malicious_content" app:itemTitle="@string/kid_shield_web_filter_malicious_title"/>
+                <Button android:id="@+id/malicious_btn" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" android:layout_marginBottom="@dimen/tpds_all_dp_16" android:text="@string/kid_shield_web_filter_malicious_btn" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/malicious_item" style="?attr/materialButtonStyle"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/explicit_content_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" style="@style/Widget.TPDesign.CardView">
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/explicit_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDescription="@string/kid_shield_web_filter_explicit_not_allowed_content" app:itemEndIcon="@drawable/mp_svg_nav_more_secondary" app:itemTitle="@string/kid_shield_web_filter_explicit_title" app:layout_constraintTop_toTopOf="0"/>
+                <Button android:id="@+id/explicit_btn" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" android:layout_marginBottom="@dimen/tpds_all_dp_16" android:text="@string/kid_shield_web_filter_explicit_btn" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/explicit_item" style="?attr/materialButtonStyle"/>
+            </com.tplink.design.card.TPConstraintCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.design.text.TPTextField xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/custom_name_edit_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_20" android:layout_marginStart="@dimen/tpds_all_dp_16" android:layout_marginEnd="@dimen/tpds_all_dp_16" app:errorEnabled="true" style="@style/Widget.TPDesign.TextInputLayout.SingleLine">
+    <requestFocus/>
+</com.tplink.design.text.TPTextField>

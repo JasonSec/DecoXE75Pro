@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/mp_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="@dimen/tpds_all_dp_16" android:fillViewport="true">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.tplink.design.list.TPListSectionView android:id="@+id/dsl_status_title_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/advanced_dsl_status" app:layout_constraintTop_toTopOf="0"/>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/dsl_status_rv_card" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/dsl_status_title_tv" style="?attr/materialCardViewStyle">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/dsl_status_rv" android:layout_width="0dp" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.list.TPListSectionView android:id="@+id/link_quality_title_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/dsl_status_link_quality" app:layout_constraintTop_toBottomOf="@+id/dsl_status_rv_card"/>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/link_quality_rv_card" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/link_quality_title_tv" style="?attr/materialCardViewStyle">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/link_quality_rv" android:layout_width="0dp" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

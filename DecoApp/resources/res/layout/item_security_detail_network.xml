@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.design.list.TPThreeLineItemView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemContentTextColor="@color/mp_text_color_secondary_error_selector" app:itemDetailTextColor="@color/mp_text_color_highlight_primary_alpha_24_selector"/>

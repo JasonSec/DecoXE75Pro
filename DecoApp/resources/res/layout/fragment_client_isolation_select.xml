@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:fillViewport="true" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toTopOf="0">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.tplink.design.list.TPListSectionView android:id="@+id/iot_network_section_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing" app:itemAction="@string/m6_automation_add_new_task_trigger_select_all" app:itemTitle="@string/wireless_iot_network" app:layout_constraintTop_toTopOf="0"/>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/client_item_card_iot" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/iot_network_section_view" style="?attr/materialCardViewStyle">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/iot_network_rv" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <androidx.constraintlayout.widget.Group android:id="@+id/iot_network_group" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" app:constraint_referenced_ids="iot_network_section_view,client_item_card_iot"/>
+            <com.tplink.design.list.TPListSectionView android:id="@+id/main_network_section_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing" app:itemTitle="@string/wireless_main_network" app:layout_constraintTop_toBottomOf="@+id/client_item_card_iot"/>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/client_item_card_main" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/main_network_section_view" style="?attr/materialCardViewStyle">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/main_network_rv" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <androidx.constraintlayout.widget.Group android:id="@+id/main_network_group" android:layout_width="wrap_content" android:layout_height="wrap_content" app:constraint_referenced_ids="main_network_section_view,client_item_card_main"/>
+            <com.tplink.design.blank.TPBlankView android:id="@+id/empty_tv" android:layout_width="match_parent" android:layout_height="0dp" android:src="@mipmap/mp_ill_list_client_empty" android:text="@string/family_care_classify_device_empty_tips" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toTopOf="0"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

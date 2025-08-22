@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="44dp" android:width="44dp" android:viewportWidth="44" android:viewportHeight="44">
+    <path android:fillColor="@color/svg_icon_universal_circle_bg_color" android:pathData="M22,0L22,0A22,22 0,0 1,44 22L44,22A22,22 0,0 1,22 44L22,44A22,22 0,0 1,0 22L0,22A22,22 0,0 1,22 0z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="@drawable/$mp_iot_svg_smart_shortcut_common__0" android:pathData="M14,12L30,12A2,2 0,0 1,32 14L32,30A2,2 0,0 1,30 32L14,32A2,2 0,0 1,12 30L12,14A2,2 0,0 1,14 12z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="#84d1ff" android:pathData="M25,21L29,21A4,4 0,0 1,33 25L33,29A4,4 0,0 1,29 33L25,33A4,4 0,0 1,21 29L21,25A4,4 0,0 1,25 21z" android:strokeColor="#e6f6ff" android:strokeWidth="2" android:fillType="1"/>
+</vector>

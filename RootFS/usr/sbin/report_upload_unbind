@@ -1,0 +1,112 @@
+#!/usr/bin/lua
+
+local error = require "cloud_report.report_error"
+local sys   = require "luci.sys"
+local nixio = require "nixio"
+local dbg   = require "luci.tools.debug"
+local json = require "luci.json"
+local io    = require "io"
+local uci			= require "luci.model.uci"
+local uci_r			= uci.cursor()
+local getfirm = require "luci.model.getfirm"
+local appcloud = require "luci.model.app_cloudfirm"
+
+local content_type = "Content-type: application/json"
+local url_postfix = "/v1/license"
+local CLOUD_HOMECARE_TOKEN_FILE = "/tmp/cloud/cloud_token_homecare"
+local CACERT_FILE = "/etc/certificate/2048_newroot.cer"
+local CLOUD_UPLOAD_UNBINDING = "/tmp/cloud/cloud_upload_unbinding"
+
+local retry_count = 0
+local token
+local origin_url
+local fp
+local retry = false
+local TEST_INTERVAL = 5
+
+if nixio.fs.access(CLOUD_UPLOAD_UNBINDING) then
+	dbg.print("cloud_upload_unbind is doing, don't do again")
+	return;
+else
+	local file = io.open(CLOUD_UPLOAD_UNBINDING, "w")
+	file:close()
+end
+
+-- wait until internet is on
+local online = appcloud.check_online_status()
+local interval = TEST_INTERVAL
+while not online do
+	sys.call("sleep %d" % interval)		
+	online = appcloud.check_online_status()	
+end
+
+local function fetch_token()
+	-- keep trying to fetch toekn from cloud
+	local count = 0
+	while(true)
+	do
+		if not nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+			sys.fork_exec("cloud_getDevToken homecare")
+		end
+
+		if nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+			fp = io.open(CLOUD_HOMECARE_TOKEN_FILE, "r")
+			token = fp:read("*line")
+			origin_url = fp:read("*line")..url_postfix
+			fp:close()
+			break
+		end
+		if count <= 2 then
+			sys.call("sleep 1m")
+		else
+			sys.call("sleep 8h")
+		end
+		count = count + 1
+	end
+end
+
+while(true)
+do
+	retry = false
+	fetch_token()
+
+	uci_r:unload("cloud_config")
+	local account = uci_r:get("cloud_config","device_status", "accountid") or ""
+	local data = {
+		["deviceId"] = string.match(getfirm.getfirm_cached("DEV_ID"), "%w+"),
+		["accountId"] = account
+	}
+	
+	sys.call("echo `date` >/var/log/cloud_report_unbind.result; echo '%s' >>/var/log/cloud_report_unbind.result" % {json.encode(data)})
+	dbg.print("cloud_upload_unbind request:", json.encode(data))
+	
+	local ret
+	fp = io.popen("curl -S -l -H \"%s\" -H \"Authorization: %s\" -X DELETE -d \'%s\' --cacert %s --connect-timeout 8 %s --retry 3 --retry-delay 1 2>>/var/log/cloud_report_unbind.result" % {content_type, token, json.encode(data), CACERT_FILE, origin_url})
+	if fp then
+		ret = fp:read("*all")
+		fp:close()
+	end
+
+	dbg.print("cloud_upload_unbind response:",ret)
+	ret = json.decode(ret)
+
+	if ret ~= nil then
+		if tonumber(ret.code) == error.ERROR_MSG.ERROR_INVALID_DEVICE_TOKEN[1] then
+			--refresh token and upload again
+			sys.call("rm " .. CLOUD_HOMECARE_TOKEN_FILE)
+			retry = true
+		end
+	end
+	
+	if retry == false then
+		break
+	end
+	
+	if retry_count <= 2 then
+		sys.call("sleep 10")
+	else
+		sys.call("sleep 8h")
+	end
+	retry_count = retry_count + 1
+end
+sys.fork_exec("rm "..CLOUD_UPLOAD_UNBINDING)

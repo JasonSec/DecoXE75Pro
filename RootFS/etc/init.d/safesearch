@@ -1,0 +1,177 @@
+#!/bin/sh /etc/rc.common
+
+START=99
+USE_PROCD=1
+
+LOCK="/tmp/safesearch_reload.lock"
+
+_is_router_fap_mode()
+{
+	local ret="1"
+	config_load sysmode
+        config_get system_mode sysmode mode "Router"
+        if [ "$system_mode" == "AP" ]; then
+                ret="0"
+        fi
+
+	config_load repacd
+	config_get device_type repacd DeviceType 'RE'
+	if [ "$device_type" == 'RE' ]; then
+		ret="0"
+	fi
+
+	config_load wifi
+        config_get factory_mode ap factorymode "0"
+        if [ "$factory_mode" = "1" ];then
+                ret="0"
+        fi
+        echo "$ret"
+}
+
+_kill_safesearch_config(){
+	killall safesearch_config 2>/dev/null || echo "safesearch_config clear"
+	kill $(ps | awk '/\slock.*safesearch_domain_tbl.lock/ {print $1}') 2>/dev/null || echo "safesearch_config lock clear"
+	lock -u /tmp/safesearch_mac_tbl.lock
+}
+
+_kill_safesearch_update(){
+	# [bug][race condition] 
+	# Two reload trigger in the same time ( reload A and reload B),
+	# A killall, B safesearch_update, B lock, A lock -u, A safeserach_update, A lock.
+	killall safesearch_update 2>/dev/null || echo "safesearch_update clear"
+	killall safesearch_translate_fast 2>/dev/null || echo "safesearch_translate_fast clear"
+	kill $(ps | awk '/\slock.*safesearch_mac_tbl.lock/ {print $1}') 2>/dev/null || echo "safesearch_update lock clear"
+	lock -u /tmp/safesearch_domain_tbl.lock
+}
+
+_kill_safesearch_block_dot(){
+	killall safesearch_block_dot 2>/dev/null || echo "safesearch_block_dot clear"
+	kill $(ps | awk '/\slock.*safesearch_block_dot.lock/ {print $1}') 2>/dev/null || echo "safesearch_block_dot lock clear"
+	lock -u /tmp/safesearch_block_dot.lock
+}
+
+_kill_safesearch_block_dns_server_tls(){
+	killall safesearch_block_dns_server_tls 2>/dev/null || echo "safesearch_block_dns_server_tls clear"
+	kill $(ps | awk '/\slock.*safesearch_dns_server_tbl.lock/ {print $1}') 2>/dev/null || echo "safesearch_dns_server_tbl lock clear"
+	lock -u /tmp/safesearch_dns_server_tbl.lock
+}
+
+_clear_dns_cache(){
+        touch /etc/config/safesearch
+	uci show safesearch | grep -e "cache_.*cache" | awk -F '=' '{print $1}' | xargs -n 1 uci delete 2>/dev/null || echo "No need to remove cache"
+	uci commit
+}
+
+_insmod_if_needed(){
+	safesearch_cnt="$(uci show homecare_avira | grep "safe_search='1'" | wc -l)"
+	youtube_cnt="$(uci show homecare_avira | grep "youtube_restricted='1'" | wc -l)"
+	kmod_loaded="$(lsmod | grep safesearch_dns | wc -l)"
+	paid_state="$(uci get avira.info.state)"
+
+	logger "[safesearch] insert kmod if needed"
+	if ([ "$safesearch_cnt" != "0" ] || [ "$youtube_cnt" != "0" ]) && [ "$paid_state" == "paid" ]; then
+		if [ "$kmod_loaded" == "0" ]; then
+			logger "[safesearch] insert safesearch_dns.ko"
+			insmod safesearch_dns.ko
+		fi
+	fi
+	if ([ "$safesearch_cnt" == "0" ] && [ "$youtube_cnt" == "0" ]) || [ "$paid_state" != "paid" ]; then
+		if [ "$kmod_loaded" != "0" ]; then
+			logger "[safesearch] remove safesearch_dns.ko"
+			rmmod safesearch_dns
+		fi
+	fi
+}
+
+_rmmod_if_needed(){
+	logger "[safesearch] remove kmod if needed"
+	kmod_loaded="$(lsmod | grep safesearch_dns | wc -l)"
+	if [ "$kmod_loaded" != "0" ]; then
+		logger "[safesearch] remove safesearch_dns.ko"
+		rmmod safesearch_dns
+	fi
+}
+
+start_service(){
+
+	if [ "$(_is_router_fap_mode)" = "0" ]; then
+		logger "[safesearch] not Router FAP mode, do not start"
+		return 0
+	fi
+	
+	_clear_dns_cache
+
+	_insmod_if_needed
+
+        procd_open_instance
+        procd_set_param command /usr/bin/safesearchd
+        procd_close_instance
+
+	logger "[safesearch] start"
+}
+
+reload_service(){
+
+	if [ "$(_is_router_fap_mode)" = "0" ]; then
+		logger "[safesearch] not Router FAP mode, do not reload"
+		return 0
+	fi
+
+	lock $LOCK
+
+	_insmod_if_needed
+
+	_clear_dns_cache
+
+	kmod_loaded="$(lsmod | grep safesearch_dns | wc -l)"
+
+	if [ "$kmod_loaded" != "0" ]; then
+		logger "[safesearch] reload: safesearch_config"
+		/usr/bin/safesearch_config
+	fi
+
+	# block DNS over TLS (port 853) for devices
+	if [ "$kmod_loaded" != "0" ]; then
+		logger "[safesearch] reload: safesearch_block_dot"
+		/usr/bin/safesearch_block_dot
+	else
+		/usr/bin/safesearch_allow_dot
+	fi
+
+	# block tls traffic over TCP 433 port (for Win11 custom secure DNS setting)
+	if [ "$kmod_loaded" != "0" ]; then
+		logger "[safesearch] reload: safesearch_block_dns_server_tls"
+		/usr/bin/safesearch_block_dns_server_tls
+	fi
+	lock -u $LOCK
+
+	# update might take up to 50 sec, run in background, otherwise will block procd trigger
+	_kill_safesearch_update
+	if [ "$kmod_loaded" != "0" ]; then
+		logger "[safesearch] reload: safesearch_update"
+		/usr/bin/safesearch_update &
+	fi
+
+	logger "[safesearch] reload"
+}
+
+stop_service(){
+
+	_kill_safesearch_config
+	_kill_safesearch_update
+	_kill_safesearch_block_dot
+	_kill_safesearch_block_dns_server_tls
+
+	# clean iptables, allowing DoT
+	/usr/bin/safesearch_allow_dot
+
+	_rmmod_if_needed
+
+	logger "[safesearch] stop"
+}
+
+service_triggers(){
+        procd_add_reload_trigger  "client_mgmt" "homecare_avira" "avira"
+	logger "[safesearch] client_mgmt trigger reload"
+}
+

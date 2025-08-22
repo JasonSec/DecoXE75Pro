@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="@dimen/tools_text_size_14" android:textColor="@color/tools_textColorSecondary" android:id="@+id/tv_tag" android:background="@drawable/tools_shape_ip_bg" android:paddingLeft="@dimen/tools_margin_4" android:paddingRight="@dimen/tools_margin_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tools_margin_4" android:layout_marginTop="@dimen/tools_margin_8" android:layout_marginRight="@dimen/tools_margin_4" android:singleLine="true" android:layout_marginHorizontal="@dimen/tools_margin_4" android:paddingHorizontal="@dimen/tools_margin_4"/>
+</LinearLayout>

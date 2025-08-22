@@ -1,0 +1,175 @@
+#!/usr/bin/lua
+--created by wanghao
+
+local error = require "cloud_report.report_error"
+local sys   = require "luci.sys"
+local nixio = require "nixio"
+local dbg   = require "luci.tools.debug"
+local json = require "luci.json"
+local io    = require "io"
+local subprocess = require "luci.model.subprocess"
+local uci			= require "luci.model.uci"
+local uci_r			= uci.cursor()
+local getfirm = require "luci.model.getfirm"
+local appcloud = require "luci.model.app_cloudfirm"
+
+local content_type = "Content-type: application/json"
+local url_postfix = "/v1/hardware"
+local CLOUD_HOMECARE_TOKEN_FILE = "/tmp/cloud/cloud_token_homecare"
+local CACERT_FILE = "/etc/certificate/2048_newroot.cer"
+local CLOUD_UPLOAD_BINDING = "/tmp/cloud/cloud_upload_binding"
+local GROUP_INFO_FILE = "/tmp/group-info"
+
+local retry_count = 0
+local token
+local origin_url
+local fp
+local retry = false
+local TEST_INTERVAL = 5
+local done = false
+
+if arg[1] == "online" then
+	--bind and not paid
+	local bind = uci_r:get("cloud_config","device_status", "bind_status") or "0"
+	local state = uci_r:get("avira","info", "state") or "no"
+	if bind ~= "1" or state == "paid" then
+		dbg.print("upload bind: Do not start online bind upload!")
+		return false
+	end
+end
+
+--role check
+local tmp_fp = io.open(GROUP_INFO_FILE, "r")
+if not tmp_fp then
+	dbg.print("upload bind: ERROR no group-info file found!")
+    return
+end
+local group_info= json.decode(tmp_fp:read("*a"))
+tmp_fp:close()
+if not group_info or not group_info.role or group_info.role ~= "AP" then
+	dbg.print("upload bind: Only AP do the bind!")
+	return
+end
+
+local hardware_status = uci_r:get("avira", "info", "hardware") or "unbinded"
+if hardware_status == "binded" then
+	dbg.print("upload bind: hardware license has already been registed")
+	return
+end
+
+if nixio.fs.access(CLOUD_UPLOAD_BINDING) then
+	--dbg.print("other one is binding exist now")
+	return
+else
+	local file = io.open(CLOUD_UPLOAD_BINDING, "w")
+	file:close()
+end
+
+-- wait until internet is on
+local online = appcloud.check_online_status()
+local interval = TEST_INTERVAL
+while not online do
+	sys.call("sleep %d" % interval)		
+	online = appcloud.check_online_status()	
+end
+
+
+local function fetch_token()
+	-- keep trying to fetch toekn from cloud
+	local count = 0
+	while(true)
+	do
+		if not nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+			sys.fork_exec("cloud_getDevToken homecare")
+		end
+
+		if nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+			fp = io.open(CLOUD_HOMECARE_TOKEN_FILE, "r")
+			token = fp:read("*line")
+			origin_url = fp:read("*line")..url_postfix
+			fp:close()
+			break
+		end
+		if count <= 2 then
+			sys.call("sleep 1m")
+		else
+			sys.call("sleep 8h")
+		end
+		count = count + 1
+	end
+end
+
+-- now do the bind
+while(true)
+do
+	retry = false
+	fetch_token()
+
+	uci_r:unload("cloud_config")
+	local account = uci_r:get("cloud_config","device_status", "accountid") or ""
+	
+	--get preconf_gid and md5 it.
+	local gid = getfirm.getfirm_cached("PRECONF_GID"):trim() or ""
+	local gid_md5
+	local accounid_md5
+	local mix
+	local mix_md5
+	if gid ~= "" and account ~= "" then
+		gid_md5 = subprocess.call_output({"md5sum"}, gid):match("%x+")
+		accounid_md5 = subprocess.call_output({"md5sum"}, account):match("%x+")
+		mix = gid_md5..accounid_md5
+		mix_md5 = subprocess.call_output({"md5sum"}, mix):match("%x+")
+	else
+		mix_md5 = ""
+	end
+	local data = {
+		["deviceId"] = string.match(getfirm.getfirm_cached("DEV_ID"), "%w+"),
+		["accountId"] = account,
+		["preconfGid"] = mix_md5
+	}
+	
+	sys.fork_exec("echo `date` >/var/log/cloud_report_bind.result; echo '%s' >>/var/log/cloud_report_bind.result" % {json.encode(data)})
+	dbg.print("cloud_upload request:", json.encode(data))
+	
+	local ret
+	fp = io.popen("curl -S -l -H \"%s\" -H \"Authorization: %s\" -X POST -d \'%s\' --cacert %s --connect-timeout 8 %s --retry 3 --retry-delay 1 2>>/var/log/cloud_report_bind.result" % {content_type, token, json.encode(data), CACERT_FILE, origin_url})
+	if fp then
+		ret = fp:read("*all")
+		fp:close()
+	end
+
+	dbg.print("cloud_upload response:",ret)
+	ret = json.decode(ret)
+
+	if ret ~= nil then
+		if tonumber(ret.code) == error.ERROR_MSG.ERROR_INVALID_DEVICE_TOKEN[1] then
+			--refresh token and upload again
+			sys.fork_exec("rm " .. CLOUD_HOMECARE_TOKEN_FILE)
+		end
+		retry = true
+	end
+
+	if retry == false then
+		done = true
+		break
+	end
+
+	if retry_count <= 2 then
+		sys.call("sleep 1m")
+	else
+		sys.call("sleep 8h")
+	end
+	retry_count = retry_count + 1
+
+end
+
+-- set avira.info.hardware
+if done == true then
+	local fs = require "luci.fs"
+	if fs.isfile("/etc/config/avira") then
+		sys.fork_exec("uci set avira.info.hardware=\'binded\';uci commit avira;saveconfig a")
+	else
+		sys.fork_exec("touch /etc/config/avira;uci set avira.info=\'global\';uci set avira.info.hardware=\'binded\';uci commit avira;saveconfig a")
+	end
+end
+sys.fork_exec("rm "..CLOUD_UPLOAD_BINDING)

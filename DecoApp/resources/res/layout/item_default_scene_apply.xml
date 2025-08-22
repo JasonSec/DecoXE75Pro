@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content" android:importantForAccessibility="no">
+    <com.tplink.design.list.TPListSectionView android:id="@+id/apply_app_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:importantForAccessibility="yes" app:itemTitle="@string/qos_applied_apps" app:layout_constraintTop_toTopOf="0"/>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/apply_card" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/apply_app_subtitle" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/item_apply_all" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemContent="@string/qos_apply_all_apps_content" app:itemTitle="@string/qos_apply_all_apps"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/item_appLy_select" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemContent="@string/qos_apply_selected_apps_content" app:itemDivider="false" app:itemTitle="@string/qos_apply_selected_apps" app:layout_constraintTop_toBottomOf="@+id/item_apply_all"/>
+    </com.tplink.design.card.TPConstraintCardView>
+    <com.tplink.design.list.TPListSectionView android:id="@+id/selected_app_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemAction="@string/common_add" app:itemTitle="@string/qos_apps_count" app:layout_constraintTop_toBottomOf="@+id/apply_card"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

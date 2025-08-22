@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="assume_strong_biometrics_models">
+        <item>Pixel 4</item>
+        <item>Pixel 4 XL</item>
+    </array>
+    <array name="crypto_fingerprint_fallback_prefixes">
+    </array>
+    <array name="crypto_fingerprint_fallback_vendors">
+        <item>samsung</item>
+    </array>
+    <array name="delay_showing_prompt_models">
+        <item>Pixel 4</item>
+        <item>Pixel 4 XL</item>
+    </array>
+    <array name="email">
+        <item>@gmail.com</item>
+        <item>@hotmail.com</item>
+        <item>@outlook.com</item>
+        <item>@yahoo.com</item>
+        <item>@icloud.com</item>
+    </array>
+    <array name="family_care_avatar_example">
+        <item>Gavin</item>
+        <item>Rea</item>
+        <item>Alvin</item>
+        <item>Ramona</item>
+        <item>Kevin</item>
+    </array>
+    <array name="family_care_weekday_short">
+        <item>@string/family_care_weekdays_sun</item>
+        <item>@string/family_care_weekdays_mon</item>
+        <item>@string/family_care_weekdays_tue</item>
+        <item>@string/family_care_weekdays_wed</item>
+        <item>@string/family_care_weekdays_thu</item>
+        <item>@string/family_care_weekdays_fri</item>
+        <item>@string/family_care_weekdays_sat</item>
+    </array>
+    <array name="hide_fingerprint_instantly_prefixes">
+        <item>SM-A50</item>
+        <item>SM-G973</item>
+        <item>SM-G975</item>
+        <item>SM-G977</item>
+        <item>SM-G770</item>
+        <item>SM-N970</item>
+        <item>SM-N971</item>
+        <item>SM-N975</item>
+        <item>SM-N976</item>
+        <item>SM-N770</item>
+        <item>SC-03L</item>
+        <item>SC-04L</item>
+        <item>SC-05L</item>
+        <item>SC-01M</item>
+        <item>SCV41</item>
+        <item>SCV42</item>
+        <item>SCV45</item>
+    </array>
+    <array name="iot_space_avatar">
+        <item>home</item>
+        <item>bedroom</item>
+        <item>hallway</item>
+        <item>kitchen</item>
+        <item>living_room</item>
+        <item>master_bedroom</item>
+        <item>office</item>
+        <item>study</item>
+        <item>backyard</item>
+        <item>dining_room</item>
+        <item>downstairs</item>
+        <item>upstairs</item>
+        <item>kids_room</item>
+        <item>driveway</item>
+        <item>entryway</item>
+        <item>front_yard</item>
+    </array>
+    <array name="month_long">
+        <item>@string/m6_monthly_report_january</item>
+        <item>@string/m6_monthly_report_february</item>
+        <item>@string/m6_monthly_report_march</item>
+        <item>@string/m6_monthly_report_april</item>
+        <item>@string/m6_monthly_report_may</item>
+        <item>@string/m6_monthly_report_june</item>
+        <item>@string/m6_monthly_report_july</item>
+        <item>@string/m6_monthly_report_august</item>
+        <item>@string/m6_monthly_report_september</item>
+        <item>@string/m6_monthly_report_october</item>
+        <item>@string/m6_monthly_report_november</item>
+        <item>@string/m6_monthly_report_december</item>
+    </array>
+    <array name="month_short">
+        <item>@string/month_short_1</item>
+        <item>@string/month_short_2</item>
+        <item>@string/month_short_3</item>
+        <item>@string/month_short_4</item>
+        <item>@string/month_short_5</item>
+        <item>@string/month_short_6</item>
+        <item>@string/month_short_7</item>
+        <item>@string/month_short_8</item>
+        <item>@string/month_short_9</item>
+        <item>@string/month_short_10</item>
+        <item>@string/month_short_11</item>
+        <item>@string/month_short_12</item>
+    </array>
+    <array name="mp_ad_reboot_schedule_mouth">
+        <item>1st</item>
+        <item>2nd</item>
+        <item>3rd</item>
+        <item>4th</item>
+        <item>5th</item>
+        <item>6th</item>
+        <item>7th</item>
+        <item>8th</item>
+        <item>9th</item>
+        <item>10th</item>
+        <item>11th</item>
+        <item>12th</item>
+        <item>13th</item>
+        <item>14th</item>
+        <item>15th</item>
+        <item>16th</item>
+        <item>17th</item>
+        <item>18th</item>
+        <item>19th</item>
+        <item>20th</item>
+        <item>21st</item>
+        <item>22nd</item>
+        <item>23rd</item>
+        <item>24th</item>
+        <item>25th</item>
+        <item>26th</item>
+        <item>27th</item>
+        <item>28th</item>
+    </array>
+    <array name="mp_email">
+        <item>@gmail.com</item>
+        <item>@hotmail.com</item>
+        <item>@outlook.com</item>
+        <item>@yahoo.com</item>
+        <item>@icloud.com</item>
+    </array>
+    <array name="string_weekday_long">
+        <item>@string/parent_control_time_control_sunday</item>
+        <item>@string/parent_control_time_control_monday</item>
+        <item>@string/parent_control_time_control_tuesday</item>
+        <item>@string/parent_control_time_control_wednesday</item>
+        <item>@string/parent_control_time_control_thursday</item>
+        <item>@string/parent_control_time_control_friday</item>
+        <item>@string/parent_control_time_control_saturday</item>
+    </array>
+    <array name="tools_guide_concern_array">
+        <item>@string/tools_guide_concern_1</item>
+        <item>@string/tools_guide_concern_2</item>
+        <item>@string/tools_guide_concern_3</item>
+        <item>@string/tools_guide_concern_4</item>
+        <item>@string/tools_guide_concern_5</item>
+    </array>
+    <array name="tools_guide_places_array">
+        <item>@string/tools_guide_places_shop</item>
+        <item>@string/tools_guide_places_hotel</item>
+        <item>@string/tools_guide_places_res</item>
+        <item>@string/tools_guide_places_airport</item>
+        <item>@string/tools_guide_places_public</item>
+        <item>@string/tools_guide_places_never</item>
+    </array>
+    <array name="tools_meter">
+        <item>@null</item>
+        <item>5</item>
+        <item>15</item>
+        <item>25</item>
+        <item>75</item>
+        <item>150</item>
+        <item>500</item>
+    </array>
+    <array name="tools_signal_array">
+        <item>@string/tools_signal_strong</item>
+        <item>@string/tools_signal_fair</item>
+        <item>@string/tools_signal_poor</item>
+    </array>
+    <array name="tools_wireless_examine_array">
+        <item>@string/tools_wireless_exam_signal_test</item>
+        <item>@string/tools_wireless_exam_network_security</item>
+        <item>@string/tools_wireless_exam_speed_test</item>
+        <item>@string/tools_wireless_exam_ping_test</item>
+        <item>@string/tools_wireless_exam_interfere_data_test</item>
+        <item>@string/tools_wireless_exam_wifi_info_test</item>
+        <item>@string/tools_wireless_exam_end</item>
+    </array>
+    <array name="tools_wireless_examine_grade_tip_array">
+        <item>@string/tools_wireless_exam_grade_tip_best</item>
+        <item>@string/tools_wireless_exam_grade_tip_good</item>
+        <item>@string/tools_wireless_exam_grade_tip_bad</item>
+    </array>
+    <array name="tools_wireless_examine_without_speedtest_array">
+        <item>@string/tools_wireless_exam_signal_test</item>
+        <item>@string/tools_wireless_exam_network_security</item>
+        <item>@string/tools_wireless_exam_ping_test</item>
+        <item>@string/tools_wireless_exam_interfere_data_test</item>
+        <item>@string/tools_wireless_exam_wifi_info_test</item>
+        <item>@string/tools_wireless_exam_end</item>
+    </array>
+</resources>

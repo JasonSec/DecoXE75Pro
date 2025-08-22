@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/sdn_admin_navi" app:startDestination="@+id/guideIntroFirstShareFragment">
+    <fragment android:label="GuideIntroFirstShareFragment" android:name="com.tplink.lib.networktoolsbox.ui.guiding.view.GuideIntroFirstShareFragment" android:id="@+id/guideIntroFirstShareFragment">
+        <action android:id="@+id/action_guideIntroFirstShareFragment_to_guideIntroSecondShareFragment" app:destination="@+id/guideIntroSecondShareFragment" app:enterAnim="@anim/nav_default_enter_anim" app:exitAnim="@anim/nav_default_exit_anim"/>
+    </fragment>
+    <fragment android:label="GuideIntroSecondShareFragment" android:name="com.tplink.lib.networktoolsbox.ui.guiding.view.GuideIntroSecondShareFragment" android:id="@+id/guideIntroSecondShareFragment">
+        <action android:id="@+id/action_guideIntroSecondShareFragment_to_guideIntroThirdShareFragment" app:destination="@+id/guideIntroThirdShareFragment" app:enterAnim="@anim/nav_default_enter_anim" app:exitAnim="@anim/nav_default_exit_anim"/>
+    </fragment>
+    <fragment android:label="GuideIntroThirdShareFragment" android:name="com.tplink.lib.networktoolsbox.ui.guiding.view.GuideIntroThirdShareFragment" android:id="@+id/guideIntroThirdShareFragment">
+        <action android:id="@+id/action_guideIntroThirdShareFragment_to_guideIntroFourthShareFragment" app:destination="@+id/guideIntroFourthShareFragment" app:enterAnim="@anim/nav_default_enter_anim" app:exitAnim="@anim/nav_default_exit_anim"/>
+    </fragment>
+    <fragment android:label="GuideIntroFourthShareFragment" android:name="com.tplink.lib.networktoolsbox.ui.guiding.view.GuideIntroFourthShareFragment" android:id="@+id/guideIntroFourthShareFragment"/>
+</navigation>

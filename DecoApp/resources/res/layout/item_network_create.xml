@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:paddingBottom="@dimen/tpds_all_dp_20" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <Button android:id="@+id/network_create_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/dashboard_sidemenu_title_create_network" app:icon="@drawable/mp_svg_add" app:layout_constraintTop_toTopOf="0" style="@style/Widget.Mesh.Button.CardView"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

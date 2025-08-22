@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:inset="@dimen/tpds_tabs_indicator_inset_colored">
+    <layer-list>
+        <item>
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/tpds_tabs_indicator_radius_surface"/>
+                <stroke android:width="@dimen/tpds_tabs_background_stroke_colored" android:color="#0f001c3f"/>
+                <padding android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp"/>
+            </shape>
+        </item>
+        <item>
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/tpds_tabs_indicator_radius_surface"/>
+                <solid android:color="?attr/colorSurface"/>
+            </shape>
+        </item>
+    </layer-list>
+</inset>

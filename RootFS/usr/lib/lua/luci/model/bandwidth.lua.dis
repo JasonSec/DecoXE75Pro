@@ -1,0 +1,497 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/bandwidth.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  13
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.bandwidth"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.sys"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.util"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.model.uci"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "string"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "ubus"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: GETGLOBAL R5 K4        ; R5 := require
+   21 [-]: LOADK     R6 K10       ; R6 := "luci.tools.debug"
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: GETGLOBAL R6 K4        ; R6 := require
+   24 [-]: LOADK     R7 K11       ; R7 := "luci.model.mode"
+   25 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   26 [-]: GETTABLE  R7 R2 K12    ; R7 := R2["cursor"]
+   27 [-]: CALL      R7 1 2       ; R7 := R7()
+   28 [-]: GETGLOBAL R8 K4        ; R8 := require
+   29 [-]: LOADK     R9 K13       ; R9 := "luci.model.app_clientmgmt"
+   30 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   31 [-]: CLOSURE   R9 0         ; R9 := closure(Function #0_0)
+   32 [-]: MOVE      R0 R5        ; R0 := R5
+   33 [-]: SETGLOBAL R9 K14       ; _print_tbl := R9
+   34 [-]: CLOSURE   R9 1         ; R9 := closure(Function #0_1)
+   35 [-]: GETTABLE  R10 R1 K16   ; R10 := R1["class"]
+   36 [-]: CALL      R10 1 2      ; R10 := R10()
+   37 [-]: SETGLOBAL R10 K15      ; Bandwidth := R10
+   38 [-]: CLOSURE   R10 2        ; R10 := closure(Function #0_2)
+   39 [-]: MOVE      R0 R7        ; R0 := R7
+   40 [-]: SETGLOBAL R10 K17      ; is_qos_need := R10
+   41 [-]: CLOSURE   R10 3        ; R10 := closure(Function #0_3)
+   42 [-]: MOVE      R0 R5        ; R0 := R5
+   43 [-]: MOVE      R0 R7        ; R0 := R7
+   44 [-]: GETGLOBAL R11 K15      ; R11 := Bandwidth
+   45 [-]: CLOSURE   R12 4        ; R12 := closure(Function #0_4)
+   46 [-]: MOVE      R0 R7        ; R0 := R7
+   47 [-]: MOVE      R0 R6        ; R0 := R6
+   48 [-]: SETTABLE  R11 K18 R12  ; R11["get_bandwidth"] := R12
+   49 [-]: GETGLOBAL R11 K15      ; R11 := Bandwidth
+   50 [-]: CLOSURE   R12 5        ; R12 := closure(Function #0_5)
+   51 [-]: MOVE      R0 R9        ; R0 := R9
+   52 [-]: MOVE      R0 R7        ; R0 := R7
+   53 [-]: MOVE      R0 R6        ; R0 := R6
+   54 [-]: SETTABLE  R11 K19 R12  ; R11["set_bandwidth"] := R12
+   55 [-]: GETGLOBAL R11 K15      ; R11 := Bandwidth
+   56 [-]: CLOSURE   R12 6        ; R12 := closure(Function #0_6)
+   57 [-]: MOVE      R0 R7        ; R0 := R7
+   58 [-]: MOVE      R0 R6        ; R0 := R6
+   59 [-]: SETTABLE  R11 K20 R12  ; R11["set_default_bandwidth"] := R12
+   60 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 24
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := type
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    3 [-]: EQ        0 R1 K1      ; if R1 == "table" then goto 5 else goto 28
+    4 [-]: JMP       23           ; PC += 23 (goto 28)
+    5 [-]: GETGLOBAL R1 K2        ; R1 := pairs
+    6 [-]: MOVE      R2 R0        ; R2 := R0
+    7 [-]: CALL      R1 2 4       ; R1 to R3 := R1(R2)
+    8 [-]: JMP       17           ; PC += 17 (goto 26)
+    9 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   10 [-]: GETTABLE  R6 R6 K3     ; R6 := R6["print"]
+   11 [-]: MOVE      R7 R4        ; R7 := R4
+   12 [-]: LOADK     R8 K4        ; R8 := " = "
+   13 [-]: GETGLOBAL R9 K5        ; R9 := tostring
+   14 [-]: GETTABLE  R10 R0 R4    ; R10 := R0[R4]
+   15 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   16 [-]: CONCAT    R7 R7 R9     ; R7 := concat(R7 to R9)
+   17 [-]: CALL      R6 2 1       ;  := R6(R7)
+   18 [-]: GETGLOBAL R6 K0        ; R6 := type
+   19 [-]: GETTABLE  R7 R0 R4     ; R7 := R0[R4]
+   20 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   21 [-]: EQ        0 R6 K1      ; if R6 == "table" then goto 23 else goto 26
+   22 [-]: JMP       3            ; PC += 3 (goto 26)
+   23 [-]: GETGLOBAL R6 K6        ; R6 := _print_tbl
+   24 [-]: GETTABLE  R7 R0 R4     ; R7 := R0[R4]
+   25 [-]: CALL      R6 2 1       ;  := R6(R7)
+   26 [-]: TFORLOOP  R1 2         ; R4 to R5 := R1(R2,R3); if R4 ~= nil then R3 := R4 else goto 28
+   27 [-]: JMP       -19          ; PC += -19 (goto 9)
+   28 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 35
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: TESTSET   R1 R0 1      ; if R0 then R1 := R0 ; goto 3 else goto 2
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R1 K0        ; R1 := "invalid args"
+    3 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    4 [-]: MOVE      R3 R1        ; R3 := R1
+    5 [-]: RETURN    R2 3         ; return R2 to R3
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 43
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: LOADBOOL  R0 0 0       ; R0 := false
+    1 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    2 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    3 [-]: SELF      R2 R2 K0     ; R3 := R2; R2 := R2["foreach"]
+    4 [-]: LOADK     R4 K1        ; R4 := "client_mgmt"
+    5 [-]: LOADK     R5 K2        ; R5 := "client"
+    6 [-]: CLOSURE   R6 0         ; R6 := closure(Function #0_2_0)
+    7 [-]: MOVE      R0 R1        ; R0 := R1
+    8 [-]: MOVE      R0 R0        ; R0 := R0
+    9 [-]: CALL      R2 5 1       ;  := R2(R3 to R6)
+   10 [-]: RETURN    R0 2         ; return R0
+   11 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2_0
+; Defined at line: 47
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: TEST      R1 1         ; if not R1 then goto 3 else goto 8
+    2 [-]: JMP       5            ; PC += 5 (goto 8)
+    3 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["prio"]
+    4 [-]: EQ        0 R1 K1      ; if R1 == "on" then goto 6 else goto 8
+    5 [-]: JMP       2            ; PC += 2 (goto 8)
+    6 [-]: LOADBOOL  R1 1 0       ; R1 := true
+    7 [-]: SETUPVAL  R1 U1        ; U1 := R1
+    8 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 56
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: LOADBOOL  R0 0 0       ; R0 := false
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["print"]
+    3 [-]: LOADK     R2 K1        ; R2 := "==close_client_prio=== start"
+    4 [-]: CALL      R1 2 1       ;  := R1(R2)
+    5 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    6 [-]: SELF      R1 R1 K2     ; R2 := R1; R1 := R1["foreach"]
+    7 [-]: LOADK     R3 K3        ; R3 := "client_mgmt"
+    8 [-]: LOADK     R4 K4        ; R4 := "client"
+    9 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_3_0)
+   10 [-]: GETUPVAL  R0 U1        ; R0 := U1
+   11 [-]: MOVE      R0 R0        ; R0 := R0
+   12 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+   13 [-]: TEST      R0 0         ; if R0 then goto 15 else goto 19
+   14 [-]: JMP       4            ; PC += 4 (goto 19)
+   15 [-]: GETUPVAL  R1 U1        ; R1 := U1
+   16 [-]: SELF      R1 R1 K5     ; R2 := R1; R1 := R1["commit"]
+   17 [-]: LOADK     R3 K3        ; R3 := "client_mgmt"
+   18 [-]: CALL      R1 3 1       ;  := R1(R2 to R3)
+   19 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   20 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["print"]
+   21 [-]: LOADK     R2 K6        ; R2 := "==close_client_prio=== end"
+   22 [-]: CALL      R1 2 1       ;  := R1(R2)
+   23 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3_0
+; Defined at line: 60
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["prio"]
+    1 [-]: EQ        0 R1 K1      ; if R1 == "on" then goto 3 else goto 12
+    2 [-]: JMP       9            ; PC += 9 (goto 12)
+    3 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    4 [-]: SELF      R1 R1 K2     ; R2 := R1; R1 := R1["set"]
+    5 [-]: LOADK     R3 K3        ; R3 := "client_mgmt"
+    6 [-]: GETTABLE  R4 R0 K4     ; R4 := R0[".name"]
+    7 [-]: LOADK     R5 K0        ; R5 := "prio"
+    8 [-]: LOADK     R6 K5        ; R6 := "off"
+    9 [-]: CALL      R1 6 1       ;  := R1(R2 to R6)
+   10 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   11 [-]: SETUPVAL  R1 U1        ; U1 := R1
+   12 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 73
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETGLOBAL R2 K1        ; R2 := tonumber
+    2 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    3 [-]: SELF      R3 R3 K2     ; R4 := R3; R3 := R3["get"]
+    4 [-]: LOADK     R5 K3        ; R5 := "qos_v2"
+    5 [-]: LOADK     R6 K4        ; R6 := "settings"
+    6 [-]: LOADK     R7 K5        ; R7 := "up_band"
+    7 [-]: CALL      R3 5 0       ; R3 to top := R3(R4 to R7)
+    8 [-]: CALL      R2 0 2       ; R2 := R2(R3 to top)
+    9 [-]: SETTABLE  R1 K0 R2     ; R1["upstream_bandwidth"] := R2
+   10 [-]: GETGLOBAL R2 K1        ; R2 := tonumber
+   11 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   12 [-]: SELF      R3 R3 K2     ; R4 := R3; R3 := R3["get"]
+   13 [-]: LOADK     R5 K3        ; R5 := "qos_v2"
+   14 [-]: LOADK     R6 K4        ; R6 := "settings"
+   15 [-]: LOADK     R7 K7        ; R7 := "up_band_max"
+   16 [-]: CALL      R3 5 0       ; R3 to top := R3(R4 to R7)
+   17 [-]: CALL      R2 0 2       ; R2 := R2(R3 to top)
+   18 [-]: SETTABLE  R1 K6 R2     ; R1["upstream_bandwidth_max"] := R2
+   19 [-]: GETGLOBAL R2 K1        ; R2 := tonumber
+   20 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   21 [-]: SELF      R3 R3 K2     ; R4 := R3; R3 := R3["get"]
+   22 [-]: LOADK     R5 K3        ; R5 := "qos_v2"
+   23 [-]: LOADK     R6 K4        ; R6 := "settings"
+   24 [-]: LOADK     R7 K9        ; R7 := "down_band"
+   25 [-]: CALL      R3 5 0       ; R3 to top := R3(R4 to R7)
+   26 [-]: CALL      R2 0 2       ; R2 := R2(R3 to top)
+   27 [-]: SETTABLE  R1 K8 R2     ; R1["downstream_bandwidth"] := R2
+   28 [-]: GETGLOBAL R2 K1        ; R2 := tonumber
+   29 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   30 [-]: SELF      R3 R3 K2     ; R4 := R3; R3 := R3["get"]
+   31 [-]: LOADK     R5 K3        ; R5 := "qos_v2"
+   32 [-]: LOADK     R6 K4        ; R6 := "settings"
+   33 [-]: LOADK     R7 K11       ; R7 := "down_band_max"
+   34 [-]: CALL      R3 5 0       ; R3 to top := R3(R4 to R7)
+   35 [-]: CALL      R2 0 2       ; R2 := R2(R3 to top)
+   36 [-]: SETTABLE  R1 K10 R2    ; R1["downstream_bandwidth_max"] := R2
+   37 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   38 [-]: SELF      R2 R2 K2     ; R3 := R2; R2 := R2["get"]
+   39 [-]: LOADK     R4 K3        ; R4 := "qos_v2"
+   40 [-]: LOADK     R5 K4        ; R5 := "settings"
+   41 [-]: LOADK     R6 K12       ; R6 := "has_set_bandwidth"
+   42 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   43 [-]: EQ        0 R2 K13     ; if R2 == "true" then goto 45 else goto 47
+   44 [-]: JMP       2            ; PC += 2 (goto 47)
+   45 [-]: SETTABLE  R1 K12 K14   ; R1["has_set_bandwidth"] := true
+   46 [-]: JMP       1            ; PC += 1 (goto 48)
+   47 [-]: SETTABLE  R1 K12 K15   ; R1["has_set_bandwidth"] := false
+   48 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   49 [-]: GETTABLE  R3 R3 K16    ; R3 := R3["is_avira_support"]
+   50 [-]: CALL      R3 1 2       ; R3 := R3()
+   51 [-]: EQ        0 R3 K14     ; if R3 == true then goto 53 else goto 78
+   52 [-]: JMP       25           ; PC += 25 (goto 78)
+   53 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   54 [-]: SELF      R3 R3 K2     ; R4 := R3; R3 := R3["get"]
+   55 [-]: LOADK     R5 K3        ; R5 := "qos_v2"
+   56 [-]: LOADK     R6 K4        ; R6 := "settings"
+   57 [-]: LOADK     R7 K17       ; R7 := "bandwidth_mode"
+   58 [-]: CALL      R3 5 2       ; R3 := R3(R4 to R7)
+   59 [-]: EQ        1 R3 K18     ; if R3 ~= nil then goto 61 else goto 62
+   60 [-]: JMP       1            ; PC += 1 (goto 62)
+   61 [-]: SETTABLE  R1 K17 R3    ; R1["bandwidth_mode"] := R3
+   62 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   63 [-]: SELF      R4 R4 K2     ; R5 := R4; R4 := R4["get"]
+   64 [-]: LOADK     R6 K3        ; R6 := "qos_v2"
+   65 [-]: LOADK     R7 K4        ; R7 := "settings"
+   66 [-]: LOADK     R8 K19       ; R8 := "qos_switch"
+   67 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+   68 [-]: TEST      R4 1         ; if not R4 then goto 70 else goto 71
+   69 [-]: JMP       1            ; PC += 1 (goto 71)
+   70 [-]: LOADK     R4 K20       ; R4 := "off"
+   71 [-]: EQ        0 R2 K13     ; if R2 == "true" then goto 73 else goto 77
+   72 [-]: JMP       4            ; PC += 4 (goto 77)
+   73 [-]: EQ        0 R4 K21     ; if R4 == "on" then goto 75 else goto 77
+   74 [-]: JMP       2            ; PC += 2 (goto 77)
+   75 [-]: SETTABLE  R1 K22 K14   ; R1["enable"] := true
+   76 [-]: JMP       1            ; PC += 1 (goto 78)
+   77 [-]: SETTABLE  R1 K22 K15   ; R1["enable"] := false
+   78 [-]: RETURN    R1 2         ; return R1
+   79 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 102
+; #Upvalues:       3
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: LOADK     R2 K0        ; R2 := "set bandwidth failed"
+    1 [-]: GETTABLE  R3 R1 K1     ; R3 := R1["upstream_bandwidth"]
+    2 [-]: TEST      R3 0         ; if R3 then goto 4 else goto 7
+    3 [-]: JMP       3            ; PC += 3 (goto 7)
+    4 [-]: GETTABLE  R3 R1 K2     ; R3 := R1["downstream_bandwidth"]
+    5 [-]: TEST      R3 1         ; if not R3 then goto 7 else goto 11
+    6 [-]: JMP       4            ; PC += 4 (goto 11)
+    7 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    8 [-]: MOVE      R4 R2        ; R4 := R2
+    9 [-]: TAILCALL  R3 2 0       ; R3 to top := R3(R4)
+   10 [-]: RETURN    R3 0         ; return R3 to top
+   11 [-]: GETGLOBAL R3 K3        ; R3 := _print_tbl
+   12 [-]: MOVE      R4 R1        ; R4 := R1
+   13 [-]: CALL      R3 2 1       ;  := R3(R4)
+   14 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   15 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["set"]
+   16 [-]: LOADK     R5 K5        ; R5 := "qos_v2"
+   17 [-]: LOADK     R6 K6        ; R6 := "settings"
+   18 [-]: LOADK     R7 K7        ; R7 := "has_set_bandwidth"
+   19 [-]: LOADK     R8 K8        ; R8 := "true"
+   20 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   21 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   22 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["set"]
+   23 [-]: LOADK     R5 K5        ; R5 := "qos_v2"
+   24 [-]: LOADK     R6 K6        ; R6 := "settings"
+   25 [-]: LOADK     R7 K9        ; R7 := "up_band"
+   26 [-]: GETTABLE  R8 R1 K1     ; R8 := R1["upstream_bandwidth"]
+   27 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   28 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   29 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["set"]
+   30 [-]: LOADK     R5 K5        ; R5 := "qos_v2"
+   31 [-]: LOADK     R6 K6        ; R6 := "settings"
+   32 [-]: LOADK     R7 K10       ; R7 := "down_band"
+   33 [-]: GETTABLE  R8 R1 K2     ; R8 := R1["downstream_bandwidth"]
+   34 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   35 [-]: GETTABLE  R3 R1 K11    ; R3 := R1["enable"]
+   36 [-]: EQ        0 R3 K12     ; if R3 == true then goto 38 else goto 46
+   37 [-]: JMP       8            ; PC += 8 (goto 46)
+   38 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   39 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["set"]
+   40 [-]: LOADK     R5 K5        ; R5 := "qos_v2"
+   41 [-]: LOADK     R6 K6        ; R6 := "settings"
+   42 [-]: LOADK     R7 K11       ; R7 := "enable"
+   43 [-]: LOADK     R8 K13       ; R8 := "on"
+   44 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   45 [-]: JMP       7            ; PC += 7 (goto 53)
+   46 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   47 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["set"]
+   48 [-]: LOADK     R5 K5        ; R5 := "qos_v2"
+   49 [-]: LOADK     R6 K6        ; R6 := "settings"
+   50 [-]: LOADK     R7 K11       ; R7 := "enable"
+   51 [-]: LOADK     R8 K14       ; R8 := "off"
+   52 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   53 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   54 [-]: GETTABLE  R3 R3 K15    ; R3 := R3["is_avira_support"]
+   55 [-]: CALL      R3 1 2       ; R3 := R3()
+   56 [-]: EQ        0 R3 K12     ; if R3 == true then goto 58 else goto 90
+   57 [-]: JMP       32           ; PC += 32 (goto 90)
+   58 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   59 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["set"]
+   60 [-]: LOADK     R5 K5        ; R5 := "qos_v2"
+   61 [-]: LOADK     R6 K6        ; R6 := "settings"
+   62 [-]: LOADK     R7 K16       ; R7 := "bandwidth_mode"
+   63 [-]: GETTABLE  R8 R1 K16    ; R8 := R1["bandwidth_mode"]
+   64 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   65 [-]: GETTABLE  R3 R1 K11    ; R3 := R1["enable"]
+   66 [-]: EQ        0 R3 K12     ; if R3 == true then goto 68 else goto 76
+   67 [-]: JMP       8            ; PC += 8 (goto 76)
+   68 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   69 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["set"]
+   70 [-]: LOADK     R5 K5        ; R5 := "qos_v2"
+   71 [-]: LOADK     R6 K6        ; R6 := "settings"
+   72 [-]: LOADK     R7 K17       ; R7 := "qos_switch"
+   73 [-]: LOADK     R8 K13       ; R8 := "on"
+   74 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   75 [-]: JMP       14           ; PC += 14 (goto 90)
+   76 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   77 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["set"]
+   78 [-]: LOADK     R5 K5        ; R5 := "qos_v2"
+   79 [-]: LOADK     R6 K6        ; R6 := "settings"
+   80 [-]: LOADK     R7 K17       ; R7 := "qos_switch"
+   81 [-]: LOADK     R8 K14       ; R8 := "off"
+   82 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   83 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   84 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["set"]
+   85 [-]: LOADK     R5 K5        ; R5 := "qos_v2"
+   86 [-]: LOADK     R6 K6        ; R6 := "settings"
+   87 [-]: LOADK     R7 K7        ; R7 := "has_set_bandwidth"
+   88 [-]: LOADK     R8 K18       ; R8 := "false"
+   89 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   90 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   91 [-]: SELF      R3 R3 K19    ; R4 := R3; R3 := R3["commit"]
+   92 [-]: LOADK     R5 K5        ; R5 := "qos_v2"
+   93 [-]: CALL      R3 3 2       ; R3 := R3(R4 to R5)
+   94 [-]: TEST      R3 1         ; if not R3 then goto 96 else goto 100
+   95 [-]: JMP       4            ; PC += 4 (goto 100)
+   96 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   97 [-]: MOVE      R5 R2        ; R5 := R2
+   98 [-]: TAILCALL  R4 2 0       ; R4 to top := R4(R5)
+   99 [-]: RETURN    R4 0         ; return R4 to top
+  100 [-]: NEWTABLE  R4 0 0       ; R4 := {} (size = 0,0)
+  101 [-]: RETURN    R4 2         ; return R4
+  102 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 136
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["get"]
+    2 [-]: LOADK     R3 K1        ; R3 := "qos_v2"
+    3 [-]: LOADK     R4 K2        ; R4 := "settings"
+    4 [-]: LOADK     R5 K3        ; R5 := "has_set_bandwidth"
+    5 [-]: CALL      R1 5 2       ; R1 := R1(R2 to R5)
+    6 [-]: EQ        0 R1 K4      ; if R1 == "true" then goto 8 else goto 10
+    7 [-]: JMP       2            ; PC += 2 (goto 10)
+    8 [-]: RETURN    R0 1         ; return 
+    9 [-]: JMP       55           ; PC += 55 (goto 65)
+   10 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   11 [-]: SELF      R2 R2 K0     ; R3 := R2; R2 := R2["get"]
+   12 [-]: LOADK     R4 K1        ; R4 := "qos_v2"
+   13 [-]: LOADK     R5 K2        ; R5 := "settings"
+   14 [-]: LOADK     R6 K5        ; R6 := "up_band_max"
+   15 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   16 [-]: TEST      R2 1         ; if not R2 then goto 18 else goto 19
+   17 [-]: JMP       1            ; PC += 1 (goto 19)
+   18 [-]: LOADK     R2 K6        ; R2 := Unknown_Type_Error
+   19 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   20 [-]: SELF      R3 R3 K0     ; R4 := R3; R3 := R3["get"]
+   21 [-]: LOADK     R5 K1        ; R5 := "qos_v2"
+   22 [-]: LOADK     R6 K2        ; R6 := "settings"
+   23 [-]: LOADK     R7 K7        ; R7 := "down_band_max"
+   24 [-]: CALL      R3 5 2       ; R3 := R3(R4 to R7)
+   25 [-]: TEST      R3 1         ; if not R3 then goto 27 else goto 28
+   26 [-]: JMP       1            ; PC += 1 (goto 28)
+   27 [-]: LOADK     R3 K6        ; R3 := Unknown_Type_Error
+   28 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   29 [-]: SELF      R4 R4 K8     ; R5 := R4; R4 := R4["set"]
+   30 [-]: LOADK     R6 K1        ; R6 := "qos_v2"
+   31 [-]: LOADK     R7 K2        ; R7 := "settings"
+   32 [-]: LOADK     R8 K3        ; R8 := "has_set_bandwidth"
+   33 [-]: LOADK     R9 K4        ; R9 := "true"
+   34 [-]: CALL      R4 6 1       ;  := R4(R5 to R9)
+   35 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   36 [-]: SELF      R4 R4 K8     ; R5 := R4; R4 := R4["set"]
+   37 [-]: LOADK     R6 K1        ; R6 := "qos_v2"
+   38 [-]: LOADK     R7 K2        ; R7 := "settings"
+   39 [-]: LOADK     R8 K9        ; R8 := "up_band"
+   40 [-]: MOVE      R9 R2        ; R9 := R2
+   41 [-]: CALL      R4 6 1       ;  := R4(R5 to R9)
+   42 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   43 [-]: SELF      R4 R4 K8     ; R5 := R4; R4 := R4["set"]
+   44 [-]: LOADK     R6 K1        ; R6 := "qos_v2"
+   45 [-]: LOADK     R7 K2        ; R7 := "settings"
+   46 [-]: LOADK     R8 K10       ; R8 := "down_band"
+   47 [-]: MOVE      R9 R3        ; R9 := R3
+   48 [-]: CALL      R4 6 1       ;  := R4(R5 to R9)
+   49 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   50 [-]: GETTABLE  R4 R4 K11    ; R4 := R4["is_avira_support"]
+   51 [-]: CALL      R4 1 2       ; R4 := R4()
+   52 [-]: EQ        0 R4 K12     ; if R4 == true then goto 54 else goto 61
+   53 [-]: JMP       7            ; PC += 7 (goto 61)
+   54 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   55 [-]: SELF      R4 R4 K8     ; R5 := R4; R4 := R4["set"]
+   56 [-]: LOADK     R6 K1        ; R6 := "qos_v2"
+   57 [-]: LOADK     R7 K2        ; R7 := "settings"
+   58 [-]: LOADK     R8 K13       ; R8 := "enable"
+   59 [-]: LOADK     R9 K14       ; R9 := "off"
+   60 [-]: CALL      R4 6 1       ;  := R4(R5 to R9)
+   61 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   62 [-]: SELF      R4 R4 K15    ; R5 := R4; R4 := R4["commit"]
+   63 [-]: LOADK     R6 K1        ; R6 := "qos_v2"
+   64 [-]: CALL      R4 3 1       ;  := R4(R5 to R6)
+   65 [-]: RETURN    R0 1         ; return 
+
+

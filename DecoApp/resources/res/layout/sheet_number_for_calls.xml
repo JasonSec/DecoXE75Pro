@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView android:id="@+id/scroll_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true">
+        <androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="@dimen/tpds_all_dp_20" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/number_call_rv_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_10" app:layout_constraintTop_toTopOf="0" style="?attr/materialCardViewStyle">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/number_call_rv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintTop_toTopOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <TextView android:id="@+id/number_call_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing" android:layout_marginRight="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginBottom="@dimen/tpds_card_view_tip_spacing" android:text="@string/voip_outgoing_text" android:layout_marginHorizontal="@dimen/tpds_card_view_tip_margin_horizontal" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/number_call_rv_card" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+    <com.tplink.design.blank.TPBlankView android:id="@+id/call_log_empty_tv" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@mipmap/ic_no_call" android:text="@string/voip_call_log_empty"/>
+</FrameLayout>

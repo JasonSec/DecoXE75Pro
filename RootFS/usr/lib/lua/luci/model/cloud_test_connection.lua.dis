@@ -1,0 +1,133 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/cloud_test_connection.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  7
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.cloud_test_connection"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "cloud_req.cloud_comm"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.tools.debug"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.sys"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.model.uci"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "luci.model.getfirm"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: GETTABLE  R5 R3 K10    ; R5 := R3["cursor"]
+   21 [-]: CALL      R5 1 2       ; R5 := R5()
+   22 [-]: CLOSURE   R6 0         ; R6 := closure(Function #0_0)
+   23 [-]: MOVE      R0 R0        ; R0 := R0
+   24 [-]: MOVE      R0 R4        ; R0 := R4
+   25 [-]: MOVE      R0 R5        ; R0 := R5
+   26 [-]: SETGLOBAL R6 K11       ; cloud_sendmsg := R6
+   27 [-]: CLOSURE   R6 1         ; R6 := closure(Function #0_1)
+   28 [-]: SETGLOBAL R6 K12       ; test_cloud_connection := R6
+   29 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 11
+; #Upvalues:       3
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: SETTABLE  R0 K0 K1     ; R0["method"] := "getIntlFwList"
+    2 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    3 [-]: SETTABLE  R0 K2 R1     ; R0["params"] := R1
+    4 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["params"]
+    5 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    6 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["TrimStr"]
+    7 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    8 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["getfirm_cached"]
+    9 [-]: LOADK     R4 K6        ; R4 := "HW_ID"
+   10 [-]: CALL      R3 2 0       ; R3 to top := R3(R4)
+   11 [-]: CALL      R2 0 2       ; R2 := R2(R3 to top)
+   12 [-]: SETTABLE  R1 K3 R2     ; R1["hwId"] := R2
+   13 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["params"]
+   14 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   15 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["TrimStr"]
+   16 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   17 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["getfirm_cached"]
+   18 [-]: LOADK     R4 K8        ; R4 := "FW_ID"
+   19 [-]: CALL      R3 2 0       ; R3 to top := R3(R4)
+   20 [-]: CALL      R2 0 2       ; R2 := R2(R3 to top)
+   21 [-]: SETTABLE  R1 K7 R2     ; R1["fwId"] := R2
+   22 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["params"]
+   23 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   24 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["TrimStr"]
+   25 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   26 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["getfirm_cached"]
+   27 [-]: LOADK     R4 K10       ; R4 := "OEM_ID"
+   28 [-]: CALL      R3 2 0       ; R3 to top := R3(R4)
+   29 [-]: CALL      R2 0 2       ; R2 := R2(R3 to top)
+   30 [-]: SETTABLE  R1 K9 R2     ; R1["oemId"] := R2
+   31 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["params"]
+   32 [-]: GETGLOBAL R2 K12       ; R2 := string
+   33 [-]: GETTABLE  R2 R2 K13    ; R2 := R2["match"]
+   34 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   35 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["getfirm_cached"]
+   36 [-]: LOADK     R4 K14       ; R4 := "SOFTVERSION"
+   37 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   38 [-]: LOADK     R4 K15       ; R4 := "[^%s]+"
+   39 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+   40 [-]: SETTABLE  R1 K11 R2    ; R1["devFwCurrentVer"] := R2
+   41 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["params"]
+   42 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   43 [-]: SELF      R2 R2 K17    ; R3 := R2; R2 := R2["get"]
+   44 [-]: LOADK     R4 K16       ; R4 := "locale"
+   45 [-]: LOADK     R5 K18       ; R5 := "sysinfo"
+   46 [-]: LOADK     R6 K19       ; R6 := "default"
+   47 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   48 [-]: TEST      R2 1         ; if not R2 then goto 50 else goto 51
+   49 [-]: JMP       1            ; PC += 1 (goto 51)
+   50 [-]: LOADK     R2 K20       ; R2 := "en_US"
+   51 [-]: SETTABLE  R1 K16 R2    ; R1["locale"] := R2
+   52 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   53 [-]: GETTABLE  R1 R1 K21    ; R1 := R1["send_request_sync"]
+   54 [-]: MOVE      R2 R0        ; R2 := R0
+   55 [-]: LOADK     R3 K22       ; R3 := Unknown_Type_Error
+   56 [-]: LOADK     R4 K23       ; R4 := Unknown_Type_Error
+   57 [-]: CALL      R1 4 3       ; R1 to R2 := R1(R2 to R4)
+   58 [-]: MOVE      R3 R1        ; R3 := R1
+   59 [-]: MOVE      R4 R2        ; R4 := R2
+   60 [-]: RETURN    R3 3         ; return R3 to R4
+   61 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 29
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := cloud_sendmsg
+    1 [-]: CALL      R0 1 3       ; R0 to R1 := R0()
+    2 [-]: EQ        1 R0 K1      ; if R0 ~= Unknown_Type_Error then goto 4 else goto 7
+    3 [-]: JMP       3            ; PC += 3 (goto 7)
+    4 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    5 [-]: MOVE      R3 R1        ; R3 := R1
+    6 [-]: RETURN    R2 3         ; return R2 to R3
+    7 [-]: LOADBOOL  R2 1 0       ; R2 := true
+    8 [-]: MOVE      R3 R1        ; R3 := R1
+    9 [-]: RETURN    R2 3         ; return R2 to R3
+   10 [-]: RETURN    R0 1         ; return 
+
+

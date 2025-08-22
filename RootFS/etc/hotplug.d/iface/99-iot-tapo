@@ -1,0 +1,4 @@
+
+if [ "wan" == "$INTERFACE" -o "wanv6" == "$INTERFACE" ] && [ "ifup" == "$ACTION" ] ; then
+    /usr/bin/update_tapo_cloud_config &
+fi

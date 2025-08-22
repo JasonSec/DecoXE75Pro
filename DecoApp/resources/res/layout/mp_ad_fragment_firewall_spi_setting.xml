@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/settingconnectiontypeaty_root_v4" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/cv_activated" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_16" android:layout_marginTop="@dimen/tpds_all_dp_16" android:layout_marginRight="@dimen/tpds_all_dp_16" android:layout_marginHorizontal="@dimen/tpds_all_dp_16" app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/sl_activated" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemStartIcon="@drawable/mp_ad_shape_green_dot" app:itemTitle="@string/mp_ad_firewall_activated"/>
+    </com.tplink.design.card.TPConstraintCardView>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/cv_disable_protection" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_16" android:layout_marginTop="@dimen/tpds_all_dp_16" android:layout_marginRight="@dimen/tpds_all_dp_16" android:layout_marginHorizontal="@dimen/tpds_all_dp_16" app:layout_constraintTop_toBottomOf="@+id/cv_activated">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/sl_disable_protection" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/mp_ad_firewall_activated" app:itemTitleTextColor="?attr/colorError"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

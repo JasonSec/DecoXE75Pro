@@ -1,0 +1,1647 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/sys/zoneinfo/tzdata.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  53
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.sys.zoneinfo.tzdata"
+    2 [-]: CALL      R0 2 1       ;  := R0(R1)
+    3 [-]: NEWTABLE  R0 53 0      ; R0 := {} (size = 53,0)
+    4 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+    5 [-]: LOADK     R2 K3        ; R2 := "Africa/Abidjan"
+    6 [-]: LOADK     R3 K4        ; R3 := "GMT0"
+    7 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+    8 [-]: NEWTABLE  R2 2 0       ; R2 := {} (size = 2,0)
+    9 [-]: LOADK     R3 K5        ; R3 := "Africa/Accra"
+   10 [-]: LOADK     R4 K4        ; R4 := "GMT0"
+   11 [-]: SETLIST   R2 2 1       ; R2[0] to R2[1] := R3 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=2, c=1, FPF=50
+   12 [-]: NEWTABLE  R3 2 0       ; R3 := {} (size = 2,0)
+   13 [-]: LOADK     R4 K6        ; R4 := "Africa/Addis Ababa"
+   14 [-]: LOADK     R5 K7        ; R5 := "EAT-3"
+   15 [-]: SETLIST   R3 2 1       ; R3[0] to R3[1] := R4 to R5 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=3, b=2, c=1, FPF=50
+   16 [-]: NEWTABLE  R4 2 0       ; R4 := {} (size = 2,0)
+   17 [-]: LOADK     R5 K8        ; R5 := "Africa/Algiers"
+   18 [-]: LOADK     R6 K9        ; R6 := "CET-1"
+   19 [-]: SETLIST   R4 2 1       ; R4[0] to R4[1] := R5 to R6 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=4, b=2, c=1, FPF=50
+   20 [-]: NEWTABLE  R5 2 0       ; R5 := {} (size = 2,0)
+   21 [-]: LOADK     R6 K10       ; R6 := "Africa/Asmara"
+   22 [-]: LOADK     R7 K7        ; R7 := "EAT-3"
+   23 [-]: SETLIST   R5 2 1       ; R5[0] to R5[1] := R6 to R7 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=5, b=2, c=1, FPF=50
+   24 [-]: NEWTABLE  R6 2 0       ; R6 := {} (size = 2,0)
+   25 [-]: LOADK     R7 K11       ; R7 := "Africa/Bamako"
+   26 [-]: LOADK     R8 K4        ; R8 := "GMT0"
+   27 [-]: SETLIST   R6 2 1       ; R6[0] to R6[1] := R7 to R8 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=6, b=2, c=1, FPF=50
+   28 [-]: NEWTABLE  R7 2 0       ; R7 := {} (size = 2,0)
+   29 [-]: LOADK     R8 K12       ; R8 := "Africa/Bangui"
+   30 [-]: LOADK     R9 K13       ; R9 := "WAT-1"
+   31 [-]: SETLIST   R7 2 1       ; R7[0] to R7[1] := R8 to R9 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=7, b=2, c=1, FPF=50
+   32 [-]: NEWTABLE  R8 2 0       ; R8 := {} (size = 2,0)
+   33 [-]: LOADK     R9 K14       ; R9 := "Africa/Banjul"
+   34 [-]: LOADK     R10 K4       ; R10 := "GMT0"
+   35 [-]: SETLIST   R8 2 1       ; R8[0] to R8[1] := R9 to R10 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=8, b=2, c=1, FPF=50
+   36 [-]: NEWTABLE  R9 2 0       ; R9 := {} (size = 2,0)
+   37 [-]: LOADK     R10 K15      ; R10 := "Africa/Bissau"
+   38 [-]: LOADK     R11 K4       ; R11 := "GMT0"
+   39 [-]: SETLIST   R9 2 1       ; R9[0] to R9[1] := R10 to R11 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=9, b=2, c=1, FPF=50
+   40 [-]: NEWTABLE  R10 2 0      ; R10 := {} (size = 2,0)
+   41 [-]: LOADK     R11 K16      ; R11 := "Africa/Blantyre"
+   42 [-]: LOADK     R12 K17      ; R12 := "CAT-2"
+   43 [-]: SETLIST   R10 2 1      ; R10[0] to R10[1] := R11 to R12 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=10, b=2, c=1, FPF=50
+   44 [-]: NEWTABLE  R11 2 0      ; R11 := {} (size = 2,0)
+   45 [-]: LOADK     R12 K18      ; R12 := "Africa/Brazzaville"
+   46 [-]: LOADK     R13 K13      ; R13 := "WAT-1"
+   47 [-]: SETLIST   R11 2 1      ; R11[0] to R11[1] := R12 to R13 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=11, b=2, c=1, FPF=50
+   48 [-]: NEWTABLE  R12 2 0      ; R12 := {} (size = 2,0)
+   49 [-]: LOADK     R13 K19      ; R13 := "Africa/Bujumbura"
+   50 [-]: LOADK     R14 K17      ; R14 := "CAT-2"
+   51 [-]: SETLIST   R12 2 1      ; R12[0] to R12[1] := R13 to R14 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=12, b=2, c=1, FPF=50
+   52 [-]: NEWTABLE  R13 2 0      ; R13 := {} (size = 2,0)
+   53 [-]: LOADK     R14 K20      ; R14 := "Africa/Casablanca"
+   54 [-]: LOADK     R15 K21      ; R15 := "WET0"
+   55 [-]: SETLIST   R13 2 1      ; R13[0] to R13[1] := R14 to R15 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=13, b=2, c=1, FPF=50
+   56 [-]: NEWTABLE  R14 2 0      ; R14 := {} (size = 2,0)
+   57 [-]: LOADK     R15 K22      ; R15 := "Africa/Ceuta"
+   58 [-]: LOADK     R16 K23      ; R16 := "CET-1CEST,M3.5.0,M10.5.0/3"
+   59 [-]: SETLIST   R14 2 1      ; R14[0] to R14[1] := R15 to R16 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=14, b=2, c=1, FPF=50
+   60 [-]: NEWTABLE  R15 2 0      ; R15 := {} (size = 2,0)
+   61 [-]: LOADK     R16 K24      ; R16 := "Africa/Conakry"
+   62 [-]: LOADK     R17 K4       ; R17 := "GMT0"
+   63 [-]: SETLIST   R15 2 1      ; R15[0] to R15[1] := R16 to R17 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=15, b=2, c=1, FPF=50
+   64 [-]: NEWTABLE  R16 2 0      ; R16 := {} (size = 2,0)
+   65 [-]: LOADK     R17 K25      ; R17 := "Africa/Dakar"
+   66 [-]: LOADK     R18 K4       ; R18 := "GMT0"
+   67 [-]: SETLIST   R16 2 1      ; R16[0] to R16[1] := R17 to R18 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=16, b=2, c=1, FPF=50
+   68 [-]: NEWTABLE  R17 2 0      ; R17 := {} (size = 2,0)
+   69 [-]: LOADK     R18 K26      ; R18 := "Africa/Dar es Salaam"
+   70 [-]: LOADK     R19 K7       ; R19 := "EAT-3"
+   71 [-]: SETLIST   R17 2 1      ; R17[0] to R17[1] := R18 to R19 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=17, b=2, c=1, FPF=50
+   72 [-]: NEWTABLE  R18 2 0      ; R18 := {} (size = 2,0)
+   73 [-]: LOADK     R19 K27      ; R19 := "Africa/Djibouti"
+   74 [-]: LOADK     R20 K7       ; R20 := "EAT-3"
+   75 [-]: SETLIST   R18 2 1      ; R18[0] to R18[1] := R19 to R20 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=18, b=2, c=1, FPF=50
+   76 [-]: NEWTABLE  R19 2 0      ; R19 := {} (size = 2,0)
+   77 [-]: LOADK     R20 K28      ; R20 := "Africa/Douala"
+   78 [-]: LOADK     R21 K13      ; R21 := "WAT-1"
+   79 [-]: SETLIST   R19 2 1      ; R19[0] to R19[1] := R20 to R21 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=19, b=2, c=1, FPF=50
+   80 [-]: NEWTABLE  R20 2 0      ; R20 := {} (size = 2,0)
+   81 [-]: LOADK     R21 K29      ; R21 := "Africa/El Aaiun"
+   82 [-]: LOADK     R22 K21      ; R22 := "WET0"
+   83 [-]: SETLIST   R20 2 1      ; R20[0] to R20[1] := R21 to R22 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=20, b=2, c=1, FPF=50
+   84 [-]: NEWTABLE  R21 2 0      ; R21 := {} (size = 2,0)
+   85 [-]: LOADK     R22 K30      ; R22 := "Africa/Freetown"
+   86 [-]: LOADK     R23 K4       ; R23 := "GMT0"
+   87 [-]: SETLIST   R21 2 1      ; R21[0] to R21[1] := R22 to R23 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=21, b=2, c=1, FPF=50
+   88 [-]: NEWTABLE  R22 2 0      ; R22 := {} (size = 2,0)
+   89 [-]: LOADK     R23 K31      ; R23 := "Africa/Gaborone"
+   90 [-]: LOADK     R24 K17      ; R24 := "CAT-2"
+   91 [-]: SETLIST   R22 2 1      ; R22[0] to R22[1] := R23 to R24 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=22, b=2, c=1, FPF=50
+   92 [-]: NEWTABLE  R23 2 0      ; R23 := {} (size = 2,0)
+   93 [-]: LOADK     R24 K32      ; R24 := "Africa/Harare"
+   94 [-]: LOADK     R25 K17      ; R25 := "CAT-2"
+   95 [-]: SETLIST   R23 2 1      ; R23[0] to R23[1] := R24 to R25 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=23, b=2, c=1, FPF=50
+   96 [-]: NEWTABLE  R24 2 0      ; R24 := {} (size = 2,0)
+   97 [-]: LOADK     R25 K33      ; R25 := "Africa/Johannesburg"
+   98 [-]: LOADK     R26 K34      ; R26 := "SAST-2"
+   99 [-]: SETLIST   R24 2 1      ; R24[0] to R24[1] := R25 to R26 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=24, b=2, c=1, FPF=50
+  100 [-]: NEWTABLE  R25 2 0      ; R25 := {} (size = 2,0)
+  101 [-]: LOADK     R26 K35      ; R26 := "Africa/Juba"
+  102 [-]: LOADK     R27 K7       ; R27 := "EAT-3"
+  103 [-]: SETLIST   R25 2 1      ; R25[0] to R25[1] := R26 to R27 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=2, c=1, FPF=50
+  104 [-]: NEWTABLE  R26 2 0      ; R26 := {} (size = 2,0)
+  105 [-]: LOADK     R27 K36      ; R27 := "Africa/Kampala"
+  106 [-]: LOADK     R28 K7       ; R28 := "EAT-3"
+  107 [-]: SETLIST   R26 2 1      ; R26[0] to R26[1] := R27 to R28 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=26, b=2, c=1, FPF=50
+  108 [-]: NEWTABLE  R27 2 0      ; R27 := {} (size = 2,0)
+  109 [-]: LOADK     R28 K37      ; R28 := "Africa/Khartoum"
+  110 [-]: LOADK     R29 K7       ; R29 := "EAT-3"
+  111 [-]: SETLIST   R27 2 1      ; R27[0] to R27[1] := R28 to R29 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=2, c=1, FPF=50
+  112 [-]: NEWTABLE  R28 2 0      ; R28 := {} (size = 2,0)
+  113 [-]: LOADK     R29 K38      ; R29 := "Africa/Kigali"
+  114 [-]: LOADK     R30 K17      ; R30 := "CAT-2"
+  115 [-]: SETLIST   R28 2 1      ; R28[0] to R28[1] := R29 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=2, c=1, FPF=50
+  116 [-]: NEWTABLE  R29 2 0      ; R29 := {} (size = 2,0)
+  117 [-]: LOADK     R30 K39      ; R30 := "Africa/Kinshasa"
+  118 [-]: LOADK     R31 K13      ; R31 := "WAT-1"
+  119 [-]: SETLIST   R29 2 1      ; R29[0] to R29[1] := R30 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=2, c=1, FPF=50
+  120 [-]: NEWTABLE  R30 2 0      ; R30 := {} (size = 2,0)
+  121 [-]: LOADK     R31 K40      ; R31 := "Africa/Lagos"
+  122 [-]: LOADK     R32 K13      ; R32 := "WAT-1"
+  123 [-]: SETLIST   R30 2 1      ; R30[0] to R30[1] := R31 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=2, c=1, FPF=50
+  124 [-]: NEWTABLE  R31 2 0      ; R31 := {} (size = 2,0)
+  125 [-]: LOADK     R32 K41      ; R32 := "Africa/Libreville"
+  126 [-]: LOADK     R33 K13      ; R33 := "WAT-1"
+  127 [-]: SETLIST   R31 2 1      ; R31[0] to R31[1] := R32 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=2, c=1, FPF=50
+  128 [-]: NEWTABLE  R32 2 0      ; R32 := {} (size = 2,0)
+  129 [-]: LOADK     R33 K42      ; R33 := "Africa/Lome"
+  130 [-]: LOADK     R34 K4       ; R34 := "GMT0"
+  131 [-]: SETLIST   R32 2 1      ; R32[0] to R32[1] := R33 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=2, c=1, FPF=50
+  132 [-]: NEWTABLE  R33 2 0      ; R33 := {} (size = 2,0)
+  133 [-]: LOADK     R34 K43      ; R34 := "Africa/Luanda"
+  134 [-]: LOADK     R35 K13      ; R35 := "WAT-1"
+  135 [-]: SETLIST   R33 2 1      ; R33[0] to R33[1] := R34 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=2, c=1, FPF=50
+  136 [-]: NEWTABLE  R34 2 0      ; R34 := {} (size = 2,0)
+  137 [-]: LOADK     R35 K44      ; R35 := "Africa/Lubumbashi"
+  138 [-]: LOADK     R36 K17      ; R36 := "CAT-2"
+  139 [-]: SETLIST   R34 2 1      ; R34[0] to R34[1] := R35 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=2, c=1, FPF=50
+  140 [-]: NEWTABLE  R35 2 0      ; R35 := {} (size = 2,0)
+  141 [-]: LOADK     R36 K45      ; R36 := "Africa/Lusaka"
+  142 [-]: LOADK     R37 K17      ; R37 := "CAT-2"
+  143 [-]: SETLIST   R35 2 1      ; R35[0] to R35[1] := R36 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=2, c=1, FPF=50
+  144 [-]: NEWTABLE  R36 2 0      ; R36 := {} (size = 2,0)
+  145 [-]: LOADK     R37 K46      ; R37 := "Africa/Malabo"
+  146 [-]: LOADK     R38 K13      ; R38 := "WAT-1"
+  147 [-]: SETLIST   R36 2 1      ; R36[0] to R36[1] := R37 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=2, c=1, FPF=50
+  148 [-]: NEWTABLE  R37 2 0      ; R37 := {} (size = 2,0)
+  149 [-]: LOADK     R38 K47      ; R38 := "Africa/Maputo"
+  150 [-]: LOADK     R39 K17      ; R39 := "CAT-2"
+  151 [-]: SETLIST   R37 2 1      ; R37[0] to R37[1] := R38 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=2, c=1, FPF=50
+  152 [-]: NEWTABLE  R38 2 0      ; R38 := {} (size = 2,0)
+  153 [-]: LOADK     R39 K48      ; R39 := "Africa/Maseru"
+  154 [-]: LOADK     R40 K34      ; R40 := "SAST-2"
+  155 [-]: SETLIST   R38 2 1      ; R38[0] to R38[1] := R39 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=2, c=1, FPF=50
+  156 [-]: NEWTABLE  R39 2 0      ; R39 := {} (size = 2,0)
+  157 [-]: LOADK     R40 K49      ; R40 := "Africa/Mbabane"
+  158 [-]: LOADK     R41 K34      ; R41 := "SAST-2"
+  159 [-]: SETLIST   R39 2 1      ; R39[0] to R39[1] := R40 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=2, c=1, FPF=50
+  160 [-]: NEWTABLE  R40 2 0      ; R40 := {} (size = 2,0)
+  161 [-]: LOADK     R41 K50      ; R41 := "Africa/Mogadishu"
+  162 [-]: LOADK     R42 K7       ; R42 := "EAT-3"
+  163 [-]: SETLIST   R40 2 1      ; R40[0] to R40[1] := R41 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=2, c=1, FPF=50
+  164 [-]: NEWTABLE  R41 2 0      ; R41 := {} (size = 2,0)
+  165 [-]: LOADK     R42 K51      ; R42 := "Africa/Monrovia"
+  166 [-]: LOADK     R43 K4       ; R43 := "GMT0"
+  167 [-]: SETLIST   R41 2 1      ; R41[0] to R41[1] := R42 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=2, c=1, FPF=50
+  168 [-]: NEWTABLE  R42 2 0      ; R42 := {} (size = 2,0)
+  169 [-]: LOADK     R43 K52      ; R43 := "Africa/Nairobi"
+  170 [-]: LOADK     R44 K7       ; R44 := "EAT-3"
+  171 [-]: SETLIST   R42 2 1      ; R42[0] to R42[1] := R43 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=2, c=1, FPF=50
+  172 [-]: NEWTABLE  R43 2 0      ; R43 := {} (size = 2,0)
+  173 [-]: LOADK     R44 K53      ; R44 := "Africa/Ndjamena"
+  174 [-]: LOADK     R45 K13      ; R45 := "WAT-1"
+  175 [-]: SETLIST   R43 2 1      ; R43[0] to R43[1] := R44 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=2, c=1, FPF=50
+  176 [-]: NEWTABLE  R44 2 0      ; R44 := {} (size = 2,0)
+  177 [-]: LOADK     R45 K54      ; R45 := "Africa/Niamey"
+  178 [-]: LOADK     R46 K13      ; R46 := "WAT-1"
+  179 [-]: SETLIST   R44 2 1      ; R44[0] to R44[1] := R45 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=2, c=1, FPF=50
+  180 [-]: NEWTABLE  R45 2 0      ; R45 := {} (size = 2,0)
+  181 [-]: LOADK     R46 K55      ; R46 := "Africa/Nouakchott"
+  182 [-]: LOADK     R47 K4       ; R47 := "GMT0"
+  183 [-]: SETLIST   R45 2 1      ; R45[0] to R45[1] := R46 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=2, c=1, FPF=50
+  184 [-]: NEWTABLE  R46 2 0      ; R46 := {} (size = 2,0)
+  185 [-]: LOADK     R47 K56      ; R47 := "Africa/Ouagadougou"
+  186 [-]: LOADK     R48 K4       ; R48 := "GMT0"
+  187 [-]: SETLIST   R46 2 1      ; R46[0] to R46[1] := R47 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=2, c=1, FPF=50
+  188 [-]: NEWTABLE  R47 2 0      ; R47 := {} (size = 2,0)
+  189 [-]: LOADK     R48 K57      ; R48 := "Africa/Porto-Novo"
+  190 [-]: LOADK     R49 K13      ; R49 := "WAT-1"
+  191 [-]: SETLIST   R47 2 1      ; R47[0] to R47[1] := R48 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=2, c=1, FPF=50
+  192 [-]: NEWTABLE  R48 2 0      ; R48 := {} (size = 2,0)
+  193 [-]: LOADK     R49 K58      ; R49 := "Africa/Sao Tome"
+  194 [-]: LOADK     R50 K4       ; R50 := "GMT0"
+  195 [-]: SETLIST   R48 2 1      ; R48[0] to R48[1] := R49 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=2, c=1, FPF=50
+  196 [-]: NEWTABLE  R49 2 0      ; R49 := {} (size = 2,0)
+  197 [-]: LOADK     R50 K59      ; R50 := "Africa/Tripoli"
+  198 [-]: LOADK     R51 K60      ; R51 := "EET-2"
+  199 [-]: SETLIST   R49 2 1      ; R49[0] to R49[1] := R50 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=49, b=2, c=1, FPF=50
+  200 [-]: NEWTABLE  R50 2 0      ; R50 := {} (size = 2,0)
+  201 [-]: LOADK     R51 K61      ; R51 := "Africa/Tunis"
+  202 [-]: LOADK     R52 K9       ; R52 := "CET-1"
+  203 [-]: SETLIST   R50 2 1      ; R50[0] to R50[1] := R51 to R52 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=50, b=2, c=1, FPF=50
+  204 [-]: SETLIST   R0 50 1      ; R0[0] to R0[49] := R1 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=50, c=1, FPF=50
+  205 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  206 [-]: LOADK     R2 K62       ; R2 := "Africa/Windhoek"
+  207 [-]: LOADK     R3 K63       ; R3 := "WAT-1WAST,M9.1.0,M4.1.0"
+  208 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  209 [-]: NEWTABLE  R2 2 0       ; R2 := {} (size = 2,0)
+  210 [-]: LOADK     R3 K64       ; R3 := "America/Adak"
+  211 [-]: LOADK     R4 K65       ; R4 := "HAST10HADT,M3.2.0,M11.1.0"
+  212 [-]: SETLIST   R2 2 1       ; R2[0] to R2[1] := R3 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=2, c=1, FPF=50
+  213 [-]: NEWTABLE  R3 2 0       ; R3 := {} (size = 2,0)
+  214 [-]: LOADK     R4 K66       ; R4 := "America/Anchorage"
+  215 [-]: LOADK     R5 K67       ; R5 := "AKST9AKDT,M3.2.0,M11.1.0"
+  216 [-]: SETLIST   R3 2 1       ; R3[0] to R3[1] := R4 to R5 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=3, b=2, c=1, FPF=50
+  217 [-]: NEWTABLE  R4 2 0       ; R4 := {} (size = 2,0)
+  218 [-]: LOADK     R5 K68       ; R5 := "America/Anguilla"
+  219 [-]: LOADK     R6 K69       ; R6 := "AST4"
+  220 [-]: SETLIST   R4 2 1       ; R4[0] to R4[1] := R5 to R6 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=4, b=2, c=1, FPF=50
+  221 [-]: NEWTABLE  R5 2 0       ; R5 := {} (size = 2,0)
+  222 [-]: LOADK     R6 K70       ; R6 := "America/Antigua"
+  223 [-]: LOADK     R7 K69       ; R7 := "AST4"
+  224 [-]: SETLIST   R5 2 1       ; R5[0] to R5[1] := R6 to R7 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=5, b=2, c=1, FPF=50
+  225 [-]: NEWTABLE  R6 2 0       ; R6 := {} (size = 2,0)
+  226 [-]: LOADK     R7 K71       ; R7 := "America/Araguaina"
+  227 [-]: LOADK     R8 K72       ; R8 := "BRT3"
+  228 [-]: SETLIST   R6 2 1       ; R6[0] to R6[1] := R7 to R8 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=6, b=2, c=1, FPF=50
+  229 [-]: NEWTABLE  R7 2 0       ; R7 := {} (size = 2,0)
+  230 [-]: LOADK     R8 K73       ; R8 := "America/Argentina/Buenos Aires"
+  231 [-]: LOADK     R9 K74       ; R9 := "ART3"
+  232 [-]: SETLIST   R7 2 1       ; R7[0] to R7[1] := R8 to R9 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=7, b=2, c=1, FPF=50
+  233 [-]: NEWTABLE  R8 2 0       ; R8 := {} (size = 2,0)
+  234 [-]: LOADK     R9 K75       ; R9 := "America/Argentina/Catamarca"
+  235 [-]: LOADK     R10 K74      ; R10 := "ART3"
+  236 [-]: SETLIST   R8 2 1       ; R8[0] to R8[1] := R9 to R10 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=8, b=2, c=1, FPF=50
+  237 [-]: NEWTABLE  R9 2 0       ; R9 := {} (size = 2,0)
+  238 [-]: LOADK     R10 K76      ; R10 := "America/Argentina/Cordoba"
+  239 [-]: LOADK     R11 K74      ; R11 := "ART3"
+  240 [-]: SETLIST   R9 2 1       ; R9[0] to R9[1] := R10 to R11 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=9, b=2, c=1, FPF=50
+  241 [-]: NEWTABLE  R10 2 0      ; R10 := {} (size = 2,0)
+  242 [-]: LOADK     R11 K77      ; R11 := "America/Argentina/Jujuy"
+  243 [-]: LOADK     R12 K74      ; R12 := "ART3"
+  244 [-]: SETLIST   R10 2 1      ; R10[0] to R10[1] := R11 to R12 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=10, b=2, c=1, FPF=50
+  245 [-]: NEWTABLE  R11 2 0      ; R11 := {} (size = 2,0)
+  246 [-]: LOADK     R12 K78      ; R12 := "America/Argentina/La Rioja"
+  247 [-]: LOADK     R13 K74      ; R13 := "ART3"
+  248 [-]: SETLIST   R11 2 1      ; R11[0] to R11[1] := R12 to R13 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=11, b=2, c=1, FPF=50
+  249 [-]: NEWTABLE  R12 2 0      ; R12 := {} (size = 2,0)
+  250 [-]: LOADK     R13 K79      ; R13 := "America/Argentina/Mendoza"
+  251 [-]: LOADK     R14 K74      ; R14 := "ART3"
+  252 [-]: SETLIST   R12 2 1      ; R12[0] to R12[1] := R13 to R14 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=12, b=2, c=1, FPF=50
+  253 [-]: NEWTABLE  R13 2 0      ; R13 := {} (size = 2,0)
+  254 [-]: LOADK     R14 K80      ; R14 := "America/Argentina/Rio Gallegos"
+  255 [-]: LOADK     R15 K74      ; R15 := "ART3"
+  256 [-]: SETLIST   R13 2 1      ; R13[0] to R13[1] := R14 to R15 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=13, b=2, c=1, FPF=50
+  257 [-]: NEWTABLE  R14 2 0      ; R14 := {} (size = 2,0)
+  258 [-]: LOADK     R15 K81      ; R15 := "America/Argentina/Salta"
+  259 [-]: LOADK     R16 K74      ; R16 := "ART3"
+  260 [-]: SETLIST   R14 2 1      ; R14[0] to R14[1] := R15 to R16 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=14, b=2, c=1, FPF=50
+  261 [-]: NEWTABLE  R15 2 0      ; R15 := {} (size = 2,0)
+  262 [-]: LOADK     R16 K82      ; R16 := "America/Argentina/San Juan"
+  263 [-]: LOADK     R17 K74      ; R17 := "ART3"
+  264 [-]: SETLIST   R15 2 1      ; R15[0] to R15[1] := R16 to R17 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=15, b=2, c=1, FPF=50
+  265 [-]: NEWTABLE  R16 2 0      ; R16 := {} (size = 2,0)
+  266 [-]: LOADK     R17 K83      ; R17 := "America/Argentina/Tucuman"
+  267 [-]: LOADK     R18 K74      ; R18 := "ART3"
+  268 [-]: SETLIST   R16 2 1      ; R16[0] to R16[1] := R17 to R18 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=16, b=2, c=1, FPF=50
+  269 [-]: NEWTABLE  R17 2 0      ; R17 := {} (size = 2,0)
+  270 [-]: LOADK     R18 K84      ; R18 := "America/Argentina/Ushuaia"
+  271 [-]: LOADK     R19 K74      ; R19 := "ART3"
+  272 [-]: SETLIST   R17 2 1      ; R17[0] to R17[1] := R18 to R19 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=17, b=2, c=1, FPF=50
+  273 [-]: NEWTABLE  R18 2 0      ; R18 := {} (size = 2,0)
+  274 [-]: LOADK     R19 K85      ; R19 := "America/Aruba"
+  275 [-]: LOADK     R20 K69      ; R20 := "AST4"
+  276 [-]: SETLIST   R18 2 1      ; R18[0] to R18[1] := R19 to R20 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=18, b=2, c=1, FPF=50
+  277 [-]: NEWTABLE  R19 2 0      ; R19 := {} (size = 2,0)
+  278 [-]: LOADK     R20 K86      ; R20 := "America/Asuncion"
+  279 [-]: LOADK     R21 K87      ; R21 := "PYT4PYST,M10.1.0/0,M4.2.0/0"
+  280 [-]: SETLIST   R19 2 1      ; R19[0] to R19[1] := R20 to R21 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=19, b=2, c=1, FPF=50
+  281 [-]: NEWTABLE  R20 2 0      ; R20 := {} (size = 2,0)
+  282 [-]: LOADK     R21 K88      ; R21 := "America/Atikokan"
+  283 [-]: LOADK     R22 K89      ; R22 := "EST5"
+  284 [-]: SETLIST   R20 2 1      ; R20[0] to R20[1] := R21 to R22 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=20, b=2, c=1, FPF=50
+  285 [-]: NEWTABLE  R21 2 0      ; R21 := {} (size = 2,0)
+  286 [-]: LOADK     R22 K90      ; R22 := "America/Bahia"
+  287 [-]: LOADK     R23 K91      ; R23 := "BRT3BRST,M10.3.0/0,M2.3.0/0"
+  288 [-]: SETLIST   R21 2 1      ; R21[0] to R21[1] := R22 to R23 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=21, b=2, c=1, FPF=50
+  289 [-]: NEWTABLE  R22 2 0      ; R22 := {} (size = 2,0)
+  290 [-]: LOADK     R23 K92      ; R23 := "America/Bahia Banderas"
+  291 [-]: LOADK     R24 K93      ; R24 := "CST6CDT,M4.1.0,M10.5.0"
+  292 [-]: SETLIST   R22 2 1      ; R22[0] to R22[1] := R23 to R24 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=22, b=2, c=1, FPF=50
+  293 [-]: NEWTABLE  R23 2 0      ; R23 := {} (size = 2,0)
+  294 [-]: LOADK     R24 K94      ; R24 := "America/Barbados"
+  295 [-]: LOADK     R25 K69      ; R25 := "AST4"
+  296 [-]: SETLIST   R23 2 1      ; R23[0] to R23[1] := R24 to R25 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=23, b=2, c=1, FPF=50
+  297 [-]: NEWTABLE  R24 2 0      ; R24 := {} (size = 2,0)
+  298 [-]: LOADK     R25 K95      ; R25 := "America/Belem"
+  299 [-]: LOADK     R26 K72      ; R26 := "BRT3"
+  300 [-]: SETLIST   R24 2 1      ; R24[0] to R24[1] := R25 to R26 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=24, b=2, c=1, FPF=50
+  301 [-]: NEWTABLE  R25 2 0      ; R25 := {} (size = 2,0)
+  302 [-]: LOADK     R26 K96      ; R26 := "America/Belize"
+  303 [-]: LOADK     R27 K97      ; R27 := "CST6"
+  304 [-]: SETLIST   R25 2 1      ; R25[0] to R25[1] := R26 to R27 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=2, c=1, FPF=50
+  305 [-]: NEWTABLE  R26 2 0      ; R26 := {} (size = 2,0)
+  306 [-]: LOADK     R27 K98      ; R27 := "America/Blanc-Sablon"
+  307 [-]: LOADK     R28 K69      ; R28 := "AST4"
+  308 [-]: SETLIST   R26 2 1      ; R26[0] to R26[1] := R27 to R28 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=26, b=2, c=1, FPF=50
+  309 [-]: NEWTABLE  R27 2 0      ; R27 := {} (size = 2,0)
+  310 [-]: LOADK     R28 K99      ; R28 := "America/Boa Vista"
+  311 [-]: LOADK     R29 K100     ; R29 := "AMT4"
+  312 [-]: SETLIST   R27 2 1      ; R27[0] to R27[1] := R28 to R29 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=2, c=1, FPF=50
+  313 [-]: NEWTABLE  R28 2 0      ; R28 := {} (size = 2,0)
+  314 [-]: LOADK     R29 K101     ; R29 := "America/Bogota"
+  315 [-]: LOADK     R30 K102     ; R30 := "COT5"
+  316 [-]: SETLIST   R28 2 1      ; R28[0] to R28[1] := R29 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=2, c=1, FPF=50
+  317 [-]: NEWTABLE  R29 2 0      ; R29 := {} (size = 2,0)
+  318 [-]: LOADK     R30 K103     ; R30 := "America/Boise"
+  319 [-]: LOADK     R31 K104     ; R31 := "MST7MDT,M3.2.0,M11.1.0"
+  320 [-]: SETLIST   R29 2 1      ; R29[0] to R29[1] := R30 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=2, c=1, FPF=50
+  321 [-]: NEWTABLE  R30 2 0      ; R30 := {} (size = 2,0)
+  322 [-]: LOADK     R31 K105     ; R31 := "America/Cambridge Bay"
+  323 [-]: LOADK     R32 K104     ; R32 := "MST7MDT,M3.2.0,M11.1.0"
+  324 [-]: SETLIST   R30 2 1      ; R30[0] to R30[1] := R31 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=2, c=1, FPF=50
+  325 [-]: NEWTABLE  R31 2 0      ; R31 := {} (size = 2,0)
+  326 [-]: LOADK     R32 K106     ; R32 := "America/Campo Grande"
+  327 [-]: LOADK     R33 K107     ; R33 := "AMT4AMST,M10.3.0/0,M2.3.0/0"
+  328 [-]: SETLIST   R31 2 1      ; R31[0] to R31[1] := R32 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=2, c=1, FPF=50
+  329 [-]: NEWTABLE  R32 2 0      ; R32 := {} (size = 2,0)
+  330 [-]: LOADK     R33 K108     ; R33 := "America/Cancun"
+  331 [-]: LOADK     R34 K93      ; R34 := "CST6CDT,M4.1.0,M10.5.0"
+  332 [-]: SETLIST   R32 2 1      ; R32[0] to R32[1] := R33 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=2, c=1, FPF=50
+  333 [-]: NEWTABLE  R33 2 0      ; R33 := {} (size = 2,0)
+  334 [-]: LOADK     R34 K109     ; R34 := "America/Caracas"
+  335 [-]: LOADK     R35 K110     ; R35 := "VET4:30"
+  336 [-]: SETLIST   R33 2 1      ; R33[0] to R33[1] := R34 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=2, c=1, FPF=50
+  337 [-]: NEWTABLE  R34 2 0      ; R34 := {} (size = 2,0)
+  338 [-]: LOADK     R35 K111     ; R35 := "America/Cayenne"
+  339 [-]: LOADK     R36 K112     ; R36 := "GFT3"
+  340 [-]: SETLIST   R34 2 1      ; R34[0] to R34[1] := R35 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=2, c=1, FPF=50
+  341 [-]: NEWTABLE  R35 2 0      ; R35 := {} (size = 2,0)
+  342 [-]: LOADK     R36 K113     ; R36 := "America/Cayman"
+  343 [-]: LOADK     R37 K89      ; R37 := "EST5"
+  344 [-]: SETLIST   R35 2 1      ; R35[0] to R35[1] := R36 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=2, c=1, FPF=50
+  345 [-]: NEWTABLE  R36 2 0      ; R36 := {} (size = 2,0)
+  346 [-]: LOADK     R37 K114     ; R37 := "America/Chicago"
+  347 [-]: LOADK     R38 K115     ; R38 := "CST6CDT,M3.2.0,M11.1.0"
+  348 [-]: SETLIST   R36 2 1      ; R36[0] to R36[1] := R37 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=2, c=1, FPF=50
+  349 [-]: NEWTABLE  R37 2 0      ; R37 := {} (size = 2,0)
+  350 [-]: LOADK     R38 K116     ; R38 := "America/Chihuahua"
+  351 [-]: LOADK     R39 K117     ; R39 := "MST7MDT,M4.1.0,M10.5.0"
+  352 [-]: SETLIST   R37 2 1      ; R37[0] to R37[1] := R38 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=2, c=1, FPF=50
+  353 [-]: NEWTABLE  R38 2 0      ; R38 := {} (size = 2,0)
+  354 [-]: LOADK     R39 K118     ; R39 := "America/Costa Rica"
+  355 [-]: LOADK     R40 K97      ; R40 := "CST6"
+  356 [-]: SETLIST   R38 2 1      ; R38[0] to R38[1] := R39 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=2, c=1, FPF=50
+  357 [-]: NEWTABLE  R39 2 0      ; R39 := {} (size = 2,0)
+  358 [-]: LOADK     R40 K119     ; R40 := "America/Cuiaba"
+  359 [-]: LOADK     R41 K107     ; R41 := "AMT4AMST,M10.3.0/0,M2.3.0/0"
+  360 [-]: SETLIST   R39 2 1      ; R39[0] to R39[1] := R40 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=2, c=1, FPF=50
+  361 [-]: NEWTABLE  R40 2 0      ; R40 := {} (size = 2,0)
+  362 [-]: LOADK     R41 K120     ; R41 := "America/Curacao"
+  363 [-]: LOADK     R42 K69      ; R42 := "AST4"
+  364 [-]: SETLIST   R40 2 1      ; R40[0] to R40[1] := R41 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=2, c=1, FPF=50
+  365 [-]: NEWTABLE  R41 2 0      ; R41 := {} (size = 2,0)
+  366 [-]: LOADK     R42 K121     ; R42 := "America/Danmarkshavn"
+  367 [-]: LOADK     R43 K4       ; R43 := "GMT0"
+  368 [-]: SETLIST   R41 2 1      ; R41[0] to R41[1] := R42 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=2, c=1, FPF=50
+  369 [-]: NEWTABLE  R42 2 0      ; R42 := {} (size = 2,0)
+  370 [-]: LOADK     R43 K122     ; R43 := "America/Dawson"
+  371 [-]: LOADK     R44 K123     ; R44 := "PST8PDT,M3.2.0,M11.1.0"
+  372 [-]: SETLIST   R42 2 1      ; R42[0] to R42[1] := R43 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=2, c=1, FPF=50
+  373 [-]: NEWTABLE  R43 2 0      ; R43 := {} (size = 2,0)
+  374 [-]: LOADK     R44 K124     ; R44 := "America/Dawson Creek"
+  375 [-]: LOADK     R45 K125     ; R45 := "MST7"
+  376 [-]: SETLIST   R43 2 1      ; R43[0] to R43[1] := R44 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=2, c=1, FPF=50
+  377 [-]: NEWTABLE  R44 2 0      ; R44 := {} (size = 2,0)
+  378 [-]: LOADK     R45 K126     ; R45 := "America/Denver"
+  379 [-]: LOADK     R46 K104     ; R46 := "MST7MDT,M3.2.0,M11.1.0"
+  380 [-]: SETLIST   R44 2 1      ; R44[0] to R44[1] := R45 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=2, c=1, FPF=50
+  381 [-]: NEWTABLE  R45 2 0      ; R45 := {} (size = 2,0)
+  382 [-]: LOADK     R46 K127     ; R46 := "America/Detroit"
+  383 [-]: LOADK     R47 K128     ; R47 := "EST5EDT,M3.2.0,M11.1.0"
+  384 [-]: SETLIST   R45 2 1      ; R45[0] to R45[1] := R46 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=2, c=1, FPF=50
+  385 [-]: NEWTABLE  R46 2 0      ; R46 := {} (size = 2,0)
+  386 [-]: LOADK     R47 K129     ; R47 := "America/Dominica"
+  387 [-]: LOADK     R48 K69      ; R48 := "AST4"
+  388 [-]: SETLIST   R46 2 1      ; R46[0] to R46[1] := R47 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=2, c=1, FPF=50
+  389 [-]: NEWTABLE  R47 2 0      ; R47 := {} (size = 2,0)
+  390 [-]: LOADK     R48 K130     ; R48 := "America/Edmonton"
+  391 [-]: LOADK     R49 K104     ; R49 := "MST7MDT,M3.2.0,M11.1.0"
+  392 [-]: SETLIST   R47 2 1      ; R47[0] to R47[1] := R48 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=2, c=1, FPF=50
+  393 [-]: NEWTABLE  R48 2 0      ; R48 := {} (size = 2,0)
+  394 [-]: LOADK     R49 K131     ; R49 := "America/Eirunepe"
+  395 [-]: LOADK     R50 K100     ; R50 := "AMT4"
+  396 [-]: SETLIST   R48 2 1      ; R48[0] to R48[1] := R49 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=2, c=1, FPF=50
+  397 [-]: NEWTABLE  R49 2 0      ; R49 := {} (size = 2,0)
+  398 [-]: LOADK     R50 K132     ; R50 := "America/El Salvador"
+  399 [-]: LOADK     R51 K97      ; R51 := "CST6"
+  400 [-]: SETLIST   R49 2 1      ; R49[0] to R49[1] := R50 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=49, b=2, c=1, FPF=50
+  401 [-]: NEWTABLE  R50 2 0      ; R50 := {} (size = 2,0)
+  402 [-]: LOADK     R51 K133     ; R51 := "America/Fortaleza"
+  403 [-]: LOADK     R52 K72      ; R52 := "BRT3"
+  404 [-]: SETLIST   R50 2 1      ; R50[0] to R50[1] := R51 to R52 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=50, b=2, c=1, FPF=50
+  405 [-]: SETLIST   R0 50 2      ; R0[50] to R0[99] := R1 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=50, c=2, FPF=50
+  406 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  407 [-]: LOADK     R2 K134      ; R2 := "America/Glace Bay"
+  408 [-]: LOADK     R3 K135      ; R3 := "AST4ADT,M3.2.0,M11.1.0"
+  409 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  410 [-]: NEWTABLE  R2 2 0       ; R2 := {} (size = 2,0)
+  411 [-]: LOADK     R3 K136      ; R3 := "America/Goose Bay"
+  412 [-]: LOADK     R4 K135      ; R4 := "AST4ADT,M3.2.0,M11.1.0"
+  413 [-]: SETLIST   R2 2 1       ; R2[0] to R2[1] := R3 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=2, c=1, FPF=50
+  414 [-]: NEWTABLE  R3 2 0       ; R3 := {} (size = 2,0)
+  415 [-]: LOADK     R4 K137      ; R4 := "America/Grand Turk"
+  416 [-]: LOADK     R5 K128      ; R5 := "EST5EDT,M3.2.0,M11.1.0"
+  417 [-]: SETLIST   R3 2 1       ; R3[0] to R3[1] := R4 to R5 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=3, b=2, c=1, FPF=50
+  418 [-]: NEWTABLE  R4 2 0       ; R4 := {} (size = 2,0)
+  419 [-]: LOADK     R5 K138      ; R5 := "America/Grenada"
+  420 [-]: LOADK     R6 K69       ; R6 := "AST4"
+  421 [-]: SETLIST   R4 2 1       ; R4[0] to R4[1] := R5 to R6 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=4, b=2, c=1, FPF=50
+  422 [-]: NEWTABLE  R5 2 0       ; R5 := {} (size = 2,0)
+  423 [-]: LOADK     R6 K139      ; R6 := "America/Guadeloupe"
+  424 [-]: LOADK     R7 K69       ; R7 := "AST4"
+  425 [-]: SETLIST   R5 2 1       ; R5[0] to R5[1] := R6 to R7 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=5, b=2, c=1, FPF=50
+  426 [-]: NEWTABLE  R6 2 0       ; R6 := {} (size = 2,0)
+  427 [-]: LOADK     R7 K140      ; R7 := "America/Guatemala"
+  428 [-]: LOADK     R8 K97       ; R8 := "CST6"
+  429 [-]: SETLIST   R6 2 1       ; R6[0] to R6[1] := R7 to R8 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=6, b=2, c=1, FPF=50
+  430 [-]: NEWTABLE  R7 2 0       ; R7 := {} (size = 2,0)
+  431 [-]: LOADK     R8 K141      ; R8 := "America/Guayaquil"
+  432 [-]: LOADK     R9 K142      ; R9 := "ECT5"
+  433 [-]: SETLIST   R7 2 1       ; R7[0] to R7[1] := R8 to R9 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=7, b=2, c=1, FPF=50
+  434 [-]: NEWTABLE  R8 2 0       ; R8 := {} (size = 2,0)
+  435 [-]: LOADK     R9 K143      ; R9 := "America/Guyana"
+  436 [-]: LOADK     R10 K144     ; R10 := "GYT4"
+  437 [-]: SETLIST   R8 2 1       ; R8[0] to R8[1] := R9 to R10 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=8, b=2, c=1, FPF=50
+  438 [-]: NEWTABLE  R9 2 0       ; R9 := {} (size = 2,0)
+  439 [-]: LOADK     R10 K145     ; R10 := "America/Halifax"
+  440 [-]: LOADK     R11 K135     ; R11 := "AST4ADT,M3.2.0,M11.1.0"
+  441 [-]: SETLIST   R9 2 1       ; R9[0] to R9[1] := R10 to R11 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=9, b=2, c=1, FPF=50
+  442 [-]: NEWTABLE  R10 2 0      ; R10 := {} (size = 2,0)
+  443 [-]: LOADK     R11 K146     ; R11 := "America/Havana"
+  444 [-]: LOADK     R12 K147     ; R12 := "CST5CDT,M3.2.0/0,M10.5.0/1"
+  445 [-]: SETLIST   R10 2 1      ; R10[0] to R10[1] := R11 to R12 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=10, b=2, c=1, FPF=50
+  446 [-]: NEWTABLE  R11 2 0      ; R11 := {} (size = 2,0)
+  447 [-]: LOADK     R12 K148     ; R12 := "America/Hermosillo"
+  448 [-]: LOADK     R13 K125     ; R13 := "MST7"
+  449 [-]: SETLIST   R11 2 1      ; R11[0] to R11[1] := R12 to R13 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=11, b=2, c=1, FPF=50
+  450 [-]: NEWTABLE  R12 2 0      ; R12 := {} (size = 2,0)
+  451 [-]: LOADK     R13 K149     ; R13 := "America/Indiana/Indianapolis"
+  452 [-]: LOADK     R14 K128     ; R14 := "EST5EDT,M3.2.0,M11.1.0"
+  453 [-]: SETLIST   R12 2 1      ; R12[0] to R12[1] := R13 to R14 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=12, b=2, c=1, FPF=50
+  454 [-]: NEWTABLE  R13 2 0      ; R13 := {} (size = 2,0)
+  455 [-]: LOADK     R14 K150     ; R14 := "America/Indiana/Knox"
+  456 [-]: LOADK     R15 K115     ; R15 := "CST6CDT,M3.2.0,M11.1.0"
+  457 [-]: SETLIST   R13 2 1      ; R13[0] to R13[1] := R14 to R15 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=13, b=2, c=1, FPF=50
+  458 [-]: NEWTABLE  R14 2 0      ; R14 := {} (size = 2,0)
+  459 [-]: LOADK     R15 K151     ; R15 := "America/Indiana/Marengo"
+  460 [-]: LOADK     R16 K128     ; R16 := "EST5EDT,M3.2.0,M11.1.0"
+  461 [-]: SETLIST   R14 2 1      ; R14[0] to R14[1] := R15 to R16 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=14, b=2, c=1, FPF=50
+  462 [-]: NEWTABLE  R15 2 0      ; R15 := {} (size = 2,0)
+  463 [-]: LOADK     R16 K152     ; R16 := "America/Indiana/Petersburg"
+  464 [-]: LOADK     R17 K128     ; R17 := "EST5EDT,M3.2.0,M11.1.0"
+  465 [-]: SETLIST   R15 2 1      ; R15[0] to R15[1] := R16 to R17 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=15, b=2, c=1, FPF=50
+  466 [-]: NEWTABLE  R16 2 0      ; R16 := {} (size = 2,0)
+  467 [-]: LOADK     R17 K153     ; R17 := "America/Indiana/Tell City"
+  468 [-]: LOADK     R18 K115     ; R18 := "CST6CDT,M3.2.0,M11.1.0"
+  469 [-]: SETLIST   R16 2 1      ; R16[0] to R16[1] := R17 to R18 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=16, b=2, c=1, FPF=50
+  470 [-]: NEWTABLE  R17 2 0      ; R17 := {} (size = 2,0)
+  471 [-]: LOADK     R18 K154     ; R18 := "America/Indiana/Vevay"
+  472 [-]: LOADK     R19 K128     ; R19 := "EST5EDT,M3.2.0,M11.1.0"
+  473 [-]: SETLIST   R17 2 1      ; R17[0] to R17[1] := R18 to R19 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=17, b=2, c=1, FPF=50
+  474 [-]: NEWTABLE  R18 2 0      ; R18 := {} (size = 2,0)
+  475 [-]: LOADK     R19 K155     ; R19 := "America/Indiana/Vincennes"
+  476 [-]: LOADK     R20 K128     ; R20 := "EST5EDT,M3.2.0,M11.1.0"
+  477 [-]: SETLIST   R18 2 1      ; R18[0] to R18[1] := R19 to R20 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=18, b=2, c=1, FPF=50
+  478 [-]: NEWTABLE  R19 2 0      ; R19 := {} (size = 2,0)
+  479 [-]: LOADK     R20 K156     ; R20 := "America/Indiana/Winamac"
+  480 [-]: LOADK     R21 K128     ; R21 := "EST5EDT,M3.2.0,M11.1.0"
+  481 [-]: SETLIST   R19 2 1      ; R19[0] to R19[1] := R20 to R21 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=19, b=2, c=1, FPF=50
+  482 [-]: NEWTABLE  R20 2 0      ; R20 := {} (size = 2,0)
+  483 [-]: LOADK     R21 K157     ; R21 := "America/Inuvik"
+  484 [-]: LOADK     R22 K104     ; R22 := "MST7MDT,M3.2.0,M11.1.0"
+  485 [-]: SETLIST   R20 2 1      ; R20[0] to R20[1] := R21 to R22 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=20, b=2, c=1, FPF=50
+  486 [-]: NEWTABLE  R21 2 0      ; R21 := {} (size = 2,0)
+  487 [-]: LOADK     R22 K158     ; R22 := "America/Iqaluit"
+  488 [-]: LOADK     R23 K128     ; R23 := "EST5EDT,M3.2.0,M11.1.0"
+  489 [-]: SETLIST   R21 2 1      ; R21[0] to R21[1] := R22 to R23 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=21, b=2, c=1, FPF=50
+  490 [-]: NEWTABLE  R22 2 0      ; R22 := {} (size = 2,0)
+  491 [-]: LOADK     R23 K159     ; R23 := "America/Jamaica"
+  492 [-]: LOADK     R24 K89      ; R24 := "EST5"
+  493 [-]: SETLIST   R22 2 1      ; R22[0] to R22[1] := R23 to R24 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=22, b=2, c=1, FPF=50
+  494 [-]: NEWTABLE  R23 2 0      ; R23 := {} (size = 2,0)
+  495 [-]: LOADK     R24 K160     ; R24 := "America/Juneau"
+  496 [-]: LOADK     R25 K67      ; R25 := "AKST9AKDT,M3.2.0,M11.1.0"
+  497 [-]: SETLIST   R23 2 1      ; R23[0] to R23[1] := R24 to R25 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=23, b=2, c=1, FPF=50
+  498 [-]: NEWTABLE  R24 2 0      ; R24 := {} (size = 2,0)
+  499 [-]: LOADK     R25 K161     ; R25 := "America/Kentucky/Louisville"
+  500 [-]: LOADK     R26 K128     ; R26 := "EST5EDT,M3.2.0,M11.1.0"
+  501 [-]: SETLIST   R24 2 1      ; R24[0] to R24[1] := R25 to R26 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=24, b=2, c=1, FPF=50
+  502 [-]: NEWTABLE  R25 2 0      ; R25 := {} (size = 2,0)
+  503 [-]: LOADK     R26 K162     ; R26 := "America/Kentucky/Monticello"
+  504 [-]: LOADK     R27 K128     ; R27 := "EST5EDT,M3.2.0,M11.1.0"
+  505 [-]: SETLIST   R25 2 1      ; R25[0] to R25[1] := R26 to R27 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=2, c=1, FPF=50
+  506 [-]: NEWTABLE  R26 2 0      ; R26 := {} (size = 2,0)
+  507 [-]: LOADK     R27 K163     ; R27 := "America/Kralendijk"
+  508 [-]: LOADK     R28 K69      ; R28 := "AST4"
+  509 [-]: SETLIST   R26 2 1      ; R26[0] to R26[1] := R27 to R28 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=26, b=2, c=1, FPF=50
+  510 [-]: NEWTABLE  R27 2 0      ; R27 := {} (size = 2,0)
+  511 [-]: LOADK     R28 K164     ; R28 := "America/La Paz"
+  512 [-]: LOADK     R29 K165     ; R29 := "BOT4"
+  513 [-]: SETLIST   R27 2 1      ; R27[0] to R27[1] := R28 to R29 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=2, c=1, FPF=50
+  514 [-]: NEWTABLE  R28 2 0      ; R28 := {} (size = 2,0)
+  515 [-]: LOADK     R29 K166     ; R29 := "America/Lima"
+  516 [-]: LOADK     R30 K167     ; R30 := "PET5"
+  517 [-]: SETLIST   R28 2 1      ; R28[0] to R28[1] := R29 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=2, c=1, FPF=50
+  518 [-]: NEWTABLE  R29 2 0      ; R29 := {} (size = 2,0)
+  519 [-]: LOADK     R30 K168     ; R30 := "America/Los Angeles"
+  520 [-]: LOADK     R31 K123     ; R31 := "PST8PDT,M3.2.0,M11.1.0"
+  521 [-]: SETLIST   R29 2 1      ; R29[0] to R29[1] := R30 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=2, c=1, FPF=50
+  522 [-]: NEWTABLE  R30 2 0      ; R30 := {} (size = 2,0)
+  523 [-]: LOADK     R31 K169     ; R31 := "America/Lower Princes"
+  524 [-]: LOADK     R32 K69      ; R32 := "AST4"
+  525 [-]: SETLIST   R30 2 1      ; R30[0] to R30[1] := R31 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=2, c=1, FPF=50
+  526 [-]: NEWTABLE  R31 2 0      ; R31 := {} (size = 2,0)
+  527 [-]: LOADK     R32 K170     ; R32 := "America/Maceio"
+  528 [-]: LOADK     R33 K72      ; R33 := "BRT3"
+  529 [-]: SETLIST   R31 2 1      ; R31[0] to R31[1] := R32 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=2, c=1, FPF=50
+  530 [-]: NEWTABLE  R32 2 0      ; R32 := {} (size = 2,0)
+  531 [-]: LOADK     R33 K171     ; R33 := "America/Managua"
+  532 [-]: LOADK     R34 K97      ; R34 := "CST6"
+  533 [-]: SETLIST   R32 2 1      ; R32[0] to R32[1] := R33 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=2, c=1, FPF=50
+  534 [-]: NEWTABLE  R33 2 0      ; R33 := {} (size = 2,0)
+  535 [-]: LOADK     R34 K172     ; R34 := "America/Manaus"
+  536 [-]: LOADK     R35 K100     ; R35 := "AMT4"
+  537 [-]: SETLIST   R33 2 1      ; R33[0] to R33[1] := R34 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=2, c=1, FPF=50
+  538 [-]: NEWTABLE  R34 2 0      ; R34 := {} (size = 2,0)
+  539 [-]: LOADK     R35 K173     ; R35 := "America/Marigot"
+  540 [-]: LOADK     R36 K69      ; R36 := "AST4"
+  541 [-]: SETLIST   R34 2 1      ; R34[0] to R34[1] := R35 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=2, c=1, FPF=50
+  542 [-]: NEWTABLE  R35 2 0      ; R35 := {} (size = 2,0)
+  543 [-]: LOADK     R36 K174     ; R36 := "America/Martinique"
+  544 [-]: LOADK     R37 K69      ; R37 := "AST4"
+  545 [-]: SETLIST   R35 2 1      ; R35[0] to R35[1] := R36 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=2, c=1, FPF=50
+  546 [-]: NEWTABLE  R36 2 0      ; R36 := {} (size = 2,0)
+  547 [-]: LOADK     R37 K175     ; R37 := "America/Matamoros"
+  548 [-]: LOADK     R38 K115     ; R38 := "CST6CDT,M3.2.0,M11.1.0"
+  549 [-]: SETLIST   R36 2 1      ; R36[0] to R36[1] := R37 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=2, c=1, FPF=50
+  550 [-]: NEWTABLE  R37 2 0      ; R37 := {} (size = 2,0)
+  551 [-]: LOADK     R38 K176     ; R38 := "America/Mazatlan"
+  552 [-]: LOADK     R39 K117     ; R39 := "MST7MDT,M4.1.0,M10.5.0"
+  553 [-]: SETLIST   R37 2 1      ; R37[0] to R37[1] := R38 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=2, c=1, FPF=50
+  554 [-]: NEWTABLE  R38 2 0      ; R38 := {} (size = 2,0)
+  555 [-]: LOADK     R39 K177     ; R39 := "America/Menominee"
+  556 [-]: LOADK     R40 K115     ; R40 := "CST6CDT,M3.2.0,M11.1.0"
+  557 [-]: SETLIST   R38 2 1      ; R38[0] to R38[1] := R39 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=2, c=1, FPF=50
+  558 [-]: NEWTABLE  R39 2 0      ; R39 := {} (size = 2,0)
+  559 [-]: LOADK     R40 K178     ; R40 := "America/Merida"
+  560 [-]: LOADK     R41 K93      ; R41 := "CST6CDT,M4.1.0,M10.5.0"
+  561 [-]: SETLIST   R39 2 1      ; R39[0] to R39[1] := R40 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=2, c=1, FPF=50
+  562 [-]: NEWTABLE  R40 2 0      ; R40 := {} (size = 2,0)
+  563 [-]: LOADK     R41 K179     ; R41 := "America/Metlakatla"
+  564 [-]: LOADK     R42 K180     ; R42 := "MeST8"
+  565 [-]: SETLIST   R40 2 1      ; R40[0] to R40[1] := R41 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=2, c=1, FPF=50
+  566 [-]: NEWTABLE  R41 2 0      ; R41 := {} (size = 2,0)
+  567 [-]: LOADK     R42 K181     ; R42 := "America/Mexico City"
+  568 [-]: LOADK     R43 K93      ; R43 := "CST6CDT,M4.1.0,M10.5.0"
+  569 [-]: SETLIST   R41 2 1      ; R41[0] to R41[1] := R42 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=2, c=1, FPF=50
+  570 [-]: NEWTABLE  R42 2 0      ; R42 := {} (size = 2,0)
+  571 [-]: LOADK     R43 K182     ; R43 := "America/Miquelon"
+  572 [-]: LOADK     R44 K183     ; R44 := "PMST3PMDT,M3.2.0,M11.1.0"
+  573 [-]: SETLIST   R42 2 1      ; R42[0] to R42[1] := R43 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=2, c=1, FPF=50
+  574 [-]: NEWTABLE  R43 2 0      ; R43 := {} (size = 2,0)
+  575 [-]: LOADK     R44 K184     ; R44 := "America/Moncton"
+  576 [-]: LOADK     R45 K135     ; R45 := "AST4ADT,M3.2.0,M11.1.0"
+  577 [-]: SETLIST   R43 2 1      ; R43[0] to R43[1] := R44 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=2, c=1, FPF=50
+  578 [-]: NEWTABLE  R44 2 0      ; R44 := {} (size = 2,0)
+  579 [-]: LOADK     R45 K185     ; R45 := "America/Monterrey"
+  580 [-]: LOADK     R46 K93      ; R46 := "CST6CDT,M4.1.0,M10.5.0"
+  581 [-]: SETLIST   R44 2 1      ; R44[0] to R44[1] := R45 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=2, c=1, FPF=50
+  582 [-]: NEWTABLE  R45 2 0      ; R45 := {} (size = 2,0)
+  583 [-]: LOADK     R46 K186     ; R46 := "America/Montevideo"
+  584 [-]: LOADK     R47 K187     ; R47 := "UYT3UYST,M10.1.0,M3.2.0"
+  585 [-]: SETLIST   R45 2 1      ; R45[0] to R45[1] := R46 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=2, c=1, FPF=50
+  586 [-]: NEWTABLE  R46 2 0      ; R46 := {} (size = 2,0)
+  587 [-]: LOADK     R47 K188     ; R47 := "America/Montreal"
+  588 [-]: LOADK     R48 K128     ; R48 := "EST5EDT,M3.2.0,M11.1.0"
+  589 [-]: SETLIST   R46 2 1      ; R46[0] to R46[1] := R47 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=2, c=1, FPF=50
+  590 [-]: NEWTABLE  R47 2 0      ; R47 := {} (size = 2,0)
+  591 [-]: LOADK     R48 K189     ; R48 := "America/Montserrat"
+  592 [-]: LOADK     R49 K69      ; R49 := "AST4"
+  593 [-]: SETLIST   R47 2 1      ; R47[0] to R47[1] := R48 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=2, c=1, FPF=50
+  594 [-]: NEWTABLE  R48 2 0      ; R48 := {} (size = 2,0)
+  595 [-]: LOADK     R49 K190     ; R49 := "America/Nassau"
+  596 [-]: LOADK     R50 K128     ; R50 := "EST5EDT,M3.2.0,M11.1.0"
+  597 [-]: SETLIST   R48 2 1      ; R48[0] to R48[1] := R49 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=2, c=1, FPF=50
+  598 [-]: NEWTABLE  R49 2 0      ; R49 := {} (size = 2,0)
+  599 [-]: LOADK     R50 K191     ; R50 := "America/New York"
+  600 [-]: LOADK     R51 K128     ; R51 := "EST5EDT,M3.2.0,M11.1.0"
+  601 [-]: SETLIST   R49 2 1      ; R49[0] to R49[1] := R50 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=49, b=2, c=1, FPF=50
+  602 [-]: NEWTABLE  R50 2 0      ; R50 := {} (size = 2,0)
+  603 [-]: LOADK     R51 K192     ; R51 := "America/Nipigon"
+  604 [-]: LOADK     R52 K128     ; R52 := "EST5EDT,M3.2.0,M11.1.0"
+  605 [-]: SETLIST   R50 2 1      ; R50[0] to R50[1] := R51 to R52 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=50, b=2, c=1, FPF=50
+  606 [-]: SETLIST   R0 50 3      ; R0[100] to R0[149] := R1 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=50, c=3, FPF=50
+  607 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  608 [-]: LOADK     R2 K193      ; R2 := "America/Nome"
+  609 [-]: LOADK     R3 K67       ; R3 := "AKST9AKDT,M3.2.0,M11.1.0"
+  610 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  611 [-]: NEWTABLE  R2 2 0       ; R2 := {} (size = 2,0)
+  612 [-]: LOADK     R3 K194      ; R3 := "America/Noronha"
+  613 [-]: LOADK     R4 K195      ; R4 := "FNT2"
+  614 [-]: SETLIST   R2 2 1       ; R2[0] to R2[1] := R3 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=2, c=1, FPF=50
+  615 [-]: NEWTABLE  R3 2 0       ; R3 := {} (size = 2,0)
+  616 [-]: LOADK     R4 K196      ; R4 := "America/North Dakota/Beulah"
+  617 [-]: LOADK     R5 K115      ; R5 := "CST6CDT,M3.2.0,M11.1.0"
+  618 [-]: SETLIST   R3 2 1       ; R3[0] to R3[1] := R4 to R5 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=3, b=2, c=1, FPF=50
+  619 [-]: NEWTABLE  R4 2 0       ; R4 := {} (size = 2,0)
+  620 [-]: LOADK     R5 K197      ; R5 := "America/North Dakota/Center"
+  621 [-]: LOADK     R6 K115      ; R6 := "CST6CDT,M3.2.0,M11.1.0"
+  622 [-]: SETLIST   R4 2 1       ; R4[0] to R4[1] := R5 to R6 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=4, b=2, c=1, FPF=50
+  623 [-]: NEWTABLE  R5 2 0       ; R5 := {} (size = 2,0)
+  624 [-]: LOADK     R6 K198      ; R6 := "America/North Dakota/New Salem"
+  625 [-]: LOADK     R7 K115      ; R7 := "CST6CDT,M3.2.0,M11.1.0"
+  626 [-]: SETLIST   R5 2 1       ; R5[0] to R5[1] := R6 to R7 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=5, b=2, c=1, FPF=50
+  627 [-]: NEWTABLE  R6 2 0       ; R6 := {} (size = 2,0)
+  628 [-]: LOADK     R7 K199      ; R7 := "America/Ojinaga"
+  629 [-]: LOADK     R8 K104      ; R8 := "MST7MDT,M3.2.0,M11.1.0"
+  630 [-]: SETLIST   R6 2 1       ; R6[0] to R6[1] := R7 to R8 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=6, b=2, c=1, FPF=50
+  631 [-]: NEWTABLE  R7 2 0       ; R7 := {} (size = 2,0)
+  632 [-]: LOADK     R8 K200      ; R8 := "America/Panama"
+  633 [-]: LOADK     R9 K89       ; R9 := "EST5"
+  634 [-]: SETLIST   R7 2 1       ; R7[0] to R7[1] := R8 to R9 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=7, b=2, c=1, FPF=50
+  635 [-]: NEWTABLE  R8 2 0       ; R8 := {} (size = 2,0)
+  636 [-]: LOADK     R9 K201      ; R9 := "America/Pangnirtung"
+  637 [-]: LOADK     R10 K128     ; R10 := "EST5EDT,M3.2.0,M11.1.0"
+  638 [-]: SETLIST   R8 2 1       ; R8[0] to R8[1] := R9 to R10 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=8, b=2, c=1, FPF=50
+  639 [-]: NEWTABLE  R9 2 0       ; R9 := {} (size = 2,0)
+  640 [-]: LOADK     R10 K202     ; R10 := "America/Paramaribo"
+  641 [-]: LOADK     R11 K203     ; R11 := "SRT3"
+  642 [-]: SETLIST   R9 2 1       ; R9[0] to R9[1] := R10 to R11 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=9, b=2, c=1, FPF=50
+  643 [-]: NEWTABLE  R10 2 0      ; R10 := {} (size = 2,0)
+  644 [-]: LOADK     R11 K204     ; R11 := "America/Phoenix"
+  645 [-]: LOADK     R12 K125     ; R12 := "MST7"
+  646 [-]: SETLIST   R10 2 1      ; R10[0] to R10[1] := R11 to R12 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=10, b=2, c=1, FPF=50
+  647 [-]: NEWTABLE  R11 2 0      ; R11 := {} (size = 2,0)
+  648 [-]: LOADK     R12 K205     ; R12 := "America/Port of Spain"
+  649 [-]: LOADK     R13 K69      ; R13 := "AST4"
+  650 [-]: SETLIST   R11 2 1      ; R11[0] to R11[1] := R12 to R13 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=11, b=2, c=1, FPF=50
+  651 [-]: NEWTABLE  R12 2 0      ; R12 := {} (size = 2,0)
+  652 [-]: LOADK     R13 K206     ; R13 := "America/Port-au-Prince"
+  653 [-]: LOADK     R14 K89      ; R14 := "EST5"
+  654 [-]: SETLIST   R12 2 1      ; R12[0] to R12[1] := R13 to R14 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=12, b=2, c=1, FPF=50
+  655 [-]: NEWTABLE  R13 2 0      ; R13 := {} (size = 2,0)
+  656 [-]: LOADK     R14 K207     ; R14 := "America/Porto Velho"
+  657 [-]: LOADK     R15 K100     ; R15 := "AMT4"
+  658 [-]: SETLIST   R13 2 1      ; R13[0] to R13[1] := R14 to R15 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=13, b=2, c=1, FPF=50
+  659 [-]: NEWTABLE  R14 2 0      ; R14 := {} (size = 2,0)
+  660 [-]: LOADK     R15 K208     ; R15 := "America/Puerto Rico"
+  661 [-]: LOADK     R16 K69      ; R16 := "AST4"
+  662 [-]: SETLIST   R14 2 1      ; R14[0] to R14[1] := R15 to R16 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=14, b=2, c=1, FPF=50
+  663 [-]: NEWTABLE  R15 2 0      ; R15 := {} (size = 2,0)
+  664 [-]: LOADK     R16 K209     ; R16 := "America/Rainy River"
+  665 [-]: LOADK     R17 K115     ; R17 := "CST6CDT,M3.2.0,M11.1.0"
+  666 [-]: SETLIST   R15 2 1      ; R15[0] to R15[1] := R16 to R17 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=15, b=2, c=1, FPF=50
+  667 [-]: NEWTABLE  R16 2 0      ; R16 := {} (size = 2,0)
+  668 [-]: LOADK     R17 K210     ; R17 := "America/Rankin Inlet"
+  669 [-]: LOADK     R18 K115     ; R18 := "CST6CDT,M3.2.0,M11.1.0"
+  670 [-]: SETLIST   R16 2 1      ; R16[0] to R16[1] := R17 to R18 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=16, b=2, c=1, FPF=50
+  671 [-]: NEWTABLE  R17 2 0      ; R17 := {} (size = 2,0)
+  672 [-]: LOADK     R18 K211     ; R18 := "America/Recife"
+  673 [-]: LOADK     R19 K72      ; R19 := "BRT3"
+  674 [-]: SETLIST   R17 2 1      ; R17[0] to R17[1] := R18 to R19 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=17, b=2, c=1, FPF=50
+  675 [-]: NEWTABLE  R18 2 0      ; R18 := {} (size = 2,0)
+  676 [-]: LOADK     R19 K212     ; R19 := "America/Regina"
+  677 [-]: LOADK     R20 K97      ; R20 := "CST6"
+  678 [-]: SETLIST   R18 2 1      ; R18[0] to R18[1] := R19 to R20 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=18, b=2, c=1, FPF=50
+  679 [-]: NEWTABLE  R19 2 0      ; R19 := {} (size = 2,0)
+  680 [-]: LOADK     R20 K213     ; R20 := "America/Resolute"
+  681 [-]: LOADK     R21 K115     ; R21 := "CST6CDT,M3.2.0,M11.1.0"
+  682 [-]: SETLIST   R19 2 1      ; R19[0] to R19[1] := R20 to R21 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=19, b=2, c=1, FPF=50
+  683 [-]: NEWTABLE  R20 2 0      ; R20 := {} (size = 2,0)
+  684 [-]: LOADK     R21 K214     ; R21 := "America/Rio Branco"
+  685 [-]: LOADK     R22 K100     ; R22 := "AMT4"
+  686 [-]: SETLIST   R20 2 1      ; R20[0] to R20[1] := R21 to R22 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=20, b=2, c=1, FPF=50
+  687 [-]: NEWTABLE  R21 2 0      ; R21 := {} (size = 2,0)
+  688 [-]: LOADK     R22 K215     ; R22 := "America/Santa Isabel"
+  689 [-]: LOADK     R23 K216     ; R23 := "PST8PDT,M4.1.0,M10.5.0"
+  690 [-]: SETLIST   R21 2 1      ; R21[0] to R21[1] := R22 to R23 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=21, b=2, c=1, FPF=50
+  691 [-]: NEWTABLE  R22 2 0      ; R22 := {} (size = 2,0)
+  692 [-]: LOADK     R23 K217     ; R23 := "America/Santarem"
+  693 [-]: LOADK     R24 K72      ; R24 := "BRT3"
+  694 [-]: SETLIST   R22 2 1      ; R22[0] to R22[1] := R23 to R24 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=22, b=2, c=1, FPF=50
+  695 [-]: NEWTABLE  R23 2 0      ; R23 := {} (size = 2,0)
+  696 [-]: LOADK     R24 K218     ; R24 := "America/Santo Domingo"
+  697 [-]: LOADK     R25 K69      ; R25 := "AST4"
+  698 [-]: SETLIST   R23 2 1      ; R23[0] to R23[1] := R24 to R25 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=23, b=2, c=1, FPF=50
+  699 [-]: NEWTABLE  R24 2 0      ; R24 := {} (size = 2,0)
+  700 [-]: LOADK     R25 K219     ; R25 := "America/Sao Paulo"
+  701 [-]: LOADK     R26 K91      ; R26 := "BRT3BRST,M10.3.0/0,M2.3.0/0"
+  702 [-]: SETLIST   R24 2 1      ; R24[0] to R24[1] := R25 to R26 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=24, b=2, c=1, FPF=50
+  703 [-]: NEWTABLE  R25 2 0      ; R25 := {} (size = 2,0)
+  704 [-]: LOADK     R26 K220     ; R26 := "America/Scoresbysund"
+  705 [-]: LOADK     R27 K221     ; R27 := "EGT1EGST,M3.5.0/0,M10.5.0/1"
+  706 [-]: SETLIST   R25 2 1      ; R25[0] to R25[1] := R26 to R27 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=2, c=1, FPF=50
+  707 [-]: NEWTABLE  R26 2 0      ; R26 := {} (size = 2,0)
+  708 [-]: LOADK     R27 K222     ; R27 := "America/Shiprock"
+  709 [-]: LOADK     R28 K104     ; R28 := "MST7MDT,M3.2.0,M11.1.0"
+  710 [-]: SETLIST   R26 2 1      ; R26[0] to R26[1] := R27 to R28 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=26, b=2, c=1, FPF=50
+  711 [-]: NEWTABLE  R27 2 0      ; R27 := {} (size = 2,0)
+  712 [-]: LOADK     R28 K223     ; R28 := "America/Sitka"
+  713 [-]: LOADK     R29 K67      ; R29 := "AKST9AKDT,M3.2.0,M11.1.0"
+  714 [-]: SETLIST   R27 2 1      ; R27[0] to R27[1] := R28 to R29 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=2, c=1, FPF=50
+  715 [-]: NEWTABLE  R28 2 0      ; R28 := {} (size = 2,0)
+  716 [-]: LOADK     R29 K224     ; R29 := "America/St Barthelemy"
+  717 [-]: LOADK     R30 K69      ; R30 := "AST4"
+  718 [-]: SETLIST   R28 2 1      ; R28[0] to R28[1] := R29 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=2, c=1, FPF=50
+  719 [-]: NEWTABLE  R29 2 0      ; R29 := {} (size = 2,0)
+  720 [-]: LOADK     R30 K225     ; R30 := "America/St Johns"
+  721 [-]: LOADK     R31 K226     ; R31 := "NST3:30NDT,M3.2.0,M11.1.0"
+  722 [-]: SETLIST   R29 2 1      ; R29[0] to R29[1] := R30 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=2, c=1, FPF=50
+  723 [-]: NEWTABLE  R30 2 0      ; R30 := {} (size = 2,0)
+  724 [-]: LOADK     R31 K227     ; R31 := "America/St Kitts"
+  725 [-]: LOADK     R32 K69      ; R32 := "AST4"
+  726 [-]: SETLIST   R30 2 1      ; R30[0] to R30[1] := R31 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=2, c=1, FPF=50
+  727 [-]: NEWTABLE  R31 2 0      ; R31 := {} (size = 2,0)
+  728 [-]: LOADK     R32 K228     ; R32 := "America/St Lucia"
+  729 [-]: LOADK     R33 K69      ; R33 := "AST4"
+  730 [-]: SETLIST   R31 2 1      ; R31[0] to R31[1] := R32 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=2, c=1, FPF=50
+  731 [-]: NEWTABLE  R32 2 0      ; R32 := {} (size = 2,0)
+  732 [-]: LOADK     R33 K229     ; R33 := "America/St Thomas"
+  733 [-]: LOADK     R34 K69      ; R34 := "AST4"
+  734 [-]: SETLIST   R32 2 1      ; R32[0] to R32[1] := R33 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=2, c=1, FPF=50
+  735 [-]: NEWTABLE  R33 2 0      ; R33 := {} (size = 2,0)
+  736 [-]: LOADK     R34 K230     ; R34 := "America/St Vincent"
+  737 [-]: LOADK     R35 K69      ; R35 := "AST4"
+  738 [-]: SETLIST   R33 2 1      ; R33[0] to R33[1] := R34 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=2, c=1, FPF=50
+  739 [-]: NEWTABLE  R34 2 0      ; R34 := {} (size = 2,0)
+  740 [-]: LOADK     R35 K231     ; R35 := "America/Swift Current"
+  741 [-]: LOADK     R36 K97      ; R36 := "CST6"
+  742 [-]: SETLIST   R34 2 1      ; R34[0] to R34[1] := R35 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=2, c=1, FPF=50
+  743 [-]: NEWTABLE  R35 2 0      ; R35 := {} (size = 2,0)
+  744 [-]: LOADK     R36 K232     ; R36 := "America/Tegucigalpa"
+  745 [-]: LOADK     R37 K97      ; R37 := "CST6"
+  746 [-]: SETLIST   R35 2 1      ; R35[0] to R35[1] := R36 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=2, c=1, FPF=50
+  747 [-]: NEWTABLE  R36 2 0      ; R36 := {} (size = 2,0)
+  748 [-]: LOADK     R37 K233     ; R37 := "America/Thule"
+  749 [-]: LOADK     R38 K135     ; R38 := "AST4ADT,M3.2.0,M11.1.0"
+  750 [-]: SETLIST   R36 2 1      ; R36[0] to R36[1] := R37 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=2, c=1, FPF=50
+  751 [-]: NEWTABLE  R37 2 0      ; R37 := {} (size = 2,0)
+  752 [-]: LOADK     R38 K234     ; R38 := "America/Thunder Bay"
+  753 [-]: LOADK     R39 K128     ; R39 := "EST5EDT,M3.2.0,M11.1.0"
+  754 [-]: SETLIST   R37 2 1      ; R37[0] to R37[1] := R38 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=2, c=1, FPF=50
+  755 [-]: NEWTABLE  R38 2 0      ; R38 := {} (size = 2,0)
+  756 [-]: LOADK     R39 K235     ; R39 := "America/Tijuana"
+  757 [-]: LOADK     R40 K123     ; R40 := "PST8PDT,M3.2.0,M11.1.0"
+  758 [-]: SETLIST   R38 2 1      ; R38[0] to R38[1] := R39 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=2, c=1, FPF=50
+  759 [-]: NEWTABLE  R39 2 0      ; R39 := {} (size = 2,0)
+  760 [-]: LOADK     R40 K236     ; R40 := "America/Toronto"
+  761 [-]: LOADK     R41 K128     ; R41 := "EST5EDT,M3.2.0,M11.1.0"
+  762 [-]: SETLIST   R39 2 1      ; R39[0] to R39[1] := R40 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=2, c=1, FPF=50
+  763 [-]: NEWTABLE  R40 2 0      ; R40 := {} (size = 2,0)
+  764 [-]: LOADK     R41 K237     ; R41 := "America/Tortola"
+  765 [-]: LOADK     R42 K69      ; R42 := "AST4"
+  766 [-]: SETLIST   R40 2 1      ; R40[0] to R40[1] := R41 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=2, c=1, FPF=50
+  767 [-]: NEWTABLE  R41 2 0      ; R41 := {} (size = 2,0)
+  768 [-]: LOADK     R42 K238     ; R42 := "America/Vancouver"
+  769 [-]: LOADK     R43 K123     ; R43 := "PST8PDT,M3.2.0,M11.1.0"
+  770 [-]: SETLIST   R41 2 1      ; R41[0] to R41[1] := R42 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=2, c=1, FPF=50
+  771 [-]: NEWTABLE  R42 2 0      ; R42 := {} (size = 2,0)
+  772 [-]: LOADK     R43 K239     ; R43 := "America/Whitehorse"
+  773 [-]: LOADK     R44 K123     ; R44 := "PST8PDT,M3.2.0,M11.1.0"
+  774 [-]: SETLIST   R42 2 1      ; R42[0] to R42[1] := R43 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=2, c=1, FPF=50
+  775 [-]: NEWTABLE  R43 2 0      ; R43 := {} (size = 2,0)
+  776 [-]: LOADK     R44 K240     ; R44 := "America/Winnipeg"
+  777 [-]: LOADK     R45 K115     ; R45 := "CST6CDT,M3.2.0,M11.1.0"
+  778 [-]: SETLIST   R43 2 1      ; R43[0] to R43[1] := R44 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=2, c=1, FPF=50
+  779 [-]: NEWTABLE  R44 2 0      ; R44 := {} (size = 2,0)
+  780 [-]: LOADK     R45 K241     ; R45 := "America/Yakutat"
+  781 [-]: LOADK     R46 K67      ; R46 := "AKST9AKDT,M3.2.0,M11.1.0"
+  782 [-]: SETLIST   R44 2 1      ; R44[0] to R44[1] := R45 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=2, c=1, FPF=50
+  783 [-]: NEWTABLE  R45 2 0      ; R45 := {} (size = 2,0)
+  784 [-]: LOADK     R46 K242     ; R46 := "America/Yellowknife"
+  785 [-]: LOADK     R47 K104     ; R47 := "MST7MDT,M3.2.0,M11.1.0"
+  786 [-]: SETLIST   R45 2 1      ; R45[0] to R45[1] := R46 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=2, c=1, FPF=50
+  787 [-]: NEWTABLE  R46 2 0      ; R46 := {} (size = 2,0)
+  788 [-]: LOADK     R47 K243     ; R47 := "Antarctica/Casey"
+  789 [-]: LOADK     R48 K244     ; R48 := "WST-8"
+  790 [-]: SETLIST   R46 2 1      ; R46[0] to R46[1] := R47 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=2, c=1, FPF=50
+  791 [-]: NEWTABLE  R47 2 0      ; R47 := {} (size = 2,0)
+  792 [-]: LOADK     R48 K245     ; R48 := "Antarctica/Davis"
+  793 [-]: LOADK     R49 K246     ; R49 := "DAVT-7"
+  794 [-]: SETLIST   R47 2 1      ; R47[0] to R47[1] := R48 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=2, c=1, FPF=50
+  795 [-]: NEWTABLE  R48 2 0      ; R48 := {} (size = 2,0)
+  796 [-]: LOADK     R49 K247     ; R49 := "Antarctica/DumontDUrville"
+  797 [-]: LOADK     R50 K248     ; R50 := "DDUT-10"
+  798 [-]: SETLIST   R48 2 1      ; R48[0] to R48[1] := R49 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=2, c=1, FPF=50
+  799 [-]: NEWTABLE  R49 2 0      ; R49 := {} (size = 2,0)
+  800 [-]: LOADK     R50 K249     ; R50 := "Antarctica/Macquarie"
+  801 [-]: LOADK     R51 K250     ; R51 := "MIST-11"
+  802 [-]: SETLIST   R49 2 1      ; R49[0] to R49[1] := R50 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=49, b=2, c=1, FPF=50
+  803 [-]: NEWTABLE  R50 2 0      ; R50 := {} (size = 2,0)
+  804 [-]: LOADK     R51 K251     ; R51 := "Antarctica/Mawson"
+  805 [-]: LOADK     R52 K252     ; R52 := "MAWT-5"
+  806 [-]: SETLIST   R50 2 1      ; R50[0] to R50[1] := R51 to R52 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=50, b=2, c=1, FPF=50
+  807 [-]: SETLIST   R0 50 4      ; R0[150] to R0[199] := R1 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=50, c=4, FPF=50
+  808 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  809 [-]: LOADK     R2 K253      ; R2 := "Antarctica/McMurdo"
+  810 [-]: LOADK     R3 K254      ; R3 := "NZST-12NZDT,M9.5.0,M4.1.0/3"
+  811 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  812 [-]: NEWTABLE  R2 2 0       ; R2 := {} (size = 2,0)
+  813 [-]: LOADK     R3 K255      ; R3 := "Antarctica/Rothera"
+  814 [-]: LOADK     R4 K256      ; R4 := "ROTT3"
+  815 [-]: SETLIST   R2 2 1       ; R2[0] to R2[1] := R3 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=2, c=1, FPF=50
+  816 [-]: NEWTABLE  R3 2 0       ; R3 := {} (size = 2,0)
+  817 [-]: LOADK     R4 K257      ; R4 := "Antarctica/South Pole"
+  818 [-]: LOADK     R5 K254      ; R5 := "NZST-12NZDT,M9.5.0,M4.1.0/3"
+  819 [-]: SETLIST   R3 2 1       ; R3[0] to R3[1] := R4 to R5 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=3, b=2, c=1, FPF=50
+  820 [-]: NEWTABLE  R4 2 0       ; R4 := {} (size = 2,0)
+  821 [-]: LOADK     R5 K258      ; R5 := "Antarctica/Syowa"
+  822 [-]: LOADK     R6 K259      ; R6 := "SYOT-3"
+  823 [-]: SETLIST   R4 2 1       ; R4[0] to R4[1] := R5 to R6 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=4, b=2, c=1, FPF=50
+  824 [-]: NEWTABLE  R5 2 0       ; R5 := {} (size = 2,0)
+  825 [-]: LOADK     R6 K260      ; R6 := "Antarctica/Vostok"
+  826 [-]: LOADK     R7 K261      ; R7 := "VOST-6"
+  827 [-]: SETLIST   R5 2 1       ; R5[0] to R5[1] := R6 to R7 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=5, b=2, c=1, FPF=50
+  828 [-]: NEWTABLE  R6 2 0       ; R6 := {} (size = 2,0)
+  829 [-]: LOADK     R7 K262      ; R7 := "Arctic/Longyearbyen"
+  830 [-]: LOADK     R8 K23       ; R8 := "CET-1CEST,M3.5.0,M10.5.0/3"
+  831 [-]: SETLIST   R6 2 1       ; R6[0] to R6[1] := R7 to R8 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=6, b=2, c=1, FPF=50
+  832 [-]: NEWTABLE  R7 2 0       ; R7 := {} (size = 2,0)
+  833 [-]: LOADK     R8 K263      ; R8 := "Asia/Aden"
+  834 [-]: LOADK     R9 K264      ; R9 := "AST-3"
+  835 [-]: SETLIST   R7 2 1       ; R7[0] to R7[1] := R8 to R9 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=7, b=2, c=1, FPF=50
+  836 [-]: NEWTABLE  R8 2 0       ; R8 := {} (size = 2,0)
+  837 [-]: LOADK     R9 K265      ; R9 := "Asia/Almaty"
+  838 [-]: LOADK     R10 K266     ; R10 := "ALMT-6"
+  839 [-]: SETLIST   R8 2 1       ; R8[0] to R8[1] := R9 to R10 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=8, b=2, c=1, FPF=50
+  840 [-]: NEWTABLE  R9 2 0       ; R9 := {} (size = 2,0)
+  841 [-]: LOADK     R10 K267     ; R10 := "Asia/Anadyr"
+  842 [-]: LOADK     R11 K268     ; R11 := "ANAT-12"
+  843 [-]: SETLIST   R9 2 1       ; R9[0] to R9[1] := R10 to R11 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=9, b=2, c=1, FPF=50
+  844 [-]: NEWTABLE  R10 2 0      ; R10 := {} (size = 2,0)
+  845 [-]: LOADK     R11 K269     ; R11 := "Asia/Aqtau"
+  846 [-]: LOADK     R12 K270     ; R12 := "AQTT-5"
+  847 [-]: SETLIST   R10 2 1      ; R10[0] to R10[1] := R11 to R12 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=10, b=2, c=1, FPF=50
+  848 [-]: NEWTABLE  R11 2 0      ; R11 := {} (size = 2,0)
+  849 [-]: LOADK     R12 K271     ; R12 := "Asia/Aqtobe"
+  850 [-]: LOADK     R13 K270     ; R13 := "AQTT-5"
+  851 [-]: SETLIST   R11 2 1      ; R11[0] to R11[1] := R12 to R13 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=11, b=2, c=1, FPF=50
+  852 [-]: NEWTABLE  R12 2 0      ; R12 := {} (size = 2,0)
+  853 [-]: LOADK     R13 K272     ; R13 := "Asia/Ashgabat"
+  854 [-]: LOADK     R14 K273     ; R14 := "TMT-5"
+  855 [-]: SETLIST   R12 2 1      ; R12[0] to R12[1] := R13 to R14 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=12, b=2, c=1, FPF=50
+  856 [-]: NEWTABLE  R13 2 0      ; R13 := {} (size = 2,0)
+  857 [-]: LOADK     R14 K274     ; R14 := "Asia/Baghdad"
+  858 [-]: LOADK     R15 K264     ; R15 := "AST-3"
+  859 [-]: SETLIST   R13 2 1      ; R13[0] to R13[1] := R14 to R15 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=13, b=2, c=1, FPF=50
+  860 [-]: NEWTABLE  R14 2 0      ; R14 := {} (size = 2,0)
+  861 [-]: LOADK     R15 K275     ; R15 := "Asia/Bahrain"
+  862 [-]: LOADK     R16 K264     ; R16 := "AST-3"
+  863 [-]: SETLIST   R14 2 1      ; R14[0] to R14[1] := R15 to R16 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=14, b=2, c=1, FPF=50
+  864 [-]: NEWTABLE  R15 2 0      ; R15 := {} (size = 2,0)
+  865 [-]: LOADK     R16 K276     ; R16 := "Asia/Baku"
+  866 [-]: LOADK     R17 K277     ; R17 := "AZT-4AZST,M3.5.0/4,M10.5.0/5"
+  867 [-]: SETLIST   R15 2 1      ; R15[0] to R15[1] := R16 to R17 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=15, b=2, c=1, FPF=50
+  868 [-]: NEWTABLE  R16 2 0      ; R16 := {} (size = 2,0)
+  869 [-]: LOADK     R17 K278     ; R17 := "Asia/Bangkok"
+  870 [-]: LOADK     R18 K279     ; R18 := "ICT-7"
+  871 [-]: SETLIST   R16 2 1      ; R16[0] to R16[1] := R17 to R18 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=16, b=2, c=1, FPF=50
+  872 [-]: NEWTABLE  R17 2 0      ; R17 := {} (size = 2,0)
+  873 [-]: LOADK     R18 K280     ; R18 := "Asia/Beirut"
+  874 [-]: LOADK     R19 K281     ; R19 := "EET-2EEST,M3.5.0/0,M10.5.0/0"
+  875 [-]: SETLIST   R17 2 1      ; R17[0] to R17[1] := R18 to R19 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=17, b=2, c=1, FPF=50
+  876 [-]: NEWTABLE  R18 2 0      ; R18 := {} (size = 2,0)
+  877 [-]: LOADK     R19 K282     ; R19 := "Asia/Bishkek"
+  878 [-]: LOADK     R20 K283     ; R20 := "KGT-6"
+  879 [-]: SETLIST   R18 2 1      ; R18[0] to R18[1] := R19 to R20 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=18, b=2, c=1, FPF=50
+  880 [-]: NEWTABLE  R19 2 0      ; R19 := {} (size = 2,0)
+  881 [-]: LOADK     R20 K284     ; R20 := "Asia/Brunei"
+  882 [-]: LOADK     R21 K285     ; R21 := "BNT-8"
+  883 [-]: SETLIST   R19 2 1      ; R19[0] to R19[1] := R20 to R21 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=19, b=2, c=1, FPF=50
+  884 [-]: NEWTABLE  R20 2 0      ; R20 := {} (size = 2,0)
+  885 [-]: LOADK     R21 K286     ; R21 := "Asia/Choibalsan"
+  886 [-]: LOADK     R22 K287     ; R22 := "CHOT-8"
+  887 [-]: SETLIST   R20 2 1      ; R20[0] to R20[1] := R21 to R22 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=20, b=2, c=1, FPF=50
+  888 [-]: NEWTABLE  R21 2 0      ; R21 := {} (size = 2,0)
+  889 [-]: LOADK     R22 K288     ; R22 := "Asia/Chongqing"
+  890 [-]: LOADK     R23 K289     ; R23 := "CST-8"
+  891 [-]: SETLIST   R21 2 1      ; R21[0] to R21[1] := R22 to R23 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=21, b=2, c=1, FPF=50
+  892 [-]: NEWTABLE  R22 2 0      ; R22 := {} (size = 2,0)
+  893 [-]: LOADK     R23 K290     ; R23 := "Asia/Colombo"
+  894 [-]: LOADK     R24 K291     ; R24 := "IST-5:30"
+  895 [-]: SETLIST   R22 2 1      ; R22[0] to R22[1] := R23 to R24 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=22, b=2, c=1, FPF=50
+  896 [-]: NEWTABLE  R23 2 0      ; R23 := {} (size = 2,0)
+  897 [-]: LOADK     R24 K292     ; R24 := "Asia/Damascus"
+  898 [-]: LOADK     R25 K293     ; R25 := "EET-2EEST,M4.1.5/0,M10.5.5/0"
+  899 [-]: SETLIST   R23 2 1      ; R23[0] to R23[1] := R24 to R25 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=23, b=2, c=1, FPF=50
+  900 [-]: NEWTABLE  R24 2 0      ; R24 := {} (size = 2,0)
+  901 [-]: LOADK     R25 K294     ; R25 := "Asia/Dhaka"
+  902 [-]: LOADK     R26 K295     ; R26 := "BDT-6"
+  903 [-]: SETLIST   R24 2 1      ; R24[0] to R24[1] := R25 to R26 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=24, b=2, c=1, FPF=50
+  904 [-]: NEWTABLE  R25 2 0      ; R25 := {} (size = 2,0)
+  905 [-]: LOADK     R26 K296     ; R26 := "Asia/Dili"
+  906 [-]: LOADK     R27 K297     ; R27 := "TLT-9"
+  907 [-]: SETLIST   R25 2 1      ; R25[0] to R25[1] := R26 to R27 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=2, c=1, FPF=50
+  908 [-]: NEWTABLE  R26 2 0      ; R26 := {} (size = 2,0)
+  909 [-]: LOADK     R27 K298     ; R27 := "Asia/Dubai"
+  910 [-]: LOADK     R28 K299     ; R28 := "GST-4"
+  911 [-]: SETLIST   R26 2 1      ; R26[0] to R26[1] := R27 to R28 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=26, b=2, c=1, FPF=50
+  912 [-]: NEWTABLE  R27 2 0      ; R27 := {} (size = 2,0)
+  913 [-]: LOADK     R28 K300     ; R28 := "Asia/Dushanbe"
+  914 [-]: LOADK     R29 K301     ; R29 := "TJT-5"
+  915 [-]: SETLIST   R27 2 1      ; R27[0] to R27[1] := R28 to R29 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=2, c=1, FPF=50
+  916 [-]: NEWTABLE  R28 2 0      ; R28 := {} (size = 2,0)
+  917 [-]: LOADK     R29 K302     ; R29 := "Asia/Gaza"
+  918 [-]: LOADK     R30 K60      ; R30 := "EET-2"
+  919 [-]: SETLIST   R28 2 1      ; R28[0] to R28[1] := R29 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=2, c=1, FPF=50
+  920 [-]: NEWTABLE  R29 2 0      ; R29 := {} (size = 2,0)
+  921 [-]: LOADK     R30 K303     ; R30 := "Asia/Harbin"
+  922 [-]: LOADK     R31 K289     ; R31 := "CST-8"
+  923 [-]: SETLIST   R29 2 1      ; R29[0] to R29[1] := R30 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=2, c=1, FPF=50
+  924 [-]: NEWTABLE  R30 2 0      ; R30 := {} (size = 2,0)
+  925 [-]: LOADK     R31 K304     ; R31 := "Asia/Hebron"
+  926 [-]: LOADK     R32 K60      ; R32 := "EET-2"
+  927 [-]: SETLIST   R30 2 1      ; R30[0] to R30[1] := R31 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=2, c=1, FPF=50
+  928 [-]: NEWTABLE  R31 2 0      ; R31 := {} (size = 2,0)
+  929 [-]: LOADK     R32 K305     ; R32 := "Asia/Ho Chi Minh"
+  930 [-]: LOADK     R33 K279     ; R33 := "ICT-7"
+  931 [-]: SETLIST   R31 2 1      ; R31[0] to R31[1] := R32 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=2, c=1, FPF=50
+  932 [-]: NEWTABLE  R32 2 0      ; R32 := {} (size = 2,0)
+  933 [-]: LOADK     R33 K306     ; R33 := "Asia/Hong Kong"
+  934 [-]: LOADK     R34 K307     ; R34 := "HKT-8"
+  935 [-]: SETLIST   R32 2 1      ; R32[0] to R32[1] := R33 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=2, c=1, FPF=50
+  936 [-]: NEWTABLE  R33 2 0      ; R33 := {} (size = 2,0)
+  937 [-]: LOADK     R34 K308     ; R34 := "Asia/Hovd"
+  938 [-]: LOADK     R35 K309     ; R35 := "HOVT-7"
+  939 [-]: SETLIST   R33 2 1      ; R33[0] to R33[1] := R34 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=2, c=1, FPF=50
+  940 [-]: NEWTABLE  R34 2 0      ; R34 := {} (size = 2,0)
+  941 [-]: LOADK     R35 K310     ; R35 := "Asia/Irkutsk"
+  942 [-]: LOADK     R36 K311     ; R36 := "IRKT-9"
+  943 [-]: SETLIST   R34 2 1      ; R34[0] to R34[1] := R35 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=2, c=1, FPF=50
+  944 [-]: NEWTABLE  R35 2 0      ; R35 := {} (size = 2,0)
+  945 [-]: LOADK     R36 K312     ; R36 := "Asia/Jakarta"
+  946 [-]: LOADK     R37 K313     ; R37 := "WIT-7"
+  947 [-]: SETLIST   R35 2 1      ; R35[0] to R35[1] := R36 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=2, c=1, FPF=50
+  948 [-]: NEWTABLE  R36 2 0      ; R36 := {} (size = 2,0)
+  949 [-]: LOADK     R37 K314     ; R37 := "Asia/Jayapura"
+  950 [-]: LOADK     R38 K315     ; R38 := "EIT-9"
+  951 [-]: SETLIST   R36 2 1      ; R36[0] to R36[1] := R37 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=2, c=1, FPF=50
+  952 [-]: NEWTABLE  R37 2 0      ; R37 := {} (size = 2,0)
+  953 [-]: LOADK     R38 K316     ; R38 := "Asia/Kabul"
+  954 [-]: LOADK     R39 K317     ; R39 := "AFT-4:30"
+  955 [-]: SETLIST   R37 2 1      ; R37[0] to R37[1] := R38 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=2, c=1, FPF=50
+  956 [-]: NEWTABLE  R38 2 0      ; R38 := {} (size = 2,0)
+  957 [-]: LOADK     R39 K318     ; R39 := "Asia/Kamchatka"
+  958 [-]: LOADK     R40 K319     ; R40 := "PETT-12"
+  959 [-]: SETLIST   R38 2 1      ; R38[0] to R38[1] := R39 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=2, c=1, FPF=50
+  960 [-]: NEWTABLE  R39 2 0      ; R39 := {} (size = 2,0)
+  961 [-]: LOADK     R40 K320     ; R40 := "Asia/Karachi"
+  962 [-]: LOADK     R41 K321     ; R41 := "PKT-5"
+  963 [-]: SETLIST   R39 2 1      ; R39[0] to R39[1] := R40 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=2, c=1, FPF=50
+  964 [-]: NEWTABLE  R40 2 0      ; R40 := {} (size = 2,0)
+  965 [-]: LOADK     R41 K322     ; R41 := "Asia/Kashgar"
+  966 [-]: LOADK     R42 K289     ; R42 := "CST-8"
+  967 [-]: SETLIST   R40 2 1      ; R40[0] to R40[1] := R41 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=2, c=1, FPF=50
+  968 [-]: NEWTABLE  R41 2 0      ; R41 := {} (size = 2,0)
+  969 [-]: LOADK     R42 K323     ; R42 := "Asia/Kathmandu"
+  970 [-]: LOADK     R43 K324     ; R43 := "NPT-5:45"
+  971 [-]: SETLIST   R41 2 1      ; R41[0] to R41[1] := R42 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=2, c=1, FPF=50
+  972 [-]: NEWTABLE  R42 2 0      ; R42 := {} (size = 2,0)
+  973 [-]: LOADK     R43 K325     ; R43 := "Asia/Kolkata"
+  974 [-]: LOADK     R44 K291     ; R44 := "IST-5:30"
+  975 [-]: SETLIST   R42 2 1      ; R42[0] to R42[1] := R43 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=2, c=1, FPF=50
+  976 [-]: NEWTABLE  R43 2 0      ; R43 := {} (size = 2,0)
+  977 [-]: LOADK     R44 K326     ; R44 := "Asia/Krasnoyarsk"
+  978 [-]: LOADK     R45 K327     ; R45 := "KRAT-8"
+  979 [-]: SETLIST   R43 2 1      ; R43[0] to R43[1] := R44 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=2, c=1, FPF=50
+  980 [-]: NEWTABLE  R44 2 0      ; R44 := {} (size = 2,0)
+  981 [-]: LOADK     R45 K328     ; R45 := "Asia/Kuala Lumpur"
+  982 [-]: LOADK     R46 K329     ; R46 := "MYT-8"
+  983 [-]: SETLIST   R44 2 1      ; R44[0] to R44[1] := R45 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=2, c=1, FPF=50
+  984 [-]: NEWTABLE  R45 2 0      ; R45 := {} (size = 2,0)
+  985 [-]: LOADK     R46 K330     ; R46 := "Asia/Kuching"
+  986 [-]: LOADK     R47 K329     ; R47 := "MYT-8"
+  987 [-]: SETLIST   R45 2 1      ; R45[0] to R45[1] := R46 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=2, c=1, FPF=50
+  988 [-]: NEWTABLE  R46 2 0      ; R46 := {} (size = 2,0)
+  989 [-]: LOADK     R47 K331     ; R47 := "Asia/Kuwait"
+  990 [-]: LOADK     R48 K264     ; R48 := "AST-3"
+  991 [-]: SETLIST   R46 2 1      ; R46[0] to R46[1] := R47 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=2, c=1, FPF=50
+  992 [-]: NEWTABLE  R47 2 0      ; R47 := {} (size = 2,0)
+  993 [-]: LOADK     R48 K332     ; R48 := "Asia/Macau"
+  994 [-]: LOADK     R49 K289     ; R49 := "CST-8"
+  995 [-]: SETLIST   R47 2 1      ; R47[0] to R47[1] := R48 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=2, c=1, FPF=50
+  996 [-]: NEWTABLE  R48 2 0      ; R48 := {} (size = 2,0)
+  997 [-]: LOADK     R49 K333     ; R49 := "Asia/Magadan"
+  998 [-]: LOADK     R50 K334     ; R50 := "MAGT-12"
+  999 [-]: SETLIST   R48 2 1      ; R48[0] to R48[1] := R49 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=2, c=1, FPF=50
+ 1000 [-]: NEWTABLE  R49 2 0      ; R49 := {} (size = 2,0)
+ 1001 [-]: LOADK     R50 K335     ; R50 := "Asia/Makassar"
+ 1002 [-]: LOADK     R51 K336     ; R51 := "CIT-8"
+ 1003 [-]: SETLIST   R49 2 1      ; R49[0] to R49[1] := R50 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=49, b=2, c=1, FPF=50
+ 1004 [-]: NEWTABLE  R50 2 0      ; R50 := {} (size = 2,0)
+ 1005 [-]: LOADK     R51 K337     ; R51 := "Asia/Manila"
+ 1006 [-]: LOADK     R52 K338     ; R52 := "PHT-8"
+ 1007 [-]: SETLIST   R50 2 1      ; R50[0] to R50[1] := R51 to R52 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=50, b=2, c=1, FPF=50
+ 1008 [-]: SETLIST   R0 50 5      ; R0[200] to R0[249] := R1 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=50, c=5, FPF=50
+ 1009 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+ 1010 [-]: LOADK     R2 K339      ; R2 := "Asia/Muscat"
+ 1011 [-]: LOADK     R3 K299      ; R3 := "GST-4"
+ 1012 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+ 1013 [-]: NEWTABLE  R2 2 0       ; R2 := {} (size = 2,0)
+ 1014 [-]: LOADK     R3 K340      ; R3 := "Asia/Nicosia"
+ 1015 [-]: LOADK     R4 K341      ; R4 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1016 [-]: SETLIST   R2 2 1       ; R2[0] to R2[1] := R3 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=2, c=1, FPF=50
+ 1017 [-]: NEWTABLE  R3 2 0       ; R3 := {} (size = 2,0)
+ 1018 [-]: LOADK     R4 K342      ; R4 := "Asia/Novokuznetsk"
+ 1019 [-]: LOADK     R5 K343      ; R5 := "NOVT-7"
+ 1020 [-]: SETLIST   R3 2 1       ; R3[0] to R3[1] := R4 to R5 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=3, b=2, c=1, FPF=50
+ 1021 [-]: NEWTABLE  R4 2 0       ; R4 := {} (size = 2,0)
+ 1022 [-]: LOADK     R5 K344      ; R5 := "Asia/Novosibirsk"
+ 1023 [-]: LOADK     R6 K343      ; R6 := "NOVT-7"
+ 1024 [-]: SETLIST   R4 2 1       ; R4[0] to R4[1] := R5 to R6 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=4, b=2, c=1, FPF=50
+ 1025 [-]: NEWTABLE  R5 2 0       ; R5 := {} (size = 2,0)
+ 1026 [-]: LOADK     R6 K345      ; R6 := "Asia/Omsk"
+ 1027 [-]: LOADK     R7 K346      ; R7 := "OMST-7"
+ 1028 [-]: SETLIST   R5 2 1       ; R5[0] to R5[1] := R6 to R7 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=5, b=2, c=1, FPF=50
+ 1029 [-]: NEWTABLE  R6 2 0       ; R6 := {} (size = 2,0)
+ 1030 [-]: LOADK     R7 K347      ; R7 := "Asia/Oral"
+ 1031 [-]: LOADK     R8 K348      ; R8 := "ORAT-5"
+ 1032 [-]: SETLIST   R6 2 1       ; R6[0] to R6[1] := R7 to R8 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=6, b=2, c=1, FPF=50
+ 1033 [-]: NEWTABLE  R7 2 0       ; R7 := {} (size = 2,0)
+ 1034 [-]: LOADK     R8 K349      ; R8 := "Asia/Phnom Penh"
+ 1035 [-]: LOADK     R9 K279      ; R9 := "ICT-7"
+ 1036 [-]: SETLIST   R7 2 1       ; R7[0] to R7[1] := R8 to R9 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=7, b=2, c=1, FPF=50
+ 1037 [-]: NEWTABLE  R8 2 0       ; R8 := {} (size = 2,0)
+ 1038 [-]: LOADK     R9 K350      ; R9 := "Asia/Pontianak"
+ 1039 [-]: LOADK     R10 K313     ; R10 := "WIT-7"
+ 1040 [-]: SETLIST   R8 2 1       ; R8[0] to R8[1] := R9 to R10 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=8, b=2, c=1, FPF=50
+ 1041 [-]: NEWTABLE  R9 2 0       ; R9 := {} (size = 2,0)
+ 1042 [-]: LOADK     R10 K351     ; R10 := "Asia/Pyongyang"
+ 1043 [-]: LOADK     R11 K352     ; R11 := "KST-9"
+ 1044 [-]: SETLIST   R9 2 1       ; R9[0] to R9[1] := R10 to R11 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=9, b=2, c=1, FPF=50
+ 1045 [-]: NEWTABLE  R10 2 0      ; R10 := {} (size = 2,0)
+ 1046 [-]: LOADK     R11 K353     ; R11 := "Asia/Qatar"
+ 1047 [-]: LOADK     R12 K264     ; R12 := "AST-3"
+ 1048 [-]: SETLIST   R10 2 1      ; R10[0] to R10[1] := R11 to R12 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=10, b=2, c=1, FPF=50
+ 1049 [-]: NEWTABLE  R11 2 0      ; R11 := {} (size = 2,0)
+ 1050 [-]: LOADK     R12 K354     ; R12 := "Asia/Qyzylorda"
+ 1051 [-]: LOADK     R13 K355     ; R13 := "QYZT-6"
+ 1052 [-]: SETLIST   R11 2 1      ; R11[0] to R11[1] := R12 to R13 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=11, b=2, c=1, FPF=50
+ 1053 [-]: NEWTABLE  R12 2 0      ; R12 := {} (size = 2,0)
+ 1054 [-]: LOADK     R13 K356     ; R13 := "Asia/Rangoon"
+ 1055 [-]: LOADK     R14 K357     ; R14 := "MMT-6:30"
+ 1056 [-]: SETLIST   R12 2 1      ; R12[0] to R12[1] := R13 to R14 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=12, b=2, c=1, FPF=50
+ 1057 [-]: NEWTABLE  R13 2 0      ; R13 := {} (size = 2,0)
+ 1058 [-]: LOADK     R14 K358     ; R14 := "Asia/Riyadh"
+ 1059 [-]: LOADK     R15 K264     ; R15 := "AST-3"
+ 1060 [-]: SETLIST   R13 2 1      ; R13[0] to R13[1] := R14 to R15 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=13, b=2, c=1, FPF=50
+ 1061 [-]: NEWTABLE  R14 2 0      ; R14 := {} (size = 2,0)
+ 1062 [-]: LOADK     R15 K359     ; R15 := "Asia/Sakhalin"
+ 1063 [-]: LOADK     R16 K360     ; R16 := "SAKT-11"
+ 1064 [-]: SETLIST   R14 2 1      ; R14[0] to R14[1] := R15 to R16 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=14, b=2, c=1, FPF=50
+ 1065 [-]: NEWTABLE  R15 2 0      ; R15 := {} (size = 2,0)
+ 1066 [-]: LOADK     R16 K361     ; R16 := "Asia/Samarkand"
+ 1067 [-]: LOADK     R17 K362     ; R17 := "UZT-5"
+ 1068 [-]: SETLIST   R15 2 1      ; R15[0] to R15[1] := R16 to R17 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=15, b=2, c=1, FPF=50
+ 1069 [-]: NEWTABLE  R16 2 0      ; R16 := {} (size = 2,0)
+ 1070 [-]: LOADK     R17 K363     ; R17 := "Asia/Seoul"
+ 1071 [-]: LOADK     R18 K352     ; R18 := "KST-9"
+ 1072 [-]: SETLIST   R16 2 1      ; R16[0] to R16[1] := R17 to R18 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=16, b=2, c=1, FPF=50
+ 1073 [-]: NEWTABLE  R17 2 0      ; R17 := {} (size = 2,0)
+ 1074 [-]: LOADK     R18 K364     ; R18 := "Asia/Shanghai"
+ 1075 [-]: LOADK     R19 K289     ; R19 := "CST-8"
+ 1076 [-]: SETLIST   R17 2 1      ; R17[0] to R17[1] := R18 to R19 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=17, b=2, c=1, FPF=50
+ 1077 [-]: NEWTABLE  R18 2 0      ; R18 := {} (size = 2,0)
+ 1078 [-]: LOADK     R19 K365     ; R19 := "Asia/Singapore"
+ 1079 [-]: LOADK     R20 K366     ; R20 := "SGT-8"
+ 1080 [-]: SETLIST   R18 2 1      ; R18[0] to R18[1] := R19 to R20 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=18, b=2, c=1, FPF=50
+ 1081 [-]: NEWTABLE  R19 2 0      ; R19 := {} (size = 2,0)
+ 1082 [-]: LOADK     R20 K367     ; R20 := "Asia/Taipei"
+ 1083 [-]: LOADK     R21 K289     ; R21 := "CST-8"
+ 1084 [-]: SETLIST   R19 2 1      ; R19[0] to R19[1] := R20 to R21 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=19, b=2, c=1, FPF=50
+ 1085 [-]: NEWTABLE  R20 2 0      ; R20 := {} (size = 2,0)
+ 1086 [-]: LOADK     R21 K368     ; R21 := "Asia/Tashkent"
+ 1087 [-]: LOADK     R22 K362     ; R22 := "UZT-5"
+ 1088 [-]: SETLIST   R20 2 1      ; R20[0] to R20[1] := R21 to R22 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=20, b=2, c=1, FPF=50
+ 1089 [-]: NEWTABLE  R21 2 0      ; R21 := {} (size = 2,0)
+ 1090 [-]: LOADK     R22 K369     ; R22 := "Asia/Tbilisi"
+ 1091 [-]: LOADK     R23 K370     ; R23 := "GET-4"
+ 1092 [-]: SETLIST   R21 2 1      ; R21[0] to R21[1] := R22 to R23 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=21, b=2, c=1, FPF=50
+ 1093 [-]: NEWTABLE  R22 2 0      ; R22 := {} (size = 2,0)
+ 1094 [-]: LOADK     R23 K371     ; R23 := "Asia/Thimphu"
+ 1095 [-]: LOADK     R24 K372     ; R24 := "BTT-6"
+ 1096 [-]: SETLIST   R22 2 1      ; R22[0] to R22[1] := R23 to R24 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=22, b=2, c=1, FPF=50
+ 1097 [-]: NEWTABLE  R23 2 0      ; R23 := {} (size = 2,0)
+ 1098 [-]: LOADK     R24 K373     ; R24 := "Asia/Tokyo"
+ 1099 [-]: LOADK     R25 K374     ; R25 := "JST-9"
+ 1100 [-]: SETLIST   R23 2 1      ; R23[0] to R23[1] := R24 to R25 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=23, b=2, c=1, FPF=50
+ 1101 [-]: NEWTABLE  R24 2 0      ; R24 := {} (size = 2,0)
+ 1102 [-]: LOADK     R25 K375     ; R25 := "Asia/Ulaanbaatar"
+ 1103 [-]: LOADK     R26 K376     ; R26 := "ULAT-8"
+ 1104 [-]: SETLIST   R24 2 1      ; R24[0] to R24[1] := R25 to R26 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=24, b=2, c=1, FPF=50
+ 1105 [-]: NEWTABLE  R25 2 0      ; R25 := {} (size = 2,0)
+ 1106 [-]: LOADK     R26 K377     ; R26 := "Asia/Urumqi"
+ 1107 [-]: LOADK     R27 K289     ; R27 := "CST-8"
+ 1108 [-]: SETLIST   R25 2 1      ; R25[0] to R25[1] := R26 to R27 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=2, c=1, FPF=50
+ 1109 [-]: NEWTABLE  R26 2 0      ; R26 := {} (size = 2,0)
+ 1110 [-]: LOADK     R27 K378     ; R27 := "Asia/Vientiane"
+ 1111 [-]: LOADK     R28 K279     ; R28 := "ICT-7"
+ 1112 [-]: SETLIST   R26 2 1      ; R26[0] to R26[1] := R27 to R28 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=26, b=2, c=1, FPF=50
+ 1113 [-]: NEWTABLE  R27 2 0      ; R27 := {} (size = 2,0)
+ 1114 [-]: LOADK     R28 K379     ; R28 := "Asia/Vladivostok"
+ 1115 [-]: LOADK     R29 K380     ; R29 := "VLAT-11"
+ 1116 [-]: SETLIST   R27 2 1      ; R27[0] to R27[1] := R28 to R29 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=2, c=1, FPF=50
+ 1117 [-]: NEWTABLE  R28 2 0      ; R28 := {} (size = 2,0)
+ 1118 [-]: LOADK     R29 K381     ; R29 := "Asia/Yakutsk"
+ 1119 [-]: LOADK     R30 K382     ; R30 := "YAKT-10"
+ 1120 [-]: SETLIST   R28 2 1      ; R28[0] to R28[1] := R29 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=2, c=1, FPF=50
+ 1121 [-]: NEWTABLE  R29 2 0      ; R29 := {} (size = 2,0)
+ 1122 [-]: LOADK     R30 K383     ; R30 := "Asia/Yekaterinburg"
+ 1123 [-]: LOADK     R31 K384     ; R31 := "YEKT-6"
+ 1124 [-]: SETLIST   R29 2 1      ; R29[0] to R29[1] := R30 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=2, c=1, FPF=50
+ 1125 [-]: NEWTABLE  R30 2 0      ; R30 := {} (size = 2,0)
+ 1126 [-]: LOADK     R31 K385     ; R31 := "Asia/Yerevan"
+ 1127 [-]: LOADK     R32 K386     ; R32 := "AMT-4AMST,M3.5.0,M10.5.0/3"
+ 1128 [-]: SETLIST   R30 2 1      ; R30[0] to R30[1] := R31 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=2, c=1, FPF=50
+ 1129 [-]: NEWTABLE  R31 2 0      ; R31 := {} (size = 2,0)
+ 1130 [-]: LOADK     R32 K387     ; R32 := "Atlantic/Azores"
+ 1131 [-]: LOADK     R33 K388     ; R33 := "AZOT1AZOST,M3.5.0/0,M10.5.0/1"
+ 1132 [-]: SETLIST   R31 2 1      ; R31[0] to R31[1] := R32 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=2, c=1, FPF=50
+ 1133 [-]: NEWTABLE  R32 2 0      ; R32 := {} (size = 2,0)
+ 1134 [-]: LOADK     R33 K389     ; R33 := "Atlantic/Bermuda"
+ 1135 [-]: LOADK     R34 K135     ; R34 := "AST4ADT,M3.2.0,M11.1.0"
+ 1136 [-]: SETLIST   R32 2 1      ; R32[0] to R32[1] := R33 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=2, c=1, FPF=50
+ 1137 [-]: NEWTABLE  R33 2 0      ; R33 := {} (size = 2,0)
+ 1138 [-]: LOADK     R34 K390     ; R34 := "Atlantic/Canary"
+ 1139 [-]: LOADK     R35 K391     ; R35 := "WET0WEST,M3.5.0/1,M10.5.0"
+ 1140 [-]: SETLIST   R33 2 1      ; R33[0] to R33[1] := R34 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=2, c=1, FPF=50
+ 1141 [-]: NEWTABLE  R34 2 0      ; R34 := {} (size = 2,0)
+ 1142 [-]: LOADK     R35 K392     ; R35 := "Atlantic/Cape Verde"
+ 1143 [-]: LOADK     R36 K393     ; R36 := "CVT1"
+ 1144 [-]: SETLIST   R34 2 1      ; R34[0] to R34[1] := R35 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=2, c=1, FPF=50
+ 1145 [-]: NEWTABLE  R35 2 0      ; R35 := {} (size = 2,0)
+ 1146 [-]: LOADK     R36 K394     ; R36 := "Atlantic/Faroe"
+ 1147 [-]: LOADK     R37 K391     ; R37 := "WET0WEST,M3.5.0/1,M10.5.0"
+ 1148 [-]: SETLIST   R35 2 1      ; R35[0] to R35[1] := R36 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=2, c=1, FPF=50
+ 1149 [-]: NEWTABLE  R36 2 0      ; R36 := {} (size = 2,0)
+ 1150 [-]: LOADK     R37 K395     ; R37 := "Atlantic/Madeira"
+ 1151 [-]: LOADK     R38 K391     ; R38 := "WET0WEST,M3.5.0/1,M10.5.0"
+ 1152 [-]: SETLIST   R36 2 1      ; R36[0] to R36[1] := R37 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=2, c=1, FPF=50
+ 1153 [-]: NEWTABLE  R37 2 0      ; R37 := {} (size = 2,0)
+ 1154 [-]: LOADK     R38 K396     ; R38 := "Atlantic/Reykjavik"
+ 1155 [-]: LOADK     R39 K4       ; R39 := "GMT0"
+ 1156 [-]: SETLIST   R37 2 1      ; R37[0] to R37[1] := R38 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=2, c=1, FPF=50
+ 1157 [-]: NEWTABLE  R38 2 0      ; R38 := {} (size = 2,0)
+ 1158 [-]: LOADK     R39 K397     ; R39 := "Atlantic/South Georgia"
+ 1159 [-]: LOADK     R40 K398     ; R40 := "GST2"
+ 1160 [-]: SETLIST   R38 2 1      ; R38[0] to R38[1] := R39 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=2, c=1, FPF=50
+ 1161 [-]: NEWTABLE  R39 2 0      ; R39 := {} (size = 2,0)
+ 1162 [-]: LOADK     R40 K399     ; R40 := "Atlantic/St Helena"
+ 1163 [-]: LOADK     R41 K4       ; R41 := "GMT0"
+ 1164 [-]: SETLIST   R39 2 1      ; R39[0] to R39[1] := R40 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=2, c=1, FPF=50
+ 1165 [-]: NEWTABLE  R40 2 0      ; R40 := {} (size = 2,0)
+ 1166 [-]: LOADK     R41 K400     ; R41 := "Atlantic/Stanley"
+ 1167 [-]: LOADK     R42 K401     ; R42 := "FKT4FKST,M9.1.0,M4.3.0"
+ 1168 [-]: SETLIST   R40 2 1      ; R40[0] to R40[1] := R41 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=2, c=1, FPF=50
+ 1169 [-]: NEWTABLE  R41 2 0      ; R41 := {} (size = 2,0)
+ 1170 [-]: LOADK     R42 K402     ; R42 := "Australia/Adelaide"
+ 1171 [-]: LOADK     R43 K403     ; R43 := "CST-9:30CST,M10.1.0,M4.1.0/3"
+ 1172 [-]: SETLIST   R41 2 1      ; R41[0] to R41[1] := R42 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=2, c=1, FPF=50
+ 1173 [-]: NEWTABLE  R42 2 0      ; R42 := {} (size = 2,0)
+ 1174 [-]: LOADK     R43 K404     ; R43 := "Australia/Brisbane"
+ 1175 [-]: LOADK     R44 K405     ; R44 := "EST-10"
+ 1176 [-]: SETLIST   R42 2 1      ; R42[0] to R42[1] := R43 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=2, c=1, FPF=50
+ 1177 [-]: NEWTABLE  R43 2 0      ; R43 := {} (size = 2,0)
+ 1178 [-]: LOADK     R44 K406     ; R44 := "Australia/Broken Hill"
+ 1179 [-]: LOADK     R45 K403     ; R45 := "CST-9:30CST,M10.1.0,M4.1.0/3"
+ 1180 [-]: SETLIST   R43 2 1      ; R43[0] to R43[1] := R44 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=2, c=1, FPF=50
+ 1181 [-]: NEWTABLE  R44 2 0      ; R44 := {} (size = 2,0)
+ 1182 [-]: LOADK     R45 K407     ; R45 := "Australia/Currie"
+ 1183 [-]: LOADK     R46 K408     ; R46 := "EST-10EST,M10.1.0,M4.1.0/3"
+ 1184 [-]: SETLIST   R44 2 1      ; R44[0] to R44[1] := R45 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=2, c=1, FPF=50
+ 1185 [-]: NEWTABLE  R45 2 0      ; R45 := {} (size = 2,0)
+ 1186 [-]: LOADK     R46 K409     ; R46 := "Australia/Darwin"
+ 1187 [-]: LOADK     R47 K410     ; R47 := "CST-9:30"
+ 1188 [-]: SETLIST   R45 2 1      ; R45[0] to R45[1] := R46 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=2, c=1, FPF=50
+ 1189 [-]: NEWTABLE  R46 2 0      ; R46 := {} (size = 2,0)
+ 1190 [-]: LOADK     R47 K411     ; R47 := "Australia/Eucla"
+ 1191 [-]: LOADK     R48 K412     ; R48 := "CWST-8:45"
+ 1192 [-]: SETLIST   R46 2 1      ; R46[0] to R46[1] := R47 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=2, c=1, FPF=50
+ 1193 [-]: NEWTABLE  R47 2 0      ; R47 := {} (size = 2,0)
+ 1194 [-]: LOADK     R48 K413     ; R48 := "Australia/Hobart"
+ 1195 [-]: LOADK     R49 K408     ; R49 := "EST-10EST,M10.1.0,M4.1.0/3"
+ 1196 [-]: SETLIST   R47 2 1      ; R47[0] to R47[1] := R48 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=2, c=1, FPF=50
+ 1197 [-]: NEWTABLE  R48 2 0      ; R48 := {} (size = 2,0)
+ 1198 [-]: LOADK     R49 K414     ; R49 := "Australia/Lindeman"
+ 1199 [-]: LOADK     R50 K405     ; R50 := "EST-10"
+ 1200 [-]: SETLIST   R48 2 1      ; R48[0] to R48[1] := R49 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=2, c=1, FPF=50
+ 1201 [-]: NEWTABLE  R49 2 0      ; R49 := {} (size = 2,0)
+ 1202 [-]: LOADK     R50 K415     ; R50 := "Australia/Lord Howe"
+ 1203 [-]: LOADK     R51 K416     ; R51 := "LHST-10:30LHST-11,M10.1.0,M4.1.0"
+ 1204 [-]: SETLIST   R49 2 1      ; R49[0] to R49[1] := R50 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=49, b=2, c=1, FPF=50
+ 1205 [-]: NEWTABLE  R50 2 0      ; R50 := {} (size = 2,0)
+ 1206 [-]: LOADK     R51 K417     ; R51 := "Australia/Melbourne"
+ 1207 [-]: LOADK     R52 K408     ; R52 := "EST-10EST,M10.1.0,M4.1.0/3"
+ 1208 [-]: SETLIST   R50 2 1      ; R50[0] to R50[1] := R51 to R52 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=50, b=2, c=1, FPF=50
+ 1209 [-]: SETLIST   R0 50 6      ; R0[250] to R0[299] := R1 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=50, c=6, FPF=50
+ 1210 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+ 1211 [-]: LOADK     R2 K418      ; R2 := "Australia/Perth"
+ 1212 [-]: LOADK     R3 K244      ; R3 := "WST-8"
+ 1213 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+ 1214 [-]: NEWTABLE  R2 2 0       ; R2 := {} (size = 2,0)
+ 1215 [-]: LOADK     R3 K419      ; R3 := "Australia/Sydney"
+ 1216 [-]: LOADK     R4 K408      ; R4 := "EST-10EST,M10.1.0,M4.1.0/3"
+ 1217 [-]: SETLIST   R2 2 1       ; R2[0] to R2[1] := R3 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=2, c=1, FPF=50
+ 1218 [-]: NEWTABLE  R3 2 0       ; R3 := {} (size = 2,0)
+ 1219 [-]: LOADK     R4 K420      ; R4 := "Europe/Amsterdam"
+ 1220 [-]: LOADK     R5 K23       ; R5 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1221 [-]: SETLIST   R3 2 1       ; R3[0] to R3[1] := R4 to R5 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=3, b=2, c=1, FPF=50
+ 1222 [-]: NEWTABLE  R4 2 0       ; R4 := {} (size = 2,0)
+ 1223 [-]: LOADK     R5 K421      ; R5 := "Europe/Andorra"
+ 1224 [-]: LOADK     R6 K23       ; R6 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1225 [-]: SETLIST   R4 2 1       ; R4[0] to R4[1] := R5 to R6 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=4, b=2, c=1, FPF=50
+ 1226 [-]: NEWTABLE  R5 2 0       ; R5 := {} (size = 2,0)
+ 1227 [-]: LOADK     R6 K422      ; R6 := "Europe/Athens"
+ 1228 [-]: LOADK     R7 K341      ; R7 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1229 [-]: SETLIST   R5 2 1       ; R5[0] to R5[1] := R6 to R7 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=5, b=2, c=1, FPF=50
+ 1230 [-]: NEWTABLE  R6 2 0       ; R6 := {} (size = 2,0)
+ 1231 [-]: LOADK     R7 K423      ; R7 := "Europe/Belgrade"
+ 1232 [-]: LOADK     R8 K23       ; R8 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1233 [-]: SETLIST   R6 2 1       ; R6[0] to R6[1] := R7 to R8 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=6, b=2, c=1, FPF=50
+ 1234 [-]: NEWTABLE  R7 2 0       ; R7 := {} (size = 2,0)
+ 1235 [-]: LOADK     R8 K424      ; R8 := "Europe/Berlin"
+ 1236 [-]: LOADK     R9 K23       ; R9 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1237 [-]: SETLIST   R7 2 1       ; R7[0] to R7[1] := R8 to R9 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=7, b=2, c=1, FPF=50
+ 1238 [-]: NEWTABLE  R8 2 0       ; R8 := {} (size = 2,0)
+ 1239 [-]: LOADK     R9 K425      ; R9 := "Europe/Bratislava"
+ 1240 [-]: LOADK     R10 K23      ; R10 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1241 [-]: SETLIST   R8 2 1       ; R8[0] to R8[1] := R9 to R10 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=8, b=2, c=1, FPF=50
+ 1242 [-]: NEWTABLE  R9 2 0       ; R9 := {} (size = 2,0)
+ 1243 [-]: LOADK     R10 K426     ; R10 := "Europe/Brussels"
+ 1244 [-]: LOADK     R11 K23      ; R11 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1245 [-]: SETLIST   R9 2 1       ; R9[0] to R9[1] := R10 to R11 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=9, b=2, c=1, FPF=50
+ 1246 [-]: NEWTABLE  R10 2 0      ; R10 := {} (size = 2,0)
+ 1247 [-]: LOADK     R11 K427     ; R11 := "Europe/Bucharest"
+ 1248 [-]: LOADK     R12 K341     ; R12 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1249 [-]: SETLIST   R10 2 1      ; R10[0] to R10[1] := R11 to R12 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=10, b=2, c=1, FPF=50
+ 1250 [-]: NEWTABLE  R11 2 0      ; R11 := {} (size = 2,0)
+ 1251 [-]: LOADK     R12 K428     ; R12 := "Europe/Budapest"
+ 1252 [-]: LOADK     R13 K23      ; R13 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1253 [-]: SETLIST   R11 2 1      ; R11[0] to R11[1] := R12 to R13 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=11, b=2, c=1, FPF=50
+ 1254 [-]: NEWTABLE  R12 2 0      ; R12 := {} (size = 2,0)
+ 1255 [-]: LOADK     R13 K429     ; R13 := "Europe/Chisinau"
+ 1256 [-]: LOADK     R14 K341     ; R14 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1257 [-]: SETLIST   R12 2 1      ; R12[0] to R12[1] := R13 to R14 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=12, b=2, c=1, FPF=50
+ 1258 [-]: NEWTABLE  R13 2 0      ; R13 := {} (size = 2,0)
+ 1259 [-]: LOADK     R14 K430     ; R14 := "Europe/Copenhagen"
+ 1260 [-]: LOADK     R15 K23      ; R15 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1261 [-]: SETLIST   R13 2 1      ; R13[0] to R13[1] := R14 to R15 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=13, b=2, c=1, FPF=50
+ 1262 [-]: NEWTABLE  R14 2 0      ; R14 := {} (size = 2,0)
+ 1263 [-]: LOADK     R15 K431     ; R15 := "Europe/Dublin"
+ 1264 [-]: LOADK     R16 K432     ; R16 := "GMT0IST,M3.5.0/1,M10.5.0"
+ 1265 [-]: SETLIST   R14 2 1      ; R14[0] to R14[1] := R15 to R16 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=14, b=2, c=1, FPF=50
+ 1266 [-]: NEWTABLE  R15 2 0      ; R15 := {} (size = 2,0)
+ 1267 [-]: LOADK     R16 K433     ; R16 := "Europe/Gibraltar"
+ 1268 [-]: LOADK     R17 K23      ; R17 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1269 [-]: SETLIST   R15 2 1      ; R15[0] to R15[1] := R16 to R17 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=15, b=2, c=1, FPF=50
+ 1270 [-]: NEWTABLE  R16 2 0      ; R16 := {} (size = 2,0)
+ 1271 [-]: LOADK     R17 K434     ; R17 := "Europe/Guernsey"
+ 1272 [-]: LOADK     R18 K435     ; R18 := "GMT0BST,M3.5.0/1,M10.5.0"
+ 1273 [-]: SETLIST   R16 2 1      ; R16[0] to R16[1] := R17 to R18 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=16, b=2, c=1, FPF=50
+ 1274 [-]: NEWTABLE  R17 2 0      ; R17 := {} (size = 2,0)
+ 1275 [-]: LOADK     R18 K436     ; R18 := "Europe/Helsinki"
+ 1276 [-]: LOADK     R19 K341     ; R19 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1277 [-]: SETLIST   R17 2 1      ; R17[0] to R17[1] := R18 to R19 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=17, b=2, c=1, FPF=50
+ 1278 [-]: NEWTABLE  R18 2 0      ; R18 := {} (size = 2,0)
+ 1279 [-]: LOADK     R19 K437     ; R19 := "Europe/Isle of Man"
+ 1280 [-]: LOADK     R20 K435     ; R20 := "GMT0BST,M3.5.0/1,M10.5.0"
+ 1281 [-]: SETLIST   R18 2 1      ; R18[0] to R18[1] := R19 to R20 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=18, b=2, c=1, FPF=50
+ 1282 [-]: NEWTABLE  R19 2 0      ; R19 := {} (size = 2,0)
+ 1283 [-]: LOADK     R20 K438     ; R20 := "Europe/Istanbul"
+ 1284 [-]: LOADK     R21 K341     ; R21 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1285 [-]: SETLIST   R19 2 1      ; R19[0] to R19[1] := R20 to R21 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=19, b=2, c=1, FPF=50
+ 1286 [-]: NEWTABLE  R20 2 0      ; R20 := {} (size = 2,0)
+ 1287 [-]: LOADK     R21 K439     ; R21 := "Europe/Jersey"
+ 1288 [-]: LOADK     R22 K435     ; R22 := "GMT0BST,M3.5.0/1,M10.5.0"
+ 1289 [-]: SETLIST   R20 2 1      ; R20[0] to R20[1] := R21 to R22 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=20, b=2, c=1, FPF=50
+ 1290 [-]: NEWTABLE  R21 2 0      ; R21 := {} (size = 2,0)
+ 1291 [-]: LOADK     R22 K440     ; R22 := "Europe/Kaliningrad"
+ 1292 [-]: LOADK     R23 K441     ; R23 := "FET-3"
+ 1293 [-]: SETLIST   R21 2 1      ; R21[0] to R21[1] := R22 to R23 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=21, b=2, c=1, FPF=50
+ 1294 [-]: NEWTABLE  R22 2 0      ; R22 := {} (size = 2,0)
+ 1295 [-]: LOADK     R23 K442     ; R23 := "Europe/Kiev"
+ 1296 [-]: LOADK     R24 K341     ; R24 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1297 [-]: SETLIST   R22 2 1      ; R22[0] to R22[1] := R23 to R24 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=22, b=2, c=1, FPF=50
+ 1298 [-]: NEWTABLE  R23 2 0      ; R23 := {} (size = 2,0)
+ 1299 [-]: LOADK     R24 K443     ; R24 := "Europe/Lisbon"
+ 1300 [-]: LOADK     R25 K391     ; R25 := "WET0WEST,M3.5.0/1,M10.5.0"
+ 1301 [-]: SETLIST   R23 2 1      ; R23[0] to R23[1] := R24 to R25 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=23, b=2, c=1, FPF=50
+ 1302 [-]: NEWTABLE  R24 2 0      ; R24 := {} (size = 2,0)
+ 1303 [-]: LOADK     R25 K444     ; R25 := "Europe/Ljubljana"
+ 1304 [-]: LOADK     R26 K23      ; R26 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1305 [-]: SETLIST   R24 2 1      ; R24[0] to R24[1] := R25 to R26 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=24, b=2, c=1, FPF=50
+ 1306 [-]: NEWTABLE  R25 2 0      ; R25 := {} (size = 2,0)
+ 1307 [-]: LOADK     R26 K445     ; R26 := "Europe/London"
+ 1308 [-]: LOADK     R27 K435     ; R27 := "GMT0BST,M3.5.0/1,M10.5.0"
+ 1309 [-]: SETLIST   R25 2 1      ; R25[0] to R25[1] := R26 to R27 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=2, c=1, FPF=50
+ 1310 [-]: NEWTABLE  R26 2 0      ; R26 := {} (size = 2,0)
+ 1311 [-]: LOADK     R27 K446     ; R27 := "Europe/Luxembourg"
+ 1312 [-]: LOADK     R28 K23      ; R28 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1313 [-]: SETLIST   R26 2 1      ; R26[0] to R26[1] := R27 to R28 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=26, b=2, c=1, FPF=50
+ 1314 [-]: NEWTABLE  R27 2 0      ; R27 := {} (size = 2,0)
+ 1315 [-]: LOADK     R28 K447     ; R28 := "Europe/Madrid"
+ 1316 [-]: LOADK     R29 K23      ; R29 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1317 [-]: SETLIST   R27 2 1      ; R27[0] to R27[1] := R28 to R29 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=2, c=1, FPF=50
+ 1318 [-]: NEWTABLE  R28 2 0      ; R28 := {} (size = 2,0)
+ 1319 [-]: LOADK     R29 K448     ; R29 := "Europe/Malta"
+ 1320 [-]: LOADK     R30 K23      ; R30 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1321 [-]: SETLIST   R28 2 1      ; R28[0] to R28[1] := R29 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=2, c=1, FPF=50
+ 1322 [-]: NEWTABLE  R29 2 0      ; R29 := {} (size = 2,0)
+ 1323 [-]: LOADK     R30 K449     ; R30 := "Europe/Mariehamn"
+ 1324 [-]: LOADK     R31 K341     ; R31 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1325 [-]: SETLIST   R29 2 1      ; R29[0] to R29[1] := R30 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=2, c=1, FPF=50
+ 1326 [-]: NEWTABLE  R30 2 0      ; R30 := {} (size = 2,0)
+ 1327 [-]: LOADK     R31 K450     ; R31 := "Europe/Minsk"
+ 1328 [-]: LOADK     R32 K441     ; R32 := "FET-3"
+ 1329 [-]: SETLIST   R30 2 1      ; R30[0] to R30[1] := R31 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=2, c=1, FPF=50
+ 1330 [-]: NEWTABLE  R31 2 0      ; R31 := {} (size = 2,0)
+ 1331 [-]: LOADK     R32 K451     ; R32 := "Europe/Monaco"
+ 1332 [-]: LOADK     R33 K23      ; R33 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1333 [-]: SETLIST   R31 2 1      ; R31[0] to R31[1] := R32 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=2, c=1, FPF=50
+ 1334 [-]: NEWTABLE  R32 2 0      ; R32 := {} (size = 2,0)
+ 1335 [-]: LOADK     R33 K452     ; R33 := "Europe/Moscow"
+ 1336 [-]: LOADK     R34 K453     ; R34 := "MSK-4"
+ 1337 [-]: SETLIST   R32 2 1      ; R32[0] to R32[1] := R33 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=2, c=1, FPF=50
+ 1338 [-]: NEWTABLE  R33 2 0      ; R33 := {} (size = 2,0)
+ 1339 [-]: LOADK     R34 K454     ; R34 := "Europe/Oslo"
+ 1340 [-]: LOADK     R35 K23      ; R35 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1341 [-]: SETLIST   R33 2 1      ; R33[0] to R33[1] := R34 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=2, c=1, FPF=50
+ 1342 [-]: NEWTABLE  R34 2 0      ; R34 := {} (size = 2,0)
+ 1343 [-]: LOADK     R35 K455     ; R35 := "Europe/Paris"
+ 1344 [-]: LOADK     R36 K23      ; R36 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1345 [-]: SETLIST   R34 2 1      ; R34[0] to R34[1] := R35 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=2, c=1, FPF=50
+ 1346 [-]: NEWTABLE  R35 2 0      ; R35 := {} (size = 2,0)
+ 1347 [-]: LOADK     R36 K456     ; R36 := "Europe/Podgorica"
+ 1348 [-]: LOADK     R37 K23      ; R37 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1349 [-]: SETLIST   R35 2 1      ; R35[0] to R35[1] := R36 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=2, c=1, FPF=50
+ 1350 [-]: NEWTABLE  R36 2 0      ; R36 := {} (size = 2,0)
+ 1351 [-]: LOADK     R37 K457     ; R37 := "Europe/Prague"
+ 1352 [-]: LOADK     R38 K23      ; R38 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1353 [-]: SETLIST   R36 2 1      ; R36[0] to R36[1] := R37 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=2, c=1, FPF=50
+ 1354 [-]: NEWTABLE  R37 2 0      ; R37 := {} (size = 2,0)
+ 1355 [-]: LOADK     R38 K458     ; R38 := "Europe/Riga"
+ 1356 [-]: LOADK     R39 K341     ; R39 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1357 [-]: SETLIST   R37 2 1      ; R37[0] to R37[1] := R38 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=2, c=1, FPF=50
+ 1358 [-]: NEWTABLE  R38 2 0      ; R38 := {} (size = 2,0)
+ 1359 [-]: LOADK     R39 K459     ; R39 := "Europe/Rome"
+ 1360 [-]: LOADK     R40 K23      ; R40 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1361 [-]: SETLIST   R38 2 1      ; R38[0] to R38[1] := R39 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=2, c=1, FPF=50
+ 1362 [-]: NEWTABLE  R39 2 0      ; R39 := {} (size = 2,0)
+ 1363 [-]: LOADK     R40 K460     ; R40 := "Europe/Samara"
+ 1364 [-]: LOADK     R41 K461     ; R41 := "SAMT-4"
+ 1365 [-]: SETLIST   R39 2 1      ; R39[0] to R39[1] := R40 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=2, c=1, FPF=50
+ 1366 [-]: NEWTABLE  R40 2 0      ; R40 := {} (size = 2,0)
+ 1367 [-]: LOADK     R41 K462     ; R41 := "Europe/San Marino"
+ 1368 [-]: LOADK     R42 K23      ; R42 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1369 [-]: SETLIST   R40 2 1      ; R40[0] to R40[1] := R41 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=2, c=1, FPF=50
+ 1370 [-]: NEWTABLE  R41 2 0      ; R41 := {} (size = 2,0)
+ 1371 [-]: LOADK     R42 K463     ; R42 := "Europe/Sarajevo"
+ 1372 [-]: LOADK     R43 K23      ; R43 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1373 [-]: SETLIST   R41 2 1      ; R41[0] to R41[1] := R42 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=2, c=1, FPF=50
+ 1374 [-]: NEWTABLE  R42 2 0      ; R42 := {} (size = 2,0)
+ 1375 [-]: LOADK     R43 K464     ; R43 := "Europe/Simferopol"
+ 1376 [-]: LOADK     R44 K341     ; R44 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1377 [-]: SETLIST   R42 2 1      ; R42[0] to R42[1] := R43 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=2, c=1, FPF=50
+ 1378 [-]: NEWTABLE  R43 2 0      ; R43 := {} (size = 2,0)
+ 1379 [-]: LOADK     R44 K465     ; R44 := "Europe/Skopje"
+ 1380 [-]: LOADK     R45 K23      ; R45 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1381 [-]: SETLIST   R43 2 1      ; R43[0] to R43[1] := R44 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=2, c=1, FPF=50
+ 1382 [-]: NEWTABLE  R44 2 0      ; R44 := {} (size = 2,0)
+ 1383 [-]: LOADK     R45 K466     ; R45 := "Europe/Sofia"
+ 1384 [-]: LOADK     R46 K341     ; R46 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1385 [-]: SETLIST   R44 2 1      ; R44[0] to R44[1] := R45 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=2, c=1, FPF=50
+ 1386 [-]: NEWTABLE  R45 2 0      ; R45 := {} (size = 2,0)
+ 1387 [-]: LOADK     R46 K467     ; R46 := "Europe/Stockholm"
+ 1388 [-]: LOADK     R47 K23      ; R47 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1389 [-]: SETLIST   R45 2 1      ; R45[0] to R45[1] := R46 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=2, c=1, FPF=50
+ 1390 [-]: NEWTABLE  R46 2 0      ; R46 := {} (size = 2,0)
+ 1391 [-]: LOADK     R47 K468     ; R47 := "Europe/Tallinn"
+ 1392 [-]: LOADK     R48 K341     ; R48 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1393 [-]: SETLIST   R46 2 1      ; R46[0] to R46[1] := R47 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=2, c=1, FPF=50
+ 1394 [-]: NEWTABLE  R47 2 0      ; R47 := {} (size = 2,0)
+ 1395 [-]: LOADK     R48 K469     ; R48 := "Europe/Tirane"
+ 1396 [-]: LOADK     R49 K23      ; R49 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1397 [-]: SETLIST   R47 2 1      ; R47[0] to R47[1] := R48 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=2, c=1, FPF=50
+ 1398 [-]: NEWTABLE  R48 2 0      ; R48 := {} (size = 2,0)
+ 1399 [-]: LOADK     R49 K470     ; R49 := "Europe/Uzhgorod"
+ 1400 [-]: LOADK     R50 K341     ; R50 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1401 [-]: SETLIST   R48 2 1      ; R48[0] to R48[1] := R49 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=2, c=1, FPF=50
+ 1402 [-]: NEWTABLE  R49 2 0      ; R49 := {} (size = 2,0)
+ 1403 [-]: LOADK     R50 K471     ; R50 := "Europe/Vaduz"
+ 1404 [-]: LOADK     R51 K23      ; R51 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1405 [-]: SETLIST   R49 2 1      ; R49[0] to R49[1] := R50 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=49, b=2, c=1, FPF=50
+ 1406 [-]: NEWTABLE  R50 2 0      ; R50 := {} (size = 2,0)
+ 1407 [-]: LOADK     R51 K472     ; R51 := "Europe/Vatican"
+ 1408 [-]: LOADK     R52 K23      ; R52 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1409 [-]: SETLIST   R50 2 1      ; R50[0] to R50[1] := R51 to R52 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=50, b=2, c=1, FPF=50
+ 1410 [-]: SETLIST   R0 50 7      ; R0[300] to R0[349] := R1 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=50, c=7, FPF=50
+ 1411 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+ 1412 [-]: LOADK     R2 K473      ; R2 := "Europe/Vienna"
+ 1413 [-]: LOADK     R3 K23       ; R3 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1414 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+ 1415 [-]: NEWTABLE  R2 2 0       ; R2 := {} (size = 2,0)
+ 1416 [-]: LOADK     R3 K474      ; R3 := "Europe/Vilnius"
+ 1417 [-]: LOADK     R4 K341      ; R4 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1418 [-]: SETLIST   R2 2 1       ; R2[0] to R2[1] := R3 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=2, c=1, FPF=50
+ 1419 [-]: NEWTABLE  R3 2 0       ; R3 := {} (size = 2,0)
+ 1420 [-]: LOADK     R4 K475      ; R4 := "Europe/Volgograd"
+ 1421 [-]: LOADK     R5 K476      ; R5 := "VOLT-4"
+ 1422 [-]: SETLIST   R3 2 1       ; R3[0] to R3[1] := R4 to R5 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=3, b=2, c=1, FPF=50
+ 1423 [-]: NEWTABLE  R4 2 0       ; R4 := {} (size = 2,0)
+ 1424 [-]: LOADK     R5 K477      ; R5 := "Europe/Warsaw"
+ 1425 [-]: LOADK     R6 K23       ; R6 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1426 [-]: SETLIST   R4 2 1       ; R4[0] to R4[1] := R5 to R6 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=4, b=2, c=1, FPF=50
+ 1427 [-]: NEWTABLE  R5 2 0       ; R5 := {} (size = 2,0)
+ 1428 [-]: LOADK     R6 K478      ; R6 := "Europe/Zagreb"
+ 1429 [-]: LOADK     R7 K23       ; R7 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1430 [-]: SETLIST   R5 2 1       ; R5[0] to R5[1] := R6 to R7 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=5, b=2, c=1, FPF=50
+ 1431 [-]: NEWTABLE  R6 2 0       ; R6 := {} (size = 2,0)
+ 1432 [-]: LOADK     R7 K479      ; R7 := "Europe/Zaporozhye"
+ 1433 [-]: LOADK     R8 K341      ; R8 := "EET-2EEST,M3.5.0/3,M10.5.0/4"
+ 1434 [-]: SETLIST   R6 2 1       ; R6[0] to R6[1] := R7 to R8 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=6, b=2, c=1, FPF=50
+ 1435 [-]: NEWTABLE  R7 2 0       ; R7 := {} (size = 2,0)
+ 1436 [-]: LOADK     R8 K480      ; R8 := "Europe/Zurich"
+ 1437 [-]: LOADK     R9 K23       ; R9 := "CET-1CEST,M3.5.0,M10.5.0/3"
+ 1438 [-]: SETLIST   R7 2 1       ; R7[0] to R7[1] := R8 to R9 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=7, b=2, c=1, FPF=50
+ 1439 [-]: NEWTABLE  R8 2 0       ; R8 := {} (size = 2,0)
+ 1440 [-]: LOADK     R9 K481      ; R9 := "Indian/Antananarivo"
+ 1441 [-]: LOADK     R10 K7       ; R10 := "EAT-3"
+ 1442 [-]: SETLIST   R8 2 1       ; R8[0] to R8[1] := R9 to R10 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=8, b=2, c=1, FPF=50
+ 1443 [-]: NEWTABLE  R9 2 0       ; R9 := {} (size = 2,0)
+ 1444 [-]: LOADK     R10 K482     ; R10 := "Indian/Chagos"
+ 1445 [-]: LOADK     R11 K483     ; R11 := "IOT-6"
+ 1446 [-]: SETLIST   R9 2 1       ; R9[0] to R9[1] := R10 to R11 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=9, b=2, c=1, FPF=50
+ 1447 [-]: NEWTABLE  R10 2 0      ; R10 := {} (size = 2,0)
+ 1448 [-]: LOADK     R11 K484     ; R11 := "Indian/Christmas"
+ 1449 [-]: LOADK     R12 K485     ; R12 := "CXT-7"
+ 1450 [-]: SETLIST   R10 2 1      ; R10[0] to R10[1] := R11 to R12 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=10, b=2, c=1, FPF=50
+ 1451 [-]: NEWTABLE  R11 2 0      ; R11 := {} (size = 2,0)
+ 1452 [-]: LOADK     R12 K486     ; R12 := "Indian/Cocos"
+ 1453 [-]: LOADK     R13 K487     ; R13 := "CCT-6:30"
+ 1454 [-]: SETLIST   R11 2 1      ; R11[0] to R11[1] := R12 to R13 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=11, b=2, c=1, FPF=50
+ 1455 [-]: NEWTABLE  R12 2 0      ; R12 := {} (size = 2,0)
+ 1456 [-]: LOADK     R13 K488     ; R13 := "Indian/Comoro"
+ 1457 [-]: LOADK     R14 K7       ; R14 := "EAT-3"
+ 1458 [-]: SETLIST   R12 2 1      ; R12[0] to R12[1] := R13 to R14 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=12, b=2, c=1, FPF=50
+ 1459 [-]: NEWTABLE  R13 2 0      ; R13 := {} (size = 2,0)
+ 1460 [-]: LOADK     R14 K489     ; R14 := "Indian/Kerguelen"
+ 1461 [-]: LOADK     R15 K490     ; R15 := "TFT-5"
+ 1462 [-]: SETLIST   R13 2 1      ; R13[0] to R13[1] := R14 to R15 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=13, b=2, c=1, FPF=50
+ 1463 [-]: NEWTABLE  R14 2 0      ; R14 := {} (size = 2,0)
+ 1464 [-]: LOADK     R15 K491     ; R15 := "Indian/Mahe"
+ 1465 [-]: LOADK     R16 K492     ; R16 := "SCT-4"
+ 1466 [-]: SETLIST   R14 2 1      ; R14[0] to R14[1] := R15 to R16 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=14, b=2, c=1, FPF=50
+ 1467 [-]: NEWTABLE  R15 2 0      ; R15 := {} (size = 2,0)
+ 1468 [-]: LOADK     R16 K493     ; R16 := "Indian/Maldives"
+ 1469 [-]: LOADK     R17 K494     ; R17 := "MVT-5"
+ 1470 [-]: SETLIST   R15 2 1      ; R15[0] to R15[1] := R16 to R17 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=15, b=2, c=1, FPF=50
+ 1471 [-]: NEWTABLE  R16 2 0      ; R16 := {} (size = 2,0)
+ 1472 [-]: LOADK     R17 K495     ; R17 := "Indian/Mauritius"
+ 1473 [-]: LOADK     R18 K496     ; R18 := "MUT-4"
+ 1474 [-]: SETLIST   R16 2 1      ; R16[0] to R16[1] := R17 to R18 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=16, b=2, c=1, FPF=50
+ 1475 [-]: NEWTABLE  R17 2 0      ; R17 := {} (size = 2,0)
+ 1476 [-]: LOADK     R18 K497     ; R18 := "Indian/Mayotte"
+ 1477 [-]: LOADK     R19 K7       ; R19 := "EAT-3"
+ 1478 [-]: SETLIST   R17 2 1      ; R17[0] to R17[1] := R18 to R19 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=17, b=2, c=1, FPF=50
+ 1479 [-]: NEWTABLE  R18 2 0      ; R18 := {} (size = 2,0)
+ 1480 [-]: LOADK     R19 K498     ; R19 := "Indian/Reunion"
+ 1481 [-]: LOADK     R20 K499     ; R20 := "RET-4"
+ 1482 [-]: SETLIST   R18 2 1      ; R18[0] to R18[1] := R19 to R20 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=18, b=2, c=1, FPF=50
+ 1483 [-]: NEWTABLE  R19 2 0      ; R19 := {} (size = 2,0)
+ 1484 [-]: LOADK     R20 K500     ; R20 := "Pacific/Apia"
+ 1485 [-]: LOADK     R21 K501     ; R21 := "WST-13"
+ 1486 [-]: SETLIST   R19 2 1      ; R19[0] to R19[1] := R20 to R21 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=19, b=2, c=1, FPF=50
+ 1487 [-]: NEWTABLE  R20 2 0      ; R20 := {} (size = 2,0)
+ 1488 [-]: LOADK     R21 K502     ; R21 := "Pacific/Auckland"
+ 1489 [-]: LOADK     R22 K254     ; R22 := "NZST-12NZDT,M9.5.0,M4.1.0/3"
+ 1490 [-]: SETLIST   R20 2 1      ; R20[0] to R20[1] := R21 to R22 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=20, b=2, c=1, FPF=50
+ 1491 [-]: NEWTABLE  R21 2 0      ; R21 := {} (size = 2,0)
+ 1492 [-]: LOADK     R22 K503     ; R22 := "Pacific/Chatham"
+ 1493 [-]: LOADK     R23 K504     ; R23 := "CHAST-12:45CHADT,M9.5.0/2:45,M4.1.0/3:45"
+ 1494 [-]: SETLIST   R21 2 1      ; R21[0] to R21[1] := R22 to R23 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=21, b=2, c=1, FPF=50
+ 1495 [-]: NEWTABLE  R22 2 0      ; R22 := {} (size = 2,0)
+ 1496 [-]: LOADK     R23 K505     ; R23 := "Pacific/Chuuk"
+ 1497 [-]: LOADK     R24 K506     ; R24 := "CHUT-10"
+ 1498 [-]: SETLIST   R22 2 1      ; R22[0] to R22[1] := R23 to R24 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=22, b=2, c=1, FPF=50
+ 1499 [-]: NEWTABLE  R23 2 0      ; R23 := {} (size = 2,0)
+ 1500 [-]: LOADK     R24 K507     ; R24 := "Pacific/Efate"
+ 1501 [-]: LOADK     R25 K508     ; R25 := "VUT-11"
+ 1502 [-]: SETLIST   R23 2 1      ; R23[0] to R23[1] := R24 to R25 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=23, b=2, c=1, FPF=50
+ 1503 [-]: NEWTABLE  R24 2 0      ; R24 := {} (size = 2,0)
+ 1504 [-]: LOADK     R25 K509     ; R25 := "Pacific/Enderbury"
+ 1505 [-]: LOADK     R26 K510     ; R26 := "PHOT-13"
+ 1506 [-]: SETLIST   R24 2 1      ; R24[0] to R24[1] := R25 to R26 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=24, b=2, c=1, FPF=50
+ 1507 [-]: NEWTABLE  R25 2 0      ; R25 := {} (size = 2,0)
+ 1508 [-]: LOADK     R26 K511     ; R26 := "Pacific/Fakaofo"
+ 1509 [-]: LOADK     R27 K512     ; R27 := "TKT10"
+ 1510 [-]: SETLIST   R25 2 1      ; R25[0] to R25[1] := R26 to R27 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=2, c=1, FPF=50
+ 1511 [-]: NEWTABLE  R26 2 0      ; R26 := {} (size = 2,0)
+ 1512 [-]: LOADK     R27 K513     ; R27 := "Pacific/Fiji"
+ 1513 [-]: LOADK     R28 K514     ; R28 := "FJT-12"
+ 1514 [-]: SETLIST   R26 2 1      ; R26[0] to R26[1] := R27 to R28 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=26, b=2, c=1, FPF=50
+ 1515 [-]: NEWTABLE  R27 2 0      ; R27 := {} (size = 2,0)
+ 1516 [-]: LOADK     R28 K515     ; R28 := "Pacific/Funafuti"
+ 1517 [-]: LOADK     R29 K516     ; R29 := "TVT-12"
+ 1518 [-]: SETLIST   R27 2 1      ; R27[0] to R27[1] := R28 to R29 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=2, c=1, FPF=50
+ 1519 [-]: NEWTABLE  R28 2 0      ; R28 := {} (size = 2,0)
+ 1520 [-]: LOADK     R29 K517     ; R29 := "Pacific/Galapagos"
+ 1521 [-]: LOADK     R30 K518     ; R30 := "GALT6"
+ 1522 [-]: SETLIST   R28 2 1      ; R28[0] to R28[1] := R29 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=2, c=1, FPF=50
+ 1523 [-]: NEWTABLE  R29 2 0      ; R29 := {} (size = 2,0)
+ 1524 [-]: LOADK     R30 K519     ; R30 := "Pacific/Gambier"
+ 1525 [-]: LOADK     R31 K520     ; R31 := "GAMT9"
+ 1526 [-]: SETLIST   R29 2 1      ; R29[0] to R29[1] := R30 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=2, c=1, FPF=50
+ 1527 [-]: NEWTABLE  R30 2 0      ; R30 := {} (size = 2,0)
+ 1528 [-]: LOADK     R31 K521     ; R31 := "Pacific/Guadalcanal"
+ 1529 [-]: LOADK     R32 K522     ; R32 := "SBT-11"
+ 1530 [-]: SETLIST   R30 2 1      ; R30[0] to R30[1] := R31 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=2, c=1, FPF=50
+ 1531 [-]: NEWTABLE  R31 2 0      ; R31 := {} (size = 2,0)
+ 1532 [-]: LOADK     R32 K523     ; R32 := "Pacific/Guam"
+ 1533 [-]: LOADK     R33 K524     ; R33 := "ChST-10"
+ 1534 [-]: SETLIST   R31 2 1      ; R31[0] to R31[1] := R32 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=2, c=1, FPF=50
+ 1535 [-]: NEWTABLE  R32 2 0      ; R32 := {} (size = 2,0)
+ 1536 [-]: LOADK     R33 K525     ; R33 := "Pacific/Honolulu"
+ 1537 [-]: LOADK     R34 K526     ; R34 := "HST10"
+ 1538 [-]: SETLIST   R32 2 1      ; R32[0] to R32[1] := R33 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=2, c=1, FPF=50
+ 1539 [-]: NEWTABLE  R33 2 0      ; R33 := {} (size = 2,0)
+ 1540 [-]: LOADK     R34 K527     ; R34 := "Pacific/Johnston"
+ 1541 [-]: LOADK     R35 K526     ; R35 := "HST10"
+ 1542 [-]: SETLIST   R33 2 1      ; R33[0] to R33[1] := R34 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=2, c=1, FPF=50
+ 1543 [-]: NEWTABLE  R34 2 0      ; R34 := {} (size = 2,0)
+ 1544 [-]: LOADK     R35 K528     ; R35 := "Pacific/Kiritimati"
+ 1545 [-]: LOADK     R36 K529     ; R36 := "LINT-14"
+ 1546 [-]: SETLIST   R34 2 1      ; R34[0] to R34[1] := R35 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=2, c=1, FPF=50
+ 1547 [-]: NEWTABLE  R35 2 0      ; R35 := {} (size = 2,0)
+ 1548 [-]: LOADK     R36 K530     ; R36 := "Pacific/Kosrae"
+ 1549 [-]: LOADK     R37 K531     ; R37 := "KOST-11"
+ 1550 [-]: SETLIST   R35 2 1      ; R35[0] to R35[1] := R36 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=2, c=1, FPF=50
+ 1551 [-]: NEWTABLE  R36 2 0      ; R36 := {} (size = 2,0)
+ 1552 [-]: LOADK     R37 K532     ; R37 := "Pacific/Kwajalein"
+ 1553 [-]: LOADK     R38 K533     ; R38 := "MHT-12"
+ 1554 [-]: SETLIST   R36 2 1      ; R36[0] to R36[1] := R37 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=2, c=1, FPF=50
+ 1555 [-]: NEWTABLE  R37 2 0      ; R37 := {} (size = 2,0)
+ 1556 [-]: LOADK     R38 K534     ; R38 := "Pacific/Majuro"
+ 1557 [-]: LOADK     R39 K533     ; R39 := "MHT-12"
+ 1558 [-]: SETLIST   R37 2 1      ; R37[0] to R37[1] := R38 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=2, c=1, FPF=50
+ 1559 [-]: NEWTABLE  R38 2 0      ; R38 := {} (size = 2,0)
+ 1560 [-]: LOADK     R39 K535     ; R39 := "Pacific/Marquesas"
+ 1561 [-]: LOADK     R40 K536     ; R40 := "MART9:30"
+ 1562 [-]: SETLIST   R38 2 1      ; R38[0] to R38[1] := R39 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=2, c=1, FPF=50
+ 1563 [-]: NEWTABLE  R39 2 0      ; R39 := {} (size = 2,0)
+ 1564 [-]: LOADK     R40 K537     ; R40 := "Pacific/Midway"
+ 1565 [-]: LOADK     R41 K538     ; R41 := "SST11"
+ 1566 [-]: SETLIST   R39 2 1      ; R39[0] to R39[1] := R40 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=2, c=1, FPF=50
+ 1567 [-]: NEWTABLE  R40 2 0      ; R40 := {} (size = 2,0)
+ 1568 [-]: LOADK     R41 K539     ; R41 := "Pacific/Nauru"
+ 1569 [-]: LOADK     R42 K540     ; R42 := "NRT-12"
+ 1570 [-]: SETLIST   R40 2 1      ; R40[0] to R40[1] := R41 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=2, c=1, FPF=50
+ 1571 [-]: NEWTABLE  R41 2 0      ; R41 := {} (size = 2,0)
+ 1572 [-]: LOADK     R42 K541     ; R42 := "Pacific/Niue"
+ 1573 [-]: LOADK     R43 K542     ; R43 := "NUT11"
+ 1574 [-]: SETLIST   R41 2 1      ; R41[0] to R41[1] := R42 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=2, c=1, FPF=50
+ 1575 [-]: NEWTABLE  R42 2 0      ; R42 := {} (size = 2,0)
+ 1576 [-]: LOADK     R43 K543     ; R43 := "Pacific/Norfolk"
+ 1577 [-]: LOADK     R44 K544     ; R44 := "NFT-11:30"
+ 1578 [-]: SETLIST   R42 2 1      ; R42[0] to R42[1] := R43 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=2, c=1, FPF=50
+ 1579 [-]: NEWTABLE  R43 2 0      ; R43 := {} (size = 2,0)
+ 1580 [-]: LOADK     R44 K545     ; R44 := "Pacific/Noumea"
+ 1581 [-]: LOADK     R45 K546     ; R45 := "NCT-11"
+ 1582 [-]: SETLIST   R43 2 1      ; R43[0] to R43[1] := R44 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=2, c=1, FPF=50
+ 1583 [-]: NEWTABLE  R44 2 0      ; R44 := {} (size = 2,0)
+ 1584 [-]: LOADK     R45 K547     ; R45 := "Pacific/Pago Pago"
+ 1585 [-]: LOADK     R46 K538     ; R46 := "SST11"
+ 1586 [-]: SETLIST   R44 2 1      ; R44[0] to R44[1] := R45 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=2, c=1, FPF=50
+ 1587 [-]: NEWTABLE  R45 2 0      ; R45 := {} (size = 2,0)
+ 1588 [-]: LOADK     R46 K548     ; R46 := "Pacific/Palau"
+ 1589 [-]: LOADK     R47 K549     ; R47 := "PWT-9"
+ 1590 [-]: SETLIST   R45 2 1      ; R45[0] to R45[1] := R46 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=2, c=1, FPF=50
+ 1591 [-]: NEWTABLE  R46 2 0      ; R46 := {} (size = 2,0)
+ 1592 [-]: LOADK     R47 K550     ; R47 := "Pacific/Pitcairn"
+ 1593 [-]: LOADK     R48 K551     ; R48 := "PST8"
+ 1594 [-]: SETLIST   R46 2 1      ; R46[0] to R46[1] := R47 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=2, c=1, FPF=50
+ 1595 [-]: NEWTABLE  R47 2 0      ; R47 := {} (size = 2,0)
+ 1596 [-]: LOADK     R48 K552     ; R48 := "Pacific/Pohnpei"
+ 1597 [-]: LOADK     R49 K553     ; R49 := "PONT-11"
+ 1598 [-]: SETLIST   R47 2 1      ; R47[0] to R47[1] := R48 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=2, c=1, FPF=50
+ 1599 [-]: NEWTABLE  R48 2 0      ; R48 := {} (size = 2,0)
+ 1600 [-]: LOADK     R49 K554     ; R49 := "Pacific/Port Moresby"
+ 1601 [-]: LOADK     R50 K555     ; R50 := "PGT-10"
+ 1602 [-]: SETLIST   R48 2 1      ; R48[0] to R48[1] := R49 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=2, c=1, FPF=50
+ 1603 [-]: NEWTABLE  R49 2 0      ; R49 := {} (size = 2,0)
+ 1604 [-]: LOADK     R50 K556     ; R50 := "Pacific/Rarotonga"
+ 1605 [-]: LOADK     R51 K557     ; R51 := "CKT10"
+ 1606 [-]: SETLIST   R49 2 1      ; R49[0] to R49[1] := R50 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=49, b=2, c=1, FPF=50
+ 1607 [-]: NEWTABLE  R50 2 0      ; R50 := {} (size = 2,0)
+ 1608 [-]: LOADK     R51 K558     ; R51 := "Pacific/Saipan"
+ 1609 [-]: LOADK     R52 K524     ; R52 := "ChST-10"
+ 1610 [-]: SETLIST   R50 2 1      ; R50[0] to R50[1] := R51 to R52 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=50, b=2, c=1, FPF=50
+ 1611 [-]: SETLIST   R0 50 8      ; R0[350] to R0[399] := R1 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=50, c=8, FPF=50
+ 1612 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+ 1613 [-]: LOADK     R2 K559      ; R2 := "Pacific/Tahiti"
+ 1614 [-]: LOADK     R3 K560      ; R3 := "TAHT10"
+ 1615 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+ 1616 [-]: NEWTABLE  R2 2 0       ; R2 := {} (size = 2,0)
+ 1617 [-]: LOADK     R3 K561      ; R3 := "Pacific/Tarawa"
+ 1618 [-]: LOADK     R4 K562      ; R4 := "GILT-12"
+ 1619 [-]: SETLIST   R2 2 1       ; R2[0] to R2[1] := R3 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=2, c=1, FPF=50
+ 1620 [-]: NEWTABLE  R3 2 0       ; R3 := {} (size = 2,0)
+ 1621 [-]: LOADK     R4 K563      ; R4 := "Pacific/Tongatapu"
+ 1622 [-]: LOADK     R5 K564      ; R5 := "TOT-13"
+ 1623 [-]: SETLIST   R3 2 1       ; R3[0] to R3[1] := R4 to R5 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=3, b=2, c=1, FPF=50
+ 1624 [-]: NEWTABLE  R4 2 0       ; R4 := {} (size = 2,0)
+ 1625 [-]: LOADK     R5 K565      ; R5 := "Pacific/Wake"
+ 1626 [-]: LOADK     R6 K566      ; R6 := "WAKT-12"
+ 1627 [-]: SETLIST   R4 2 1       ; R4[0] to R4[1] := R5 to R6 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=4, b=2, c=1, FPF=50
+ 1628 [-]: NEWTABLE  R5 2 0       ; R5 := {} (size = 2,0)
+ 1629 [-]: LOADK     R6 K567      ; R6 := "Pacific/Wallis"
+ 1630 [-]: LOADK     R7 K568      ; R7 := "WFT-12"
+ 1631 [-]: SETLIST   R5 2 1       ; R5[0] to R5[1] := R6 to R7 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=5, b=2, c=1, FPF=50
+ 1632 [-]: SETLIST   R0 5 9       ; R0[400] to R0[404] := R1 to R5 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=5, c=9, FPF=50
+ 1633 [-]: SETGLOBAL R0 K2        ; TZ := R0
+ 1634 [-]: RETURN    R0 1         ; return 
+
+

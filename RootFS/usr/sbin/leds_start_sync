@@ -1,0 +1,150 @@
+#!/usr/bin/lua
+
+local ubus   = require "ubus"
+local nixio  = require "nixio"
+local json   = require "luci.json"
+local uci    = require "luci.model.uci"
+local util   = require "luci.util"
+local sys    = require "luci.sys"
+local dbg    = require "luci.tools.debug"
+--local configtool = require "luci.sys.config"
+local tdc    = require "luci.model.tmp_decrypt"
+local RWLocker = require("luci.model.locker").RWLocker
+local uci_r    = uci.cursor()
+
+local REBOOT_TIME = 120
+
+local DEFAULT_PRODUCT_LEVEL = 200
+
+local DEV_LIST_INFO_LOCK =  "/tmp/re_device_list.lock"
+local DEV_LIST_INFO_TMP_LOCK =  "/tmp/re_device_list_tmp.lock"
+local DEV_LIST_INFO_PATH = "/tmp/re_device_list_info"
+local TMP_UCI_INFO_2G_PATH = "/tmp/wifi_runtime_info.2g"
+local TMP_UCI_INFO_5G_PATH = "/tmp/wifi_runtime_info.5g"
+local TMP_UCI_INFO_5G2_PATH = "/tmp/wifi_runtime_info.5g2"
+local TMP_UCI_INFO_6G_PATH = "/tmp/wifi_runtime_info.6g"
+local TMP_UCI_INFO_ETH_PATH = "/tmp/eth_runtime_info"
+local TMP_UCI_INFO_PLC_PATH = "/tmp/plc_runtime_info"
+--local TMP_RE_CLIENT_LIST_FILE = "/tmp/client_mgmt/re_client_list"
+
+local PERFORMANCE_LIMITED = "performance_limited"
+local RE_CACHE_OVER_TIME = 60
+local RE_DEVICE_OVER_TIME = 180
+
+-- local?
+function _print_tbl(data)
+    if type(data) == "table" then
+        for i, v in pairs(data) do
+            dbg.print(i .. " = " .. tostring(data[i]))
+            if type(data[i]) == "table" then
+                _print_tbl(data[i])
+            end
+        end
+    end
+end
+
+local function trim_string(str)
+    str = str or ""
+
+    if str ~= "" then
+        local tmpstr = string.gsub(str, "-", "") or ""
+        str = string.match(tmpstr, "%w+") or ""
+        str = string.upper(str) or ""
+    end
+
+    return str
+end
+
+local function read_from_json_file(file)
+    local fp = io.open(file, "r")
+    local data = nil
+    if fp == nil then
+        dbg("error open file failed:" .. file)
+    else
+        local lines = fp:read("*all")
+        fp:close()
+        data = json.decode(lines)
+    end
+    return data
+end
+
+local function file_exist(name)
+    local file = io.open(name, "r")
+    if file ~= nil then
+        io.close(file)
+        return true
+    else
+        return false
+    end
+end
+
+local function start_sync(params)
+    local getfirm = require "luci.model.getfirm"
+ 
+    local args = {}
+    args.opcode = tonumber(0x401B)
+    --args.target_type = "RE"
+    local data = {}
+    data.params = params
+    args.data = data
+    --args.save = DEV_LIST_INFO_PATH
+    dbg.print("args: " .. json.encode(args))
+    local _ubus = ubus.connect()
+ 
+    local result = {}
+    local cnt = 0
+    local sent_devs = {
+        trim_string(getfirm.getfirm_cached("DEV_ID"))
+    }
+    repeat
+        if (cnt > 0) then
+            sys.call("sleep 1")
+        end
+ 
+        local Locker = require("luci.model.locker").Locker
+        local locker = Locker("/var/run/record_devid.lock")
+ 
+        locker:lock()
+        local devices = read_from_json_file("/var/run/record_devid")
+        locker:close()
+ 
+        result.total = 0
+        result.success = 0
+        cnt = cnt + 1
+ 
+        dbg.print(json.encode(devices))
+        if devices then
+            for _, dev in pairs(devices) do
+                local sent = false
+                for _, sent_dev in pairs(sent_devs) do
+                    if sent_dev == dev then
+                        sent = true
+                        break
+                    end
+                end
+                if not sent then
+                    result.total = result.total + 1
+                    args.target_id = dev
+                    local re = _ubus:call("sync", "request", args)
+                    if not re or re.errmsg then
+                        dbg.print("failed to sync led: " .. dev)
+                    else
+                        result.success = result.success + 1
+                        sent_devs[#sent_devs + 1] = dev
+                    end
+                end
+            end
+        end
+        dbg.print("cnt=" .. cnt .. ", total=" .. result.total .. ", success=" .. result.success)
+    until (cnt >= 2 or (result.total and result.success == result.total))
+    _ubus:close()
+end
+
+function main(params_path)
+	local params = read_from_json_file(params_path)
+	start_sync(params)	
+end
+
+local params_path = arg[1]
+main(params_path)
+

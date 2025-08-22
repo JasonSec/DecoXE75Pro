@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>SPF/ICON40*40/Mobile</title>
+    <g id="SPF/ICON40*40/Mobile" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group-2" transform="translate(10.000000, 4.000000)">
+            <path d="M16.00077,1 C16.8292205,1 17.5792656,1.33556229 18.1220188,1.87899778 C18.6647399,2.42240124 19,3.17348872 19,4.0042577 L19,27.9957423 C19,28.8252899 18.6638855,29.576319 18.1208499,30.1200372 C17.5780144,30.6635552 16.828308,31 16.00077,31 L3.99922997,31 C3.17077945,31 2.42073438,30.6644377 1.87798122,30.1210022 C1.33526006,29.5775988 1,28.8265113 1,27.9957423 L1,4.0042577 C1,3.17471013 1.33611453,2.42368101 1.87915007,1.87996278 C2.42198557,1.33644484 3.17169202,1 3.99922997,1 Z" id="Rectangle-17-Copy-4" stroke="#4ACBD6" stroke-width="2"></path>
+            <polygon id="Rectangle-9-Copy-2" fill="#4ACBD6" points="1 24 20 24 20 26 1 26"></polygon>
+            <ellipse id="Oval-8-Copy-2" fill="#4ACBD6" cx="10" cy="27.8709677" rx="1" ry="1.03225806"></ellipse>
+        </g>
+    </g>
+</svg>

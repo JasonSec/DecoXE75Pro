@@ -1,0 +1,101 @@
+#!/bin/sh
+# Copyright (C) 2009 OpenWrt.org
+
+. /lib/functions.sh
+
+# "proc_name init_file pid_file"
+source /lib/process_monit/process_monit_proclist
+
+URLCLASS_ENABLE="false"
+
+load_profile_content_filter() {
+	config_get available "$1" available
+	config_get filter_categories_list "$1" filter_categories_list "0"
+	if [ "$available" == "true" -a "$filter_categories_list" != "0" ]; then
+		URLCLASS_ENABLE="true"
+	fi
+}
+
+find_pid() {
+	local mproc=$1
+	local proclist=`ls -d /proc/[0-9]*`
+	for proc in $proclist
+	do
+		[ -f $proc/comm ] && {
+			local procname=`cat $proc/comm`
+			[ "x$mproc" = "x$procname" ] && {
+				echo ${proc##*/}
+				return
+			} 
+		}
+	done
+	echo -1
+	return
+}
+
+check_proc() {    
+	local proc_name=$1
+	local init_file=$2
+	local pid_file=$3
+
+	if [ "$proc_name" = "url-class" ]; then
+		config_load homecare_avira
+		config_foreach load_profile_content_filter owner
+
+		if [ "$URLCLASS_ENABLE" = "true" ]; then
+			[ -f "$pid_file" ] && {
+				#echo "${proc_name}: read pid file $pid_file" > /dev/console
+				local tmp_pid=`cat $pid_file`
+				[ -n $tmp_pid ] && [ -d "/proc/$tmp_pid" ] && [ x"$proc_name" = x"`cat /proc/$tmp_pid/comm`" ] && return		
+			}
+			#echo "${proc_name}: no pid file or nomatch" > /dev/console
+			
+			local newpid=`find_pid $proc_name`
+			[ $newpid != -1 ] && {
+				#echo "${proc_name}: update pid file" > /dev/console
+				echo $newpid > "$pid_file" && return
+			}
+			/etc/init.d/$init_file restart
+		else
+			if [ -f "$pid_file" ]; then
+				#echo "${proc_name}: read pid file $pid_file" > /dev/console
+				local tmp_pid=`cat $pid_file`
+				if [ -n $tmp_pid ] && [ -d "/proc/$tmp_pid" ] && [ x"$proc_name" = x"`cat /proc/$tmp_pid/comm`" ]; then		
+					local service=$(uci get avira.info.service)
+
+					if [ "x$service" == "xstart" ]; then
+						return
+					fi
+					
+					/etc/init.d/url_class stop
+				fi
+			fi
+		fi
+	else
+		[ -f "$pid_file" ] && {
+			#echo "${proc_name}: read pid file $pid_file" > /dev/console
+			local tmp_pid=`cat $pid_file`
+			[ -n $tmp_pid ] && [ -d "/proc/$tmp_pid" ] && [ x"$proc_name" = x"`cat /proc/$tmp_pid/comm`" ] && return		
+		}
+		#echo "${proc_name}: no pid file or nomatch" > /dev/console
+		
+		local newpid=`find_pid $proc_name`
+		[ $newpid != -1 ] && {
+			#echo "${proc_name}: update pid file" > /dev/console
+			echo $newpid > "$pid_file" && return
+		}	
+
+		#echo "${proc_name}: proc not found, to restart" > /dev/console
+		/etc/init.d/$init_file restart
+	fi
+}
+
+check_proc_list() {	
+	for mproc in $mproclist
+	do
+        local args=`eval echo '$'$mproc`  # args=tmpServer tmpServer /var/run/tmpServer.pid 
+		check_proc $args
+	done
+}
+
+check_proc_list

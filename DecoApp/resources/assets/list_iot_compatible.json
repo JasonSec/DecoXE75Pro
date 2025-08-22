@@ -1,0 +1,1528 @@
+{
+  "version": 1,
+  "timestamp": 1499248368,
+  "data": [
+    {
+      "brand": "Cree",
+      "detail": [
+        {
+          "category": "Bulb",
+          "protocol": "zigbee",
+          "model": "Connected A-19 60W Equivalent"
+        }
+      ],
+      "model_list": [
+        "Connected A-19 60W Equivalent"
+      ]
+    },
+    {
+      "brand": "GE",
+      "detail": [
+        {
+          "category": "Switch",
+          "protocol": "zigbee",
+          "model": "45856"
+        },
+        {
+          "category": "Switch",
+          "protocol": "zigbee",
+          "model": "45857"
+        },
+        {
+          "category": "Plug",
+          "protocol": "zigbee",
+          "model": "45852"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "zigbee",
+          "model": "Daylight"
+        }
+      ],
+      "model_list": [
+        "45856",
+        "45852",
+        "Daylight",
+        "45857"
+      ]
+    },
+    {
+      "brand": "Kwikset",
+      "detail": [
+        {
+          "category": "Lock",
+          "protocol": "zigbee",
+          "model": "SMARTCODE_DEADBOLT_10"
+        },
+        {
+          "category": "Lock",
+          "protocol": "",
+          "model": "SMARTCODE_DEADBOLT_10T"
+        },
+        {
+          "category": "Lock",
+          "protocol": "zigbee",
+          "model": ""
+        }
+      ],
+      "model_list": [
+        "SMARTCODE_DEADBOLT_10T",
+        "SMARTCODE_DEADBOLT_10"
+      ]
+    },
+    {
+      "brand": "Nest",
+      "detail": [
+        {
+          "category": "Thermostat",
+          "protocol": "cloud to cloud",
+          "model": "Thermostat"
+        },
+        {
+          "category": "Protect",
+          "protocol": "cloud to cloud",
+          "model": "Smoke+CO alarm"
+        }
+      ],
+      "model_list": [
+        "Thermostat",
+        "Smoke+CO alarm"
+      ]
+    },
+    {
+      "brand": "OSRAM",
+      "detail": [
+        {
+          "category": "Bulb",
+          "protocol": "zigbee",
+          "model": "LIGHTIFY A19 RGBW"
+        }
+      ],
+      "model_list": [
+        "LIGHTIFY A19 RGBW"
+      ]
+    },
+    {
+      "brand": "Philips",
+      "detail": [
+        {
+          "category": "Bulb",
+          "protocol": "lan",
+          "model": "LWB006"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "lan",
+          "model": "LWB014"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "lan",
+          "model": "LCT014"
+        }
+      ],
+      "model_list": [
+        "LWB006",
+        "LCT014",
+        "LWB014"
+      ]
+    },
+    {
+      "brand": "SmartThings",
+      "detail": [
+        {
+          "category": "Multipurpose Sensor",
+          "protocol": "zigbee",
+          "model": "3321-S"
+        },
+        {
+          "category": "Multipurpose Sensor",
+          "protocol": "zigbee",
+          "model": "multiv4"
+        },
+        {
+          "category": "Motion Sensor",
+          "protocol": "zigbee",
+          "model": "3325-S"
+        },
+        {
+          "category": "Motion Sensor",
+          "protocol": "zigbee",
+          "model": "motionv4"
+        },
+        {
+          "category": "Outlet",
+          "protocol": "zigbee",
+          "model": "4257050-RZHAC"
+        },
+        {
+          "category": "Arrival Sensor",
+          "protocol": "zigbee",
+          "model": "PGC410"
+        },
+        {
+          "category": "Arrival Sensor",
+          "protocol": "zigbee",
+          "model": "PGC410EU"
+        },
+        {
+          "category": "Leakage Sensor",
+          "protocol": "zigbee",
+          "model": "3315-S"
+        },
+        {
+          "category": "Leakage Sensor",
+          "protocol": "zigbee",
+          "model": "moisturev4"
+        }
+      ],
+      "model_list": [
+        "3321-S",
+        "3315-S",
+        "PGC410EU",
+        "3325-S",
+        "multiv4",
+        "moisturev4",
+        "PGC410",
+        "motionv4",
+        "4257050-RZHAC"
+      ]
+    },
+    {
+      "brand": "Sengled",
+      "detail": [
+        {
+          "category": "Bulb",
+          "protocol": "zigbee",
+          "model": "Z01-CIA19NAE26"
+        }
+      ],
+      "model_list": [
+        "Z01-CIA19NAE26"
+      ]
+    },
+    {
+      "brand": "BeON",
+      "detail": [
+        {
+          "category": "Bulb",
+          "protocol": "bluetooth",
+          "model": ""
+        }
+      ],
+      "model_list": []
+    },
+    {
+      "brand": "Gunitech",
+      "detail": [
+        {
+          "category": "Bulb",
+          "protocol": "bluetooth",
+          "model": ""
+        }
+      ],
+      "model_list": []
+    },
+    {
+      "brand": "Securifi",
+      "detail": [
+        {
+          "category": "Motion Sensor",
+          "protocol": "zigbee",
+          "model": "SZ-PIR02"
+        },
+        {
+          "category": "Motion Sensor",
+          "protocol": "zigbee",
+          "model": "SZ-PIR02_SF"
+        },
+        {
+          "category": "Door/Window Sensor",
+          "protocol": "zigbee",
+          "model": "SZ-DWS04"
+        },
+        {
+          "category": "Door/Window Sensor",
+          "protocol": "zigbee",
+          "model": "SZ-DWS04N_SF"
+        },
+        {
+          "category": "Door/Window Sensor",
+          "protocol": "zigbee",
+          "model": "SZ-DWS02"
+        }
+      ],
+      "model_list": [
+        "SZ-DWS02",
+        "SZ-PIR02",
+        "SZ-PIR02_SF",
+        "SZ-DWS04",
+        "SZ-DWS04N_SF"
+      ]
+    },
+    {
+      "brand": "Centralite",
+      "detail": [
+        {
+          "category": "Motion Sensor",
+          "protocol": "zigbee",
+          "model": "3305-G"
+        },
+        {
+          "category": "Plug",
+          "protocol": "zigbee",
+          "model": "4257050-RZHAC"
+        }
+      ],
+      "model_list": [
+        "4257050-RZHAC",
+        "3305-G"
+      ]
+    },
+    {
+      "brand": "Smartenit",
+      "detail": [
+        {
+          "category": "Motion Sensor",
+          "protocol": "zigbee",
+          "model": "ZBMS3"
+        }
+      ],
+      "model_list": [
+        "ZBMS3"
+      ]
+    },
+    {
+      "brand": "MüLLER-LICHT tint",
+      "detail": [
+        {
+          "category": "Bulb",
+          "protocol": "zigbee",
+          "model": "ZBT-ExtendedColor"
+        }
+      ],
+      "model_list": [
+        "ZBT-ExtendedColor"
+      ]
+    },
+    {
+      "brand": "TP-Link",
+      "detail": [
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KB100(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KB100"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KB130(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KB130"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB100"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB100(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB100(UK)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB100(EU)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB100(CN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB100(CA)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB110"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB110(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB110(UK)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB110(EU)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB110(CN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB110(CA)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB120"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB120(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB120(UK)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB120(EU)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB120(CN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB120(CA)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB130"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB130(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB130(UK)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB130(EU)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB130(CA)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB130(CN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB200(E26)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB200(E27)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB230(E26)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "LB230(E27)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL400L5"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL400L10"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL400L20"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL420L5"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL420L10"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS100"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS100(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS100(UK)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS100(EU)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS100(CN)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS100(CA)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS100(FR)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS107"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS107(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS110"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS110(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS110(UK)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS110(EU)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS110(CN)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS110(CA)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS110(FR)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "EP10(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS105"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS105(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS105(UK)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS105(EU)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS105(CN)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS105(CA)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS105(JP)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS200"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS200(US)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS200(UK)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS200(EU)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS200(CA)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS200(CN)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS210"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS210(US)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS210(CA)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS300"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS300(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS300(EU)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS300(CN)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS300(CA)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS300(JP)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS300(UK)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS103"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS103(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS103(UK)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS103(EU)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS103(CN)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS103(CA)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "HS103(JP)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "EP10"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "EP10(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP100"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP100(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP105"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP105(UK)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP105(AU)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP105(EU)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP105(FR)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP115"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP115(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP115(UK)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP115(EU)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP115(AU)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP115(FR)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP125"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP125(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "EP25"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "EP25(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP200"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP200(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP303"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP303(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP303(AU)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP303(UK)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP401"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP401(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP405"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP405(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP400"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "KP400(US)"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "EP40"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "EP40(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL110"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL110(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL110(UK)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL110(EU)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL110(CN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL110(CA)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL110(JP)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL110(UN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL110B"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL110B(UN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL120"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL120(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL120(UK)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL120(EU)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL120(CN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL120(CA)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL120(JP)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL125"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL125(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL130"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL130(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL130(UK)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL130(EU)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL130(CN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL130(CA)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL130(JP)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL130(UN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL130B"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL130B(UN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL135"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL135(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL50"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL50(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL50(UN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL60"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL60(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL60(UN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL50B"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL50B(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL50B(UN)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL60B"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL60B(US)"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "KL60B(UN)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "KS200M"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "KS200M(US)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "KS200M(UN)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS220(CA)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS220"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "HS220(US)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "bluetooth",
+          "model": "KS200"
+        },
+        {
+          "category": "Switch",
+          "protocol": "bluetooth",
+          "model": "KS200(US)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "bluetooth",
+          "model": "KS220"
+        },
+        {
+          "category": "Switch",
+          "protocol": "bluetooth",
+          "model": "KS220(US)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "KS220M"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "KS220M(US)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "KS220M(UN)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "ES20M"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "ES20M(US)"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "KS230"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "KS230(US)"
+        }
+      ],
+      "model_list": [
+        "HS100",
+        "HS100(US)",
+        "HS100(UK)",
+        "HS100(EU)",
+        "HS100(CN)",
+        "HS100(CA)",
+        "HS100(FR)",
+        "HS107",
+        "HS107(US)",
+        "HS110",
+        "HS110(US)",
+        "HS110(UK)",
+        "HS110(EU)",
+        "HS110(CN)",
+        "HS110(CA)",
+        "HS110(FR)",
+        "HS105",
+        "HS105(US)",
+        "HS105(UK)",
+        "HS105(EU)",
+        "HS105(CN)",
+        "HS105(CA)",
+        "HS105(JP)",
+        "HS200",
+        "HS200(US)",
+        "HS200(UK)",
+        "HS200(EU)",
+        "HS200(CA)",
+        "HS200(CN)",
+        "HS210",
+        "HS210(US)",
+        "HS210(CA)",
+        "HS300",
+        "HS300(US)",
+        "HS300(EU)",
+        "HS300(CN)",
+        "HS300(CA)",
+        "HS300(JP)",
+        "HS300(UK)",
+        "KB100",
+        "KB100(US)",
+        "KB130",
+        "KB130(US)",
+        "LB100",
+        "LB100(US)",
+        "LB100(UK)",
+        "LB100(EU)",
+        "LB100(CN)",
+        "LB100(CA)",
+        "LB110",
+        "LB110(US)",
+        "LB110(UK)",
+        "LB110(EU)",
+        "LB110(CN)",
+        "LB110(CA)",
+        "LB120",
+        "LB120(US)",
+        "LB120(UK)",
+        "LB120(EU)",
+        "LB120(CN)",
+        "LB120(CA)",
+        "LB130",
+        "LB130(US)",
+        "LB130(UK)",
+        "LB130(EU)",
+        "LB130(CN)",
+        "LB130(CA)",
+        "LB200(E26)",
+        "LB200(E27)",
+        "LB230(E26)",
+        "LB230(E27)",
+        "KL400L5",
+        "KL400L10",
+        "KL400L20",
+        "KL420L5",
+        "KL420L10",
+        "HS103",
+        "HS103(US)",
+        "HS103(UK)",
+        "HS103(EU)",
+        "HS103(CN)",
+        "HS103(CA)",
+        "HS103(JP)",
+        "EP10",
+        "EP10(US)",
+        "KP100",
+        "KP100(US)",
+        "KP105",
+        "KP105(UK)",
+        "KP105(AU)",
+        "KP105(EU)",
+        "KP105(FR)",
+        "KP115",
+        "KP115(US)",
+        "KP115(UK)",
+        "KP115(EU)",
+        "KP115(AU)",
+        "KP115(FR)",
+        "KP125",
+        "KP125(US)",
+        "EP25",
+        "EP25(US)",
+        "KP200",
+        "KP200(US)",
+        "KP303",
+        "KP303(US)",
+        "KP303(AU)",
+        "KP303(UK)",
+        "KP401",
+        "KP401(US)",
+        "KP405",
+        "KP405(US)",
+        "KP400",
+        "KP400(US)",
+        "EP40",
+        "EP40(US)",
+        "KL110",
+        "KL110(US)",
+        "KL110(UK)",
+        "KL110(EU)",
+        "KL110(CN)",
+        "KL110(CA)",
+        "KL110(JP)",
+        "KL110(UN)",
+        "KL110B",
+        "KL110B(UN)",
+        "KL120",
+        "KL120(US)",
+        "KL120(UK)",
+        "KL120(EU)",
+        "KL120(CN)",
+        "KL120(CA)",
+        "KL120(JP)",
+        "KL125",
+        "KL125(US)",
+        "KL130",
+        "KL130(US)",
+        "KL130(UK)",
+        "KL130(EU)",
+        "KL130(CN)",
+        "KL130(CA)",
+        "KL130(JP)",
+        "KL130(UN)",
+        "KL130B",
+        "KL130B(UN)",
+        "KL135",
+        "KL135(US)",
+        "KL50",
+        "KL50(US)",
+        "KL50(UN)",
+        "KL60",
+        "KL60(US)",
+        "KL60(UN)",
+        "KL50B",
+        "KL50B(US)",
+        "KL50B(UN)",
+        "KL60B",
+        "KL60B(US)",
+        "KL60B(UN)",
+        "KS200",
+        "KS200(US)",
+        "KS200M",
+        "KS200M(US)",
+        "KS200M(UN)",
+        "HS220",
+        "HS220(US)",
+        "HS220(CA)",
+        "KS220",
+        "KS220(US)",
+        "KS220M",
+        "KS220M(US)",
+        "KS220M(UN)",
+        "ES20M",
+        "ES20M(US)",
+        "KS230",
+        "KS230(US)"
+      ]
+    },
+    {
+      "brand": "Tapo",
+      "detail": [
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "L510"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "L520"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "L530"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "L530 Series"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "L610"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "L630"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "L900"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "L920"
+        },
+        {
+          "category": "Bulb",
+          "protocol": "wi-fi",
+          "model": "L930"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "P100"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "P105"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "P110"
+        },
+        {
+          "category": "Plug",
+          "protocol": "wi-fi",
+          "model": "P115"
+        },
+        {
+          "category": "Plug",
+          "protocol": "bluetooth",
+          "model": "P125"
+        },
+        {
+          "category": "Plug",
+          "protocol": "bluetooth",
+          "model": "P125M"
+        },
+        {
+          "category": "Plug",
+          "protocol": "bluetooth",
+          "model": "P300"
+        },
+        {
+          "category": "Plug",
+          "protocol": "bluetooth",
+          "model": "P400M"
+        },
+        {
+          "category": "Plug",
+          "protocol": "bluetooth",
+          "model": "TP15"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "S500"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "S500D"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "TS15"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "S505"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "S505D"
+        },
+        {
+          "category": "Switch",
+          "protocol": "wi-fi",
+          "model": "TS25"
+        }
+      ],
+      "model_list": [
+        "L510",
+        "L520",
+        "L530",
+        "L530 Series",
+        "L610",
+        "L630",
+        "L900",
+        "L920",
+        "L930",
+        "P100",
+        "P105",
+        "P110",
+        "P115",
+        "P125",
+        "P125M",
+        "P300",
+        "P400M",
+        "TP15",
+        "S500",
+        "S500D",
+        "TS15",
+        "S505",
+        "S505D",
+        "TS25"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/init.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: GETGLOBAL R1 K1        ; R1 := _G
+    2 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["bit"]
+    3 [-]: TEST      R1 1         ; if not R1 then goto 5 else goto 10
+    4 [-]: JMP       5            ; PC += 5 (goto 10)
+    5 [-]: GETGLOBAL R1 K1        ; R1 := _G
+    6 [-]: MOVE      R2 R0        ; R2 := R0
+    7 [-]: LOADK     R3 K2        ; R3 := "bit"
+    8 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    9 [-]: SETTABLE  R1 K2 R2     ; R1["bit"] := R2
+   10 [-]: GETGLOBAL R1 K3        ; R1 := module
+   11 [-]: LOADK     R2 K4        ; R2 := "luci"
+   12 [-]: CALL      R1 2 1       ;  := R1(R2)
+   13 [-]: MOVE      R1 R0        ; R1 := R0
+   14 [-]: LOADK     R2 K5        ; R2 := "luci.version"
+   15 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   16 [-]: GETTABLE  R2 R1 K7     ; R2 := R1["luciversion"]
+   17 [-]: TEST      R2 1         ; if not R2 then goto 19 else goto 20
+   18 [-]: JMP       1            ; PC += 1 (goto 20)
+   19 [-]: LOADK     R2 K8        ; R2 := "trunk"
+   20 [-]: SETGLOBAL R2 K6        ; __version__ := R2
+   21 [-]: GETTABLE  R2 R1 K10    ; R2 := R1["luciname"]
+   22 [-]: TEST      R2 1         ; if not R2 then goto 24 else goto 25
+   23 [-]: JMP       1            ; PC += 1 (goto 25)
+   24 [-]: LOADK     R2 K11       ; R2 := "LuCI"
+   25 [-]: SETGLOBAL R2 K9        ; __appname__ := R2
+   26 [-]: RETURN    R0 1         ; return 
+
+

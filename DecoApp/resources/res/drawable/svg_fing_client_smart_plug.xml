@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="44dp" android:width="44dp" android:viewportWidth="44" android:viewportHeight="44">
+    <path android:fillColor="@color/svg_icon_universal_circle_bg_color" android:pathData="M22,0L22,0A22,22 0,0 1,44 22L44,22A22,22 0,0 1,22 44L22,44A22,22 0,0 1,0 22L0,22A22,22 0,0 1,22 0z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="@drawable/$svg_fing_client_smart_plug__0" android:pathData="M31,10C32.657,10 34,11.343 34,13L34,31C34,32.657 32.657,34 31,34L13,34C11.343,34 10,32.657 10,31L10,13C10,11.343 11.343,10 13,10L31,10ZM22,12.63C16.825,12.63 12.63,16.825 12.63,22C12.63,27.175 16.825,31.37 22,31.37C27.175,31.37 31.37,27.175 31.37,22C31.37,16.825 27.175,12.63 22,12.63Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="?attr/colorPrimary" android:pathData="M17.458,18.172h2v4.169h-2z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="?attr/colorPrimary" android:pathData="M24.542,18.172h2v4.169h-2z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="?attr/colorPrimary" android:pathData="M22,24.307C22.614,24.307 23.111,24.804 23.111,25.418L23.111,27.65L23.111,27.65L20.889,27.65L20.889,25.418C20.889,24.804 21.386,24.307 22,24.307Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+</vector>

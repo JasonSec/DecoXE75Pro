@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.design.layout.TPRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/shortcut_refresh_layout" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+    <com.tplink.design.indicator.TPLoadingIndicator android:id="@+id/loading_indicator" style="@style/Widget.TPDesign.RefreshLayout.Header"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:paddingBottom="@dimen/tpds_all_dp_16" android:layout_width="match_parent" android:layout_height="match_parent">
+            <include android:id="@+id/shortcut_empty_layout" android:visibility="gone" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintBottom_toTopOf="0" layout="@layout/mp_iot_layout_smart_empty"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/shortcut_rv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" app:layout_constraintTop_toTopOf="0"/>
+            <com.google.android.material.card.MaterialCardView android:id="@+id/shortcut_history_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" app:layout_constraintTop_toBottomOf="@+id/shortcut_rv" style="@style/Widget.TPDesign.CardView">
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/shortcut_history_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemStartIcon="@drawable/mp_iot_svg_history" app:itemTitle="@string/common_history"/>
+            </com.google.android.material.card.MaterialCardView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</com.tplink.design.layout.TPRefreshLayout>

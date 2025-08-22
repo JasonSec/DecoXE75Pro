@@ -1,0 +1,14 @@
+#!/bin/sh
+
+exit 0
+
+[ "$MODE" = "backhaul" -a "$ACTION" = "associate" ] || exit 0
+
+main() {
+    for interval in 0 8 16; do
+        sleep $interval
+        /sbin/fix-wds "$IFACE"
+    done
+}
+
+main &

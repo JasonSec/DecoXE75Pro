@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="@dimen/tpds_all_dp_104" android:width="@dimen/tpds_all_dp_104" android:viewportWidth="100" android:viewportHeight="100">
+    <group android:name="triableGroup">
+        <path android:name="triangle" android:fillColor="@color/progress_background_color_variant" android:pathData="m 0,0 l 100,0 -50,50 z"/>
+    </group>
+</vector>

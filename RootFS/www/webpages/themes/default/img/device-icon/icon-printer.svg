@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>SPF/ICON40*40/printer</title>
+    <g id="SPF/ICON40*40/printer" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M11.0249023,29 L8.00494253,29 C5.79307385,29 4,27.3800707 4,25.3815231 L4,13.6184769 C4,11.6200473 5.78902751,10 8.0042577,10 C9.41307252,10 10.4696836,10 11.1740911,10 M29.0387167,10 C29.6773367,10 30.6630119,10 31.9957423,10 C34.2072328,10 36,11.6199293 36,13.6184769 L36,25.3815231 C36,27.3799527 34.208584,29 31.9938048,29 L28.9729004,29" id="形状" stroke="#4ACBD6" stroke-width="2"></path>
+        <path d="M12,21 L28,21 L28,33 L12,33 L12,21 Z" id="Rectangle-17-Copy-5" stroke="#4ACBD6" stroke-width="2"></path>
+        <path d="M30,6 L30,12 L10,12 L10,6 L30,6 Z M28,8 L12,8 L12,10 L28,10 L28,8 Z" id="Rectangle-17-Copy-6" fill="#4ACBD6" fill-rule="nonzero"></path>
+        <circle id="Oval-13" fill="#4ACBD6" cx="31" cy="15" r="1"></circle>
+        <rect id="Rectangle-20" fill="#4ACBD6" x="15" y="24" width="10" height="2"></rect>
+        <rect id="Rectangle-20-Copy" fill="#4ACBD6" x="15" y="28" width="10" height="2"></rect>
+    </g>
+</svg>

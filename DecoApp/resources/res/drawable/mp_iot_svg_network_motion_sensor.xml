@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="44dp" android:width="44dp" android:viewportWidth="44" android:viewportHeight="44">
+    <path android:fillColor="@color/svg_icon_universal_circle_bg_color" android:pathData="M22,0L22,0A22,22 0,0 1,44 22L44,22A22,22 0,0 1,22 44L22,44A22,22 0,0 1,0 22L0,22A22,22 0,0 1,22 0z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="@drawable/$mp_iot_svg_network_motion_sensor__0" android:pathData="M28,10C31.3137,10 34,12.6863 34,16L34,28C34,31.3137 31.3137,34 28,34L16,34C12.6863,34 10,31.3137 10,28L10,16C10,12.6863 12.6863,10 16,10L28,10ZM23.849,17.5L22.5018,18.8471L24.748,21.093L16,21.0931L16,22.9982L24.747,22.998L22.5018,25.2441L23.849,26.5912L27.721,22.7192L27.8132,22.6123C28.0899,22.2394 28.0592,21.7102 27.721,21.372L27.721,21.372L23.849,17.5Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+</vector>

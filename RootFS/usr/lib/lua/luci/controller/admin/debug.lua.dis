@@ -1,0 +1,107 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/debug.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.debug"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.controller"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.tools.debug"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.sys"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.util"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "nixio"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_0)
+   21 [-]: MOVE      R0 R4        ; R0 := R4
+   22 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   23 [-]: NEWTABLE  R7 0 1       ; R7 := {} (size = 0,1)
+   24 [-]: SETTABLE  R7 K11 R5    ; R7["cb"] := R5
+   25 [-]: SETTABLE  R6 K10 R7    ; R6[".anonymous"] := R7
+   26 [-]: CLOSURE   R7 1         ; R7 := closure(Function #0_1)
+   27 [-]: MOVE      R0 R0        ; R0 := R0
+   28 [-]: MOVE      R0 R6        ; R0 := R6
+   29 [-]: SETGLOBAL R7 K12       ; dispatch := R7
+   30 [-]: CLOSURE   R7 2         ; R7 := closure(Function #0_2)
+   31 [-]: SETGLOBAL R7 K13       ; index := R7
+   32 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 9
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 4
+    1 [-]: JMP       2            ; PC += 2 (goto 4)
+    2 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    3 [-]: MOVE      R0 R1        ; R0 := R1
+    4 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["wait"]
+    5 [-]: TEST      R1 0         ; if R1 then goto 7 else goto 11
+    6 [-]: JMP       4            ; PC += 4 (goto 11)
+    7 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    8 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["nanosleep"]
+    9 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["wait"]
+   10 [-]: CALL      R1 2 1       ;  := R1(R2)
+   11 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["file"]
+   12 [-]: TEST      R1 0         ; if R1 then goto 14 else goto 25
+   13 [-]: JMP       11           ; PC += 11 (goto 25)
+   14 [-]: GETGLOBAL R1 K3        ; R1 := io
+   15 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["open"]
+   16 [-]: GETTABLE  R2 R0 K2     ; R2 := R0["file"]
+   17 [-]: LOADK     R3 K5        ; R3 := "r"
+   18 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+   19 [-]: SELF      R2 R1 K6     ; R3 := R1; R2 := R1["read"]
+   20 [-]: LOADK     R4 K7        ; R4 := "*a"
+   21 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+   22 [-]: SELF      R3 R1 K8     ; R4 := R1; R3 := R1["close"]
+   23 [-]: CALL      R3 2 1       ;  := R3(R4)
+   24 [-]: SETTABLE  R0 K9 R2     ; R0["data"] := R2
+   25 [-]: RETURN    R0 2         ; return R0
+   26 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 30
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 34
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: RETURN    R0 1         ; return 
+
+

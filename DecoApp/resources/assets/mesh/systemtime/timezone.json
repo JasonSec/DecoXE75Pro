@@ -1,0 +1,1762 @@
+{
+  "version": 1,
+  "timestamp": 1717499619,
+  "timezone_list": [
+    {
+      "name": "Africa/Abidjan",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Accra",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Addis_Ababa",
+      "timezone": 180
+    },
+    {
+      "name": "Africa/Algiers",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Asmara",
+      "timezone": 180
+    },
+    {
+      "name": "Africa/Bamako",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Bangui",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Banjul",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Bissau",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Blantyre",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Brazzaville",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Bujumbura",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Cairo",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Casablanca",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Ceuta",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Conakry",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Dakar",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Dar_es_Salaam",
+      "timezone": 180
+    },
+    {
+      "name": "Africa/Djibouti",
+      "timezone": 180
+    },
+    {
+      "name": "Africa/Douala",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/El_Aaiun",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Freetown",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Gaborone",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Harare",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Johannesburg",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Juba",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Kampala",
+      "timezone": 180
+    },
+    {
+      "name": "Africa/Khartoum",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Kigali",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Kinshasa",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Lagos",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Libreville",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Lome",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Luanda",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Lubumbashi",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Lusaka",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Malabo",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Maputo",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Maseru",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Mbabane",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Mogadishu",
+      "timezone": 180
+    },
+    {
+      "name": "Africa/Monrovia",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Nairobi",
+      "timezone": 180
+    },
+    {
+      "name": "Africa/Ndjamena",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Niamey",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Nouakchott",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Ouagadougou",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Porto-Novo",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Sao_Tome",
+      "timezone": 0
+    },
+    {
+      "name": "Africa/Tripoli",
+      "timezone": 120
+    },
+    {
+      "name": "Africa/Tunis",
+      "timezone": 60
+    },
+    {
+      "name": "Africa/Windhoek",
+      "timezone": 60
+    },
+    {
+      "name": "America/Adak",
+      "timezone": -600
+    },
+    {
+      "name": "America/Anchorage",
+      "timezone": -540
+    },
+    {
+      "name": "America/Anguilla",
+      "timezone": -240
+    },
+    {
+      "name": "America/Antigua",
+      "timezone": -240
+    },
+    {
+      "name": "America/Araguaina",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/Buenos_Aires",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/Catamarca",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/Cordoba",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/Jujuy",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/La_Rioja",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/Mendoza",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/Rio_Gallegos",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/Salta",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/San_Juan",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/San_Luis",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/Tucuman",
+      "timezone": -180
+    },
+    {
+      "name": "America/Argentina/Ushuaia",
+      "timezone": -180
+    },
+    {
+      "name": "America/Aruba",
+      "timezone": -240
+    },
+    {
+      "name": "America/Asuncion",
+      "timezone": -240
+    },
+    {
+      "name": "America/Atikokan",
+      "timezone": -300
+    },
+    {
+      "name": "America/Bahia",
+      "timezone": -180
+    },
+    {
+      "name": "America/Bahia_Banderas",
+      "timezone": -300
+    },
+    {
+      "name": "America/Barbados",
+      "timezone": -240
+    },
+    {
+      "name": "America/Belem",
+      "timezone": -180
+    },
+    {
+      "name": "America/Belize",
+      "timezone": -360
+    },
+    {
+      "name": "America/Blanc-Sablon",
+      "timezone": -240
+    },
+    {
+      "name": "America/Boa_Vista",
+      "timezone": -240
+    },
+    {
+      "name": "America/Bogota",
+      "timezone": -300
+    },
+    {
+      "name": "America/Boise",
+      "timezone": -420
+    },
+    {
+      "name": "America/Cambridge_Bay",
+      "timezone": -420
+    },
+    {
+      "name": "America/Campo_Grande",
+      "timezone": -240
+    },
+    {
+      "name": "America/Cancun",
+      "timezone": -300
+    },
+    {
+      "name": "America/Caracas",
+      "timezone": -240
+    },
+    {
+      "name": "America/Cayenne",
+      "timezone": -180
+    },
+    {
+      "name": "America/Cayman",
+      "timezone": -300
+    },
+    {
+      "name": "America/Chicago",
+      "timezone": -360
+    },
+    {
+      "name": "America/Chihuahua",
+      "timezone": -360
+    },
+    {
+      "name": "America/Costa_Rica",
+      "timezone": -360
+    },
+    {
+      "name": "America/Creston",
+      "timezone": -420
+    },
+    {
+      "name": "America/Cuiaba",
+      "timezone": -240
+    },
+    {
+      "name": "America/Curacao",
+      "timezone": -240
+    },
+    {
+      "name": "America/Danmarkshavn",
+      "timezone": 0
+    },
+    {
+      "name": "America/Dawson",
+      "timezone": -420
+    },
+    {
+      "name": "America/Dawson_Creek",
+      "timezone": -420
+    },
+    {
+      "name": "America/Denver",
+      "timezone": -420
+    },
+    {
+      "name": "America/Detroit",
+      "timezone": -300
+    },
+    {
+      "name": "America/Dominica",
+      "timezone": -240
+    },
+    {
+      "name": "America/Edmonton",
+      "timezone": -420
+    },
+    {
+      "name": "America/Eirunepe",
+      "timezone": -300
+    },
+    {
+      "name": "America/El_Salvador",
+      "timezone": -360
+    },
+    {
+      "name": "America/Fort_Nelson",
+      "timezone": -420
+    },
+    {
+      "name": "America/Fortaleza",
+      "timezone": -180
+    },
+    {
+      "name": "America/Glace_Bay",
+      "timezone": -240
+    },
+    {
+      "name": "America/Godthab",
+      "timezone": -180
+    },
+    {
+      "name": "America/Goose_Bay",
+      "timezone": -240
+    },
+    {
+      "name": "America/Grand_Turk",
+      "timezone": -300
+    },
+    {
+      "name": "America/Grenada",
+      "timezone": -240
+    },
+    {
+      "name": "America/Guadeloupe",
+      "timezone": -240
+    },
+    {
+      "name": "America/Guatemala",
+      "timezone": -360
+    },
+    {
+      "name": "America/Guayaquil",
+      "timezone": -300
+    },
+    {
+      "name": "America/Guyana",
+      "timezone": -240
+    },
+    {
+      "name": "America/Halifax",
+      "timezone": -240
+    },
+    {
+      "name": "America/Havana",
+      "timezone": -300
+    },
+    {
+      "name": "America/Hermosillo",
+      "timezone": -420
+    },
+    {
+      "name": "America/Indiana/Indianapolis",
+      "timezone": -300
+    },
+    {
+      "name": "America/Indiana/Knox",
+      "timezone": -360
+    },
+    {
+      "name": "America/Indiana/Marengo",
+      "timezone": -300
+    },
+    {
+      "name": "America/Indiana/Petersburg",
+      "timezone": -300
+    },
+    {
+      "name": "America/Indiana/Tell_City",
+      "timezone": -360
+    },
+    {
+      "name": "America/Indiana/Vevay",
+      "timezone": -300
+    },
+    {
+      "name": "America/Indiana/Vincennes",
+      "timezone": -300
+    },
+    {
+      "name": "America/Indiana/Winamac",
+      "timezone": -300
+    },
+    {
+      "name": "America/Inuvik",
+      "timezone": -420
+    },
+    {
+      "name": "America/Iqaluit",
+      "timezone": -300
+    },
+    {
+      "name": "America/Jamaica",
+      "timezone": -300
+    },
+    {
+      "name": "America/Juneau",
+      "timezone": -540
+    },
+    {
+      "name": "America/Kentucky/Louisville",
+      "timezone": -300
+    },
+    {
+      "name": "America/Kentucky/Monticello",
+      "timezone": -300
+    },
+    {
+      "name": "America/Kralendijk",
+      "timezone": -240
+    },
+    {
+      "name": "America/La_Paz",
+      "timezone": -240
+    },
+    {
+      "name": "America/Lima",
+      "timezone": -300
+    },
+    {
+      "name": "America/Los_Angeles",
+      "timezone": -480
+    },
+    {
+      "name": "America/Lower_Princes",
+      "timezone": -240
+    },
+    {
+      "name": "America/Maceio",
+      "timezone": -180
+    },
+    {
+      "name": "America/Managua",
+      "timezone": -360
+    },
+    {
+      "name": "America/Manaus",
+      "timezone": -240
+    },
+    {
+      "name": "America/Marigot",
+      "timezone": -240
+    },
+    {
+      "name": "America/Martinique",
+      "timezone": -240
+    },
+    {
+      "name": "America/Matamoros",
+      "timezone": -360
+    },
+    {
+      "name": "America/Mazatlan",
+      "timezone": -420
+    },
+    {
+      "name": "America/Menominee",
+      "timezone": -360
+    },
+    {
+      "name": "America/Merida",
+      "timezone": -360
+    },
+    {
+      "name": "America/Metlakatla",
+      "timezone": -540
+    },
+    {
+      "name": "America/Mexico_City",
+      "timezone": -360
+    },
+    {
+      "name": "America/Miquelon",
+      "timezone": -180
+    },
+    {
+      "name": "America/Moncton",
+      "timezone": -240
+    },
+    {
+      "name": "America/Monterrey",
+      "timezone": -360
+    },
+    {
+      "name": "America/Montevideo",
+      "timezone": -180
+    },
+    {
+      "name": "America/Montreal",
+      "timezone": -240
+    },
+    {
+      "name": "America/Montserrat",
+      "timezone": -240
+    },
+    {
+      "name": "America/Nassau",
+      "timezone": -300
+    },
+    {
+      "name": "America/New_York",
+      "timezone": -300
+    },
+    {
+      "name": "America/Nipigon",
+      "timezone": -240
+    },
+    {
+      "name": "America/Nome",
+      "timezone": -540
+    },
+    {
+      "name": "America/Noronha",
+      "timezone": -120
+    },
+    {
+      "name": "America/North_Dakota/Beulah",
+      "timezone": -360
+    },
+    {
+      "name": "America/North_Dakota/Center",
+      "timezone": -360
+    },
+    {
+      "name": "America/North_Dakota/New_Salem",
+      "timezone": -300
+    },
+    {
+      "name": "America/Nuuk",
+      "timezone": -120
+    },
+    {
+      "name": "America/Ojinaga",
+      "timezone": -360
+    },
+    {
+      "name": "America/Panama",
+      "timezone": -300
+    },
+    {
+      "name": "America/Pangnirtung",
+      "timezone": -240
+    },
+    {
+      "name": "America/Paramaribo",
+      "timezone": -180
+    },
+    {
+      "name": "America/Phoenix",
+      "timezone": -420
+    },
+    {
+      "name": "America/Port-au-Prince",
+      "timezone": -300
+    },
+    {
+      "name": "America/Port_of_Spain",
+      "timezone": -240
+    },
+    {
+      "name": "America/Porto_Velho",
+      "timezone": -240
+    },
+    {
+      "name": "America/Puerto_Rico",
+      "timezone": -240
+    },
+    {
+      "name": "America/Punta_Arenas",
+      "timezone": -180
+    },
+    {
+      "name": "America/Rainy_River",
+      "timezone": -300
+    },
+    {
+      "name": "America/Rankin_Inlet",
+      "timezone": -360
+    },
+    {
+      "name": "America/Recife",
+      "timezone": -180
+    },
+    {
+      "name": "America/Regina",
+      "timezone": -360
+    },
+    {
+      "name": "America/Resolute",
+      "timezone": -360
+    },
+    {
+      "name": "America/Rio_Branco",
+      "timezone": -300
+    },
+    {
+      "name": "America/Santa_Isabel",
+      "timezone": -480
+    },
+    {
+      "name": "America/Santarem",
+      "timezone": -180
+    },
+    {
+      "name": "America/Santiago",
+      "timezone": -240
+    },
+    {
+      "name": "America/Santo_Domingo",
+      "timezone": -240
+    },
+    {
+      "name": "America/Sao_Paulo",
+      "timezone": -180
+    },
+    {
+      "name": "America/Scoresbysund",
+      "timezone": -60
+    },
+    {
+      "name": "America/Shiprock",
+      "timezone": -360
+    },
+    {
+      "name": "America/Sitka",
+      "timezone": -540
+    },
+    {
+      "name": "America/St_Barthelemy",
+      "timezone": -240
+    },
+    {
+      "name": "America/St_Johns",
+      "timezone": -210
+    },
+    {
+      "name": "America/St_Kitts",
+      "timezone": -240
+    },
+    {
+      "name": "America/St_Lucia",
+      "timezone": -240
+    },
+    {
+      "name": "America/St_Thomas",
+      "timezone": -240
+    },
+    {
+      "name": "America/St_Vincent",
+      "timezone": -240
+    },
+    {
+      "name": "America/Swift_Current",
+      "timezone": -360
+    },
+    {
+      "name": "America/Tegucigalpa",
+      "timezone": -360
+    },
+    {
+      "name": "America/Thule",
+      "timezone": -240
+    },
+    {
+      "name": "America/Thunder_Bay",
+      "timezone": -240
+    },
+    {
+      "name": "America/Tijuana",
+      "timezone": -480
+    },
+    {
+      "name": "America/Toronto",
+      "timezone": -300
+    },
+    {
+      "name": "America/Tortola",
+      "timezone": -240
+    },
+    {
+      "name": "America/Vancouver",
+      "timezone": -480
+    },
+    {
+      "name": "America/Whitehorse",
+      "timezone": -420
+    },
+    {
+      "name": "America/Winnipeg",
+      "timezone": -360
+    },
+    {
+      "name": "America/Yakutat",
+      "timezone": -540
+    },
+    {
+      "name": "America/Yellowknife",
+      "timezone": -420
+    },
+    {
+      "name": "Antarctica/Casey",
+      "timezone": 480
+    },
+    {
+      "name": "Antarctica/Davis",
+      "timezone": 420
+    },
+    {
+      "name": "Antarctica/DumontDUrville",
+      "timezone": 600
+    },
+    {
+      "name": "Antarctica/Macquarie",
+      "timezone": 660
+    },
+    {
+      "name": "Antarctica/Mawson",
+      "timezone": 300
+    },
+    {
+      "name": "Antarctica/McMurdo",
+      "timezone": 720
+    },
+    {
+      "name": "Antarctica/Palmer",
+      "timezone": -180
+    },
+    {
+      "name": "Antarctica/Rothera",
+      "timezone": -180
+    },
+    {
+      "name": "Antarctica/South_Pole",
+      "timezone": 720
+    },
+    {
+      "name": "Antarctica/Syowa",
+      "timezone": 180
+    },
+    {
+      "name": "Antarctica/Troll",
+      "timezone": 0
+    },
+    {
+      "name": "Antarctica/Vostok",
+      "timezone": 360
+    },
+    {
+      "name": "Arctic/Longyearbyen",
+      "timezone": 60
+    },
+    {
+      "name": "Asia/Aden",
+      "timezone": 180
+    },
+    {
+      "name": "Asia/Almaty",
+      "timezone": 360
+    },
+    {
+      "name": "Asia/Amman",
+      "timezone": 180
+    },
+    {
+      "name": "Asia/Anadyr",
+      "timezone": 720
+    },
+    {
+      "name": "Asia/Aqtau",
+      "timezone": 300
+    },
+    {
+      "name": "Asia/Aqtobe",
+      "timezone": 300
+    },
+    {
+      "name": "Asia/Ashgabat",
+      "timezone": 300
+    },
+    {
+      "name": "Asia/Atyrau",
+      "timezone": 300
+    },
+    {
+      "name": "Asia/Baghdad",
+      "timezone": 180
+    },
+    {
+      "name": "Asia/Bahrain",
+      "timezone": 180
+    },
+    {
+      "name": "Asia/Baku",
+      "timezone": 240
+    },
+    {
+      "name": "Asia/Bangkok",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Barnaul",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Beirut",
+      "timezone": 120
+    },
+    {
+      "name": "Asia/Bishkek",
+      "timezone": 360
+    },
+    {
+      "name": "Asia/Brunei",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Calcutta",
+      "timezone": 330
+    },
+    {
+      "name": "Asia/Chita",
+      "timezone": 540
+    },
+    {
+      "name": "Asia/Choibalsan",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Chongqing",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Colombo",
+      "timezone": 330
+    },
+    {
+      "name": "Asia/Damascus",
+      "timezone": 180
+    },
+    {
+      "name": "Asia/Dhaka",
+      "timezone": 360
+    },
+    {
+      "name": "Asia/Dili",
+      "timezone": 540
+    },
+    {
+      "name": "Asia/Dubai",
+      "timezone": 240
+    },
+    {
+      "name": "Asia/Dushanbe",
+      "timezone": 300
+    },
+    {
+      "name": "Asia/Famagusta",
+      "timezone": 120
+    },
+    {
+      "name": "Asia/Gaza",
+      "timezone": 120
+    },
+    {
+      "name": "Asia/Harbin",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Hebron",
+      "timezone": 120
+    },
+    {
+      "name": "Asia/Ho_Chi_Minh",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Hong_Kong",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Hovd",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Irkutsk",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Jakarta",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Jayapura",
+      "timezone": 540
+    },
+    {
+      "name": "Asia/Jerusalem",
+      "timezone": 120
+    },
+    {
+      "name": "Asia/Kabul",
+      "timezone": 270
+    },
+    {
+      "name": "Asia/Kamchatka",
+      "timezone": 720
+    },
+    {
+      "name": "Asia/Karachi",
+      "timezone": 300
+    },
+    {
+      "name": "Asia/Kashgar",
+      "timezone": 360
+    },
+    {
+      "name": "Asia/Kathmandu",
+      "timezone": 345
+    },
+    {
+      "name": "Asia/Katmandu",
+      "timezone": 345
+    },
+    {
+      "name": "Asia/Khandyga",
+      "timezone": 540
+    },
+    {
+      "name": "Asia/Krasnoyarsk",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Kuala_Lumpur",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Kuching",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Kuwait",
+      "timezone": 180
+    },
+    {
+      "name": "Asia/Macau",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Magadan",
+      "timezone": 720
+    },
+    {
+      "name": "Asia/Makassar",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Manila",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Muscat",
+      "timezone": 240
+    },
+    {
+      "name": "Asia/Nicosia",
+      "timezone": 120
+    },
+    {
+      "name": "Asia/Novokuznetsk",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Novosibirsk",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Omsk",
+      "timezone": 360
+    },
+    {
+      "name": "Asia/Oral",
+      "timezone": 300
+    },
+    {
+      "name": "Asia/Phnom_Penh",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Pontianak",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Pyongyang",
+      "timezone": 540
+    },
+    {
+      "name": "Asia/Qatar",
+      "timezone": 180
+    },
+    {
+      "name": "Asia/Qostanay",
+      "timezone": 360
+    },
+    {
+      "name": "Asia/Qyzylorda",
+      "timezone": 300
+    },
+    {
+      "name": "Asia/Rangoon",
+      "timezone": 390
+    },
+    {
+      "name": "Asia/Riyadh",
+      "timezone": 180
+    },
+    {
+      "name": "Asia/Sakhalin",
+      "timezone": 660
+    },
+    {
+      "name": "Asia/Samarkand",
+      "timezone": 300
+    },
+    {
+      "name": "Asia/Seoul",
+      "timezone": 540
+    },
+    {
+      "name": "Asia/Shanghai",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Singapore",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Srednekolymsk",
+      "timezone": 660
+    },
+    {
+      "name": "Asia/Taipei",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Tashkent",
+      "timezone": 300
+    },
+    {
+      "name": "Asia/Tbilisi",
+      "timezone": 240
+    },
+    {
+      "name": "Asia/Tehran",
+      "timezone": 210
+    },
+    {
+      "name": "Asia/Thimphu",
+      "timezone": 360
+    },
+    {
+      "name": "Asia/Tokyo",
+      "timezone": 540
+    },
+    {
+      "name": "Asia/Tomsk",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Ulaanbaatar",
+      "timezone": 480
+    },
+    {
+      "name": "Asia/Urumqi",
+      "timezone": 360
+    },
+    {
+      "name": "Asia/Ust-Nera",
+      "timezone": 600
+    },
+    {
+      "name": "Asia/Vientiane",
+      "timezone": 420
+    },
+    {
+      "name": "Asia/Vladivostok",
+      "timezone": 600
+    },
+    {
+      "name": "Asia/Yakutsk",
+      "timezone": 540
+    },
+    {
+      "name": "Asia/Yangon",
+      "timezone": 390
+    },
+    {
+      "name": "Asia/Yekaterinburg",
+      "timezone": 300
+    },
+    {
+      "name": "Asia/Yerevan",
+      "timezone": 240
+    },
+    {
+      "name": "Atlantic/Azores",
+      "timezone": -60
+    },
+    {
+      "name": "Atlantic/Bermuda",
+      "timezone": -240
+    },
+    {
+      "name": "Atlantic/Canary",
+      "timezone": 0
+    },
+    {
+      "name": "Atlantic/Cape_Verde",
+      "timezone": -60
+    },
+    {
+      "name": "Atlantic/Faroe",
+      "timezone": 0
+    },
+    {
+      "name": "Atlantic/Madeira",
+      "timezone": 0
+    },
+    {
+      "name": "Atlantic/Reykjavik",
+      "timezone": 0
+    },
+    {
+      "name": "Atlantic/South_Georgia",
+      "timezone": -120
+    },
+    {
+      "name": "Atlantic/St_Helena",
+      "timezone": 0
+    },
+    {
+      "name": "Atlantic/Stanley",
+      "timezone": -180
+    },
+    {
+      "name": "Australia/Adelaide",
+      "timezone": 570
+    },
+    {
+      "name": "Australia/Brisbane",
+      "timezone": 600
+    },
+    {
+      "name": "Australia/Broken_Hill",
+      "timezone": 570
+    },
+    {
+      "name": "Australia/Currie",
+      "timezone": 600
+    },
+    {
+      "name": "Australia/Darwin",
+      "timezone": 570
+    },
+    {
+      "name": "Australia/Eucla",
+      "timezone": 525
+    },
+    {
+      "name": "Australia/Hobart",
+      "timezone": 600
+    },
+    {
+      "name": "Australia/Lindeman",
+      "timezone": 600
+    },
+    {
+      "name": "Australia/Lord_Howe",
+      "timezone": 630
+    },
+    {
+      "name": "Australia/Melbourne",
+      "timezone": 600
+    },
+    {
+      "name": "Australia/Perth",
+      "timezone": 480
+    },
+    {
+      "name": "Australia/Sydney",
+      "timezone": 600
+    },
+    {
+      "name": "Europe/Amsterdam",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Andorra",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Astrakhan",
+      "timezone": 240
+    },
+    {
+      "name": "Europe/Athens",
+      "timezone": 120
+    },
+    {
+      "name": "Europe/Belgrade",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Berlin",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Bratislava",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Brussels",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Bucharest",
+      "timezone": 120
+    },
+    {
+      "name": "Europe/Budapest",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Busingen",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Chisinau",
+      "timezone": 120
+    },
+    {
+      "name": "Europe/Copenhagen",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Dublin",
+      "timezone": 0
+    },
+    {
+      "name": "Europe/Gibraltar",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Guernsey",
+      "timezone": 0
+    },
+    {
+      "name": "Europe/Helsinki",
+      "timezone": 120
+    },
+    {
+      "name": "Europe/Isle_of_Man",
+      "timezone": 0
+    },
+    {
+      "name": "Europe/Istanbul",
+      "timezone": 180
+    },
+    {
+      "name": "Europe/Jersey",
+      "timezone": 0
+    },
+    {
+      "name": "Europe/Kaliningrad",
+      "timezone": 120
+    },
+    {
+      "name": "Europe/Kiev",
+      "timezone": 180
+    },
+    {
+      "name": "Europe/Kirov",
+      "timezone": 180
+    },
+    {
+      "name": "Europe/Lisbon",
+      "timezone": 0
+    },
+    {
+      "name": "Europe/Ljubljana",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/London",
+      "timezone": 0
+    },
+    {
+      "name": "Europe/Luxembourg",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Madrid",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Malta",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Mariehamn",
+      "timezone": 120
+    },
+    {
+      "name": "Europe/Minsk",
+      "timezone": 180
+    },
+    {
+      "name": "Europe/Monaco",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Moscow",
+      "timezone": 180
+    },
+    {
+      "name": "Europe/Oslo",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Paris",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Podgorica",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Prague",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Riga",
+      "timezone": 120
+    },
+    {
+      "name": "Europe/Rome",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Samara",
+      "timezone": 240
+    },
+    {
+      "name": "Europe/San_Marino",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Sarajevo",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Saratov",
+      "timezone": 240
+    },
+    {
+      "name": "Europe/Simferopol",
+      "timezone": 180
+    },
+    {
+      "name": "Europe/Skopje",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Sofia",
+      "timezone": 120
+    },
+    {
+      "name": "Europe/Stockholm",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Tallinn",
+      "timezone": 120
+    },
+    {
+      "name": "Europe/Tirane",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Ulyanovsk",
+      "timezone": 240
+    },
+    {
+      "name": "Europe/Uzhgorod",
+      "timezone": 180
+    },
+    {
+      "name": "Europe/Vaduz",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Vatican",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Vienna",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Vilnius",
+      "timezone": 120
+    },
+    {
+      "name": "Europe/Volgograd",
+      "timezone": 180
+    },
+    {
+      "name": "Europe/Warsaw",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Zagreb",
+      "timezone": 60
+    },
+    {
+      "name": "Europe/Zaporozhye",
+      "timezone": 180
+    },
+    {
+      "name": "Europe/Zurich",
+      "timezone": 60
+    },
+    {
+      "name": "GMT",
+      "timezone": 0
+    },
+    {
+      "name": "Indian/Antananarivo",
+      "timezone": 180
+    },
+    {
+      "name": "Indian/Chagos",
+      "timezone": 360
+    },
+    {
+      "name": "Indian/Christmas",
+      "timezone": 420
+    },
+    {
+      "name": "Indian/Cocos",
+      "timezone": 390
+    },
+    {
+      "name": "Indian/Comoro",
+      "timezone": 180
+    },
+    {
+      "name": "Indian/Kerguelen",
+      "timezone": 300
+    },
+    {
+      "name": "Indian/Mahe",
+      "timezone": 240
+    },
+    {
+      "name": "Indian/Maldives",
+      "timezone": 300
+    },
+    {
+      "name": "Indian/Mauritius",
+      "timezone": 240
+    },
+    {
+      "name": "Indian/Mayotte",
+      "timezone": 180
+    },
+    {
+      "name": "Indian/Reunion",
+      "timezone": 240
+    },
+    {
+      "name": "Pacific/Apia",
+      "timezone": 780
+    },
+    {
+      "name": "Pacific/Auckland",
+      "timezone": 720
+    },
+    {
+      "name": "Pacific/Bougainville",
+      "timezone": 660
+    },
+    {
+      "name": "Pacific/Chatham",
+      "timezone": 825
+    },
+    {
+      "name": "Pacific/Chuuk",
+      "timezone": 600
+    },
+    {
+      "name": "Pacific/Easter",
+      "timezone": -360
+    },
+    {
+      "name": "Pacific/Efate",
+      "timezone": 660
+    },
+    {
+      "name": "Pacific/Enderbury",
+      "timezone": 780
+    },
+    {
+      "name": "Pacific/Fakaofo",
+      "timezone": 780
+    },
+    {
+      "name": "Pacific/Fiji",
+      "timezone": 720
+    },
+    {
+      "name": "Pacific/Funafuti",
+      "timezone": 720
+    },
+    {
+      "name": "Pacific/Galapagos",
+      "timezone": -360
+    },
+    {
+      "name": "Pacific/Gambier",
+      "timezone": -540
+    },
+    {
+      "name": "Pacific/Guadalcanal",
+      "timezone": 660
+    },
+    {
+      "name": "Pacific/Guam",
+      "timezone": 600
+    },
+    {
+      "name": "Pacific/Honolulu",
+      "timezone": -600
+    },
+    {
+      "name": "Pacific/Johnston",
+      "timezone": -600
+    },
+    {
+      "name": "Pacific/Kiritimati",
+      "timezone": 840
+    },
+    {
+      "name": "Pacific/Kosrae",
+      "timezone": 660
+    },
+    {
+      "name": "Pacific/Kwajalein",
+      "timezone": 720
+    },
+    {
+      "name": "Pacific/Majuro",
+      "timezone": 720
+    },
+    {
+      "name": "Pacific/Marquesas",
+      "timezone": -570
+    },
+    {
+      "name": "Pacific/Midway",
+      "timezone": -660
+    },
+    {
+      "name": "Pacific/Nauru",
+      "timezone": 720
+    },
+    {
+      "name": "Pacific/Niue",
+      "timezone": -660
+    },
+    {
+      "name": "Pacific/Norfolk",
+      "timezone": 660
+    },
+    {
+      "name": "Pacific/Noumea",
+      "timezone": 660
+    },
+    {
+      "name": "Pacific/Pago_Pago",
+      "timezone": -660
+    },
+    {
+      "name": "Pacific/Palau",
+      "timezone": 540
+    },
+    {
+      "name": "Pacific/Pitcairn",
+      "timezone": -480
+    },
+    {
+      "name": "Pacific/Pohnpei",
+      "timezone": 660
+    },
+    {
+      "name": "Pacific/Ponape",
+      "timezone": 660
+    },
+    {
+      "name": "Pacific/Port_Moresby",
+      "timezone": 600
+    },
+    {
+      "name": "Pacific/Rarotonga",
+      "timezone": -600
+    },
+    {
+      "name": "Pacific/Saipan",
+      "timezone": 600
+    },
+    {
+      "name": "Pacific/Tahiti",
+      "timezone": -600
+    },
+    {
+      "name": "Pacific/Tarawa",
+      "timezone": 720
+    },
+    {
+      "name": "Pacific/Tongatapu",
+      "timezone": 780
+    },
+    {
+      "name": "Pacific/Truk",
+      "timezone": 600
+    },
+    {
+      "name": "Pacific/Wake",
+      "timezone": 720
+    },
+    {
+      "name": "Pacific/Wallis",
+      "timezone": 720
+    }
+  ]
+}

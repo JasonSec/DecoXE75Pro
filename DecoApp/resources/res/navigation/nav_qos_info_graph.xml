@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/nav_qos_info_graph" app:startDestination="@+id/fragment_blank">
+    <fragment android:label="DpiQosBlankFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosBlankFragment" android:id="@+id/fragment_blank"/>
+    <fragment android:label="DpiQosIntroductionFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosIntroductionFragment" android:id="@+id/fragment_introduce"/>
+    <fragment android:label="DpiQosOverviewFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosOverviewFragment" android:id="@+id/fragment_overview">
+        <action android:id="@+id/action_fragmentOverview_to_fragmentSceneAcceleration" app:destination="@+id/fragment_scene_acceleration" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragmentOverview_to_fragmentClientAcceleration" app:destination="@+id/fragment_client_acceleration" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragmentOverview_to_fragmentBandwidth" app:destination="@+id/fragment_bandwidth" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="DpiQosSceneAccelerationFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosSceneAccelerationFragment" android:id="@+id/fragment_scene_acceleration">
+        <action android:id="@+id/action_fragmentSceneAcceleration_to_fragmentDefaultSceneInfo" app:destination="@+id/fragment_default_scene_info" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragmentSceneAcceleration_to_fragmentCustomSceneInfo" app:destination="@+id/fragment_custom_scene_info" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="ClientAccelerationFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosClientAccelerationFragment" android:id="@+id/fragment_client_acceleration"/>
+    <fragment android:label="BandwidthSetFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosBandwidthSetFragment" android:id="@+id/fragment_bandwidth"/>
+    <fragment android:label="DpiQosDefaultSceneInfoFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosDefaultSceneInfoFragment" android:id="@+id/fragment_default_scene_info"/>
+    <fragment android:label="DpiQosCustomSceneInfoFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosCustomSceneInfoFragment" android:id="@+id/fragment_custom_scene_info">
+        <action android:id="@+id/action_fragmentCustomSceneInfo_to_fragmentSceneName" app:destination="@+id/fragment_scene_name" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragmentCustomSceneInfo_to_fragmentSceneIcon" app:destination="@+id/fragment_scene_icon" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="DpiQosSceneNameInfoFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosSceneNameInfoFragment" android:id="@+id/fragment_scene_name"/>
+    <fragment android:label="DpiQosSceneIconInfoFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosSceneIconInfoFragment" android:id="@+id/fragment_scene_icon"/>
+</navigation>

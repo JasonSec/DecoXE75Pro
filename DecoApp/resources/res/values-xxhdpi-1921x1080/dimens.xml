@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="inner_margin_horizontal">3dp</dimen>
+    <dimen name="inner_margin_top">4dp</dimen>
+    <dimen name="inner_parent_padding_bottom">6dp</dimen>
+    <dimen name="inner_parent_padding_vertical">10dp</dimen>
+    <dimen name="widget_common_fail_inner_middle_text_size">14sp</dimen>
+    <dimen name="widget_common_fail_inner_small_less_text_size">11sp</dimen>
+    <dimen name="widget_common_fail_textview_width">100dp</dimen>
+    <dimen name="widget_common_square_middle_width">24dp</dimen>
+    <dimen name="widget_common_square_small_width">23dp</dimen>
+    <dimen name="widget_guest_switch_height">20dp</dimen>
+    <dimen name="widget_guest_switch_width">35dp</dimen>
+</resources>

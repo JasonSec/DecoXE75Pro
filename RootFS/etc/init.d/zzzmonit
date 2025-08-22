@@ -1,0 +1,65 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2008-2010 OpenWrt.org
+
+START=99
+STOP=10
+
+MONIT_BIN="/usr/sbin/process_monit"
+
+ROOT_CRONTAB="/etc/crontabs/root"
+TMP_CRONTAB="/tmp/process_monit_cron"
+
+MUNITE=1
+
+is_necessary()
+{
+	local ret="1"
+	config_load sysmode
+	config_get system_mode sysmode mode "Router"  #default is router
+	if [ "$system_mode" == "AP" ]; then
+		ret="0"
+	fi
+
+	config_load repacd
+    config_get device_type repacd DeviceType 'RE'	
+    if [ "$device_type" == 'RE' ]; then
+    	ret="0"
+    fi
+	echo "$ret"
+}
+
+start() {
+
+	if [ -f /tmp/g_factorymode ]; then
+		return
+	else
+		TEST=`uci get wanDetect.settings.mode`
+		if [[ ${TEST} == "test1" ]]; then
+			return
+		fi
+	fi
+
+	local ret=$(is_necessary)
+	if [ "$ret" == "0" ];then
+		return
+	fi
+	
+	local new_cron_item="*/${MUNITE} * * * * sh $MONIT_BIN"
+	local cron_item=`grep "$MONIT_BIN" ${ROOT_CRONTAB}`
+	[ "${cron_item}" != "${new_cron_item}" ] && {		
+		echo "${new_cron_item}" > ${TMP_CRONTAB}
+		crontab -l | grep -v "$MONIT_BIN" | cat - "${TMP_CRONTAB}" | crontab -		
+		rm -f ${TMP_CRONTAB}
+	}
+}
+
+stop() {
+	crontab -l | grep -v "$MONIT_BIN" | crontab -
+}
+
+restart() {
+	stop
+	start $@
+}
+
+

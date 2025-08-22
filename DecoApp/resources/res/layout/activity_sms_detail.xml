@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/mp_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:gravity="center_horizontal" android:id="@+id/sms_detail_date" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:paddingStart="16dp" android:paddingEnd="16dp" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/sms_detail_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" style="?attr/materialCardViewStyle">
+                <TextView android:id="@+id/sms_detail_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="16dp" android:text="" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintHorizontal_bias="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:layout_constraintVertical_bias="0" style="@style/Widget.TPDesign.TextView.Primary.Body1"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.google.android.material.button.MaterialButton android:id="@+id/new_message_button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" android:layout_marginBottom="@dimen/tpds_card_view_spacing" android:text="@string/sms_new_message" app:icon="@drawable/mp_svg_edit_highlight" style="@style/Widget.Mesh.Button.CardView"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

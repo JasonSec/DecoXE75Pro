@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.design.card.TPConstraintCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" style="@style/Widget.TPDesign.CardView">
+    <com.tplink.design.list.TPTwoLineItemView android:id="@+id/wan_get_ipv6_address_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/mp_wl_get_ipv6_address"/>
+    <com.tplink.design.list.TPSingleLineItemView android:id="@+id/prefix_delegation_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="3" app:itemDivider="false" app:itemTitle="@string/mp_wl_prefix_delegation" app:layout_constraintTop_toBottomOf="@+id/wan_get_ipv6_address_item"/>
+</com.tplink.design.card.TPConstraintCardView>

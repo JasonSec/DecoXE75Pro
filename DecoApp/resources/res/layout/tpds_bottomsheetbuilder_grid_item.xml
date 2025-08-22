@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:gravity="center" android:orientation="vertical" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_bottomsheet_grid_margin_top">
+    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center" android:id="@+id/imageView" android:layout_width="@dimen/tpds_bottomsheet_list_item_height" android:layout_height="@dimen/tpds_bottomsheet_list_item_height" android:scaleType="fitCenter"/>
+    <TextView android:textSize="@dimen/tpds_bottomsheet_grid_item_textsize" android:textColor="?android:attr/textColorPrimary" android:ellipsize="end" android:layout_gravity="center" android:id="@+id/textView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:maxLines="1" android:singleLine="true" style="?attr/textAppearanceBody1"/>
+</LinearLayout>

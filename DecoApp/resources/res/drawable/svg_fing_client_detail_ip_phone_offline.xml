@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="48dp" android:width="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="@drawable/$svg_fing_client_detail_ip_phone_offline__0" android:pathData="M41.654,37.076C40.624,39.913 38.081,41.772 35.281,41.965L35.281,42C17.769,42 6,30.293 6,12.644L6.05,12.644C6.277,9.874 8.114,7.367 10.912,6.346C14.711,4.961 16.16,7.929 17.543,11.738C18.927,15.546 19.719,18.753 15.92,20.14C15.484,20.298 15.042,20.4 14.598,20.471C16.151,26.871 21.179,31.861 27.563,33.393C27.635,32.945 27.738,32.497 27.897,32.057C29.279,28.248 32.479,29.043 36.278,30.43C40.077,31.817 43.036,33.267 41.654,37.076Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+</vector>

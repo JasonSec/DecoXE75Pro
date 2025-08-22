@@ -1,0 +1,135 @@
+#!/bin/sh /etc/rc.common
+
+START=68
+STOP=32
+
+PC_LIBDIR=/lib/parental_control
+. $PC_LIBDIR/core_check.sh
+
+IS_AVIRA_SENTINEL_FULL_RESTART=0
+
+accel_support_enable() {
+    # only for bcm fcache now
+    [ -e /proc/fcache/ ] && {
+      if [ -z "$(grep avira_kctl /proc/modules)" ]; then
+
+        # enable accel support
+
+        local linux_ver
+        linux_ver=$(grep -o "Linux version [0-9A-Za-z_.-]*" /proc/version | grep -o "[0-9A-Za-z_.-]*$")
+
+        if [[ -f /lib/modules/$linux_ver/avira_kctl.ko ]]; then
+            insmod /lib/modules/$linux_ver/avira_kctl.ko
+        fi
+
+        # modify cpu affinity
+        if [[ x"$(uci_get_state avira info enable)" != x"on" ]]; then
+            uci_revert_state avira info enable
+            uci_set_state avira info enable "on"
+        fi
+
+        if [[ -f /etc/init.d/bcm_cpu_affinity ]]; then
+            /etc/init.d/bcm_cpu_affinity start
+        fi
+      fi
+    }
+}
+
+accel_support_disable() {
+    # only for bcm fcache now
+    [ -e /proc/fcache/ ] && {
+        # disable accel support
+        grep avira_kctl /proc/modules && rmmod avira_kctl
+
+        # modify cpu affinity
+        if [[ x"$(uci_get_state avira info enable)" = x"on" ]]; then
+            uci_revert_state avira info enable
+        fi
+
+        if [[ -f /etc/init.d/bcm_cpu_affinity ]]; then
+            /etc/init.d/bcm_cpu_affinity start
+        fi
+    }
+}
+start () {
+	local ret
+    local changed="n"
+	local service="stop"
+	ret=$(is_pctl_necessary)
+	if [ "$ret" == "0" ];then
+		echo "===avirasentinelfull=== no need to start" > /dev/console
+		return
+	fi
+	export LD_LIBRARY_PATH=/usr/lib/avira:$LD_LIBRARY_PATH
+	export PATH=/usr/bin/avira:$PATH
+
+	echo "Start post install script"
+	echo "Enabling service"
+	service_start /usr/bin/avira/avirasentinelfull/avirasentinelfull
+	if [ ! -f /etc/config/avira ];then
+		touch /etc/config/avira
+		uci set avira.info='global'
+        uci set avira.info.state='free'
+		uci set avira.info.service='stop'
+		uci commit avira
+		lua -e 'require("luci.sys.config").saveconfig("device-config")'
+	fi
+
+	uci -P /var/state revert avira.info.process
+    uci -P /var/state set avira.info.process='full'
+
+    # lua -e 'require("luci.sys.config").save_config_version(0)'
+    # avira belongs to device-config
+    # lua -e 'require("luci.sys.config").saveconfig("device-config")'
+    
+    # 2020.7.23 url-class now is free to customers
+	# if [ "$changed" == "y" ];then
+	# 	/etc/init.d/url_class start
+	# fi
+
+	### Now only change when running 'aviraservice update'
+	# lua /usr/sbin/report_upload_components full $changed
+	lua /usr/sbin/report_upload_components full n
+
+	service=$(uci get avira.info.service)
+	if [ $service = "start" ]; then
+		/usr/sbin/aviraservice check slow
+	elif [ $service = "stop" ]; then
+		/usr/sbin/aviraservice check fast
+	fi
+	/etc/init.d/aviraserviceselector reload
+
+	[ -e /proc/sys/net/ecm/ecm_nss_ipv4_is_sniffer_started ] && echo 1 > /proc/sys/net/ecm/ecm_nss_ipv4_is_sniffer_started
+
+    # for brcm fc support
+    accel_support_enable
+}
+
+stop() {
+        service_stop /usr/bin/avira/avirasentinelfull/avirasentinelfull
+
+	echo "[aviraSentinelFull]: stop IS_AVIRA_SENTINEL_FULL_RESTART: $IS_AVIRA_SENTINEL_FULL_RESTART ">/dev/console
+	if [ $IS_AVIRA_SENTINEL_FULL_RESTART == 0 ]; then
+		# /etc/init.d/url_class stop
+        /etc/init.d/avirasentinelfull disable
+        uci -P /var/state revert avira.info.process
+        uci -P /var/state set avira.info.process='null'
+		# for brcm fc support
+		accel_support_disable
+	fi
+}
+
+restart()
+{
+
+	echo "[aviraSentinelFull]: restart IS_AVIRA_SENTINEL_FULL_RESTART: $IS_AVIRA_SENTINEL_FULL_RESTART ">/dev/console
+	IS_AVIRA_SENTINEL_FULL_RESTART=1
+
+	stop "$@"
+	start "$@"
+}
+
+reload() {
+	killall -SIGHUP avirasentinelfull
+}
+

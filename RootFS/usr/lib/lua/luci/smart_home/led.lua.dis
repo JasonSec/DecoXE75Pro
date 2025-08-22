@@ -1,0 +1,116 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/smart_home/led.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  9
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.mobile_app.device"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    4 [-]: GETGLOBAL R2 K0        ; R2 := require
+    5 [-]: LOADK     R3 K2        ; R3 := "luci.tools.debug"
+    6 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    7 [-]: GETGLOBAL R3 K0        ; R3 := require
+    8 [-]: LOADK     R4 K3        ; R4 := "luci.json"
+    9 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   10 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_0)
+   11 [-]: SETTABLE  R1 K4 R4     ; R1["version"] := R4
+   12 [-]: CLOSURE   R4 1         ; R4 := closure(Function #0_1)
+   13 [-]: CLOSURE   R5 2         ; R5 := closure(Function #0_2)
+   14 [-]: CLOSURE   R6 3         ; R6 := closure(Function #0_3)
+   15 [-]: NEWTABLE  R7 0 2       ; R7 := {} (size = 0,2)
+   16 [-]: NEWTABLE  R8 0 4       ; R8 := {} (size = 0,4)
+   17 [-]: SETTABLE  R8 K6 R0     ; R8["ctl"] := R0
+   18 [-]: SETTABLE  R8 K7 K8     ; R8["form"] := "led"
+   19 [-]: SETTABLE  R8 K9 K10    ; R8["oper"] := "read"
+   20 [-]: SETTABLE  R8 K11 R4    ; R8["cb"] := R4
+   21 [-]: SETTABLE  R7 K5 R8     ; R7["query"] := R8
+   22 [-]: NEWTABLE  R8 0 5       ; R8 := {} (size = 0,5)
+   23 [-]: SETTABLE  R8 K6 R0     ; R8["ctl"] := R0
+   24 [-]: SETTABLE  R8 K7 K8     ; R8["form"] := "led"
+   25 [-]: SETTABLE  R8 K9 K13    ; R8["oper"] := "write"
+   26 [-]: SETTABLE  R8 K11 R5    ; R8["cb"] := R5
+   27 [-]: SETTABLE  R8 K14 R6    ; R8["pre_hook"] := R6
+   28 [-]: SETTABLE  R7 K12 R8    ; R7["execute"] := R8
+   29 [-]: CLOSURE   R8 4         ; R8 := closure(Function #0_4)
+   30 [-]: MOVE      R0 R7        ; R0 := R7
+   31 [-]: SETTABLE  R1 K15 R8    ; R1["dispatch"] := R8
+   32 [-]: RETURN    R1 2         ; return R1
+   33 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 14
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: LOADK     R0 K0        ; R0 := "1.0"
+    1 [-]: RETURN    R0 2         ; return R0
+    2 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 18
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["enable"]
+    2 [-]: SETTABLE  R1 K0 R2     ; R1["enabled"] := R2
+    3 [-]: RETURN    R1 2         ; return R1
+    4 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 24
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: RETURN    R1 2         ; return R1
+    2 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 29
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["enabled"]
+    2 [-]: SETTABLE  R1 K0 R2     ; R1["enable"] := R2
+    3 [-]: RETURN    R1 2         ; return R1
+    4 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 51
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := require
+    1 [-]: LOADK     R2 K1        ; R2 := "luci.model.smart_home_controller"
+    2 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    3 [-]: GETTABLE  R2 R1 K2     ; R2 := R1["dispatch"]
+    4 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    5 [-]: MOVE      R4 R0        ; R4 := R0
+    6 [-]: TAILCALL  R2 3 0       ; R2 to top := R2(R3 to R4)
+    7 [-]: RETURN    R2 0         ; return R2 to top
+    8 [-]: RETURN    R0 1         ; return 
+
+

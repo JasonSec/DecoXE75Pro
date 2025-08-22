@@ -1,0 +1,67 @@
+#!/usr/bin/lua
+
+local iface = arg[1]
+if not iface then
+    os.exit(1)
+end
+
+local lan = "br-lan"
+
+local mac_list = {}
+
+-- WDS address of br-lan
+local f = io.popen("ifconfig " .. lan)
+local data = f:read("*a")
+f:close()
+local mac = data:match("HWaddr ([%w:]+)")
+if mac then
+    mac_list[#mac_list+1] = mac
+end
+
+-- WDS addresses of ethernet interfaces from br-lan
+
+local f = io.popen("brctl showstp " .. lan)
+local portmap = {}
+for line in f:lines() do
+    local ifc, port = line:match("^([%w%.]+)%s*%(([%d]+)%)%s*$")
+    if ifc and port then
+        portmap[port] = ifc
+    end
+end
+f:close()
+
+-- WDS addresses of STA interfaces from br-lan
+local stamap = {}
+for port, ifc in pairs(portmap) do
+    if ifc and ifc:match("^ath") then
+        local ifr = string.gsub(ifc, "%.%d+", "")
+        local f = io.popen("iwconfig " .. ifr)
+        local data = f:read("*a")
+        f:close()
+        if data and data:match("Mode:Managed") then
+            stamap[port] = ifc
+        end
+    end
+end
+
+local f = io.popen("brctl showmacs " .. lan)
+for line in f:lines() do
+    local port, mac = line:match("^%s*([%d]+)%s*([%w:]+)")
+    if port and mac then
+        local ifc = portmap[port]
+        if ifc and ifc:match("^eth") then
+            mac_list[#mac_list+1] = mac
+        end
+        local ifc = stamap[port]
+        if ifc and ifc:match("^ath") then
+            mac_list[#mac_list+1] = mac
+        end        
+    end
+end
+f:close()
+
+
+for _, mac in ipairs(mac_list) do
+    local cmd = "wlanconfig " .. iface .. " hmwds rem-address " .. mac
+    os.execute(cmd)
+end

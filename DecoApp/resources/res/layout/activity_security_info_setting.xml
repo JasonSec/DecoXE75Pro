@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/mp_toolbar"/>
+    <com.tplink.design.layout.TPRefreshLayout android:id="@+id/security_refresh_layout" android:layout_width="match_parent" android:layout_height="0dp" app:layout_behavior="@string/appbar_scrolling_view_behavior" app:layout_constraintBottom_toTopOf="@+id/security_bottom" app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        <com.tplink.design.indicator.TPLoadingIndicator android:id="@+id/loading_indicator" style="@style/Widget.TPDesign.RefreshLayout.Header"/>
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+                <com.tplink.design.card.TPConstraintCardView android:id="@+id/interception_ccv" android:layout_width="match_parent" android:layout_height="wrap_content" style="?attr/materialCardViewStyle">
+                    <com.tplink.design.list.TPTwoLineItemView android:id="@+id/interception_lv" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="16dp" app:itemActionMode="3" app:itemContent="@string/home_care_antivirus_malicious_content_description" app:itemDivider="false" app:itemTitle="@string/security_item_interception_title" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toTopOf="0"/>
+                </com.tplink.design.card.TPConstraintCardView>
+                <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" style="?attr/materialCardViewStyle">
+                    <com.tplink.design.list.TPTwoLineItemView android:id="@+id/defense_lv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="16dp" app:itemActionMode="3" app:itemContent="@string/security_item_defense_description" app:itemDivider="false" app:itemTitle="@string/security_item_defense_title" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toTopOf="0"/>
+                </com.tplink.design.card.TPConstraintCardView>
+                <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" style="?attr/materialCardViewStyle">
+                    <com.tplink.design.list.TPTwoLineItemView android:id="@+id/block_lv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="16dp" app:itemActionMode="3" app:itemContent="@string/security_item_block_description" app:itemDivider="false" app:itemTitle="@string/security_item_block_title" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toTopOf="0"/>
+                </com.tplink.design.card.TPConstraintCardView>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </com.tplink.design.layout.TPRefreshLayout>
+    <RelativeLayout android:id="@+id/security_bottom" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/security_refresh_layout" app:layout_constraintVertical_bias="1">
+        <ImageView android:id="@+id/security_technology_support" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginBottom="4dp" android:src="@mipmap/ic_logo_trend" android:layout_centerHorizontal="true"/>
+        <RelativeLayout android:id="@+id/security_database_update" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@+id/security_technology_support" android:layout_centerHorizontal="true" android:layout_marginStart="25dp" android:layout_marginEnd="25dp">
+            <TextView android:id="@+id/security_database_update_tip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/security_database_updating" android:layout_centerVertical="true" android:textAlignment="center" android:paddingStart="2dp" android:paddingEnd="2dp" style="@style/Widget.TPDesign.TextView.Secondary.Overline"/>
+            <com.tplink.design.indicator.TPLoadingIndicator android:id="@+id/security_database_update_loading" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_marginStart="4dp" android:layout_toEndOf="@+id/security_database_update_tip"/>
+        </RelativeLayout>
+        <com.tplink.design.button.TPUnderlineButton android:gravity="center" android:id="@+id/security_database_update_action" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:text="@string/security_database_update_action_tip" android:layout_below="@+id/security_database_update" android:layout_centerHorizontal="true" style="@style/Widget.TPDesign.TextView.Highlight.Overline"/>
+    </RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

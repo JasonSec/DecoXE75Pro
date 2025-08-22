@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="140dp" android:width="140dp" android:viewportWidth="140" android:viewportHeight="140">
+    <path android:fillColor="#f2f5f9" android:pathData="M0,70a70,70 0,1 0,140 0a70,70 0,1 0,-140 0z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillAlpha="0.08" android:fillType="1"/>
+    <path android:fillColor="#e6edf3" android:pathData="M16.29,70.31a53.71,53.71 0,1 0,107.41 0a53.71,53.71 0,1 0,-107.41 0z" android:strokeColor="#00000000" android:strokeWidth="1" android:strokeAlpha="0.2" android:fillAlpha="0.2" android:fillType="1"/>
+    <path android:fillColor="#e6edf3" android:pathData="M33.79,70.31a36.21,36.21 0,1 0,72.41 0a36.21,36.21 0,1 0,-72.41 0z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillAlpha="0.2" android:fillType="1"/>
+    <path android:fillColor="@drawable/$svg_search_hotspot__0" android:pathData="M69.98,70.02L25,123.62C41.55,137.5 62.63,142.43 82.35,138.9" android:strokeColor="@drawable/$svg_search_hotspot__1" android:strokeWidth="0.6034" android:fillType="1"/>
+</vector>

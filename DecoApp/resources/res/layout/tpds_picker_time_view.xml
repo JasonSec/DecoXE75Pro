@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.tplink.design.picker.internal.TPWheelHourView android:layout_gravity="center_vertical" android:id="@+id/wheel_hour" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1"/>
+    <com.tplink.design.picker.internal.TPWheelMinuteView android:layout_gravity="center_vertical" android:id="@+id/wheel_minute" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1"/>
+    <com.tplink.design.picker.internal.TPWheelSecondView android:layout_gravity="center_vertical" android:id="@+id/wheel_second" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1"/>
+    <com.tplink.design.picker.internal.TPWheelAmPmView android:layout_gravity="center_vertical" android:id="@+id/wheel_am_pm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1"/>
+</merge>

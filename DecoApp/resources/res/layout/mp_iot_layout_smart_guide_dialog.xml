@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:paddingTop="@dimen/tpds_all_dp_10" android:paddingBottom="@dimen/tpds_all_dp_10" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <TextView android:id="@+id/description_tv" android:padding="@dimen/tpds_all_dp_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/tpds_all_dp_240" android:text="@string/mp_iot_smart_guide_tap_device" android:drawablePadding="@dimen/tpds_all_dp_4" style="@style/Widget.TPDesign.TextView.Surface.Body1"/>
+</LinearLayout>

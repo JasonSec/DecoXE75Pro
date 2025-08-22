@@ -1,0 +1,68 @@
+package y7;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import com.tplink.apps.feature.nat.c;
+import com.tplink.design.blank.TPBlankView;
+import t1.c;
+import t1.d;
+
+public final class h0 implements c {
+    @NonNull
+
+    /* renamed from: a  reason: collision with root package name */
+    private final ConstraintLayout f35377a;
+    @NonNull
+
+    /* renamed from: b  reason: collision with root package name */
+    public final TPBlankView f35378b;
+    @NonNull
+
+    /* renamed from: c  reason: collision with root package name */
+    public final RecyclerView f35379c;
+
+    private h0(@NonNull ConstraintLayout constraintLayout, @NonNull TPBlankView tPBlankView, @NonNull RecyclerView recyclerView) {
+        this.f35377a = constraintLayout;
+        this.f35378b = tPBlankView;
+        this.f35379c = recyclerView;
+    }
+
+    @NonNull
+    public static h0 a(@NonNull View view) {
+        int i10 = c.b.blank_view;
+        TPBlankView tPBlankView = (TPBlankView) d.a(view, i10);
+        if (tPBlankView != null) {
+            i10 = c.b.recyclerView;
+            RecyclerView recyclerView = (RecyclerView) d.a(view, i10);
+            if (recyclerView != null) {
+                return new h0((ConstraintLayout) view, tPBlankView, recyclerView);
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i10)));
+    }
+
+    @NonNull
+    public static h0 c(@NonNull LayoutInflater layoutInflater) {
+        return d(layoutInflater, (ViewGroup) null, false);
+    }
+
+    @NonNull
+    public static h0 d(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, boolean z10) {
+        View inflate = layoutInflater.inflate(c.C0303c.mp_wl_sheet_reservation_select_device, viewGroup, false);
+        if (z10) {
+            viewGroup.addView(inflate);
+        }
+        return a(inflate);
+    }
+
+    @NonNull
+    /* renamed from: b */
+    public ConstraintLayout getRoot() {
+        return this.f35377a;
+    }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/nav_firewall" app:startDestination="@+id/firewallSettingFragment">
+    <fragment android:name="com.tplink.apps.feature.advanced.more.firewall.view.FirewallSettingFragment" android:id="@+id/firewallSettingFragment">
+        <action android:id="@+id/action_firewallSettingFragment_to_spiFirewallFragment" app:destination="@+id/spiFirewallFragment"/>
+    </fragment>
+    <fragment android:name="com.tplink.apps.feature.advanced.more.firewall.view.SPIFirewallFragment" android:id="@+id/spiFirewallFragment">
+        <action android:id="@+id/action_spiFirewallFragment_to_firewallSettingFragment" app:destination="@+id/spiFirewallFragment"/>
+    </fragment>
+</navigation>

@@ -1,0 +1,251 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/igmp_proxy.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  9
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.igmp_proxy"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.uci"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.sys"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: LOADK     R2 K7        ; R2 := "/etc/init.d/igmpproxy"
+   12 [-]: LOADK     R3 K8        ; R3 := "/etc/init.d/improxy restart"
+   13 [-]: GETTABLE  R4 R0 K9     ; R4 := R0["cursor"]
+   14 [-]: CALL      R4 1 2       ; R4 := R4()
+   15 [-]: NEWTABLE  R5 0 2       ; R5 := {} (size = 0,2)
+   16 [-]: NEWTABLE  R6 0 2       ; R6 := {} (size = 0,2)
+   17 [-]: NEWTABLE  R7 0 2       ; R7 := {} (size = 0,2)
+   18 [-]: SETTABLE  R7 K12 K13   ; R7["target"] := "ACCEPT"
+   19 [-]: SETTABLE  R7 K14 K15   ; R7["cont"] := "-p igmp"
+   20 [-]: SETTABLE  R6 K11 R7    ; R6[Unknown_Type_Error] := R7
+   21 [-]: NEWTABLE  R7 0 2       ; R7 := {} (size = 0,2)
+   22 [-]: SETTABLE  R7 K12 K13   ; R7["target"] := "ACCEPT"
+   23 [-]: SETTABLE  R7 K14 K17   ; R7["cont"] := "-p udp -d 224.0.0.0/4"
+   24 [-]: SETTABLE  R6 K16 R7    ; R6[Unknown_Type_Error] := R7
+   25 [-]: SETTABLE  R5 K10 R6    ; R5["zone_wan"] := R6
+   26 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   27 [-]: NEWTABLE  R7 0 2       ; R7 := {} (size = 0,2)
+   28 [-]: SETTABLE  R7 K12 K19   ; R7["target"] := "zone_lan_ACCEPT"
+   29 [-]: SETTABLE  R7 K14 K17   ; R7["cont"] := "-p udp -d 224.0.0.0/4"
+   30 [-]: SETTABLE  R6 K11 R7    ; R6[Unknown_Type_Error] := R7
+   31 [-]: SETTABLE  R5 K18 R6    ; R5["zone_wan_forward"] := R6
+   32 [-]: CLOSURE   R6 0         ; R6 := closure(Function #0_0)
+   33 [-]: MOVE      R0 R5        ; R0 := R5
+   34 [-]: CLOSURE   R7 1         ; R7 := closure(Function #0_1)
+   35 [-]: MOVE      R0 R5        ; R0 := R5
+   36 [-]: CLOSURE   R8 2         ; R8 := closure(Function #0_2)
+   37 [-]: MOVE      R0 R4        ; R0 := R4
+   38 [-]: SETGLOBAL R8 K20       ; get_igmp_proxy := R8
+   39 [-]: CLOSURE   R8 3         ; R8 := closure(Function #0_3)
+   40 [-]: MOVE      R0 R4        ; R0 := R4
+   41 [-]: MOVE      R0 R6        ; R0 := R6
+   42 [-]: MOVE      R0 R1        ; R0 := R1
+   43 [-]: MOVE      R0 R3        ; R0 := R3
+   44 [-]: SETGLOBAL R8 K21       ; enable_igmp_proxy := R8
+   45 [-]: CLOSURE   R8 4         ; R8 := closure(Function #0_4)
+   46 [-]: MOVE      R0 R4        ; R0 := R4
+   47 [-]: MOVE      R0 R7        ; R0 := R7
+   48 [-]: MOVE      R0 R1        ; R0 := R1
+   49 [-]: MOVE      R0 R3        ; R0 := R3
+   50 [-]: SETGLOBAL R8 K22       ; disable_igmp_proxy := R8
+   51 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 42
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  21
+
+    0 [-]: NEWTABLE  R0 2 0       ; R0 := {} (size = 2,0)
+    1 [-]: LOADK     R1 K0        ; R1 := "zone_wan"
+    2 [-]: LOADK     R2 K1        ; R2 := "zone_wan_forward"
+    3 [-]: SETLIST   R0 2 1       ; R0[0] to R0[1] := R1 to R2 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=2, c=1, FPF=50
+    4 [-]: GETGLOBAL R1 K2        ; R1 := ipairs
+    5 [-]: MOVE      R2 R0        ; R2 := R0
+    6 [-]: CALL      R1 2 4       ; R1 to R3 := R1(R2)
+    7 [-]: JMP       20           ; PC += 20 (goto 28)
+    8 [-]: GETGLOBAL R6 K2        ; R6 := ipairs
+    9 [-]: GETUPVAL  R7 U0        ; R7 := U0
+   10 [-]: GETTABLE  R7 R7 R5     ; R7 := R7[R5]
+   11 [-]: CALL      R6 2 4       ; R6 to R8 := R6(R7)
+   12 [-]: JMP       13           ; PC += 13 (goto 26)
+   13 [-]: GETGLOBAL R11 K3       ; R11 := os
+   14 [-]: GETTABLE  R11 R11 K4   ; R11 := R11["execute"]
+   15 [-]: LOADK     R12 K5       ; R12 := "fw add 4 f "
+   16 [-]: MOVE      R13 R5       ; R13 := R5
+   17 [-]: LOADK     R14 K6       ; R14 := " "
+   18 [-]: GETTABLE  R15 R10 K7   ; R15 := R10["target"]
+   19 [-]: LOADK     R16 K6       ; R16 := " "
+   20 [-]: LOADK     R17 K8       ; R17 := "^"
+   21 [-]: LOADK     R18 K9       ; R18 := " { "
+   22 [-]: GETTABLE  R19 R10 K10  ; R19 := R10["cont"]
+   23 [-]: LOADK     R20 K11      ; R20 := " }"
+   24 [-]: CONCAT    R12 R12 R20  ; R12 := concat(R12 to R20)
+   25 [-]: CALL      R11 2 1      ;  := R11(R12)
+   26 [-]: TFORLOOP  R6 2         ; R9 to R10 := R6(R7,R8); if R9 ~= nil then R8 := R9 else goto 28
+   27 [-]: JMP       -15          ; PC += -15 (goto 13)
+   28 [-]: TFORLOOP  R1 2         ; R4 to R5 := R1(R2,R3); if R4 ~= nil then R3 := R4 else goto 30
+   29 [-]: JMP       -22          ; PC += -22 (goto 8)
+   30 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   31 [-]: RETURN    R1 2         ; return R1
+   32 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 54
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  19
+
+    0 [-]: NEWTABLE  R0 2 0       ; R0 := {} (size = 2,0)
+    1 [-]: LOADK     R1 K0        ; R1 := "zone_wan"
+    2 [-]: LOADK     R2 K1        ; R2 := "zone_wan_forward"
+    3 [-]: SETLIST   R0 2 1       ; R0[0] to R0[1] := R1 to R2 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=2, c=1, FPF=50
+    4 [-]: GETGLOBAL R1 K2        ; R1 := ipairs
+    5 [-]: MOVE      R2 R0        ; R2 := R0
+    6 [-]: CALL      R1 2 4       ; R1 to R3 := R1(R2)
+    7 [-]: JMP       18           ; PC += 18 (goto 26)
+    8 [-]: GETGLOBAL R6 K2        ; R6 := ipairs
+    9 [-]: GETUPVAL  R7 U0        ; R7 := U0
+   10 [-]: GETTABLE  R7 R7 R5     ; R7 := R7[R5]
+   11 [-]: CALL      R6 2 4       ; R6 to R8 := R6(R7)
+   12 [-]: JMP       11           ; PC += 11 (goto 24)
+   13 [-]: GETGLOBAL R11 K3       ; R11 := os
+   14 [-]: GETTABLE  R11 R11 K4   ; R11 := R11["execute"]
+   15 [-]: LOADK     R12 K5       ; R12 := "fw del 4 f "
+   16 [-]: MOVE      R13 R5       ; R13 := R5
+   17 [-]: LOADK     R14 K6       ; R14 := " "
+   18 [-]: GETTABLE  R15 R10 K7   ; R15 := R10["target"]
+   19 [-]: LOADK     R16 K8       ; R16 := " { "
+   20 [-]: GETTABLE  R17 R10 K9   ; R17 := R10["cont"]
+   21 [-]: LOADK     R18 K10      ; R18 := " }"
+   22 [-]: CONCAT    R12 R12 R18  ; R12 := concat(R12 to R18)
+   23 [-]: CALL      R11 2 1      ;  := R11(R12)
+   24 [-]: TFORLOOP  R6 2         ; R9 to R10 := R6(R7,R8); if R9 ~= nil then R8 := R9 else goto 26
+   25 [-]: JMP       -13          ; PC += -13 (goto 13)
+   26 [-]: TFORLOOP  R1 2         ; R4 to R5 := R1(R2,R3); if R4 ~= nil then R3 := R4 else goto 28
+   27 [-]: JMP       -20          ; PC += -20 (goto 8)
+   28 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 64
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: SELF      R0 R0 K0     ; R1 := R0; R0 := R0["get"]
+    2 [-]: LOADK     R2 K1        ; R2 := "network"
+    3 [-]: LOADK     R3 K2        ; R3 := "lan"
+    4 [-]: LOADK     R4 K3        ; R4 := "igmp_snooping"
+    5 [-]: CALL      R0 5 2       ; R0 := R0(R1 to R4)
+    6 [-]: EQ        0 R0 K4      ; if R0 == "1" then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: LOADK     R1 K5        ; R1 := "on"
+    9 [-]: TEST      R1 1         ; if not R1 then goto 11 else goto 12
+   10 [-]: JMP       1            ; PC += 1 (goto 12)
+   11 [-]: LOADK     R1 K6        ; R1 := "off"
+   12 [-]: RETURN    R1 2         ; return R1
+   13 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 76
+; #Upvalues:       4
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: GETGLOBAL R3 K0        ; R3 := get_igmp_proxy
+    1 [-]: CALL      R3 1 2       ; R3 := R3()
+    2 [-]: EQ        0 R3 K1      ; if R3 == "off" then goto 4 else goto 30
+    3 [-]: JMP       26           ; PC += 26 (goto 30)
+    4 [-]: GETGLOBAL R4 K2        ; R4 := require
+    5 [-]: LOADK     R5 K3        ; R5 := "luci.model.log"
+    6 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+    7 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["Log"]
+    8 [-]: LOADK     R5 K5        ; R5 := Unknown_Type_Error
+    9 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   10 [-]: MOVE      R5 R4        ; R5 := R4
+   11 [-]: LOADK     R6 K6        ; R6 := Unknown_Type_Error
+   12 [-]: CALL      R5 2 1       ;  := R5(R6)
+   13 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   14 [-]: SELF      R5 R5 K7     ; R6 := R5; R5 := R5["set"]
+   15 [-]: LOADK     R7 K8        ; R7 := "network"
+   16 [-]: LOADK     R8 K9        ; R8 := "lan"
+   17 [-]: LOADK     R9 K10       ; R9 := "igmp_snooping"
+   18 [-]: LOADK     R10 K11      ; R10 := "1"
+   19 [-]: CALL      R5 6 1       ;  := R5(R6 to R10)
+   20 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   21 [-]: SELF      R5 R5 K12    ; R6 := R5; R5 := R5["commit"]
+   22 [-]: LOADK     R7 K8        ; R7 := "network"
+   23 [-]: CALL      R5 3 1       ;  := R5(R6 to R7)
+   24 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   25 [-]: CALL      R5 1 1       ;  := R5()
+   26 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   27 [-]: GETTABLE  R5 R5 K13    ; R5 := R5["fork_exec"]
+   28 [-]: GETUPVAL  R6 U3        ; R6 := U3
+   29 [-]: CALL      R5 2 1       ;  := R5(R6)
+   30 [-]: LOADBOOL  R4 1 0       ; R4 := true
+   31 [-]: RETURN    R4 2         ; return R4
+   32 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 94
+; #Upvalues:       4
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := get_igmp_proxy
+    1 [-]: CALL      R0 1 2       ; R0 := R0()
+    2 [-]: EQ        0 R0 K1      ; if R0 == "on" then goto 4 else goto 30
+    3 [-]: JMP       26           ; PC += 26 (goto 30)
+    4 [-]: GETGLOBAL R0 K2        ; R0 := require
+    5 [-]: LOADK     R1 K3        ; R1 := "luci.model.log"
+    6 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    7 [-]: GETTABLE  R0 R0 K4     ; R0 := R0["Log"]
+    8 [-]: LOADK     R1 K5        ; R1 := Unknown_Type_Error
+    9 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+   10 [-]: MOVE      R1 R0        ; R1 := R0
+   11 [-]: LOADK     R2 K6        ; R2 := Unknown_Type_Error
+   12 [-]: CALL      R1 2 1       ;  := R1(R2)
+   13 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   14 [-]: SELF      R1 R1 K7     ; R2 := R1; R1 := R1["set"]
+   15 [-]: LOADK     R3 K8        ; R3 := "network"
+   16 [-]: LOADK     R4 K9        ; R4 := "lan"
+   17 [-]: LOADK     R5 K10       ; R5 := "igmp_snooping"
+   18 [-]: LOADK     R6 K11       ; R6 := "0"
+   19 [-]: CALL      R1 6 1       ;  := R1(R2 to R6)
+   20 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   21 [-]: SELF      R1 R1 K12    ; R2 := R1; R1 := R1["commit"]
+   22 [-]: LOADK     R3 K8        ; R3 := "network"
+   23 [-]: CALL      R1 3 1       ;  := R1(R2 to R3)
+   24 [-]: GETUPVAL  R1 U1        ; R1 := U1
+   25 [-]: CALL      R1 1 1       ;  := R1()
+   26 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   27 [-]: GETTABLE  R1 R1 K13    ; R1 := R1["fork_exec"]
+   28 [-]: GETUPVAL  R2 U3        ; R2 := U3
+   29 [-]: CALL      R1 2 1       ;  := R1(R2)
+   30 [-]: LOADBOOL  R0 1 0       ; R0 := true
+   31 [-]: RETURN    R0 2         ; return R0
+   32 [-]: RETURN    R0 1         ; return 
+
+

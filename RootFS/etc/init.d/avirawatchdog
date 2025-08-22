@@ -1,0 +1,40 @@
+#!/bin/sh /etc/rc.common
+
+START=65
+STOP=35
+
+
+PC_LIBDIR=/lib/parental_control
+. $PC_LIBDIR/core_check.sh
+
+start () {
+	local ret
+	ret=$(is_pctl_necessary)
+	if [ "$ret" == "0" ];then
+		echo "===avirawatchdog=== no need to start" > /dev/console
+		return
+	fi
+	echo "### avirawatchdog start ###" > /dev/console
+	if [ -z "$(cat /etc/crontabs/root | grep /sbin/logFile_monitor)" ] \
+		&& [ -z "$(cat /etc/crontabs/root | grep /usr/scripts/avira/aviraLogRotate.sh)" ]; then
+		echo "*/10 * * * * /sbin/logFile_monitor" >> /etc/crontabs/root
+	fi
+
+	if [ -z "$(cat /etc/crontabs/root | grep /sbin/mem_monitor)" ]; then
+		echo "*/10 * * * * /sbin/mem_monitor" >> /etc/crontabs/root
+	fi
+
+    echo "### avirawatchdog start ###" > /dev/console
+    export LD_LIBRARY_PATH=/usr/lib/avira:$LD_LIBRARY_PATH
+    export PATH=/usr/bin/avira:$PATH
+    service_start /usr/bin/avira/avirawatchdog/avirawatchdog
+}
+
+stop() {
+	echo "### avirawatchdog stop ###" > /dev/console
+    service_stop /usr/bin/avira/avirawatchdog/avirawatchdog
+}
+
+reload() {
+	killall -SIGHUP avirawatchdog
+}

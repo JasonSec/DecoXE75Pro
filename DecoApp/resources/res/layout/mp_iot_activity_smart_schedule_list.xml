@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/mp_toolbar"/>
+    <com.tplink.design.blank.TPBlankView android:id="@+id/schedule_item_empty" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@mipmap/mp_ill_list_empty" android:text="@string/mp_iot_smart_device_schedule_empty_tip"/>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/schedule_item_list_ccv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="20dp" style="@style/Widget.TPDesign.CardView">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/schedule_item_list" android:layout_width="match_parent" android:layout_height="match_parent" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintTop_toTopOf="0"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</LinearLayout>

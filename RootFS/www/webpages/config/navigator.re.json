@@ -1,0 +1,38 @@
+[
+    {
+        "name": "advanced",
+        "text": "ADVANCED",
+        "children": [
+            {
+                "name": "system",
+                "text": "SYSTEM",
+                "children": [
+                    {
+                        "name": "firmwareDeco",
+                        "text": "FIRMWARE"
+                    },
+                    {
+                        "name": "backupRestore",
+                        "text": "BACKUP_RESTORE"
+                    },
+                    {
+                        "name": "sysLog",
+                        "text": "SYSTEM_LOG"
+                    },
+                    {
+                        "name": "cwmp",
+                        "text": "CWMP"
+                    },
+                    {
+                        "name": "reboot",
+                        "text": "REBOOT"
+                    },
+                    {
+                        "name": "sysParams",
+                        "text": "SYSPARAMS"
+                    }
+                ]
+            }
+        ]
+    }
+]

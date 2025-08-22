@@ -1,0 +1,28 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./cloud/cloud_cfg.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  2
+
+    0 [-]: NEWTABLE  R0 0 9       ; R0 := {} (size = 0,9)
+    1 [-]: SETTABLE  R0 K1 K2     ; R0["update"] := "cloud.update"
+    2 [-]: SETTABLE  R0 K3 K4     ; R0["notifyEvent"] := "cloud.notifyEvent"
+    3 [-]: SETTABLE  R0 K5 K6     ; R0["push"] := "cloud.push"
+    4 [-]: SETTABLE  R0 K7 K8     ; R0["passthrough"] := "cloud.passthrough"
+    5 [-]: SETTABLE  R0 K9 K10    ; R0["passthroughForIsp"] := "cloud.passthroughForIsp"
+    6 [-]: SETTABLE  R0 K11 K12   ; R0["unbindDevice"] := "cloud.unbindDevice"
+    7 [-]: SETTABLE  R0 K13 K14   ; R0["unbindDeviceWithFeatureInfo"] := "cloud.device_handler"
+    8 [-]: SETTABLE  R0 K15 K14   ; R0["getDeviceInfo"] := "cloud.device_handler"
+    9 [-]: SETTABLE  R0 K16 K14   ; R0["setAlias"] := "cloud.device_handler"
+   10 [-]: SETGLOBAL R0 K0        ; response_tbl := R0
+   11 [-]: NEWTABLE  R0 0 2       ; R0 := {} (size = 0,2)
+   12 [-]: SETTABLE  R0 K18 K19   ; R0["request"] := "cloud.get_firm"
+   13 [-]: SETTABLE  R0 K20 K21   ; R0["response"] := "cloud.hello_cloud_response"
+   14 [-]: SETGLOBAL R0 K17       ; hello_tbl := R0
+   15 [-]: RETURN    R0 1         ; return 
+
+

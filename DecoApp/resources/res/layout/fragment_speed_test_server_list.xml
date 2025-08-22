@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" android:layout_marginBottom="@dimen/tpds_card_view_spacing" app:cardBackgroundColor="?attr/colorBottomSheetCardBackground" style="?attr/materialCardViewStyle">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+        </com.tplink.design.card.TPConstraintCardView>
+    </FrameLayout>
+</androidx.core.widget.NestedScrollView>

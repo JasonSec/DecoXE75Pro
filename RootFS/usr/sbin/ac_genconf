@@ -1,0 +1,225 @@
+#!/bin/sh
+# 
+# Copyright (c) 2006-2020 TP-Link Technologies CO.,LTD. All rights reserved.
+# File name       : ac_genconf
+# Description     :
+# Author          : Wu Kan
+# Date Created    : 2020-05-04
+# 
+
+. /lib/functions.sh
+
+AC_DEBUG=1
+AC_LOG=1
+AC_LOG_LEVEL=6
+
+support_5g2=$(uci -c /etc/profile.d/ get profile.band_5g2.support 2>/dev/null)
+support_6g=$(uci -c /etc/profile.d/ get profile.band_6g.support 2>/dev/null)
+dev_2g=$(uci -c /etc/profile.d/ get interfaces.radio_2g.name 2>/dev/null)
+dev_5g=$(uci -c /etc/profile.d/ get interfaces.radio_5g.name 2>/dev/null)
+dev_5g2=$(uci -c /etc/profile.d/ get interfaces.radio_5g2.name 2>/dev/null)
+dev_6g=$(uci -c /etc/profile.d/ get interfaces.radio_6g.name 2>/dev/null)
+
+[ -n "$support_5g2" ] || support_5g2="no"
+[ -n "$support_6g" ] || support_6g="no"
+[ -n "$dev_2g" ] || dev_2g="wifi0"
+[ -n "$dev_5g" ] || dev_5g="wifi1"
+[ -n "$dev_5g2" ] || dev_5g2="wifi2"
+[ -n "$dev_6g" ] || dev_6g="wifi2"
+
+dev_2g_stat=$(cat /proc/net/dev | grep ${dev_2g})
+dev_5g_stat=$(cat /proc/net/dev | grep ${dev_5g})
+dev_5g2_stat=$(cat /proc/net/dev | grep ${dev_5g2})
+dev_6g_stat=$(cat /proc/net/dev | grep ${dev_6g})
+
+bak_if_2g=
+sta_if_2g=
+hst_if_2g=
+gst_if_2g=
+bak_if_5g=
+sta_if_5g=
+hst_if_5g=
+gst_if_5g=
+bak_if_5g2=
+sta_if_5g2=
+hst_if_5g2=
+gst_if_5g2=
+bak_if_6g=
+sta_if_6g=
+hst_if_6g=
+gst_if_6g=
+
+__ac_echo() {
+    if [ "$AC_DEBUG" -gt 0 ]; then
+        echo "ac_genconf: $1" > /dev/console
+    fi
+    if [ "$AC_LOG" -gt 0 ]; then
+        logger -p $AC_LOG_LEVEL "ac_genconf: $1"
+    fi
+}
+
+__exit_genconf() {
+    exit 1
+}
+
+__get_ifaces() {
+    local config="$1"
+    local vapname vapmode nettype device
+
+    config_get vapname "$config" vapname
+    config_get vapmode "$config" mode
+    config_get nettype "$config" type
+    config_get device "$config" device
+
+
+    #2.4G
+    if [ -n "$vapname" ] && [ -n "$dev_2g_stat" ] && [ "$device" = "$dev_2g" ]; then
+        if [ "$vapmode" = "ap" ] && [ "$nettype" = "backhaul" ]; then
+            bak_if_2g="$vapname"
+        elif [ "$vapmode" = "ap" ] && [ "$nettype" = "lan" ]; then
+            hst_if_2g="$vapname"
+        elif [ "$vapmode" = "ap" ] && [ "$nettype" = "guest" ]; then
+            gst_if_2g="$vapname"
+        elif [ "$vapmode" = "sta" ] && [ "$nettype" = "backhaul" ]; then
+            sta_if_2g="$vapname"
+        fi
+    fi
+    #5G
+    if [ -n "$vapname" ] && [ -n "$dev_5g_stat" ] && [ "$device" = "$dev_5g" ]; then
+        if [ "$vapmode" = "ap" ] && [ "$nettype" = "backhaul" ]; then
+            bak_if_5g="$vapname"
+        elif [ "$vapmode" = "ap" ] && [ "$nettype" = "lan" ]; then
+            hst_if_5g="$vapname"
+        elif [ "$vapmode" = "ap" ] && [ "$nettype" = "guest" ]; then
+            gst_if_5g="$vapname"
+        elif [ "$vapmode" = "sta" ] && [ "$nettype" = "backhaul" ]; then
+            sta_if_5g="$vapname"
+        fi
+    fi
+    #5G2
+	if [ "$support_5g2" = "yes" ]; then
+        if [ -n "$vapname" ] && [ -n "$dev_5g2_stat" ] && [ "$device" = "$dev_5g2" ]; then
+            if [ "$vapmode" = "ap" ] && [ "$nettype" = "backhaul" ]; then
+                bak_if_5g2="$vapname"
+            elif [ "$vapmode" = "ap" ] && [ "$nettype" = "lan" ]; then
+                hst_if_5g2="$vapname"
+            elif [ "$vapmode" = "ap" ] && [ "$nettype" = "guest" ]; then
+                gst_if_5g2="$vapname"
+            elif [ "$vapmode" = "sta" ] && [ "$nettype" = "backhaul" ]; then
+                sta_if_5g2="$vapname"
+            fi
+        fi
+	fi
+    #6G
+	if [ "$support_6g" = "yes" ]; then
+        if [ -n "$vapname" ] && [ -n "$dev_6g_stat" ] && [ "$device" = "$dev_6g" ]; then
+            if [ "$vapmode" = "ap" ] && [ "$nettype" = "backhaul" ]; then
+                bak_if_6g="$vapname"
+            elif [ "$vapmode" = "ap" ] && [ "$nettype" = "lan" ]; then
+                hst_if_6g="$vapname"
+            elif [ "$vapmode" = "ap" ] && [ "$nettype" = "guest" ]; then
+                gst_if_6g="$vapname"
+            elif [ "$vapmode" = "sta" ] && [ "$nettype" = "backhaul" ]; then
+                sta_if_6g="$vapname"
+            fi
+        fi
+	fi
+}
+
+__conf_append() {
+    echo "$1" >> "$2"
+}
+
+__conf_nl_append() {
+    echo "" >> "$2"
+    echo "$1" >> "$2"
+}
+
+# input: $1 - section name in UCI
+# input: $2 - parameter name in UCI
+# input: $3 - output file
+__conf_add_opt() {
+    local section="$1"
+    local option="$2"
+    local filename="$3"
+
+    config_get val "${section}" "${option}"
+    [ -n "${val}" ] && __conf_append "${key}=${val}" $filename
+}
+
+# input: $1 - section name in UCI
+# input: $2 - parameter name in UCI
+# input: $3 - parameter name in config file
+# input: $4 - output file
+__conf_add_opt_new_key() {
+    local section="$1"
+    local option="$2"
+    local newkey="$3"
+    local filename="$4"
+
+    config_get val "${section}" "${option}"
+    [ -n "${val}" ] && __conf_append "${newkey}=${val}" $filename
+}
+
+__conf_add_key_val() {
+    local key="$1"
+    local val="$2"
+    local filename="$3"
+
+    __conf_append "${key}=${val}" $filename
+}
+
+__conf_add_interface() {
+    local filename="$1"
+
+    __conf_nl_append '[Interfaces]' $filename
+
+    config_load wireless
+    config_foreach __get_ifaces wifi-iface
+
+    [ -n "$bak_if_2g" ] && __conf_add_key_val backhaulIfname2g "$bak_if_2g" $filename
+    [ -n "$bak_if_5g" ] && __conf_add_key_val backhaulIfname5g "$bak_if_5g" $filename
+    [ -n "$bak_if_5g2" ] && __conf_add_key_val backhaulIfname5g2 "$bak_if_5g2" $filename
+    [ -n "$bak_if_6g" ] && __conf_add_key_val backhaulIfname6g "$bak_if_6g" $filename
+    [ -n "$sta_if_2g" ] && __conf_add_key_val staIfname2g "$sta_if_2g" $filename
+    [ -n "$sta_if_5g" ] && __conf_add_key_val staIfname5g "$sta_if_5g" $filename
+    [ -n "$sta_if_5g2" ] && __conf_add_key_val staIfname5g2 "$sta_if_5g2" $filename
+    [ -n "$sta_if_6g" ] && __conf_add_key_val staIfname6g "$sta_if_6g" $filename
+    [ -n "$hst_if_2g" ] && __conf_add_key_val hostIfname2g "$hst_if_2g" $filename
+    [ -n "$hst_if_5g" ] && __conf_add_key_val hostIfname5g "$hst_if_5g" $filename
+    [ -n "$hst_if_5g2" ] && __conf_add_key_val hostIfname5g2 "$hst_if_5g2" $filename
+    [ -n "$hst_if_6g" ] && __conf_add_key_val hostIfname6g "$hst_if_6g" $filename
+    [ -n "$gst_if_2g" ] && __conf_add_key_val guestIfname2g "$gst_if_2g" $filename
+    [ -n "$gst_if_5g" ] && __conf_add_key_val guestIfname5g "$gst_if_5g" $filename
+    [ -n "$gst_if_5g2" ] && __conf_add_key_val guestIfname5g2 "$gst_if_5g2" $filename
+    [ -n "$gst_if_6g" ] && __conf_add_key_val guestIfname6g "$gst_if_6g" $filename
+}
+
+__conf_add_sync_conf() {
+    local filename="$1"
+
+    __conf_nl_append '[Sync]' $filename
+    __conf_add_opt Sync TopoInfoSyncPeriod $filename
+}
+
+__conf_add_collect_conf() {
+    local filename="$1"
+
+    __conf_nl_append '[Collection]' $filename
+    __conf_add_opt Collection TopoinfoCollectPeriod $filename
+    __conf_add_opt Collection ChannelUtilUpdatePeriod $filename
+}
+
+conf_filename="$1"
+[ -n "$conf_filename" ] || {
+    __ac_echo "No file name. Please input configuration file path."
+    __exit_genconf
+}
+echo "" > "$conf_filename"
+
+config_load
+__conf_add_interface "$conf_filename"
+
+config_load ai_center "$conf_filename"
+__conf_add_sync_conf "$conf_filename"
+__conf_add_collect_conf "$conf_filename"

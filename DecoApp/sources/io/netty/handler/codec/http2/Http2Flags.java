@@ -1,0 +1,116 @@
+package io.netty.handler.codec.http2;
+
+public final class Http2Flags {
+    public static final short ACK = 1;
+    public static final short END_HEADERS = 4;
+    public static final short END_STREAM = 1;
+    public static final short PADDED = 8;
+    public static final short PRIORITY = 32;
+    private short value;
+
+    public Http2Flags() {
+    }
+
+    public Http2Flags(short s10) {
+        this.value = s10;
+    }
+
+    public Http2Flags ack(boolean z10) {
+        return setFlag(z10, 1);
+    }
+
+    public boolean ack() {
+        return isFlagSet(1);
+    }
+
+    public Http2Flags endOfHeaders(boolean z10) {
+        return setFlag(z10, 4);
+    }
+
+    public boolean endOfHeaders() {
+        return isFlagSet(4);
+    }
+
+    public Http2Flags endOfStream(boolean z10) {
+        return setFlag(z10, 1);
+    }
+
+    public boolean endOfStream() {
+        return isFlagSet(1);
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && Http2Flags.class == obj.getClass()) {
+            return this.value == ((Http2Flags) obj).value;
+        }
+        return false;
+    }
+
+    public int getNumPriorityBytes() {
+        return priorityPresent() ? 5 : 0;
+    }
+
+    public int getPaddingPresenceFieldLength() {
+        return paddingPresent() ? 1 : 0;
+    }
+
+    public int hashCode() {
+        return 31 + this.value;
+    }
+
+    public boolean isFlagSet(short s10) {
+        return (s10 & this.value) != 0;
+    }
+
+    public Http2Flags paddingPresent(boolean z10) {
+        return setFlag(z10, 8);
+    }
+
+    public boolean paddingPresent() {
+        return isFlagSet(8);
+    }
+
+    public Http2Flags priorityPresent(boolean z10) {
+        return setFlag(z10, 32);
+    }
+
+    public boolean priorityPresent() {
+        return isFlagSet(32);
+    }
+
+    public Http2Flags setFlag(boolean z10, short s10) {
+        this.value = (short) (z10 ? this.value | s10 : this.value & (~s10));
+        return this;
+    }
+
+    public String toString() {
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append("value = ");
+        sb2.append(this.value);
+        sb2.append(" (");
+        if (ack()) {
+            sb2.append("ACK,");
+        }
+        if (endOfHeaders()) {
+            sb2.append("END_OF_HEADERS,");
+        }
+        if (endOfStream()) {
+            sb2.append("END_OF_STREAM,");
+        }
+        if (priorityPresent()) {
+            sb2.append("PRIORITY_PRESENT,");
+        }
+        if (paddingPresent()) {
+            sb2.append("PADDING_PRESENT,");
+        }
+        sb2.append(')');
+        return sb2.toString();
+    }
+
+    public short value() {
+        return this.value;
+    }
+}

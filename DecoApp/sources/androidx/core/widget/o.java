@@ -1,0 +1,36 @@
+package androidx.core.widget;
+
+import android.widget.ListView;
+import androidx.annotation.DoNotInline;
+import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
+
+public final class o {
+
+    @RequiresApi(19)
+    static class a {
+        private a() {
+        }
+
+        @DoNotInline
+        static boolean a(ListView listView, int i10) {
+            return listView.canScrollList(i10);
+        }
+
+        @DoNotInline
+        static void b(ListView listView, int i10) {
+            listView.scrollListBy(i10);
+        }
+    }
+
+    private o() {
+    }
+
+    public static boolean a(@NonNull ListView listView, int i10) {
+        return a.a(listView, i10);
+    }
+
+    public static void b(@NonNull ListView listView, int i10) {
+        a.b(listView, i10);
+    }
+}

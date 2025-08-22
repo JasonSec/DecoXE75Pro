@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="200dp" android:width="375dp" android:viewportWidth="375" android:viewportHeight="200">
+    <path android:fillColor="@drawable/$svg_outdoor_ethernet_outlet_unplugged__0" android:pathData="M81.67,153.92H132.33V159.23C132.33,159.96 120.99,160.56 107,160.56L106.54,160.56C92.76,160.54 81.67,159.96 81.67,159.23V153.92Z" android:fillType="1"/>
+    <path android:fillColor="@drawable/$svg_outdoor_ethernet_outlet_unplugged__1" android:pathData="M77.67,67.82L77.67,67.76C77.93,65.7 90.96,64.03 107,64.03L107.49,64.03C123.46,64.07 136.33,65.75 136.33,67.82V153.92C136.33,155.39 123.2,156.57 107,156.57C90.8,156.57 77.67,155.39 77.67,153.92V67.82Z"/>
+    <path android:fillColor="@drawable/$svg_outdoor_ethernet_outlet_unplugged__2" android:pathData="M77.67,67.82L77.67,67.76C77.93,65.7 90.96,64.03 107,64.03L107.49,64.03C123.46,64.07 136.33,65.75 136.33,67.82V153.92C136.33,155.39 123.2,156.57 107,156.57C90.8,156.57 77.67,155.39 77.67,153.92V67.82Z" android:fillAlpha="0.2"/>
+    <path android:fillColor="#f4f4f4" android:pathData="M111.89,100.17H102.11V122.07H111.89V100.17Z"/>
+    <path android:fillColor="@drawable/$svg_outdoor_ethernet_outlet_unplugged__3" android:pathData="M111.89,100.17H102.11V105.03H111.89V100.17Z" android:strokeAlpha="0.6402" android:fillAlpha="0.6402"/>
+    <path android:fillColor="@drawable/$svg_outdoor_ethernet_outlet_unplugged__4" android:pathData="M111.89,117.2H102.11V122.07H111.89V117.2Z" android:strokeAlpha="0.6402" android:fillAlpha="0.6402"/>
+    <path android:fillColor="#ffffff" android:pathData="M111.89,100.17V122.07H102.11V100.17H111.89ZM111.28,100.78H102.72V121.46H111.28V100.78Z"/>
+    <path android:fillColor="#ffffff" android:pathData="M109.11,100.17V122.07H108.23V100.17H109.11Z"/>
+    <path android:fillColor="#ffffff" android:pathData="M102.11,100.17H99.67V107.47H102.11V100.17Z"/>
+    <path android:fillColor="#ffffff" android:pathData="M114.33,100.17H111.89V107.47H114.33V100.17Z"/>
+    <path android:fillColor="#f9f9f9" android:pathData="M100.89,100.17H99.67V107.47H100.89V100.17Z"/>
+    <path android:fillColor="#f9f9f9" android:pathData="M114.33,100.17H113.11V107.47H114.33V100.17Z"/>
+    <path android:fillColor="#ffffff" android:pathData="M102.11,114.77H99.67V122.07H102.11V114.77Z"/>
+    <path android:fillColor="#ffffff" android:pathData="M114.33,114.77H111.89V122.07H114.33V114.77Z"/>
+    <path android:fillColor="#f9f9f9" android:pathData="M100.89,114.77H99.67V122.07H100.89V114.77Z"/>
+    <path android:fillColor="#f9f9f9" android:pathData="M114.33,114.77H113.11V122.07H114.33V114.77Z"/>
+    <path android:fillColor="#ffffff" android:pathData="M106.05,100.48V122.07H105.17V100.48H106.05Z"/>
+    <path android:fillColor="@drawable/$svg_outdoor_ethernet_outlet_unplugged__5" android:pathData="M99.67,151.5L114.33,151.5A1.83,1.83 0,0 1,116.17 153.33L116.17,157A1.83,1.83 0,0 1,114.33 158.83L99.67,158.83A1.83,1.83 0,0 1,97.83 157L97.83,153.33A1.83,1.83 0,0 1,99.67 151.5z"/>
+    <path android:fillColor="@drawable/$svg_outdoor_ethernet_outlet_unplugged__6" android:pathData="M251.84,26H300.16C301.73,26 303,27.12 303,28.5V83.5C303,84.88 301.73,86 300.16,86H251.84C250.27,86 249,84.88 249,83.5V28.5C249,27.12 250.27,26 251.84,26Z" android:fillType="1"/>
+    <path android:fillColor="#1cd0e6" android:pathData="M282.16,50H270C269.17,50 268.5,50.67 268.5,51.5V57.07C268.5,57.9 269.17,58.57 270,58.57H282.16C282.99,58.57 283.66,57.9 283.66,57.07V51.5C283.66,50.67 282.99,50 282.16,50Z"/>
+    <path android:fillColor="#1cd0e6" android:pathData="M279.87,58.57H272.29V59.92C272.29,60.75 272.96,61.42 273.79,61.42H278.37C279.2,61.42 279.87,60.75 279.87,59.92V58.57Z"/>
+    <path android:fillColor="#00000000" android:pathData="M109,160.09V160.09C109,164.46 112.54,168 116.91,168H262C269.73,168 276,161.73 276,154V55" android:strokeColor="#1cd0e6" android:strokeWidth="2" android:strokeLineCap="round"/>
+</vector>

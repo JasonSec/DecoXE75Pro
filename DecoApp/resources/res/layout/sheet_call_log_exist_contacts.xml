@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/tpds_all_dp_10">
+    <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/tpds_card_view_spacing" app:layout_constrainedHeight="true" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toTopOf="0" app:layout_constraintVertical_bias="0" style="?attr/materialCardViewStyle">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/existing_contacts_recycle_view" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toTopOf="0"/>
+    </com.tplink.design.card.TPConstraintCardView>
+    <com.tplink.design.blank.TPBlankView android:id="@+id/call_log_empty_tv" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@mipmap/mp_ill_list_empty" android:text="@string/voip_no_contacts"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

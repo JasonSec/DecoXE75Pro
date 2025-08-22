@@ -1,0 +1,66 @@
+#!/bin/sh /etc/rc.common
+
+START=41
+STOP=90
+mtd_name=`cat /proc/mtd | grep "ART" | grep -o "mtd.."`
+
+USE_PROCD=1
+
+. /lib/wifi/wificommon.sh
+
+sysctl_cmd() {
+	echo "sysctl -w $1=$2" > /dev/console
+	sysctl -w $1=$2 >/dev/null 2>/dev/null
+}
+
+start_service() {
+	# echo 3 > /proc/sys/vm/drop_caches
+	[ -c /dev/dk0 ] || mknod /dev/dk0 c 63 0
+	[ -c /dev/dk1 ] || mknod /dev/dk1 c 63 1
+	[ -L /dev/caldata ] || ln -s /dev/${mtd_name} /dev/caldata
+    
+	if [ "$(/sbin/is_cal)" = "true" ]; then
+		touch /tmp/wifi_is_cal
+		wifi_init_wifi_mac
+	else
+		#/etc/init.d/qcmbr restart
+		# init nss pbuf params, fix pbuf not enough when hk_ol_num is 3
+		local board_name
+		[ -f /tmp/sysinfo/board_name ] && {
+			board_name=ap$(cat /tmp/sysinfo/board_name | awk -F 'ap' '{print$2}')
+		}
+		case "$board_name" in
+		ap-hk* | ap-oak*)
+			hk_ol_num="$(cat /lib/wifi/wifi_nss_hk_olnum)"
+				if [ $hk_ol_num -eq 3 ]; then
+					echo "do here"
+					sysctl_cmd dev.nss.n2hcfg.extra_pbuf_core0 10000000
+					sysctl_cmd dev.nss.n2hcfg.n2h_high_water_core0 72512
+					#initially after init 4k buf for 5G and 4k for 2G will be allocated, then range will be configured
+					sysctl_cmd dev.nss.n2hcfg.n2h_wifi_pool_buf 36864
+				fi
+			#fi
+		;;
+		ap-mp*)
+			hk_ol_num="$(cat /lib/wifi/wifi_nss_hk_olnum)"
+				if [ $hk_ol_num -eq 3 ]; then
+					echo "do here"
+					sysctl_cmd dev.nss.n2hcfg.extra_pbuf_core0 3200000
+					sysctl_cmd dev.nss.n2hcfg.n2h_high_water_core0 31648
+					sysctl_cmd dev.nss.n2hcfg.n2h_wifi_pool_buf 0
+				fi
+		;;
+		esac
+
+		/usr/sbin/qmbr_run > /dev/null 2>&1 &
+	fi
+	return 0
+}
+
+service_triggers() {
+    procd_add_reload_trigger "wifi" "iot_wifi"
+}
+
+reload_service() {
+    /etc/init.d/repacd restart > /dev/null 2>&1 &
+}

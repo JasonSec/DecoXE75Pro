@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16dp" android:paddingEnd="16dp">
+    <com.tplink.design.divider.MaterialDivider android:id="@+id/radio_frequency_divider" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.Divider"/>
+    <TextView android:id="@+id/radio_frequency_tv" android:paddingTop="8dp" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.TextView.Primary.Subtitle1"/>
+</LinearLayout>

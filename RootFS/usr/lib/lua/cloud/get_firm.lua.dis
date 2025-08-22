@@ -1,0 +1,225 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./cloud/get_firm.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  6
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.uci"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K2        ; R2 := "luci.model.getfirm"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["cursor"]
+    7 [-]: CALL      R2 1 2       ; R2 := R2()
+    8 [-]: NEWTABLE  R3 0 13      ; R3 := {} (size = 0,13)
+    9 [-]: SETTABLE  R3 K4 K5     ; R3["00000000"] := "UN"
+   10 [-]: SETTABLE  R3 K6 K7     ; R3["55530000"] := "US"
+   11 [-]: SETTABLE  R3 K8 K9     ; R3["45550000"] := "EU"
+   12 [-]: SETTABLE  R3 K10 K11   ; R3["4B520000"] := "KR"
+   13 [-]: SETTABLE  R3 K12 K13   ; R3["42520000"] := "BR"
+   14 [-]: SETTABLE  R3 K14 K15   ; R3["4A500000"] := "JP"
+   15 [-]: SETTABLE  R3 K16 K17   ; R3["43410000"] := "CA"
+   16 [-]: SETTABLE  R3 K18 K19   ; R3["41550000"] := "AU"
+   17 [-]: SETTABLE  R3 K20 K21   ; R3["52550000"] := "RU"
+   18 [-]: SETTABLE  R3 K22 K23   ; R3["53570000"] := "SW"
+   19 [-]: SETTABLE  R3 K24 K25   ; R3["54570000"] := "TW"
+   20 [-]: SETTABLE  R3 K26 K27   ; R3["5A470000"] := "ZG"
+   21 [-]: SETTABLE  R3 K28 K29   ; R3["53470000"] := "SG"
+   22 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_0)
+   23 [-]: CLOSURE   R5 1         ; R5 := closure(Function #0_1)
+   24 [-]: MOVE      R0 R1        ; R0 := R1
+   25 [-]: MOVE      R0 R2        ; R0 := R2
+   26 [-]: MOVE      R0 R3        ; R0 := R3
+   27 [-]: MOVE      R0 R4        ; R0 := R4
+   28 [-]: SETGLOBAL R5 K30       ; run := R5
+   29 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 21
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R0 K0        ; R0 := ""
+    3 [-]: EQ        1 R0 K0      ; if R0 ~= "" then goto 5 else goto 29
+    4 [-]: JMP       24           ; PC += 24 (goto 29)
+    5 [-]: GETGLOBAL R1 K1        ; R1 := string
+    6 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["gsub"]
+    7 [-]: MOVE      R2 R0        ; R2 := R0
+    8 [-]: LOADK     R3 K3        ; R3 := "-"
+    9 [-]: LOADK     R4 K0        ; R4 := ""
+   10 [-]: CALL      R1 4 2       ; R1 := R1(R2 to R4)
+   11 [-]: TEST      R1 1         ; if not R1 then goto 13 else goto 14
+   12 [-]: JMP       1            ; PC += 1 (goto 14)
+   13 [-]: LOADK     R1 K0        ; R1 := ""
+   14 [-]: GETGLOBAL R2 K1        ; R2 := string
+   15 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["match"]
+   16 [-]: MOVE      R3 R1        ; R3 := R1
+   17 [-]: LOADK     R4 K5        ; R4 := "%w+"
+   18 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+   19 [-]: TESTSET   R0 R2 1      ; if R2 then R0 := R2 ; goto 22 else goto 21
+   20 [-]: JMP       1            ; PC += 1 (goto 22)
+   21 [-]: LOADK     R0 K0        ; R0 := ""
+   22 [-]: GETGLOBAL R2 K1        ; R2 := string
+   23 [-]: GETTABLE  R2 R2 K6     ; R2 := R2["upper"]
+   24 [-]: MOVE      R3 R0        ; R3 := R0
+   25 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   26 [-]: TESTSET   R0 R2 1      ; if R2 then R0 := R2 ; goto 29 else goto 28
+   27 [-]: JMP       1            ; PC += 1 (goto 29)
+   28 [-]: LOADK     R0 K0        ; R0 := ""
+   29 [-]: RETURN    R0 2         ; return R0
+   30 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 33
+; #Upvalues:       4
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  17
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.sys"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    4 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    5 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    6 [-]: GETTABLE  R3 R3 K2     ; R3 := R3["getfirm_cached"]
+    7 [-]: LOADK     R4 K3        ; R4 := "MODEL"
+    8 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    9 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   10 [-]: SELF      R4 R4 K4     ; R5 := R4; R4 := R4["get"]
+   11 [-]: LOADK     R6 K5        ; R6 := "cloud_config"
+   12 [-]: LOADK     R7 K6        ; R7 := "info"
+   13 [-]: LOADK     R8 K7        ; R8 := "alias"
+   14 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+   15 [-]: TEST      R4 1         ; if not R4 then goto 17 else goto 18
+   16 [-]: JMP       1            ; PC += 1 (goto 18)
+   17 [-]: MOVE      R4 R3        ; R4 := R3
+   18 [-]: GETGLOBAL R5 K0        ; R5 := require
+   19 [-]: LOADK     R6 K8        ; R6 := "luci.model.app_cloudfirm"
+   20 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   21 [-]: GETTABLE  R6 R5 K9     ; R6 := R5["cloud_get_username"]
+   22 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   23 [-]: CALL      R6 2 3       ; R6 to R7 := R6(R7)
+   24 [-]: TEST      R6 0         ; if R6 then goto 26 else goto 28
+   25 [-]: JMP       2            ; PC += 2 (goto 28)
+   26 [-]: TESTSET   R8 R7 1      ; if R7 then R8 := R7 ; goto 29 else goto 28
+   27 [-]: JMP       1            ; PC += 1 (goto 29)
+   28 [-]: LOADNIL   R8 R8        ; R8 := nil
+   29 [-]: GETGLOBAL R9 K10       ; R9 := string
+   30 [-]: GETTABLE  R9 R9 K11    ; R9 := R9["gsub"]
+   31 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   32 [-]: GETTABLE  R10 R10 K2   ; R10 := R10["getfirm_cached"]
+   33 [-]: LOADK     R11 K3       ; R11 := "MODEL"
+   34 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   35 [-]: LOADK     R11 K12      ; R11 := "%c"
+   36 [-]: LOADK     R12 K13      ; R12 := ""
+   37 [-]: CALL      R9 4 2       ; R9 := R9(R10 to R12)
+   38 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   39 [-]: GETTABLE  R10 R10 K2   ; R10 := R10["getfirm_cached"]
+   40 [-]: LOADK     R11 K14      ; R11 := "SPECIAL_ID"
+   41 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   42 [-]: SELF      R10 R10 K15  ; R11 := R10; R10 := R10["trim"]
+   43 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   44 [-]: GETUPVAL  R11 U2       ; R11 := U2
+   45 [-]: GETTABLE  R11 R11 R10  ; R11 := R11[R10]
+   46 [-]: NEWTABLE  R12 1 0      ; R12 := {} (size = 1,0)
+   47 [-]: MOVE      R13 R9       ; R13 := R9
+   48 [-]: SETLIST   R12 1 1      ; R12[0] := R13 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=12, b=1, c=1, FPF=50
+   49 [-]: MOD       R12 K16 R12  ; R12 := "deco %s" % R12
+   50 [-]: TEST      R11 0        ; if R11 then goto 52 else goto 57
+   51 [-]: JMP       5            ; PC += 5 (goto 57)
+   52 [-]: NEWTABLE  R13 2 0      ; R13 := {} (size = 2,0)
+   53 [-]: MOVE      R14 R9       ; R14 := R9
+   54 [-]: MOVE      R15 R11      ; R15 := R11
+   55 [-]: SETLIST   R13 2 1      ; R13[0] to R13[1] := R14 to R15 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=13, b=2, c=1, FPF=50
+   56 [-]: MOD       R12 K17 R13  ; R12 := "deco %s(%s)" % R13
+   57 [-]: GETUPVAL  R13 U3       ; R13 := U3
+   58 [-]: GETUPVAL  R14 U0       ; R14 := U0
+   59 [-]: GETTABLE  R14 R14 K2   ; R14 := R14["getfirm_cached"]
+   60 [-]: LOADK     R15 K19      ; R15 := "MAC"
+   61 [-]: CALL      R14 2 0      ; R14 to top := R14(R15)
+   62 [-]: CALL      R13 0 2      ; R13 := R13(R14 to top)
+   63 [-]: SETTABLE  R2 K18 R13   ; R2["deviceMac"] := R13
+   64 [-]: GETUPVAL  R13 U3       ; R13 := U3
+   65 [-]: GETUPVAL  R14 U0       ; R14 := U0
+   66 [-]: GETTABLE  R14 R14 K2   ; R14 := R14["getfirm_cached"]
+   67 [-]: LOADK     R15 K21      ; R15 := "DEV_ID"
+   68 [-]: CALL      R14 2 0      ; R14 to top := R14(R15)
+   69 [-]: CALL      R13 0 2      ; R13 := R13(R14 to top)
+   70 [-]: SETTABLE  R2 K20 R13   ; R2["deviceId"] := R13
+   71 [-]: GETUPVAL  R13 U3       ; R13 := U3
+   72 [-]: GETUPVAL  R14 U0       ; R14 := U0
+   73 [-]: GETTABLE  R14 R14 K2   ; R14 := R14["getfirm_cached"]
+   74 [-]: LOADK     R15 K23      ; R15 := "HW_ID"
+   75 [-]: CALL      R14 2 0      ; R14 to top := R14(R15)
+   76 [-]: CALL      R13 0 2      ; R13 := R13(R14 to top)
+   77 [-]: SETTABLE  R2 K22 R13   ; R2["hwId"] := R13
+   78 [-]: GETUPVAL  R13 U3       ; R13 := U3
+   79 [-]: GETUPVAL  R14 U0       ; R14 := U0
+   80 [-]: GETTABLE  R14 R14 K2   ; R14 := R14["getfirm_cached"]
+   81 [-]: LOADK     R15 K25      ; R15 := "FW_ID"
+   82 [-]: CALL      R14 2 0      ; R14 to top := R14(R15)
+   83 [-]: CALL      R13 0 2      ; R13 := R13(R14 to top)
+   84 [-]: SETTABLE  R2 K24 R13   ; R2["fwId"] := R13
+   85 [-]: SETTABLE  R2 K26 R9    ; R2["deviceName"] := R9
+   86 [-]: SETTABLE  R2 K27 R12   ; R2["deviceModel"] := R12
+   87 [-]: GETGLOBAL R13 K10      ; R13 := string
+   88 [-]: GETTABLE  R13 R13 K11  ; R13 := R13["gsub"]
+   89 [-]: GETUPVAL  R14 U0       ; R14 := U0
+   90 [-]: GETTABLE  R14 R14 K2   ; R14 := R14["getfirm_cached"]
+   91 [-]: LOADK     R15 K29      ; R15 := "HARDVERSION"
+   92 [-]: CALL      R14 2 2      ; R14 := R14(R15)
+   93 [-]: LOADK     R15 K12      ; R15 := "%c"
+   94 [-]: LOADK     R16 K13      ; R16 := ""
+   95 [-]: CALL      R13 4 2      ; R13 := R13(R14 to R16)
+   96 [-]: SETTABLE  R2 K28 R13   ; R2["deviceHwVer"] := R13
+   97 [-]: GETGLOBAL R13 K10      ; R13 := string
+   98 [-]: GETTABLE  R13 R13 K11  ; R13 := R13["gsub"]
+   99 [-]: GETUPVAL  R14 U0       ; R14 := U0
+  100 [-]: GETTABLE  R14 R14 K2   ; R14 := R14["getfirm_cached"]
+  101 [-]: LOADK     R15 K31      ; R15 := "SOFTVERSION"
+  102 [-]: CALL      R14 2 2      ; R14 := R14(R15)
+  103 [-]: LOADK     R15 K12      ; R15 := "%c"
+  104 [-]: LOADK     R16 K13      ; R16 := ""
+  105 [-]: CALL      R13 4 2      ; R13 := R13(R14 to R16)
+  106 [-]: SETTABLE  R2 K30 R13   ; R2["fwVer"] := R13
+  107 [-]: SETTABLE  R2 K7 R4     ; R2["alias"] := R4
+  108 [-]: SETTABLE  R2 K32 K33   ; R2["tcspVer"] := "1.2"
+  109 [-]: TESTSET   R13 R8 1     ; if R8 then R13 := R8 ; goto 112 else goto 111
+  110 [-]: JMP       1            ; PC += 1 (goto 112)
+  111 [-]: LOADK     R13 K13      ; R13 := ""
+  112 [-]: SETTABLE  R2 K34 R13   ; R2["cloudUserName"] := R13
+  113 [-]: GETUPVAL  R13 U3       ; R13 := U3
+  114 [-]: GETUPVAL  R14 U0       ; R14 := U0
+  115 [-]: GETTABLE  R14 R14 K2   ; R14 := R14["getfirm_cached"]
+  116 [-]: LOADK     R15 K36      ; R15 := "OEM_ID"
+  117 [-]: CALL      R14 2 0      ; R14 to top := R14(R15)
+  118 [-]: CALL      R13 0 2      ; R13 := R13(R14 to top)
+  119 [-]: SETTABLE  R2 K35 R13   ; R2["oemId"] := R13
+  120 [-]: GETUPVAL  R13 U1       ; R13 := U1
+  121 [-]: SELF      R13 R13 K37  ; R14 := R13; R13 := R13["get_profile"]
+  122 [-]: LOADK     R15 K38      ; R15 := "product_type"
+  123 [-]: LOADK     R16 K39      ; R16 := "type"
+  124 [-]: CALL      R13 4 2      ; R13 := R13(R14 to R16)
+  125 [-]: EQ        0 R13 K40    ; if R13 == "mercusys" then goto 127 else goto 129
+  126 [-]: JMP       2            ; PC += 2 (goto 129)
+  127 [-]: SETTABLE  R2 K41 K42   ; R2["deviceType"] := "MER.MESH"
+  128 [-]: JMP       1            ; PC += 1 (goto 130)
+  129 [-]: SETTABLE  R2 K41 K43   ; R2["deviceType"] := "HOMEWIFISYSTEM"
+  130 [-]: SETTABLE  R1 K44 K45   ; R1["method"] := "helloCloud"
+  131 [-]: SETTABLE  R1 K46 R2    ; R1["params"] := R2
+  132 [-]: RETURN    R1 2         ; return R1
+  133 [-]: RETURN    R0 1         ; return 
+
+

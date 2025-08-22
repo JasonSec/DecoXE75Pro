@@ -1,0 +1,101 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./cloud/unbindDevice.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.tools.debug"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K2        ; R2 := "cloud.cloud_error"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: GETGLOBAL R2 K0        ; R2 := require
+    7 [-]: LOADK     R3 K3        ; R3 := "luci.model.uci"
+    8 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    9 [-]: GETGLOBAL R3 K0        ; R3 := require
+   10 [-]: LOADK     R4 K4        ; R4 := "luci.model.locker"
+   11 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   12 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["Locker"]
+   13 [-]: LOADK     R4 K6        ; R4 := "/var/run/unbind_device.lock"
+   14 [-]: GETTABLE  R5 R2 K7     ; R5 := R2["cursor"]
+   15 [-]: CALL      R5 1 2       ; R5 := R5()
+   16 [-]: GETTABLE  R6 R1 K8     ; R6 := R1["ERR_CODE"]
+   17 [-]: CLOSURE   R7 0         ; R7 := closure(Function #0_0)
+   18 [-]: MOVE      R0 R3        ; R0 := R3
+   19 [-]: MOVE      R0 R4        ; R0 := R4
+   20 [-]: MOVE      R0 R0        ; R0 := R0
+   21 [-]: MOVE      R0 R5        ; R0 := R5
+   22 [-]: MOVE      R0 R6        ; R0 := R6
+   23 [-]: MOVE      R0 R1        ; R0 := R1
+   24 [-]: SETGLOBAL R7 K9        ; run := R7
+   25 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 14
+; #Upvalues:       6
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    4 [-]: SELF      R2 R1 K0     ; R3 := R1; R2 := R1["lock"]
+    5 [-]: CALL      R2 2 1       ;  := R2(R3)
+    6 [-]: GETUPVAL  R2 U2        ; R2 := U2
+    7 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["printf"]
+    8 [-]: LOADK     R3 K2        ; R3 := "handling unbindDevice request from cloud..."
+    9 [-]: CALL      R2 2 1       ;  := R2(R3)
+   10 [-]: GETUPVAL  R2 U3        ; R2 := U3
+   11 [-]: SELF      R2 R2 K3     ; R3 := R2; R2 := R2["get"]
+   12 [-]: LOADK     R4 K4        ; R4 := "cloud_config"
+   13 [-]: LOADK     R5 K5        ; R5 := "device_status"
+   14 [-]: LOADK     R6 K6        ; R6 := "need_unbind"
+   15 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   16 [-]: GETGLOBAL R3 K7        ; R3 := tonumber
+   17 [-]: MOVE      R4 R2        ; R4 := R2
+   18 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   19 [-]: EQ        0 R3 K8      ; if R3 == Unknown_Type_Error then goto 21 else goto 38
+   20 [-]: JMP       17           ; PC += 17 (goto 38)
+   21 [-]: GETUPVAL  R3 U3        ; R3 := U3
+   22 [-]: SELF      R3 R3 K9     ; R4 := R3; R3 := R3["set"]
+   23 [-]: LOADK     R5 K4        ; R5 := "cloud_config"
+   24 [-]: LOADK     R6 K5        ; R6 := "device_status"
+   25 [-]: LOADK     R7 K6        ; R7 := "need_unbind"
+   26 [-]: LOADK     R8 K10       ; R8 := "0"
+   27 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   28 [-]: GETUPVAL  R3 U3        ; R3 := U3
+   29 [-]: SELF      R3 R3 K11    ; R4 := R3; R3 := R3["delete"]
+   30 [-]: LOADK     R5 K4        ; R5 := "cloud_config"
+   31 [-]: LOADK     R6 K12       ; R6 := "owner"
+   32 [-]: CALL      R3 4 1       ;  := R3(R4 to R6)
+   33 [-]: GETUPVAL  R3 U3        ; R3 := U3
+   34 [-]: SELF      R3 R3 K13    ; R4 := R3; R3 := R3["commit"]
+   35 [-]: LOADK     R5 K4        ; R5 := "cloud_config"
+   36 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+   37 [-]: JMP       6            ; PC += 6 (goto 44)
+   38 [-]: GETGLOBAL R3 K14       ; R3 := require
+   39 [-]: LOADK     R4 K15       ; R4 := "luci.model.app_cloudfirm"
+   40 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   41 [-]: GETTABLE  R4 R3 K16    ; R4 := R3["config_factory"]
+   42 [-]: LOADBOOL  R5 1 0       ; R5 := true
+   43 [-]: CALL      R4 2 1       ;  := R4(R5)
+   44 [-]: SELF      R3 R1 K17    ; R4 := R1; R3 := R1["close"]
+   45 [-]: CALL      R3 2 1       ;  := R3(R4)
+   46 [-]: GETUPVAL  R3 U4        ; R3 := U4
+   47 [-]: GETUPVAL  R4 U5        ; R4 := U5
+   48 [-]: GETTABLE  R4 R4 K18    ; R4 := R4["ERROR_MSG"]
+   49 [-]: GETTABLE  R4 R4 K19    ; R4 := R4["ERROR_NONE"]
+   50 [-]: GETTABLE  R4 R4 K8     ; R4 := R4[Unknown_Type_Error]
+   51 [-]: SETTABLE  R0 R3 R4     ; R0[R3] := R4
+   52 [-]: RETURN    R0 2         ; return R0
+   53 [-]: RETURN    R0 1         ; return 
+
+

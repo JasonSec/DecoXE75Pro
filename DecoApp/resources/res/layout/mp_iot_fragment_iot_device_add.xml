@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:background="?android:attr/colorBackground" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <RelativeLayout android:id="@+id/add_pag_view" android:layout_width="match_parent" android:layout_height="0dp" android:importantForAccessibility="no" app:layout_constraintBottom_toTopOf="@+id/bottom_tip" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/toolbar"/>
+    <TextView android:gravity="center" android:id="@+id/bottom_tip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_20" android:layout_marginRight="@dimen/tpds_all_dp_20" android:layout_marginBottom="84dp" android:text="@string/mp_iot_smart_iot_device_pairing" android:layout_marginHorizontal="@dimen/tpds_all_dp_20" app:layout_constraintBottom_toBottomOf="0" style="@style/Widget.TPDesign.TextView.Primary.Title"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

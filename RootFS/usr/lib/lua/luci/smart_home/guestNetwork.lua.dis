@@ -1,0 +1,290 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/smart_home/guestNetwork.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  10
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.smart_home_controller"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K2        ; R2 := "luci.controller.admin.mobile_app.wireless"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    7 [-]: LOADK     R3 K3        ; R3 := "wlan"
+    8 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_0)
+    9 [-]: SETTABLE  R2 K4 R4     ; R2["version"] := R4
+   10 [-]: CLOSURE   R4 1         ; R4 := closure(Function #0_1)
+   11 [-]: CLOSURE   R5 2         ; R5 := closure(Function #0_2)
+   12 [-]: CLOSURE   R6 3         ; R6 := closure(Function #0_3)
+   13 [-]: CLOSURE   R7 4         ; R7 := closure(Function #0_4)
+   14 [-]: NEWTABLE  R8 0 3       ; R8 := {} (size = 0,3)
+   15 [-]: NEWTABLE  R9 0 4       ; R9 := {} (size = 0,4)
+   16 [-]: SETTABLE  R9 K6 R1     ; R9["ctl"] := R1
+   17 [-]: SETTABLE  R9 K7 R3     ; R9["form"] := R3
+   18 [-]: SETTABLE  R9 K8 K9     ; R9["oper"] := "read"
+   19 [-]: SETTABLE  R9 K10 R4    ; R9["cb"] := R4
+   20 [-]: SETTABLE  R8 K5 R9     ; R8["query"] := R9
+   21 [-]: NEWTABLE  R9 0 5       ; R9 := {} (size = 0,5)
+   22 [-]: SETTABLE  R9 K6 R1     ; R9["ctl"] := R1
+   23 [-]: SETTABLE  R9 K7 R3     ; R9["form"] := R3
+   24 [-]: SETTABLE  R9 K8 K12    ; R9["oper"] := "write"
+   25 [-]: SETTABLE  R9 K10 R5    ; R9["cb"] := R5
+   26 [-]: SETTABLE  R9 K13 R6    ; R9["pre_hook"] := R6
+   27 [-]: SETTABLE  R8 K11 R9    ; R8["execute"] := R9
+   28 [-]: NEWTABLE  R9 0 5       ; R9 := {} (size = 0,5)
+   29 [-]: SETTABLE  R9 K6 R1     ; R9["ctl"] := R1
+   30 [-]: SETTABLE  R9 K7 R3     ; R9["form"] := R3
+   31 [-]: SETTABLE  R9 K8 K12    ; R9["oper"] := "write"
+   32 [-]: SETTABLE  R9 K10 R5    ; R9["cb"] := R5
+   33 [-]: SETTABLE  R9 K13 R7    ; R9["pre_hook"] := R7
+   34 [-]: SETTABLE  R8 K14 R9    ; R8["setGuestNetwork"] := R9
+   35 [-]: CLOSURE   R9 5         ; R9 := closure(Function #0_5)
+   36 [-]: MOVE      R0 R0        ; R0 := R0
+   37 [-]: MOVE      R0 R8        ; R0 := R8
+   38 [-]: SETTABLE  R2 K15 R9    ; R2["dispatch"] := R9
+   39 [-]: RETURN    R2 2         ; return R2
+   40 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 14
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: LOADK     R0 K0        ; R0 := "1.0"
+    1 [-]: RETURN    R0 2         ; return R0
+    2 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 18
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: TEST      R0 0         ; if R0 then goto 3 else goto 9
+    2 [-]: JMP       6            ; PC += 6 (goto 9)
+    3 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["band2_4"]
+    4 [-]: TEST      R2 0         ; if R2 then goto 6 else goto 9
+    5 [-]: JMP       3            ; PC += 3 (goto 9)
+    6 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["band5_1"]
+    7 [-]: TEST      R2 1         ; if not R2 then goto 9 else goto 11
+    8 [-]: JMP       2            ; PC += 2 (goto 11)
+    9 [-]: LOADNIL   R2 R2        ; R2 := nil
+   10 [-]: RETURN    R2 2         ; return R2
+   11 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+   12 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   13 [-]: SETTABLE  R2 K2 R3     ; R2["band2G"] := R3
+   14 [-]: GETTABLE  R3 R2 K2     ; R3 := R2["band2G"]
+   15 [-]: GETTABLE  R4 R0 K0     ; R4 := R0["band2_4"]
+   16 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["guest"]
+   17 [-]: GETTABLE  R4 R4 K5     ; R4 := R4["enable"]
+   18 [-]: SETTABLE  R3 K3 R4     ; R3["enabled"] := R4
+   19 [-]: GETTABLE  R3 R2 K2     ; R3 := R2["band2G"]
+   20 [-]: GETTABLE  R4 R0 K0     ; R4 := R0["band2_4"]
+   21 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["guest"]
+   22 [-]: GETTABLE  R4 R4 K6     ; R4 := R4["ssid"]
+   23 [-]: SETTABLE  R3 K6 R4     ; R3["ssid"] := R4
+   24 [-]: GETTABLE  R3 R2 K2     ; R3 := R2["band2G"]
+   25 [-]: GETTABLE  R4 R0 K0     ; R4 := R0["band2_4"]
+   26 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["guest"]
+   27 [-]: GETTABLE  R4 R4 K7     ; R4 := R4["password"]
+   28 [-]: SETTABLE  R3 K7 R4     ; R3["password"] := R4
+   29 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   30 [-]: SETTABLE  R2 K8 R3     ; R2["band5G"] := R3
+   31 [-]: GETTABLE  R3 R2 K8     ; R3 := R2["band5G"]
+   32 [-]: GETTABLE  R4 R0 K1     ; R4 := R0["band5_1"]
+   33 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["guest"]
+   34 [-]: GETTABLE  R4 R4 K5     ; R4 := R4["enable"]
+   35 [-]: SETTABLE  R3 K3 R4     ; R3["enabled"] := R4
+   36 [-]: GETTABLE  R3 R2 K8     ; R3 := R2["band5G"]
+   37 [-]: GETTABLE  R4 R0 K1     ; R4 := R0["band5_1"]
+   38 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["guest"]
+   39 [-]: GETTABLE  R4 R4 K6     ; R4 := R4["ssid"]
+   40 [-]: SETTABLE  R3 K6 R4     ; R3["ssid"] := R4
+   41 [-]: GETTABLE  R3 R2 K8     ; R3 := R2["band5G"]
+   42 [-]: GETTABLE  R4 R0 K1     ; R4 := R0["band5_1"]
+   43 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["guest"]
+   44 [-]: GETTABLE  R4 R4 K7     ; R4 := R4["password"]
+   45 [-]: SETTABLE  R3 K7 R4     ; R3["password"] := R4
+   46 [-]: GETTABLE  R3 R0 K9     ; R3 := R0["band5_2"]
+   47 [-]: TEST      R3 0         ; if R3 then goto 49 else goto 66
+   48 [-]: JMP       17           ; PC += 17 (goto 66)
+   49 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   50 [-]: SETTABLE  R2 K10 R3    ; R2["band5G2"] := R3
+   51 [-]: GETTABLE  R3 R2 K10    ; R3 := R2["band5G2"]
+   52 [-]: GETTABLE  R4 R0 K9     ; R4 := R0["band5_2"]
+   53 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["guest"]
+   54 [-]: GETTABLE  R4 R4 K5     ; R4 := R4["enable"]
+   55 [-]: SETTABLE  R3 K3 R4     ; R3["enabled"] := R4
+   56 [-]: GETTABLE  R3 R2 K10    ; R3 := R2["band5G2"]
+   57 [-]: GETTABLE  R4 R0 K9     ; R4 := R0["band5_2"]
+   58 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["guest"]
+   59 [-]: GETTABLE  R4 R4 K6     ; R4 := R4["ssid"]
+   60 [-]: SETTABLE  R3 K6 R4     ; R3["ssid"] := R4
+   61 [-]: GETTABLE  R3 R2 K10    ; R3 := R2["band5G2"]
+   62 [-]: GETTABLE  R4 R0 K9     ; R4 := R0["band5_2"]
+   63 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["guest"]
+   64 [-]: GETTABLE  R4 R4 K7     ; R4 := R4["password"]
+   65 [-]: SETTABLE  R3 K7 R4     ; R3["password"] := R4
+   66 [-]: RETURN    R2 2         ; return R2
+   67 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 41
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: RETURN    R0 2         ; return R0
+    1 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 45
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["band2G"]
+    2 [-]: TEST      R2 0         ; if R2 then goto 4 else goto 14
+    3 [-]: JMP       10           ; PC += 10 (goto 14)
+    4 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    5 [-]: SETTABLE  R1 K1 R2     ; R1["band2_4"] := R2
+    6 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["band2_4"]
+    7 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+    8 [-]: SETTABLE  R2 K2 R3     ; R2["guest"] := R3
+    9 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["band2_4"]
+   10 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["guest"]
+   11 [-]: GETTABLE  R3 R0 K0     ; R3 := R0["band2G"]
+   12 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["enabled"]
+   13 [-]: SETTABLE  R2 K3 R3     ; R2["enable"] := R3
+   14 [-]: GETTABLE  R2 R0 K5     ; R2 := R0["band5G"]
+   15 [-]: TEST      R2 0         ; if R2 then goto 17 else goto 27
+   16 [-]: JMP       10           ; PC += 10 (goto 27)
+   17 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+   18 [-]: SETTABLE  R1 K6 R2     ; R1["band5_1"] := R2
+   19 [-]: GETTABLE  R2 R1 K6     ; R2 := R1["band5_1"]
+   20 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   21 [-]: SETTABLE  R2 K2 R3     ; R2["guest"] := R3
+   22 [-]: GETTABLE  R2 R1 K6     ; R2 := R1["band5_1"]
+   23 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["guest"]
+   24 [-]: GETTABLE  R3 R0 K5     ; R3 := R0["band5G"]
+   25 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["enabled"]
+   26 [-]: SETTABLE  R2 K3 R3     ; R2["enable"] := R3
+   27 [-]: GETGLOBAL R2 K7        ; R2 := require
+   28 [-]: LOADK     R3 K8        ; R3 := "luci.model.mode"
+   29 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   30 [-]: GETTABLE  R3 R0 K9     ; R3 := R0["band5G2"]
+   31 [-]: TEST      R3 0         ; if R3 then goto 33 else goto 47
+   32 [-]: JMP       14           ; PC += 14 (goto 47)
+   33 [-]: GETTABLE  R3 R2 K10    ; R3 := R2["is_tri_band_support"]
+   34 [-]: CALL      R3 1 2       ; R3 := R3()
+   35 [-]: EQ        0 R3 K11     ; if R3 == true then goto 37 else goto 47
+   36 [-]: JMP       10           ; PC += 10 (goto 47)
+   37 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   38 [-]: SETTABLE  R1 K12 R3    ; R1["band5_2"] := R3
+   39 [-]: GETTABLE  R3 R1 K12    ; R3 := R1["band5_2"]
+   40 [-]: NEWTABLE  R4 0 0       ; R4 := {} (size = 0,0)
+   41 [-]: SETTABLE  R3 K2 R4     ; R3["guest"] := R4
+   42 [-]: GETTABLE  R3 R1 K12    ; R3 := R1["band5_2"]
+   43 [-]: GETTABLE  R3 R3 K2     ; R3 := R3["guest"]
+   44 [-]: GETTABLE  R4 R0 K9     ; R4 := R0["band5G2"]
+   45 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["enabled"]
+   46 [-]: SETTABLE  R3 K3 R4     ; R3["enable"] := R4
+   47 [-]: RETURN    R1 2         ; return R1
+   48 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 66
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["enabled"]
+    2 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["band"]
+    3 [-]: SELF      R3 R3 K2     ; R4 := R3; R3 := R3["upper"]
+    4 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    5 [-]: EQ        1 R3 K3      ; if R3 ~= "ALL" then goto 7 else goto 13
+    6 [-]: JMP       6            ; PC += 6 (goto 13)
+    7 [-]: EQ        1 R3 K4      ; if R3 ~= "2G" then goto 9 else goto 13
+    8 [-]: JMP       4            ; PC += 4 (goto 13)
+    9 [-]: EQ        1 R3 K5      ; if R3 ~= "5G" then goto 11 else goto 13
+   10 [-]: JMP       2            ; PC += 2 (goto 13)
+   11 [-]: LOADK     R4 K6        ; R4 := Unknown_Type_Error
+   12 [-]: RETURN    R4 2         ; return R4
+   13 [-]: EQ        1 R3 K4      ; if R3 ~= "2G" then goto 15 else goto 17
+   14 [-]: JMP       2            ; PC += 2 (goto 17)
+   15 [-]: EQ        0 R3 K3      ; if R3 == "ALL" then goto 17 else goto 25
+   16 [-]: JMP       8            ; PC += 8 (goto 25)
+   17 [-]: NEWTABLE  R4 0 0       ; R4 := {} (size = 0,0)
+   18 [-]: SETTABLE  R1 K7 R4     ; R1["band2_4"] := R4
+   19 [-]: GETTABLE  R4 R1 K7     ; R4 := R1["band2_4"]
+   20 [-]: NEWTABLE  R5 0 0       ; R5 := {} (size = 0,0)
+   21 [-]: SETTABLE  R4 K8 R5     ; R4["guest"] := R5
+   22 [-]: GETTABLE  R4 R1 K7     ; R4 := R1["band2_4"]
+   23 [-]: GETTABLE  R4 R4 K8     ; R4 := R4["guest"]
+   24 [-]: SETTABLE  R4 K9 R2     ; R4["enable"] := R2
+   25 [-]: EQ        1 R3 K5      ; if R3 ~= "5G" then goto 27 else goto 29
+   26 [-]: JMP       2            ; PC += 2 (goto 29)
+   27 [-]: EQ        0 R3 K3      ; if R3 == "ALL" then goto 29 else goto 52
+   28 [-]: JMP       23           ; PC += 23 (goto 52)
+   29 [-]: NEWTABLE  R4 0 0       ; R4 := {} (size = 0,0)
+   30 [-]: SETTABLE  R1 K10 R4    ; R1["band5_1"] := R4
+   31 [-]: GETTABLE  R4 R1 K10    ; R4 := R1["band5_1"]
+   32 [-]: NEWTABLE  R5 0 0       ; R5 := {} (size = 0,0)
+   33 [-]: SETTABLE  R4 K8 R5     ; R4["guest"] := R5
+   34 [-]: GETTABLE  R4 R1 K10    ; R4 := R1["band5_1"]
+   35 [-]: GETTABLE  R4 R4 K8     ; R4 := R4["guest"]
+   36 [-]: SETTABLE  R4 K9 R2     ; R4["enable"] := R2
+   37 [-]: GETGLOBAL R4 K11       ; R4 := require
+   38 [-]: LOADK     R5 K12       ; R5 := "luci.model.mode"
+   39 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   40 [-]: GETTABLE  R5 R4 K13    ; R5 := R4["is_tri_band_support"]
+   41 [-]: CALL      R5 1 2       ; R5 := R5()
+   42 [-]: EQ        0 R5 K14     ; if R5 == true then goto 44 else goto 52
+   43 [-]: JMP       8            ; PC += 8 (goto 52)
+   44 [-]: NEWTABLE  R5 0 0       ; R5 := {} (size = 0,0)
+   45 [-]: SETTABLE  R1 K15 R5    ; R1["band5_2"] := R5
+   46 [-]: GETTABLE  R5 R1 K15    ; R5 := R1["band5_2"]
+   47 [-]: NEWTABLE  R6 0 0       ; R6 := {} (size = 0,0)
+   48 [-]: SETTABLE  R5 K8 R6     ; R5["guest"] := R6
+   49 [-]: GETTABLE  R5 R1 K15    ; R5 := R1["band5_2"]
+   50 [-]: GETTABLE  R5 R5 K8     ; R5 := R5["guest"]
+   51 [-]: SETTABLE  R5 K9 R2     ; R5["enable"] := R2
+   52 [-]: RETURN    R1 2         ; return R1
+   53 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 115
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+

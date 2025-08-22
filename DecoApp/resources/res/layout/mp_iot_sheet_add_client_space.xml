@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.tplink.design.card.TPConstraintCardView android:id="@+id/add_space_name_ccv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" app:layout_constraintTop_toTopOf="0" style="@style/Widget.TPDesign.CardView">
+            <com.tplink.design.text.TPTextField android:id="@+id/add_space_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/mp_iot_m6_add_iot_space_hint" app:boxStrokeWidth="0dp" app:boxStrokeWidthFocused="0dp" style="@style/Widget.TPDesign.TextInputLayout.NoTitle"/>
+        </com.tplink.design.card.TPConstraintCardView>
+        <com.tplink.design.list.TPListSectionView android:id="@+id/add_space_select_icon_sv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:itemTitle="@string/mp_iot_m6_shortcut_function_describe_select_icon" app:layout_constraintTop_toBottomOf="@+id/add_space_name_ccv"/>
+        <com.tplink.design.card.TPConstraintCardView android:id="@+id/add_space_icon_ccv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp" app:layout_constraintTop_toBottomOf="@+id/add_space_select_icon_sv" style="@style/Widget.TPDesign.CardView">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/add_space_icon_rv" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </com.tplink.design.card.TPConstraintCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

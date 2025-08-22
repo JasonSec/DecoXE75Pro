@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.design.layout.TPRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/device_refresh_layout" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+    <com.tplink.design.indicator.TPLoadingIndicator android:id="@+id/loading_indicator" style="@style/Widget.TPDesign.RefreshLayout.Header"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <TextView android:id="@+id/describe_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/mp_iot_smart_action_device_list_description" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+        <com.tplink.design.list.TPListSectionView android:id="@+id/device_list_title_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/common_lights"/>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/device_list_cv" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.CardView">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/device_list_rv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+        </com.google.android.material.card.MaterialCardView>
+        <com.tplink.design.blank.TPBlankView android:id="@+id/device_blank_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@mipmap/mp_ill_list_empty" android:text="@string/mp_iot_smart_device_list_empty_content" app:loadingText=""/>
+    </LinearLayout>
+</com.tplink.design.layout.TPRefreshLayout>

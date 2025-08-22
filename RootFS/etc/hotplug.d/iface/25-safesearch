@@ -1,0 +1,6 @@
+logger "safesearch hotplug" $ACTION $INTERFACE
+[ "ifup" == "$ACTION" ] && [ "br-wan" == "$INTERFACE" ] {
+	/etc/init.d/safesearch reload
+	logger "[safesearch] hotplug: iface reload"
+}
+

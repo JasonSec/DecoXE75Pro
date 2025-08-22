@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.design.card.TPConstraintCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/dynamic_dns_setting_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/tpds_card_view_spacing" style="@style/Widget.TPDesign.CardView">
+    <com.tplink.design.list.TPTwoLineItemView android:id="@+id/dynamic_dns_setting_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/mp_wl_common_dns"/>
+</com.tplink.design.card.TPConstraintCardView>

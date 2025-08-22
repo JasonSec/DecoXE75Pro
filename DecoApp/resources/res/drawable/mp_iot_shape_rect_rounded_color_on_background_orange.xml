@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <corners android:radius="5dp"/>
+    <solid android:color="#f7e7d2"/>
+    <padding android:left="@dimen/tpds_all_dp_6" android:top="@dimen/tpds_all_dp_2" android:right="@dimen/tpds_all_dp_6" android:bottom="@dimen/tpds_all_dp_2"/>
+</shape>

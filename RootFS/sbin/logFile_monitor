@@ -1,0 +1,11 @@
+#!/bin/sh
+LOG_FILE="/tmp/.avira/logFile.log"
+MAX_FILE_SIZE_KB=2048
+
+
+FILE_SIZE_BYTES=$( (wc -c "${LOG_FILE}" | awk '{print $1}')  2> /dev/null )
+if [ -n "${FILE_SIZE_BYTES}" ]; then
+  if [ $((FILE_SIZE_BYTES)) -ge $((MAX_FILE_SIZE_KB*1024)) ] ; then
+      rm "${LOG_FILE}"
+  fi
+fi

@@ -1,0 +1,316 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/asycrypto.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.asycrypto"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.uci"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K7        ; R1 := luci
+    9 [-]: GETTABLE  R1 R1 K8     ; R1 := R1["util"]
+   10 [-]: GETTABLE  R1 R1 K9     ; R1 := R1["class"]
+   11 [-]: CALL      R1 1 2       ; R1 := R1()
+   12 [-]: SETGLOBAL R1 K6        ; Crypto := R1
+   13 [-]: CLOSURE   R1 0         ; R1 := closure(Function #0_0)
+   14 [-]: MOVE      R0 R0        ; R0 := R0
+   15 [-]: SETGLOBAL R1 K10       ; rsa_read_pubkey := R1
+   16 [-]: CLOSURE   R1 1         ; R1 := closure(Function #0_1)
+   17 [-]: MOVE      R0 R0        ; R0 := R0
+   18 [-]: SETGLOBAL R1 K11       ; rsa_read_prikey := R1
+   19 [-]: CLOSURE   R1 2         ; R1 := closure(Function #0_2)
+   20 [-]: MOVE      R0 R0        ; R0 := R0
+   21 [-]: SETGLOBAL R1 K12       ; rsa_gen_keys := R1
+   22 [-]: CLOSURE   R1 3         ; R1 := closure(Function #0_3)
+   23 [-]: SETGLOBAL R1 K13       ; rsa_encrypt := R1
+   24 [-]: CLOSURE   R1 4         ; R1 := closure(Function #0_4)
+   25 [-]: SETGLOBAL R1 K14       ; rsa_decrypt := R1
+   26 [-]: CLOSURE   R1 5         ; R1 := closure(Function #0_5)
+   27 [-]: SETGLOBAL R1 K15       ; rsa_decrypt_reverse := R1
+   28 [-]: GETGLOBAL R1 K6        ; R1 := Crypto
+   29 [-]: CLOSURE   R2 6         ; R2 := closure(Function #0_6)
+   30 [-]: SETTABLE  R1 K16 R2    ; R1["__init__"] := R2
+   31 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 57
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["cursor"]
+    2 [-]: CALL      R0 1 2       ; R0 := R0()
+    3 [-]: NEWTABLE  R1 0 2       ; R1 := {} (size = 0,2)
+    4 [-]: SELF      R2 R0 K2     ; R3 := R0; R2 := R0["get"]
+    5 [-]: LOADK     R4 K3        ; R4 := "rsa_mgnt"
+    6 [-]: LOADK     R5 K4        ; R5 := "keys"
+    7 [-]: LOADK     R6 K1        ; R6 := "n"
+    8 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+    9 [-]: TEST      R2 1         ; if not R2 then goto 11 else goto 12
+   10 [-]: JMP       1            ; PC += 1 (goto 12)
+   11 [-]: LOADK     R2 K5        ; R2 := ""
+   12 [-]: SETTABLE  R1 K1 R2     ; R1["n"] := R2
+   13 [-]: SELF      R2 R0 K2     ; R3 := R0; R2 := R0["get"]
+   14 [-]: LOADK     R4 K3        ; R4 := "rsa_mgnt"
+   15 [-]: LOADK     R5 K4        ; R5 := "keys"
+   16 [-]: LOADK     R6 K6        ; R6 := "e"
+   17 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   18 [-]: TEST      R2 1         ; if not R2 then goto 20 else goto 21
+   19 [-]: JMP       1            ; PC += 1 (goto 21)
+   20 [-]: LOADK     R2 K5        ; R2 := ""
+   21 [-]: SETTABLE  R1 K6 R2     ; R1["e"] := R2
+   22 [-]: RETURN    R1 2         ; return R1
+   23 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 69
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["cursor"]
+    2 [-]: CALL      R0 1 2       ; R0 := R0()
+    3 [-]: NEWTABLE  R1 0 3       ; R1 := {} (size = 0,3)
+    4 [-]: SELF      R2 R0 K2     ; R3 := R0; R2 := R0["get"]
+    5 [-]: LOADK     R4 K3        ; R4 := "rsa_mgnt"
+    6 [-]: LOADK     R5 K4        ; R5 := "keys"
+    7 [-]: LOADK     R6 K1        ; R6 := "n"
+    8 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+    9 [-]: TEST      R2 1         ; if not R2 then goto 11 else goto 12
+   10 [-]: JMP       1            ; PC += 1 (goto 12)
+   11 [-]: LOADK     R2 K5        ; R2 := ""
+   12 [-]: SETTABLE  R1 K1 R2     ; R1["n"] := R2
+   13 [-]: SELF      R2 R0 K2     ; R3 := R0; R2 := R0["get"]
+   14 [-]: LOADK     R4 K3        ; R4 := "rsa_mgnt"
+   15 [-]: LOADK     R5 K4        ; R5 := "keys"
+   16 [-]: LOADK     R6 K6        ; R6 := "e"
+   17 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   18 [-]: TEST      R2 1         ; if not R2 then goto 20 else goto 21
+   19 [-]: JMP       1            ; PC += 1 (goto 21)
+   20 [-]: LOADK     R2 K5        ; R2 := ""
+   21 [-]: SETTABLE  R1 K6 R2     ; R1["e"] := R2
+   22 [-]: SELF      R2 R0 K2     ; R3 := R0; R2 := R0["get"]
+   23 [-]: LOADK     R4 K3        ; R4 := "rsa_mgnt"
+   24 [-]: LOADK     R5 K4        ; R5 := "keys"
+   25 [-]: LOADK     R6 K7        ; R6 := "d"
+   26 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   27 [-]: TEST      R2 1         ; if not R2 then goto 29 else goto 30
+   28 [-]: JMP       1            ; PC += 1 (goto 30)
+   29 [-]: LOADK     R2 K5        ; R2 := ""
+   30 [-]: SETTABLE  R1 K7 R2     ; R1["d"] := R2
+   31 [-]: RETURN    R1 2         ; return R1
+   32 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 82
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luarsa"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    4 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["cursor"]
+    5 [-]: CALL      R1 1 2       ; R1 := R1()
+    6 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["gen_keys"]
+    7 [-]: CALL      R2 1 4       ; R2 to R4 := R2()
+    8 [-]: SELF      R5 R1 K4     ; R6 := R1; R5 := R1["set"]
+    9 [-]: LOADK     R7 K5        ; R7 := "rsa_mgnt"
+   10 [-]: LOADK     R8 K6        ; R8 := "keys"
+   11 [-]: LOADK     R9 K7        ; R9 := "n"
+   12 [-]: MOVE      R10 R2       ; R10 := R2
+   13 [-]: CALL      R5 6 1       ;  := R5(R6 to R10)
+   14 [-]: SELF      R5 R1 K4     ; R6 := R1; R5 := R1["set"]
+   15 [-]: LOADK     R7 K5        ; R7 := "rsa_mgnt"
+   16 [-]: LOADK     R8 K6        ; R8 := "keys"
+   17 [-]: LOADK     R9 K8        ; R9 := "e"
+   18 [-]: MOVE      R10 R3       ; R10 := R3
+   19 [-]: CALL      R5 6 1       ;  := R5(R6 to R10)
+   20 [-]: SELF      R5 R1 K4     ; R6 := R1; R5 := R1["set"]
+   21 [-]: LOADK     R7 K5        ; R7 := "rsa_mgnt"
+   22 [-]: LOADK     R8 K6        ; R8 := "keys"
+   23 [-]: LOADK     R9 K9        ; R9 := "d"
+   24 [-]: MOVE      R10 R4       ; R10 := R4
+   25 [-]: CALL      R5 6 1       ;  := R5(R6 to R10)
+   26 [-]: SELF      R5 R1 K10    ; R6 := R1; R5 := R1["commit"]
+   27 [-]: LOADK     R7 K5        ; R7 := "rsa_mgnt"
+   28 [-]: CALL      R5 3 1       ;  := R5(R6 to R7)
+   29 [-]: LOADBOOL  R5 1 0       ; R5 := true
+   30 [-]: RETURN    R5 2         ; return R5
+   31 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 97
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := require
+    1 [-]: LOADK     R3 K1        ; R3 := "luarsa"
+    2 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    3 [-]: TEST      R0 1         ; if not R0 then goto 5 else goto 7
+    4 [-]: JMP       2            ; PC += 2 (goto 7)
+    5 [-]: LOADNIL   R3 R3        ; R3 := nil
+    6 [-]: RETURN    R3 2         ; return R3
+    7 [-]: TEST      R1 1         ; if not R1 then goto 9 else goto 12
+    8 [-]: JMP       3            ; PC += 3 (goto 12)
+    9 [-]: GETGLOBAL R3 K2        ; R3 := rsa_read_pubkey
+   10 [-]: CALL      R3 1 2       ; R3 := R3()
+   11 [-]: MOVE      R1 R3        ; R1 := R3
+   12 [-]: GETTABLE  R3 R1 K3     ; R3 := R1["n"]
+   13 [-]: TEST      R3 1         ; if not R3 then goto 15 else goto 16
+   14 [-]: JMP       1            ; PC += 1 (goto 16)
+   15 [-]: LOADK     R3 K4        ; R3 := ""
+   16 [-]: SETTABLE  R1 K3 R3     ; R1["n"] := R3
+   17 [-]: GETTABLE  R3 R1 K5     ; R3 := R1["e"]
+   18 [-]: TEST      R3 1         ; if not R3 then goto 20 else goto 21
+   19 [-]: JMP       1            ; PC += 1 (goto 21)
+   20 [-]: LOADK     R3 K4        ; R3 := ""
+   21 [-]: SETTABLE  R1 K5 R3     ; R1["e"] := R3
+   22 [-]: GETTABLE  R3 R2 K6     ; R3 := R2["encrypt"]
+   23 [-]: MOVE      R4 R0        ; R4 := R0
+   24 [-]: GETTABLE  R5 R1 K3     ; R5 := R1["n"]
+   25 [-]: GETTABLE  R6 R1 K5     ; R6 := R1["e"]
+   26 [-]: CALL      R3 4 2       ; R3 := R3(R4 to R6)
+   27 [-]: RETURN    R3 2         ; return R3
+   28 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 115
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := require
+    1 [-]: LOADK     R3 K1        ; R3 := "luarsa"
+    2 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    3 [-]: TEST      R0 1         ; if not R0 then goto 5 else goto 7
+    4 [-]: JMP       2            ; PC += 2 (goto 7)
+    5 [-]: LOADNIL   R3 R3        ; R3 := nil
+    6 [-]: RETURN    R3 2         ; return R3
+    7 [-]: TEST      R1 1         ; if not R1 then goto 9 else goto 12
+    8 [-]: JMP       3            ; PC += 3 (goto 12)
+    9 [-]: GETGLOBAL R3 K2        ; R3 := rsa_read_prikey
+   10 [-]: CALL      R3 1 2       ; R3 := R3()
+   11 [-]: MOVE      R1 R3        ; R1 := R3
+   12 [-]: GETTABLE  R3 R1 K3     ; R3 := R1["n"]
+   13 [-]: TEST      R3 1         ; if not R3 then goto 15 else goto 16
+   14 [-]: JMP       1            ; PC += 1 (goto 16)
+   15 [-]: LOADK     R3 K4        ; R3 := ""
+   16 [-]: SETTABLE  R1 K3 R3     ; R1["n"] := R3
+   17 [-]: GETTABLE  R3 R1 K5     ; R3 := R1["e"]
+   18 [-]: TEST      R3 1         ; if not R3 then goto 20 else goto 21
+   19 [-]: JMP       1            ; PC += 1 (goto 21)
+   20 [-]: LOADK     R3 K4        ; R3 := ""
+   21 [-]: SETTABLE  R1 K5 R3     ; R1["e"] := R3
+   22 [-]: GETTABLE  R3 R1 K6     ; R3 := R1["d"]
+   23 [-]: TEST      R3 1         ; if not R3 then goto 25 else goto 26
+   24 [-]: JMP       1            ; PC += 1 (goto 26)
+   25 [-]: LOADK     R3 K4        ; R3 := ""
+   26 [-]: SETTABLE  R1 K6 R3     ; R1["d"] := R3
+   27 [-]: GETTABLE  R3 R2 K7     ; R3 := R2["decrypt"]
+   28 [-]: MOVE      R4 R0        ; R4 := R0
+   29 [-]: GETTABLE  R5 R1 K3     ; R5 := R1["n"]
+   30 [-]: GETTABLE  R6 R1 K5     ; R6 := R1["e"]
+   31 [-]: GETTABLE  R7 R1 K6     ; R7 := R1["d"]
+   32 [-]: CALL      R3 5 2       ; R3 := R3(R4 to R7)
+   33 [-]: RETURN    R3 2         ; return R3
+   34 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 134
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := require
+    1 [-]: LOADK     R3 K1        ; R3 := "luarsa"
+    2 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    3 [-]: TEST      R0 1         ; if not R0 then goto 5 else goto 7
+    4 [-]: JMP       2            ; PC += 2 (goto 7)
+    5 [-]: LOADNIL   R3 R3        ; R3 := nil
+    6 [-]: RETURN    R3 2         ; return R3
+    7 [-]: TEST      R1 1         ; if not R1 then goto 9 else goto 12
+    8 [-]: JMP       3            ; PC += 3 (goto 12)
+    9 [-]: GETGLOBAL R3 K2        ; R3 := rsa_read_prikey
+   10 [-]: CALL      R3 1 2       ; R3 := R3()
+   11 [-]: MOVE      R1 R3        ; R1 := R3
+   12 [-]: GETTABLE  R3 R1 K3     ; R3 := R1["n"]
+   13 [-]: TEST      R3 1         ; if not R3 then goto 15 else goto 16
+   14 [-]: JMP       1            ; PC += 1 (goto 16)
+   15 [-]: LOADK     R3 K4        ; R3 := ""
+   16 [-]: SETTABLE  R1 K3 R3     ; R1["n"] := R3
+   17 [-]: GETTABLE  R3 R1 K5     ; R3 := R1["e"]
+   18 [-]: TEST      R3 1         ; if not R3 then goto 20 else goto 21
+   19 [-]: JMP       1            ; PC += 1 (goto 21)
+   20 [-]: LOADK     R3 K4        ; R3 := ""
+   21 [-]: SETTABLE  R1 K5 R3     ; R1["e"] := R3
+   22 [-]: GETTABLE  R3 R1 K6     ; R3 := R1["d"]
+   23 [-]: TEST      R3 1         ; if not R3 then goto 25 else goto 26
+   24 [-]: JMP       1            ; PC += 1 (goto 26)
+   25 [-]: LOADK     R3 K4        ; R3 := ""
+   26 [-]: SETTABLE  R1 K6 R3     ; R1["d"] := R3
+   27 [-]: GETTABLE  R3 R2 K7     ; R3 := R2["decrypt_reverse"]
+   28 [-]: MOVE      R4 R0        ; R4 := R0
+   29 [-]: GETTABLE  R5 R1 K3     ; R5 := R1["n"]
+   30 [-]: GETTABLE  R6 R1 K5     ; R6 := R1["e"]
+   31 [-]: GETTABLE  R7 R1 K6     ; R7 := R1["d"]
+   32 [-]: CALL      R3 5 2       ; R3 := R3(R4 to R7)
+   33 [-]: RETURN    R3 2         ; return R3
+   34 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 150
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: TEST      R1 0         ; if R1 then goto 2 else goto 8
+    1 [-]: JMP       6            ; PC += 6 (goto 8)
+    2 [-]: GETGLOBAL R2 K0        ; R2 := string
+    3 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["upper"]
+    4 [-]: MOVE      R3 R1        ; R3 := R1
+    5 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    6 [-]: EQ        0 R2 K2      ; if R2 == "RSA" then goto 8 else goto 20
+    7 [-]: JMP       12           ; PC += 12 (goto 20)
+    8 [-]: GETGLOBAL R2 K4        ; R2 := rsa_encrypt
+    9 [-]: SETTABLE  R0 K3 R2     ; R0["encrypt"] := R2
+   10 [-]: GETGLOBAL R2 K6        ; R2 := rsa_decrypt
+   11 [-]: SETTABLE  R0 K5 R2     ; R0["decrypt"] := R2
+   12 [-]: GETGLOBAL R2 K8        ; R2 := rsa_decrypt_reverse
+   13 [-]: SETTABLE  R0 K7 R2     ; R0["decrypt_reverse"] := R2
+   14 [-]: GETGLOBAL R2 K10       ; R2 := rsa_gen_keys
+   15 [-]: SETTABLE  R0 K9 R2     ; R0["gen_keys"] := R2
+   16 [-]: GETGLOBAL R2 K12       ; R2 := rsa_read_pubkey
+   17 [-]: SETTABLE  R0 K11 R2    ; R0["read_pubkey"] := R2
+   18 [-]: GETGLOBAL R2 K14       ; R2 := rsa_read_prikey
+   19 [-]: SETTABLE  R0 K13 R2    ; R0["read_prikey"] := R2
+   20 [-]: RETURN    R0 1         ; return 
+
+

@@ -1,0 +1,48 @@
+package com.tplink.apps.data.iot.client.model.base.ble;
+
+import com.google.gson.i;
+import com.google.gson.k;
+import com.tplink.apps.data.iot.client.model.base.IotSensorBean;
+import java.io.Serializable;
+import x4.a;
+
+public class BleSensorBean extends IotSensorBean implements Serializable, a, Cloneable {
+    private String dev_id;
+    private String unique_id;
+
+    public BleSensorBean() {
+    }
+
+    public BleSensorBean(i iVar) {
+        super(iVar);
+        if (iVar != null && iVar.K()) {
+            k t10 = iVar.t();
+            if (t10.d0("dev_id")) {
+                this.dev_id = t10.Z("dev_id").G();
+            }
+            if (t10.d0("unique_id")) {
+                this.unique_id = t10.Z("unique_id").G();
+            }
+        }
+    }
+
+    public BleSensorBean clone() {
+        return (BleSensorBean) super.clone();
+    }
+
+    public String getDev_id() {
+        return this.dev_id;
+    }
+
+    public String getUnique_id() {
+        return this.unique_id;
+    }
+
+    public void setDev_id(String str) {
+        this.dev_id = str;
+    }
+
+    public void setUnique_id(String str) {
+        this.unique_id = str;
+    }
+}

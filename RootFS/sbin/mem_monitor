@@ -1,0 +1,47 @@
+#!/bin/sh
+MAX_WATCHDOG_SIZE_KB=12288
+MAX_AVIRASENTINEL_SIZE_KB=40960
+
+WATCHDOG_SIZE_KB=$(ps|grep "/usr/bin/avira/avirawatchdog*"|grep -v grep|awk '{print $3}' 2> /dev/null)
+AVIRASENTINEL_SIZE_KB=$(ps|grep "/usr/bin/avira/avirasentinel*"|grep -v grep|awk '{print $3}' 2> /dev/null)
+
+is_avirasentinel_started=$(ls /etc/rc.d | grep "S..avirasentinel*")
+is_avirasentinelfull=0
+avirasentinel_state=$(uci get avira.info.state)
+
+[ "$avirasentinel_state" == "paid" ] && {
+	is_avirasentinelfull=1
+}
+
+if [ -n "$WATCHDOG_SIZE_KB" ]; then
+	# 此处添加对avira full/lite进程的监控，当进程不在时，重启avira的相关进程
+	# 添加对/etc/rc.d中是否有avirasentinel脚本的判断, 避免开机启动之后，当lite/full进程没起来时，就去重启相关的avira进程
+	# by liujianan 2021.2.4
+	if [ $WATCHDOG_SIZE_KB -ge $MAX_WATCHDOG_SIZE_KB ] || [ -n "$is_avirasentinel_started" -a -z "$AVIRASENTINEL_SIZE_KB" ]; then
+		echo "avirawatchdog $WATCHDOG_SIZE_KB exceeds ramlimit or full/lite disappear, RESTART avira !!!" > /dev/console
+		/etc/init.d/avirawatchdog restart
+		sleep 1
+		/etc/init.d/aviraserviceselector restart
+		sleep 1
+		# 此处需添加对full/lite是否起来过做判断，避免"full/lite没起来，而watchdog内存超过阈值，把full/lite给启起来"
+		# by liujianan 2021.4.18
+		if [ -n "&is_avirasentinel_started" ] && [ "$is_avirasentinelfull" == "1" ]; then
+			/etc/init.d/avirasentinelfull restart
+		elif [ -n "&is_avirasentinel_started" ] && [ "$is_avirasentinelfull" == "0" ]
+			/etc/init.d/avirasentinellite restart
+		fi
+		return
+	fi
+fi
+
+if [ -n "$AVIRASENTINEL_SIZE_KB" ]; then
+	if [ $AVIRASENTINEL_SIZE_KB -ge $MAX_AVIRASENTINEL_SIZE_KB ] ; then
+		echo "avirasentinel exceeds ramlimit, RESTART avirasentinel !!!" > /dev/console
+		if [ "$is_avirasentinelfull" == "1" ]; then
+			/etc/init.d/avirasentinelfull restart
+		else
+			/etc/init.d/avirasentinellite restart
+		fi
+		return
+	fi
+fi

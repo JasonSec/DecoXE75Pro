@@ -1,0 +1,433 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./comp_whole_leave.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  15
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "comp_whole_leave"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.sys.config"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.model.sync"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.model.locker"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETTABLE  R2 R2 K8     ; R2 := R2["Locker"]
+   15 [-]: GETGLOBAL R3 K4        ; R3 := require
+   16 [-]: LOADK     R4 K9        ; R4 := "luci.model.uci"
+   17 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   18 [-]: GETTABLE  R4 R3 K10    ; R4 := R3["new_cursor"]
+   19 [-]: CALL      R4 1 2       ; R4 := R4()
+   20 [-]: GETGLOBAL R5 K4        ; R5 := require
+   21 [-]: LOADK     R6 K11       ; R6 := "luci.tools.debug"
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: GETGLOBAL R6 K4        ; R6 := require
+   24 [-]: LOADK     R7 K12       ; R7 := "update-info"
+   25 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   26 [-]: LOADNIL   R7 R7        ; R7 := nil
+   27 [-]: CLOSURE   R8 0         ; R8 := closure(Function #0_0)
+   28 [-]: MOVE      R0 R0        ; R0 := R0
+   29 [-]: SETGLOBAL R8 K13       ; config_changed := R8
+   30 [-]: CLOSURE   R8 1         ; R8 := closure(Function #0_1)
+   31 [-]: MOVE      R0 R0        ; R0 := R0
+   32 [-]: MOVE      R0 R1        ; R0 := R1
+   33 [-]: SETGLOBAL R8 K14       ; config_version_changed := R8
+   34 [-]: CLOSURE   R8 2         ; R8 := closure(Function #0_2)
+   35 [-]: MOVE      R0 R5        ; R0 := R5
+   36 [-]: MOVE      R0 R2        ; R0 := R2
+   37 [-]: MOVE      R0 R1        ; R0 := R1
+   38 [-]: MOVE      R0 R7        ; R0 := R7
+   39 [-]: SETGLOBAL R8 K15       ; check_if_comp_whole_leave := R8
+   40 [-]: CLOSURE   R8 3         ; R8 := closure(Function #0_3)
+   41 [-]: MOVE      R0 R6        ; R0 := R6
+   42 [-]: MOVE      R0 R5        ; R0 := R5
+   43 [-]: MOVE      R0 R4        ; R0 := R4
+   44 [-]: SETGLOBAL R8 K16       ; wireless_wpa3_cb := R8
+   45 [-]: CLOSURE   R8 4         ; R8 := closure(Function #0_4)
+   46 [-]: MOVE      R0 R6        ; R0 := R6
+   47 [-]: SETGLOBAL R8 K17       ; iptv_port_cb := R8
+   48 [-]: CLOSURE   R8 5         ; R8 := closure(Function #0_5)
+   49 [-]: MOVE      R0 R6        ; R0 := R6
+   50 [-]: MOVE      R0 R4        ; R0 := R4
+   51 [-]: SETGLOBAL R8 K18       ; link_priority_cb := R8
+   52 [-]: CLOSURE   R8 6         ; R8 := closure(Function #0_6)
+   53 [-]: MOVE      R0 R6        ; R0 := R6
+   54 [-]: MOVE      R0 R4        ; R0 := R4
+   55 [-]: SETGLOBAL R8 K19       ; client_isolation_cb := R8
+   56 [-]: NEWTABLE  R8 5 0       ; R8 := {} (size = 5,0)
+   57 [-]: NEWTABLE  R9 0 3       ; R9 := {} (size = 0,3)
+   58 [-]: SETTABLE  R9 K20 K21   ; R9["comp_name"] := "wireless_wpa3"
+   59 [-]: SETTABLE  R9 K22 K23   ; R9["enabled"] := true
+   60 [-]: GETGLOBAL R10 K16      ; R10 := wireless_wpa3_cb
+   61 [-]: SETTABLE  R9 K24 R10   ; R9["cb"] := R10
+   62 [-]: NEWTABLE  R10 0 3      ; R10 := {} (size = 0,3)
+   63 [-]: SETTABLE  R10 K20 K25  ; R10["comp_name"] := "iptv_port"
+   64 [-]: SETTABLE  R10 K22 K23  ; R10["enabled"] := true
+   65 [-]: GETGLOBAL R11 K17      ; R11 := iptv_port_cb
+   66 [-]: SETTABLE  R10 K24 R11  ; R10["cb"] := R11
+   67 [-]: NEWTABLE  R11 0 3      ; R11 := {} (size = 0,3)
+   68 [-]: SETTABLE  R11 K20 K26  ; R11["comp_name"] := "client_link"
+   69 [-]: SETTABLE  R11 K22 K23  ; R11["enabled"] := true
+   70 [-]: GETGLOBAL R12 K18      ; R12 := link_priority_cb
+   71 [-]: SETTABLE  R11 K24 R12  ; R11["cb"] := R12
+   72 [-]: NEWTABLE  R12 0 3      ; R12 := {} (size = 0,3)
+   73 [-]: SETTABLE  R12 K20 K27  ; R12["comp_name"] := "iot_client_link"
+   74 [-]: SETTABLE  R12 K22 K23  ; R12["enabled"] := true
+   75 [-]: GETGLOBAL R13 K18      ; R13 := link_priority_cb
+   76 [-]: SETTABLE  R12 K24 R13  ; R12["cb"] := R13
+   77 [-]: NEWTABLE  R13 0 3      ; R13 := {} (size = 0,3)
+   78 [-]: SETTABLE  R13 K20 K28  ; R13["comp_name"] := "client_isolation"
+   79 [-]: SETTABLE  R13 K22 K23  ; R13["enabled"] := true
+   80 [-]: GETGLOBAL R14 K19      ; R14 := client_isolation_cb
+   81 [-]: SETTABLE  R13 K24 R14  ; R13["cb"] := R14
+   82 [-]: SETLIST   R8 5 1       ; R8[0] to R8[4] := R9 to R13 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=8, b=5, c=1, FPF=50
+   83 [-]: MOVE      R7 R8        ; R7 := R8
+   84 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 16
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["saveconfig"]
+    2 [-]: LOADK     R1 K1        ; R1 := "user-config"
+    3 [-]: CALL      R0 2 1       ;  := R0(R1)
+    4 [-]: GETGLOBAL R0 K2        ; R0 := require
+    5 [-]: LOADK     R1 K3        ; R1 := "luci.model.subprocess"
+    6 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    7 [-]: GETTABLE  R1 R0 K4     ; R1 := R0["exec"]
+    8 [-]: NEWTABLE  R2 1 0       ; R2 := {} (size = 1,0)
+    9 [-]: LOADK     R3 K5        ; R3 := "/sbin/reload_config"
+   10 [-]: SETLIST   R2 1 1       ; R2[0] := R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=1, c=1, FPF=50
+   11 [-]: CALL      R1 2 1       ;  := R1(R2)
+   12 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 22
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["save_config_version"]
+    2 [-]: LOADK     R1 K1        ; R1 := "0"
+    3 [-]: CALL      R0 2 1       ;  := R0(R1)
+    4 [-]: GETUPVAL  R0 U1        ; R0 := U1
+    5 [-]: GETTABLE  R0 R0 K2     ; R0 := R0["sync_boost"]
+    6 [-]: CALL      R0 1 1       ;  := R0()
+    7 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 27
+; #Upvalues:       4
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  17
+
+    0 [-]: LOADK     R2 K0        ; R2 := Unknown_Type_Error
+    1 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    2 [-]: LOADK     R4 K1        ; R4 := "()()()()()check if a component-whole leaves"
+    3 [-]: CALL      R3 2 1       ;  := R3(R4)
+    4 [-]: EQ        1 R0 K2      ; if R0 ~= nil then goto 6 else goto 47
+    5 [-]: JMP       41           ; PC += 41 (goto 47)
+    6 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    7 [-]: GETUPVAL  R4 U2        ; R4 := U2
+    8 [-]: GETTABLE  R4 R4 K3     ; R4 := R4["CONFIG_LOCK"]
+    9 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   10 [-]: SELF      R4 R3 K4     ; R5 := R3; R4 := R3["lock"]
+   11 [-]: CALL      R4 2 1       ;  := R4(R5)
+   12 [-]: GETGLOBAL R4 K5        ; R4 := pairs
+   13 [-]: MOVE      R5 R0        ; R5 := R0
+   14 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+   15 [-]: JMP       19           ; PC += 19 (goto 35)
+   16 [-]: EQ        1 R8 K2      ; if R8 ~= nil then goto 18 else goto 35
+   17 [-]: JMP       17           ; PC += 17 (goto 35)
+   18 [-]: GETGLOBAL R9 K5        ; R9 := pairs
+   19 [-]: GETUPVAL  R10 U3       ; R10 := U3
+   20 [-]: CALL      R9 2 4       ; R9 to R11 := R9(R10)
+   21 [-]: JMP       11           ; PC += 11 (goto 33)
+   22 [-]: GETTABLE  R14 R13 K6   ; R14 := R13["enabled"]
+   23 [-]: EQ        0 R14 K7     ; if R14 == true then goto 25 else goto 33
+   24 [-]: JMP       8            ; PC += 8 (goto 33)
+   25 [-]: GETTABLE  R14 R13 K8   ; R14 := R13["comp_name"]
+   26 [-]: EQ        0 R7 R14     ; if R7 == R14 then goto 28 else goto 33
+   27 [-]: JMP       5            ; PC += 5 (goto 33)
+   28 [-]: GETTABLE  R14 R13 K9   ; R14 := R13["cb"]
+   29 [-]: MOVE      R15 R8       ; R15 := R8
+   30 [-]: MOVE      R16 R1       ; R16 := R1
+   31 [-]: CALL      R14 3 2      ; R14 := R14(R15 to R16)
+   32 [-]: ADD       R2 R2 R14    ; R2 := R2 + R14
+   33 [-]: TFORLOOP  R9 2         ; R12 to R13 := R9(R10,R11); if R12 ~= nil then R11 := R12 else goto 35
+   34 [-]: JMP       -13          ; PC += -13 (goto 22)
+   35 [-]: TFORLOOP  R4 2         ; R7 to R8 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 37
+   36 [-]: JMP       -21          ; PC += -21 (goto 16)
+   37 [-]: EQ        1 R2 K0      ; if R2 ~= Unknown_Type_Error then goto 39 else goto 41
+   38 [-]: JMP       2            ; PC += 2 (goto 41)
+   39 [-]: GETGLOBAL R4 K10       ; R4 := config_changed
+   40 [-]: CALL      R4 1 1       ;  := R4()
+   41 [-]: SELF      R4 R3 K11    ; R5 := R3; R4 := R3["close"]
+   42 [-]: CALL      R4 2 1       ;  := R4(R5)
+   43 [-]: EQ        1 R2 K0      ; if R2 ~= Unknown_Type_Error then goto 45 else goto 47
+   44 [-]: JMP       2            ; PC += 2 (goto 47)
+   45 [-]: GETGLOBAL R4 K12       ; R4 := config_version_changed
+   46 [-]: CALL      R4 1 1       ;  := R4()
+   47 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 62
+; #Upvalues:       3
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  16
+
+    0 [-]: LOADK     R2 K0        ; R2 := Unknown_Type_Error
+    1 [-]: GETGLOBAL R3 K1        ; R3 := pairs
+    2 [-]: MOVE      R4 R0        ; R4 := R0
+    3 [-]: CALL      R3 2 4       ; R3 to R5 := R3(R4)
+    4 [-]: JMP       49           ; PC += 49 (goto 54)
+    5 [-]: GETGLOBAL R8 K2        ; R8 := require
+    6 [-]: LOADK     R9 K3        ; R9 := "luci.model.app_wifi"
+    7 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+    8 [-]: GETTABLE  R8 R8 K4     ; R8 := R8["Wifi"]
+    9 [-]: CALL      R8 1 2       ; R8 := R8()
+   10 [-]: SELF      R9 R8 K5     ; R10 := R8; R9 := R8["wpa3_enabled"]
+   11 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   12 [-]: TEST      R9 0         ; if R9 then goto 14 else goto 54
+   13 [-]: JMP       40           ; PC += 40 (goto 54)
+   14 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   15 [-]: GETTABLE  R10 R10 K6   ; R10 := R10["whole_comp_valid"]
+   16 [-]: MOVE      R11 R7       ; R11 := R7
+   17 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   18 [-]: TEST      R10 1        ; if not R10 then goto 20 else goto 54
+   19 [-]: JMP       34           ; PC += 34 (goto 54)
+   20 [-]: GETUPVAL  R10 U1       ; R10 := U1
+   21 [-]: LOADK     R11 K7       ; R11 := "No wireless_wpa3, disable wpa3 for compatibility"
+   22 [-]: CALL      R10 2 1      ;  := R10(R11)
+   23 [-]: GETUPVAL  R10 U2       ; R10 := U2
+   24 [-]: SELF      R10 R10 K8   ; R11 := R10; R10 := R10["delete"]
+   25 [-]: LOADK     R12 K9       ; R12 := "wifi"
+   26 [-]: LOADK     R13 K10      ; R13 := "ap"
+   27 [-]: LOADK     R14 K11      ; R14 := "wpa3"
+   28 [-]: CALL      R10 5 1      ;  := R10(R11 to R14)
+   29 [-]: GETUPVAL  R10 U2       ; R10 := U2
+   30 [-]: SELF      R10 R10 K8   ; R11 := R10; R10 := R10["delete"]
+   31 [-]: LOADK     R12 K9       ; R12 := "wifi"
+   32 [-]: LOADK     R13 K12      ; R13 := "guest"
+   33 [-]: LOADK     R14 K11      ; R14 := "wpa3"
+   34 [-]: CALL      R10 5 1      ;  := R10(R11 to R14)
+   35 [-]: GETUPVAL  R10 U2       ; R10 := U2
+   36 [-]: SELF      R10 R10 K13  ; R11 := R10; R10 := R10["set"]
+   37 [-]: LOADK     R12 K9       ; R12 := "wifi"
+   38 [-]: LOADK     R13 K10      ; R13 := "ap"
+   39 [-]: LOADK     R14 K14      ; R14 := "enc_type"
+   40 [-]: LOADK     R15 K15      ; R15 := "wpa2"
+   41 [-]: CALL      R10 6 1      ;  := R10(R11 to R15)
+   42 [-]: GETUPVAL  R10 U2       ; R10 := U2
+   43 [-]: SELF      R10 R10 K13  ; R11 := R10; R10 := R10["set"]
+   44 [-]: LOADK     R12 K9       ; R12 := "wifi"
+   45 [-]: LOADK     R13 K12      ; R13 := "guest"
+   46 [-]: LOADK     R14 K14      ; R14 := "enc_type"
+   47 [-]: LOADK     R15 K15      ; R15 := "wpa2"
+   48 [-]: CALL      R10 6 1      ;  := R10(R11 to R15)
+   49 [-]: GETUPVAL  R10 U2       ; R10 := U2
+   50 [-]: SELF      R10 R10 K16  ; R11 := R10; R10 := R10["rawcommit"]
+   51 [-]: LOADK     R12 K9       ; R12 := "wifi"
+   52 [-]: CALL      R10 3 1      ;  := R10(R11 to R12)
+   53 [-]: LOADK     R2 K17       ; R2 := Unknown_Type_Error
+   54 [-]: TFORLOOP  R3 2         ; R6 to R7 := R3(R4,R5); if R6 ~= nil then R5 := R6 else goto 56
+   55 [-]: JMP       -51          ; PC += -51 (goto 5)
+   56 [-]: RETURN    R2 2         ; return R2
+   57 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 85
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: LOADK     R2 K0        ; R2 := Unknown_Type_Error
+    1 [-]: GETGLOBAL R3 K1        ; R3 := pairs
+    2 [-]: MOVE      R4 R0        ; R4 := R0
+    3 [-]: CALL      R3 2 4       ; R3 to R5 := R3(R4)
+    4 [-]: JMP       16           ; PC += 16 (goto 21)
+    5 [-]: GETUPVAL  R8 U0        ; R8 := U0
+    6 [-]: GETTABLE  R8 R8 K2     ; R8 := R8["whole_comp_valid"]
+    7 [-]: MOVE      R9 R7        ; R9 := R7
+    8 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+    9 [-]: TEST      R8 1         ; if not R8 then goto 11 else goto 21
+   10 [-]: JMP       10           ; PC += 10 (goto 21)
+   11 [-]: GETGLOBAL R8 K3        ; R8 := require
+   12 [-]: LOADK     R9 K4        ; R9 := "luci.model.iptv"
+   13 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   14 [-]: GETTABLE  R8 R8 K5     ; R8 := R8["IPTV"]
+   15 [-]: CALL      R8 1 2       ; R8 := R8()
+   16 [-]: SELF      R9 R8 K6     ; R10 := R8; R9 := R8["component_whole_leave"]
+   17 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   18 [-]: TEST      R9 0         ; if R9 then goto 20 else goto 21
+   19 [-]: JMP       1            ; PC += 1 (goto 21)
+   20 [-]: LOADK     R2 K7        ; R2 := Unknown_Type_Error
+   21 [-]: TFORLOOP  R3 2         ; R6 to R7 := R3(R4,R5); if R6 ~= nil then R5 := R6 else goto 23
+   22 [-]: JMP       -18          ; PC += -18 (goto 5)
+   23 [-]: RETURN    R2 2         ; return R2
+   24 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 99
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: LOADK     R2 K0        ; R2 := Unknown_Type_Error
+    1 [-]: GETGLOBAL R3 K1        ; R3 := pairs
+    2 [-]: MOVE      R4 R0        ; R4 := R0
+    3 [-]: CALL      R3 2 4       ; R3 to R5 := R3(R4)
+    4 [-]: JMP       7            ; PC += 7 (goto 12)
+    5 [-]: GETUPVAL  R8 U0        ; R8 := U0
+    6 [-]: GETTABLE  R8 R8 K2     ; R8 := R8["whole_comp_valid"]
+    7 [-]: MOVE      R9 R7        ; R9 := R7
+    8 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+    9 [-]: TEST      R8 1         ; if not R8 then goto 11 else goto 12
+   10 [-]: JMP       1            ; PC += 1 (goto 12)
+   11 [-]: LOADK     R2 K3        ; R2 := Unknown_Type_Error
+   12 [-]: TFORLOOP  R3 2         ; R6 to R7 := R3(R4,R5); if R6 ~= nil then R5 := R6 else goto 14
+   13 [-]: JMP       -9           ; PC += -9 (goto 5)
+   14 [-]: EQ        0 R2 K3      ; if R2 == Unknown_Type_Error then goto 16 else goto 27
+   15 [-]: JMP       11           ; PC += 11 (goto 27)
+   16 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   17 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["foreach"]
+   18 [-]: LOADK     R5 K5        ; R5 := "client_mgmt"
+   19 [-]: LOADK     R6 K6        ; R6 := "client"
+   20 [-]: CLOSURE   R7 0         ; R7 := closure(Function #0_5_0)
+   21 [-]: GETUPVAL  R0 U1        ; R0 := U1
+   22 [-]: CALL      R3 5 1       ;  := R3(R4 to R7)
+   23 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   24 [-]: SELF      R3 R3 K7     ; R4 := R3; R3 := R3["rawcommit"]
+   25 [-]: LOADK     R5 K5        ; R5 := "client_mgmt"
+   26 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+   27 [-]: RETURN    R2 2         ; return R2
+   28 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5_0
+; Defined at line: 111
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["delete"]
+    2 [-]: LOADK     R3 K1        ; R3 := "client_mgmt"
+    3 [-]: GETTABLE  R4 R0 K2     ; R4 := R0[".name"]
+    4 [-]: LOADK     R5 K3        ; R5 := "link_pri_device_id"
+    5 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    6 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    7 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["delete"]
+    8 [-]: LOADK     R3 K1        ; R3 := "client_mgmt"
+    9 [-]: GETTABLE  R4 R0 K2     ; R4 := R0[".name"]
+   10 [-]: LOADK     R5 K4        ; R5 := "link_pri_band"
+   11 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+   12 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 122
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  16
+
+    0 [-]: LOADK     R2 K0        ; R2 := Unknown_Type_Error
+    1 [-]: GETGLOBAL R3 K1        ; R3 := pairs
+    2 [-]: MOVE      R4 R0        ; R4 := R0
+    3 [-]: CALL      R3 2 4       ; R3 to R5 := R3(R4)
+    4 [-]: JMP       38           ; PC += 38 (goto 43)
+    5 [-]: GETUPVAL  R8 U0        ; R8 := U0
+    6 [-]: GETTABLE  R8 R8 K2     ; R8 := R8["whole_comp_valid"]
+    7 [-]: MOVE      R9 R7        ; R9 := R7
+    8 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+    9 [-]: TEST      R8 1         ; if not R8 then goto 11 else goto 43
+   10 [-]: JMP       32           ; PC += 32 (goto 43)
+   11 [-]: GETGLOBAL R8 K3        ; R8 := require
+   12 [-]: LOADK     R9 K4        ; R9 := "luci.model.app_wifi"
+   13 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   14 [-]: GETTABLE  R8 R8 K5     ; R8 := R8["Wifi"]
+   15 [-]: CALL      R8 1 2       ; R8 := R8()
+   16 [-]: SELF      R9 R8 K6     ; R10 := R8; R9 := R8["client_isolation_enabled"]
+   17 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   18 [-]: TEST      R9 0         ; if R9 then goto 20 else goto 43
+   19 [-]: JMP       23           ; PC += 23 (goto 43)
+   20 [-]: GETUPVAL  R10 U1       ; R10 := U1
+   21 [-]: SELF      R10 R10 K7   ; R11 := R10; R10 := R10["set"]
+   22 [-]: LOADK     R12 K8       ; R12 := "iot_wifi"
+   23 [-]: LOADK     R13 K9       ; R13 := "iot"
+   24 [-]: LOADK     R14 K10      ; R14 := "client_isolation"
+   25 [-]: LOADK     R15 K0       ; R15 := Unknown_Type_Error
+   26 [-]: CALL      R10 6 1      ;  := R10(R11 to R15)
+   27 [-]: GETUPVAL  R10 U1       ; R10 := U1
+   28 [-]: SELF      R10 R10 K11  ; R11 := R10; R10 := R10["rawcommit"]
+   29 [-]: LOADK     R12 K8       ; R12 := "iot_wifi"
+   30 [-]: CALL      R10 3 1      ;  := R10(R11 to R12)
+   31 [-]: GETUPVAL  R10 U1       ; R10 := U1
+   32 [-]: SELF      R10 R10 K12  ; R11 := R10; R10 := R10["foreach"]
+   33 [-]: LOADK     R12 K13      ; R12 := "client_mgmt"
+   34 [-]: LOADK     R13 K14      ; R13 := "client"
+   35 [-]: CLOSURE   R14 0        ; R14 := closure(Function #0_6_0)
+   36 [-]: GETUPVAL  R0 U1        ; R0 := U1
+   37 [-]: CALL      R10 5 1      ;  := R10(R11 to R14)
+   38 [-]: GETUPVAL  R10 U1       ; R10 := U1
+   39 [-]: SELF      R10 R10 K11  ; R11 := R10; R10 := R10["rawcommit"]
+   40 [-]: LOADK     R12 K13      ; R12 := "client_mgmt"
+   41 [-]: CALL      R10 3 1      ;  := R10(R11 to R12)
+   42 [-]: LOADK     R2 K15       ; R2 := Unknown_Type_Error
+   43 [-]: TFORLOOP  R3 2         ; R6 to R7 := R3(R4,R5); if R6 ~= nil then R5 := R6 else goto 45
+   44 [-]: JMP       -40          ; PC += -40 (goto 5)
+   45 [-]: RETURN    R2 2         ; return R2
+   46 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6_0
+; Defined at line: 136
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["enable_isolation"]
+    1 [-]: TEST      R1 0         ; if R1 then goto 3 else goto 13
+    2 [-]: JMP       10           ; PC += 10 (goto 13)
+    3 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["enable_isolation"]
+    4 [-]: EQ        0 R1 K1      ; if R1 == "1" then goto 6 else goto 13
+    5 [-]: JMP       7            ; PC += 7 (goto 13)
+    6 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    7 [-]: SELF      R1 R1 K2     ; R2 := R1; R1 := R1["set"]
+    8 [-]: LOADK     R3 K3        ; R3 := "client_mgmt"
+    9 [-]: GETTABLE  R4 R0 K4     ; R4 := R0[".name"]
+   10 [-]: LOADK     R5 K0        ; R5 := "enable_isolation"
+   11 [-]: LOADK     R6 K5        ; R6 := "0"
+   12 [-]: CALL      R1 6 1       ;  := R1(R2 to R6)
+   13 [-]: RETURN    R0 1         ; return 
+
+

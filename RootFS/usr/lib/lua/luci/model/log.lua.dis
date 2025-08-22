@@ -1,0 +1,154 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/log.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  6
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.log"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "log"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.util"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.sys"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K8        ; R3 := nixio
+   15 [-]: GETTABLE  R3 R3 K9     ; R3 := R3["syslog"]
+   16 [-]: GETTABLE  R4 R1 K11    ; R4 := R1["class"]
+   17 [-]: CALL      R4 1 2       ; R4 := R4()
+   18 [-]: SETGLOBAL R4 K10       ; Log := R4
+   19 [-]: GETGLOBAL R4 K10       ; R4 := Log
+   20 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_0)
+   21 [-]: SETTABLE  R4 K12 R5    ; R4["__init__"] := R5
+   22 [-]: GETGLOBAL R4 K10       ; R4 := Log
+   23 [-]: CLOSURE   R5 1         ; R5 := closure(Function #0_1)
+   24 [-]: MOVE      R0 R0        ; R0 := R0
+   25 [-]: SETTABLE  R4 K5 R5     ; R4["log"] := R5
+   26 [-]: CLOSURE   R4 2         ; R4 := closure(Function #0_2)
+   27 [-]: MOVE      R0 R3        ; R0 := R3
+   28 [-]: SETGLOBAL R4 K13       ; sys_err := R4
+   29 [-]: CLOSURE   R4 3         ; R4 := closure(Function #0_3)
+   30 [-]: MOVE      R0 R3        ; R0 := R3
+   31 [-]: SETGLOBAL R4 K14       ; sys_warn := R4
+   32 [-]: CLOSURE   R4 4         ; R4 := closure(Function #0_4)
+   33 [-]: MOVE      R0 R3        ; R0 := R3
+   34 [-]: SETGLOBAL R4 K15       ; sys_info := R4
+   35 [-]: CLOSURE   R4 5         ; R4 := closure(Function #0_5)
+   36 [-]: MOVE      R0 R3        ; R0 := R3
+   37 [-]: SETGLOBAL R4 K16       ; sys_debug := R4
+   38 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 21
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := assert
+    1 [-]: MOVE      R3 R1        ; R3 := R1
+    2 [-]: CALL      R2 2 1       ;  := R2(R3)
+    3 [-]: SETTABLE  R0 K1 R1     ; R0["proj_id"] := R1
+    4 [-]: GETGLOBAL R2 K2        ; R2 := getmetatable
+    5 [-]: MOVE      R3 R0        ; R3 := R0
+    6 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    7 [-]: GETTABLE  R3 R0 K4     ; R3 := R0["log"]
+    8 [-]: SETTABLE  R2 K3 R3     ; R2["__call"] := R3
+    9 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 27
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       3
+; Max Stack Size:  7
+
+    0 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    1 [-]: GETTABLE  R3 R3 K0     ; R3 := R3["log"]
+    2 [-]: GETTABLE  R4 R0 K1     ; R4 := R0["proj_id"]
+    3 [-]: MOVE      R5 R1        ; R5 := R1
+    4 [-]: VARARG    R6 0         ; R6 to top := ...
+    5 [-]: CALL      R3 0 1       ;  := R3(R4 to top)
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 32
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    1 [-]: LOADK     R3 K0        ; R3 := "err"
+    2 [-]: MOVE      R4 R0        ; R4 := R0
+    3 [-]: LOADK     R5 K1        ; R5 := " "
+    4 [-]: MOVE      R6 R1        ; R6 := R1
+    5 [-]: CONCAT    R4 R4 R6     ; R4 := concat(R4 to R6)
+    6 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+    7 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 36
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    1 [-]: LOADK     R3 K0        ; R3 := "warning"
+    2 [-]: MOVE      R4 R0        ; R4 := R0
+    3 [-]: LOADK     R5 K1        ; R5 := " "
+    4 [-]: MOVE      R6 R1        ; R6 := R1
+    5 [-]: CONCAT    R4 R4 R6     ; R4 := concat(R4 to R6)
+    6 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+    7 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 40
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    1 [-]: LOADK     R3 K0        ; R3 := "info"
+    2 [-]: MOVE      R4 R0        ; R4 := R0
+    3 [-]: LOADK     R5 K1        ; R5 := " "
+    4 [-]: MOVE      R6 R1        ; R6 := R1
+    5 [-]: CONCAT    R4 R4 R6     ; R4 := concat(R4 to R6)
+    6 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+    7 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 44
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    1 [-]: LOADK     R3 K0        ; R3 := "debug"
+    2 [-]: MOVE      R4 R0        ; R4 := R0
+    3 [-]: LOADK     R5 K1        ; R5 := " "
+    4 [-]: MOVE      R6 R1        ; R6 := R1
+    5 [-]: CONCAT    R4 R4 R6     ; R4 := concat(R4 to R6)
+    6 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+    7 [-]: RETURN    R0 1         ; return 
+
+

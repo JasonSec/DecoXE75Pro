@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/address_detail" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <include layout="@layout/mp_toolbar"/>
+        <com.tplink.design.card.TPConstraintCardView android:id="@+id/mac_card" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/toolbar" style="?attr/materialCardViewStyle">
+            <com.tplink.design.list.TPTwoLineItemView android:id="@+id/address_detail_device_name" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/device_clients_name_title" app:layout_constraintTop_toTopOf="0"/>
+            <com.tplink.design.list.TPTwoLineItemView android:id="@+id/address_detail_mac_address" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/address_detail_mac_address" app:layout_constraintTop_toBottomOf="@+id/address_detail_device_name"/>
+        </com.tplink.design.card.TPConstraintCardView>
+        <com.tplink.design.card.TPConstraintCardView android:id="@+id/input_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" app:layout_constraintTop_toBottomOf="@+id/mac_card" style="?attr/materialCardViewStyle">
+            <com.tplink.design.text.TPTextField android:id="@+id/address_detail_ip_address" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/advanced_ip" app:layout_constraintTop_toBottomOf="@+id/address_detail_mac_address"/>
+        </com.tplink.design.card.TPConstraintCardView>
+        <Button android:textColor="?attr/colorError" android:id="@+id/delete_btn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing_width" android:text="@string/common_delete" app:layout_constraintTop_toBottomOf="@+id/input_card" style="@style/Widget.Mesh.Button.CardView"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

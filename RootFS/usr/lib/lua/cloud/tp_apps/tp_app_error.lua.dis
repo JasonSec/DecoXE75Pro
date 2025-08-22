@@ -1,0 +1,280 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./cloud/tp_apps/tp_app_error.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "cloud.tp_apps.tp_app_error"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: NEWTABLE  R0 0 29      ; R0 := {} (size = 0,29)
+    6 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+    7 [-]: LOADK     R2 K6        ; R2 := Unknown_Type_Error
+    8 [-]: LOADK     R3 K7        ; R3 := "Everything is OK"
+    9 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   10 [-]: SETTABLE  R0 K5 R1     ; R0["ERROR_NONE"] := R1
+   11 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   12 [-]: LOADK     R2 K9        ; R2 := Unknown_Type_Error
+   13 [-]: LOADK     R3 K10       ; R3 := "Configuration has been set"
+   14 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   15 [-]: SETTABLE  R0 K8 R1     ; R0["ERROR_CFG_HAVE_BEEN_SET"] := R1
+   16 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   17 [-]: LOADK     R2 K12       ; R2 := Unknown_Type_Error
+   18 [-]: LOADK     R3 K13       ; R3 := "handler does not exist"
+   19 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   20 [-]: SETTABLE  R0 K11 R1    ; R0["ERROR_HANDLER_NOT_FOUND"] := R1
+   21 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   22 [-]: LOADK     R2 K15       ; R2 := Unknown_Type_Error
+   23 [-]: LOADK     R3 K16       ; R3 := "QoS: Default custom mode configuration"
+   24 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   25 [-]: SETTABLE  R0 K14 R1    ; R0["ERROR_DFT_CUSTOM_MODE_CFG"] := R1
+   26 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   27 [-]: LOADK     R2 K18       ; R2 := Unknown_Type_Error
+   28 [-]: LOADK     R3 K19       ; R3 := "Generic error"
+   29 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   30 [-]: SETTABLE  R0 K17 R1    ; R0["ERROR_GENERIC"] := R1
+   31 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   32 [-]: LOADK     R2 K21       ; R2 := Unknown_Type_Error
+   33 [-]: LOADK     R3 K22       ; R3 := "JSON format error"
+   34 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   35 [-]: SETTABLE  R0 K20 R1    ; R0["ERROR_PARSE_JSON"] := R1
+   36 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   37 [-]: LOADK     R2 K24       ; R2 := Unknown_Type_Error
+   38 [-]: LOADK     R3 K25       ; R3 := "Unsupported service type"
+   39 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   40 [-]: SETTABLE  R0 K23 R1    ; R0["ERROR_UNSUPPORTED_TYPE"] := R1
+   41 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   42 [-]: LOADK     R2 K27       ; R2 := Unknown_Type_Error
+   43 [-]: LOADK     R3 K28       ; R3 := "Unsupported request method"
+   44 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   45 [-]: SETTABLE  R0 K26 R1    ; R0["ERROR_UNSUPPORTED_METHOD"] := R1
+   46 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   47 [-]: LOADK     R2 K30       ; R2 := Unknown_Type_Error
+   48 [-]: LOADK     R3 K31       ; R3 := "Cache has been updated"
+   49 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   50 [-]: SETTABLE  R0 K29 R1    ; R0["ERROR_CACHE_UPDATED"] := R1
+   51 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   52 [-]: LOADK     R2 K33       ; R2 := Unknown_Type_Error
+   53 [-]: LOADK     R3 K34       ; R3 := "Incomplete parameter"
+   54 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   55 [-]: SETTABLE  R0 K32 R1    ; R0["ERROR_INCOMPLETE_PARAMETER"] := R1
+   56 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   57 [-]: LOADK     R2 K36       ; R2 := Unknown_Type_Error
+   58 [-]: LOADK     R3 K37       ; R3 := "Invaild parameter"
+   59 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   60 [-]: SETTABLE  R0 K35 R1    ; R0["ERROR_INVAILD_PARAMETER"] := R1
+   61 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   62 [-]: LOADK     R2 K39       ; R2 := Unknown_Type_Error
+   63 [-]: LOADK     R3 K40       ; R3 := "Operation fail"
+   64 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   65 [-]: SETTABLE  R0 K38 R1    ; R0["ERROR_OPERATION_FAIL"] := R1
+   66 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   67 [-]: LOADK     R2 K42       ; R2 := Unknown_Type_Error
+   68 [-]: LOADK     R3 K43       ; R3 := "LED can not be set during night mode take affect"
+   69 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   70 [-]: SETTABLE  R0 K41 R1    ; R0["ERROR_LED_CONFLICT_WITH_NIGHT_MODE"] := R1
+   71 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   72 [-]: LOADK     R2 K45       ; R2 := Unknown_Type_Error
+   73 [-]: LOADK     R3 K46       ; R3 := "WPS can not be connected when wireless is disabled"
+   74 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   75 [-]: SETTABLE  R0 K44 R1    ; R0["ERROR_WPS_NOT_WORK_WHEN_WLS_OFF"] := R1
+   76 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   77 [-]: LOADK     R2 K48       ; R2 := Unknown_Type_Error
+   78 [-]: LOADK     R3 K49       ; R3 := "Guest Network can not be set when wireless is disabled"
+   79 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   80 [-]: SETTABLE  R0 K47 R1    ; R0["ERROR_GUEST_NOT_WORK_WHEN_WLS_OFF"] := R1
+   81 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   82 [-]: LOADK     R2 K51       ; R2 := Unknown_Type_Error
+   83 [-]: LOADK     R3 K52       ; R3 := "Night mode can be enable before setting system time"
+   84 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   85 [-]: SETTABLE  R0 K50 R1    ; R0["ERROR_NIGHT_MODE_CONFLICT_WITH_SYSTIME"] := R1
+   86 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   87 [-]: LOADK     R2 K54       ; R2 := Unknown_Type_Error
+   88 [-]: LOADK     R3 K55       ; R3 := "WPS can not be connected when switch is off"
+   89 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   90 [-]: SETTABLE  R0 K53 R1    ; R0["ERROR_WPS_NOT_WORK_WHEN_SWITCH_OFF"] := R1
+   91 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   92 [-]: LOADK     R2 K57       ; R2 := Unknown_Type_Error
+   93 [-]: LOADK     R3 K58       ; R3 := "QoS can\'t work in ap mode"
+   94 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   95 [-]: SETTABLE  R0 K56 R1    ; R0["ERROR_QOS_NOT_WORK_IN_AP_MODE"] := R1
+   96 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   97 [-]: LOADK     R2 K60       ; R2 := Unknown_Type_Error
+   98 [-]: LOADK     R3 K61       ; R3 := "Guest Network can\'t work when WDS enabled"
+   99 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  100 [-]: SETTABLE  R0 K59 R1    ; R0["ERROR_GUEST_CONFLICT_WITH_WDS"] := R1
+  101 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  102 [-]: LOADK     R2 K63       ; R2 := Unknown_Type_Error
+  103 [-]: LOADK     R3 K64       ; R3 := "Speed test run failed."
+  104 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  105 [-]: SETTABLE  R0 K62 R1    ; R0["ERROR_SPEED_TEST_RUN_FAILED"] := R1
+  106 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  107 [-]: LOADK     R2 K66       ; R2 := Unknown_Type_Error
+  108 [-]: LOADK     R3 K67       ; R3 := "All cases can not work in ap mode"
+  109 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  110 [-]: SETTABLE  R0 K65 R1    ; R0["ERROR_ALEXA_NOT_WORK_IN_AP_MODE"] := R1
+  111 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  112 [-]: LOADK     R2 K69       ; R2 := Unknown_Type_Error
+  113 [-]: LOADK     R3 K70       ; R3 := "Unmactched factory id"
+  114 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  115 [-]: SETTABLE  R0 K68 R1    ; R0["ERROR_UNMATCHED_FACTORY_ID"] := R1
+  116 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  117 [-]: LOADK     R2 K72       ; R2 := Unknown_Type_Error
+  118 [-]: LOADK     R3 K73       ; R3 := "Invaild token"
+  119 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  120 [-]: SETTABLE  R0 K71 R1    ; R0["ERROR_INVAILD_TOKEN"] := R1
+  121 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  122 [-]: LOADK     R2 K75       ; R2 := Unknown_Type_Error
+  123 [-]: LOADK     R3 K76       ; R3 := "Unmactched trigger item"
+  124 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  125 [-]: SETTABLE  R0 K74 R1    ; R0["ERROR_UNMATCHED_TRIGGER_ITEM"] := R1
+  126 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  127 [-]: LOADK     R2 K78       ; R2 := Unknown_Type_Error
+  128 [-]: LOADK     R3 K79       ; R3 := "Max trigger items"
+  129 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  130 [-]: SETTABLE  R0 K77 R1    ; R0["ERROR_MAX_TRIGGER_ITEMS"] := R1
+  131 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  132 [-]: LOADK     R2 K81       ; R2 := Unknown_Type_Error
+  133 [-]: LOADK     R3 K82       ; R3 := "Priority Device failed because not connect record exists"
+  134 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  135 [-]: SETTABLE  R0 K80 R1    ; R0["ERROR_QOS_NO_CONNECT_RECORD"] := R1
+  136 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  137 [-]: LOADK     R2 K84       ; R2 := Unknown_Type_Error
+  138 [-]: LOADK     R3 K85       ; R3 := "Invalid Devcie ID."
+  139 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  140 [-]: SETTABLE  R0 K83 R1    ; R0["ERROR_INVALID_DEV_ID"] := R1
+  141 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  142 [-]: LOADK     R2 K87       ; R2 := Unknown_Type_Error
+  143 [-]: LOADK     R3 K88       ; R3 := "Current case can not work in ap mode"
+  144 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  145 [-]: SETTABLE  R0 K86 R1    ; R0["ERROR_IFTTT_NOT_WORK_IN_AP_MODE"] := R1
+  146 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  147 [-]: LOADK     R2 K90       ; R2 := Unknown_Type_Error
+  148 [-]: LOADK     R3 K91       ; R3 := "Operate IoT function error"
+  149 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  150 [-]: SETTABLE  R0 K89 R1    ; R0["ERROR_OPERATE_IOT_FUNC_ERROR"] := R1
+  151 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  152 [-]: LOADK     R2 K93       ; R2 := Unknown_Type_Error
+  153 [-]: LOADK     R3 K94       ; R3 := "Value out of range"
+  154 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  155 [-]: SETTABLE  R0 K92 R1    ; R0["ERROR_VALUE_OUT_OF_RANGE"] := R1
+  156 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  157 [-]: LOADK     R2 K96       ; R2 := Unknown_Type_Error
+  158 [-]: LOADK     R3 K97       ; R3 := "Target is offline"
+  159 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  160 [-]: SETTABLE  R0 K95 R1    ; R0["ERROR_TARGET_OFFLINE"] := R1
+  161 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  162 [-]: LOADK     R2 K99       ; R2 := Unknown_Type_Error
+  163 [-]: LOADK     R3 K100      ; R3 := "No such target"
+  164 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  165 [-]: SETTABLE  R0 K98 R1    ; R0["ERROR_NO_SUCH_TARGET"] := R1
+  166 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  167 [-]: LOADK     R2 K102      ; R2 := Unknown_Type_Error
+  168 [-]: LOADK     R3 K103      ; R3 := "Bridge offline"
+  169 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  170 [-]: SETTABLE  R0 K101 R1   ; R0["ERROR_BRIDGE_OFFLINE"] := R1
+  171 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  172 [-]: LOADK     R2 K105      ; R2 := Unknown_Type_Error
+  173 [-]: LOADK     R3 K106      ; R3 := "Driver internal error"
+  174 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  175 [-]: SETTABLE  R0 K104 R1   ; R0["ERROR_DRIVER_INTERNAL"] := R1
+  176 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  177 [-]: LOADK     R2 K108      ; R2 := Unknown_Type_Error
+  178 [-]: LOADK     R3 K109      ; R3 := "Rate limit exceeded error"
+  179 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  180 [-]: SETTABLE  R0 K107 R1   ; R0["ERROR_RATE_LIMIT_EXCEEDED"] := R1
+  181 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  182 [-]: LOADK     R2 K111      ; R2 := Unknown_Type_Error
+  183 [-]: LOADK     R3 K112      ; R3 := "Not supported in current mode"
+  184 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  185 [-]: SETTABLE  R0 K110 R1   ; R0["ERROR_NOT_SUPPORTED_IN_CURRENT_MODE"] := R1
+  186 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  187 [-]: LOADK     R2 K114      ; R2 := Unknown_Type_Error
+  188 [-]: LOADK     R3 K115      ; R3 := "Invaild value"
+  189 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  190 [-]: SETTABLE  R0 K113 R1   ; R0["ERROR_UNSUPPORTED_TARGET"] := R1
+  191 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  192 [-]: LOADK     R2 K114      ; R2 := Unknown_Type_Error
+  193 [-]: LOADK     R3 K115      ; R3 := "Invaild value"
+  194 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  195 [-]: SETTABLE  R0 K116 R1   ; R0["ERROR_UNSUPPORTED_OPER"] := R1
+  196 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  197 [-]: LOADK     R2 K118      ; R2 := Unknown_Type_Error
+  198 [-]: LOADK     R3 K119      ; R3 := "Invaild Directive"
+  199 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  200 [-]: SETTABLE  R0 K117 R1   ; R0["ERROR_INVALID_DIRECTIVE"] := R1
+  201 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  202 [-]: LOADK     R2 K114      ; R2 := Unknown_Type_Error
+  203 [-]: LOADK     R3 K115      ; R3 := "Invaild value"
+  204 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  205 [-]: SETTABLE  R0 K120 R1   ; R0["ERROR_UNSUPPORTED_TARGET_SETTING"] := R1
+  206 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  207 [-]: LOADK     R2 K122      ; R2 := Unknown_Type_Error
+  208 [-]: LOADK     R3 K123      ; R3 := "Unsupported version"
+  209 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  210 [-]: SETTABLE  R0 K121 R1   ; R0["ERROR_UNSUPPORTED_VERSION"] := R1
+  211 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  212 [-]: LOADK     R2 K125      ; R2 := Unknown_Type_Error
+  213 [-]: LOADK     R3 K126      ; R3 := "Thermostat is off"
+  214 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  215 [-]: SETTABLE  R0 K124 R1   ; R0["ERROR_THERMOSTAT_IS_OFF"] := R1
+  216 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  217 [-]: LOADK     R2 K128      ; R2 := Unknown_Type_Error
+  218 [-]: LOADK     R3 K129      ; R3 := "Unsupported thermostat mode"
+  219 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  220 [-]: SETTABLE  R0 K127 R1   ; R0["ERROR_UNSUPPORTED_THERMOSTAT_MODE"] := R1
+  221 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  222 [-]: LOADK     R2 K131      ; R2 := Unknown_Type_Error
+  223 [-]: LOADK     R3 K132      ; R3 := "Dual setpoints unsupported"
+  224 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  225 [-]: SETTABLE  R0 K130 R1   ; R0["ERROR_DUAL_SETPOINTS_UNSUPPORTED"] := R1
+  226 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  227 [-]: LOADK     R2 K134      ; R2 := Unknown_Type_Error
+  228 [-]: LOADK     R3 K135      ; R3 := "Triple setpoints unsupported"
+  229 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  230 [-]: SETTABLE  R0 K133 R1   ; R0["ERROR_TRIPLE_SETPOINTS_UNSUPPORTED"] := R1
+  231 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  232 [-]: LOADK     R2 K137      ; R2 := Unknown_Type_Error
+  233 [-]: LOADK     R3 K138      ; R3 := "Requested setpoints too close"
+  234 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  235 [-]: SETTABLE  R0 K136 R1   ; R0["ERROR_REQUESTED_SETPOINTS_TOO_CLOSE"] := R1
+  236 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  237 [-]: LOADK     R2 K140      ; R2 := Unknown_Type_Error
+  238 [-]: LOADK     R3 K141      ; R3 := "Unwilling to set value"
+  239 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  240 [-]: SETTABLE  R0 K139 R1   ; R0["ERROR_UNWILLING_TO_SET_VALUE"] := R1
+  241 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  242 [-]: LOADK     R2 K143      ; R2 := Unknown_Type_Error
+  243 [-]: LOADK     R3 K144      ; R3 := "TEMPERATURE Value out of range"
+  244 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  245 [-]: SETTABLE  R0 K142 R1   ; R0["ERROR_TEMPERATURE_VALUE_OUT_OF_RANGE"] := R1
+  246 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  247 [-]: LOADK     R2 K146      ; R2 := Unknown_Type_Error
+  248 [-]: LOADK     R3 K147      ; R3 := "fail to check new firmware"
+  249 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  250 [-]: SETTABLE  R0 K145 R1   ; R0["ERROR_CHECK_FW_FAIL"] := R1
+  251 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  252 [-]: LOADK     R2 K149      ; R2 := Unknown_Type_Error
+  253 [-]: LOADK     R3 K150      ; R3 := "firmware is already up to date"
+  254 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  255 [-]: SETTABLE  R0 K148 R1   ; R0["ERROR_NO_NEW_FW"] := R1
+  256 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  257 [-]: LOADK     R2 K152      ; R2 := Unknown_Type_Error
+  258 [-]: LOADK     R3 K153      ; R3 := "Device is doing WPS"
+  259 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  260 [-]: SETTABLE  R0 K151 R1   ; R0["ERROR_WPS_BUSY"] := R1
+  261 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  262 [-]: LOADK     R2 K155      ; R2 := Unknown_Type_Error
+  263 [-]: LOADK     R3 K156      ; R3 := "Can not do WPS when SSID is hiden"
+  264 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  265 [-]: SETTABLE  R0 K154 R1   ; R0["ERROR_WPS_NOT_WORK_WHEN_SSID_HIDE"] := R1
+  266 [-]: SETGLOBAL R0 K4        ; ERROR_MSG := R0
+  267 [-]: RETURN    R0 1         ; return 
+
+

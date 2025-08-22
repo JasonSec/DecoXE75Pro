@@ -1,0 +1,76 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/config.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.util"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K2        ; R1 := module
+    4 [-]: LOADK     R2 K3        ; R2 := "luci.config"
+    5 [-]: CLOSURE   R3 0         ; R3 := closure(Function #0_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 3 1       ;  := R1(R2 to R3)
+    8 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 30
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := pcall
+    1 [-]: GETGLOBAL R2 K1        ; R2 := require
+    2 [-]: LOADK     R3 K2        ; R3 := "luci.model.uci"
+    3 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+    4 [-]: TEST      R1 0         ; if R1 then goto 6 else goto 17
+    5 [-]: JMP       11           ; PC += 11 (goto 17)
+    6 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    7 [-]: GETTABLE  R1 R1 K3     ; R1 := R1["threadlocal"]
+    8 [-]: CALL      R1 1 2       ; R1 := R1()
+    9 [-]: GETGLOBAL R2 K4        ; R2 := setmetatable
+   10 [-]: MOVE      R3 R0        ; R3 := R0
+   11 [-]: NEWTABLE  R4 0 1       ; R4 := {} (size = 0,1)
+   12 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_0_0)
+   13 [-]: MOVE      R0 R1        ; R0 := R1
+   14 [-]: SETTABLE  R4 K5 R5     ; R4["__index"] := R5
+   15 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   16 [-]: CLOSE     R1           ; close all upvalues in R1 to top
+   17 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0_0
+; Defined at line: 34
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    1 [-]: GETTABLE  R2 R2 R1     ; R2 := R2[R1]
+    2 [-]: TEST      R2 1         ; if not R2 then goto 4 else goto 15
+    3 [-]: JMP       11           ; PC += 11 (goto 15)
+    4 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    5 [-]: GETGLOBAL R3 K0        ; R3 := luci
+    6 [-]: GETTABLE  R3 R3 K1     ; R3 := R3["model"]
+    7 [-]: GETTABLE  R3 R3 K2     ; R3 := R3["uci"]
+    8 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["cursor"]
+    9 [-]: CALL      R3 1 2       ; R3 := R3()
+   10 [-]: SELF      R3 R3 K4     ; R4 := R3; R3 := R3["get_all"]
+   11 [-]: LOADK     R5 K0        ; R5 := "luci"
+   12 [-]: MOVE      R6 R1        ; R6 := R1
+   13 [-]: CALL      R3 4 2       ; R3 := R3(R4 to R6)
+   14 [-]: SETTABLE  R2 R1 R3     ; R2[R1] := R3
+   15 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   16 [-]: GETTABLE  R2 R2 R1     ; R2 := R2[R1]
+   17 [-]: RETURN    R2 2         ; return R2
+   18 [-]: RETURN    R0 1         ; return 
+
+

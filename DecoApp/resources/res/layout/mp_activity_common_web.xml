@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <ProgressBar android:id="@+id/progressbar" android:layout_width="match_parent" android:layout_height="3dp" android:max="100" android:indeterminateOnly="false" android:progressDrawable="@drawable/mp_web_view_progress_bar" style="?android:attr/progressBarStyleHorizontal"/>
+    <com.tplink.design.webview.TPSecurityWebView android:id="@+id/webview" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <RelativeLayout android:gravity="center" android:layout_gravity="center" android:id="@+id/webview_load_failed_layout" android:background="?attr/selectableItemBackground" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/webview_failed_image" android:layout_width="60dp" android:layout_height="60dp" android:src="@mipmap/mp_ic_refresh_secondary"/>
+            <TextView android:textSize="@dimen/tpds_all_text_size_48" android:gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40dp" android:text="@string/feed_back_load_error_hint" android:textDirection="locale" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

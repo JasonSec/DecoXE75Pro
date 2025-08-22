@@ -1,0 +1,500 @@
+package com.tplink.apps.feature.qos.dpi;
+
+public final class c {
+
+    public static final class a {
+        public static final int qos_accelerate_bg_end_color = 2131100610;
+        public static final int qos_accelerate_bg_start_color = 2131100611;
+        public static final int qos_introduce_icon_bg = 2131100612;
+
+        private a() {
+        }
+    }
+
+    public static final class b {
+        public static final int shape_qos_accelerate_bg = 2131233096;
+        public static final int shape_qos_accelerate_bg_high_contrast = 2131233097;
+        public static final int shape_qos_scene = 2131233098;
+        public static final int shape_ring_select = 2131233142;
+        public static final int svg_add = 2131233157;
+        public static final int svg_add_highlight = 2131233161;
+        public static final int svg_app_sample = 2131233184;
+        public static final int svg_cable = 2131233215;
+        public static final int svg_client_acceleration = 2131233245;
+        public static final int svg_list_drag = 2131233726;
+        public static final int svg_qos_evening = 2131233924;
+        public static final int svg_qos_introduction = 2131233925;
+        public static final int svg_qos_remove = 2131233940;
+        public static final int svg_qos_rocket = 2131233941;
+        public static final int svg_rocket = 2131233962;
+        public static final int svg_rocket_surface = 2131233963;
+        public static final int svg_scene_acceleration = 2131233973;
+        public static final int svg_scene_add = 2131233974;
+        public static final int svg_scene_audio = 2131233975;
+        public static final int svg_scene_file = 2131233976;
+        public static final int svg_scene_game = 2131233977;
+        public static final int svg_scene_home = 2131233978;
+        public static final int svg_scene_light = 2131233979;
+        public static final int svg_scene_like = 2131233980;
+        public static final int svg_scene_media = 2131233981;
+        public static final int svg_scene_meeting = 2131233982;
+        public static final int svg_scene_music = 2131233983;
+        public static final int svg_scene_read = 2131233984;
+        public static final int svg_scene_sleep = 2131233985;
+        public static final int svg_scene_social = 2131233986;
+        public static final int svg_warning = 2131234078;
+        public static final int svg_zigbee = 2131234125;
+
+        private b() {
+        }
+    }
+
+    /* renamed from: com.tplink.apps.feature.qos.dpi.c$c  reason: collision with other inner class name */
+    public static final class C0337c {
+        public static final int accelerate_card = 2131296293;
+        public static final int accelerate_card_rv = 2131296294;
+        public static final int accelerate_card_title = 2131296295;
+        public static final int accelerate_scene_tv = 2131296297;
+        public static final int action_fragmentAppCategory_to_fragmentSceneInformation = 2131296389;
+        public static final int action_fragmentAppCategory_to_fragmentSelectApp = 2131296390;
+        public static final int action_fragmentBandwidthSupportUnit_to_fragmentClientInit = 2131296391;
+        public static final int action_fragmentBandwidthSupportUnit_to_fragmentSceneSelect = 2131296392;
+        public static final int action_fragmentBandwidth_to_fragmentClientInit = 2131296393;
+        public static final int action_fragmentBandwidth_to_fragmentSceneSelect = 2131296394;
+        public static final int action_fragmentCustomSceneInfo_to_fragmentSceneIcon = 2131296395;
+        public static final int action_fragmentCustomSceneInfo_to_fragmentSceneName = 2131296396;
+        public static final int action_fragmentOverview_to_fragmentBandwidth = 2131296397;
+        public static final int action_fragmentOverview_to_fragmentClientAcceleration = 2131296398;
+        public static final int action_fragmentOverview_to_fragmentSceneAcceleration = 2131296399;
+        public static final int action_fragmentQosModeSelect_to_fragmentBandwidth = 2131296400;
+        public static final int action_fragmentSceneAcceleration_to_fragmentCustomSceneInfo = 2131296401;
+        public static final int action_fragmentSceneAcceleration_to_fragmentDefaultSceneInfo = 2131296402;
+        public static final int action_fragmentSceneInformation_to_fragmentSceneSelect = 2131296403;
+        public static final int action_fragmentScenePriority_to_fragmentClientInit = 2131296404;
+        public static final int action_fragmentSceneSelect_to_fragmentScenePriority = 2131296405;
+        public static final int action_fragmentSceneSelect_to_fragmentSelectCategory = 2131296406;
+        public static final int action_fragmentSelectCategory_to_fragmentSelectCategory = 2131296407;
+        public static final int action_fragment_bandwidth_support_unit_to_fragment_qos_client_init_high = 2131296408;
+        public static final int action_fragment_qos_client_init_high_to_fragment_qos_client_init = 2131296409;
+        public static final int action_fragment_qos_mode_select_to_fragment_bandwidth_support_unit = 2131296410;
+        public static final int action_fragment_qos_scene_select_to_fragment_qos_client_init_high = 2131296411;
+        public static final int advanced_gone_layout = 2131296541;
+        public static final int anchor_view = 2131296765;
+        public static final int app_card = 2131296828;
+        public static final int app_icon = 2131296836;
+        public static final int app_icon_list = 2131296837;
+        public static final int app_icon_rv_horizontal = 2131296838;
+        public static final int app_name = 2131296843;
+        public static final int app_subtitle = 2131296845;
+        public static final int appbar = 2131296849;
+        public static final int apply_app_subtitle = 2131296853;
+        public static final int apply_card = 2131296854;
+        public static final int arrow_iv = 2131296862;
+        public static final int bandwidth_card = 2131297081;
+        public static final int bandwidth_subtitle = 2131297084;
+        public static final int barrier = 2131297088;
+        public static final int blank_view = 2131297160;
+        public static final int block_num_tv = 2131297179;
+        public static final int btn_add = 2131297254;
+        public static final int btn_client_acceleration_enable = 2131297272;
+        public static final int btn_client_remove = 2131297273;
+        public static final int btn_complete = 2131297274;
+        public static final int btn_enable = 2131297284;
+        public static final int btn_next = 2131297300;
+        public static final int btn_remove = 2131297311;
+        public static final int btn_scene_acceleration_enable = 2131297318;
+        public static final int btn_scene_delete = 2131297319;
+        public static final int btn_turn_off = 2131297331;
+        public static final int category_rv = 2131297436;
+        public static final int cl_filter = 2131297548;
+        public static final int cl_icon = 2131297553;
+        public static final int client_acceleration_content = 2131297589;
+        public static final int client_acceleration_subtitle = 2131297590;
+        public static final int client_card = 2131297597;
+        public static final int client_card_omit_tv = 2131297598;
+        public static final int client_enable_card = 2131297611;
+        public static final int client_icon_rv = 2131297621;
+        public static final int client_info_item = 2131297624;
+        public static final int client_list_card = 2131297653;
+        public static final int client_list_rv = 2131297664;
+        public static final int client_selected_rv = 2131297696;
+        public static final int client_subtitle = 2131297702;
+        public static final int client_support_priority_card = 2131297703;
+        public static final int client_support_priority_subtitle = 2131297704;
+        public static final int client_tv = 2131297708;
+        public static final int collapsing_toolbar = 2131297761;
+        public static final int content = 2131297852;
+        public static final int content_top_tv = 2131297873;
+        public static final int content_tv = 2131297874;
+        public static final int create_iv = 2131297944;
+        public static final int create_scene_card = 2131297955;
+        public static final int default_scene_setting_rv = 2131298184;
+        public static final int description_tv = 2131298221;
+        public static final int detail = 2131298232;
+        public static final int divider = 2131298472;
+        public static final int download_icon = 2131298535;
+        public static final int download_input = 2131298536;
+        public static final int download_input_card = 2131298537;
+        public static final int download_speed_tv = 2131298542;
+        public static final int download_tip = 2131298544;
+        public static final int empty_data_tv = 2131298744;
+        public static final int filtered_by_tv = 2131298930;
+        public static final int filtered_select_iv = 2131298931;
+        public static final int fragment_bandwidth = 2131299052;
+        public static final int fragment_bandwidth_support_unit = 2131299053;
+        public static final int fragment_blank = 2131299054;
+        public static final int fragment_client_acceleration = 2131299055;
+        public static final int fragment_custom_scene_info = 2131299059;
+        public static final int fragment_default_scene_info = 2131299060;
+        public static final int fragment_introduce = 2131299067;
+        public static final int fragment_overview = 2131299069;
+        public static final int fragment_qos_app = 2131299073;
+        public static final int fragment_qos_app_category = 2131299074;
+        public static final int fragment_qos_client_init = 2131299075;
+        public static final int fragment_qos_client_init_high = 2131299076;
+        public static final int fragment_qos_information = 2131299077;
+        public static final int fragment_qos_mode_select = 2131299078;
+        public static final int fragment_qos_scene_priority = 2131299079;
+        public static final int fragment_qos_scene_select = 2131299080;
+        public static final int fragment_scene_acceleration = 2131299081;
+        public static final int fragment_scene_icon = 2131299082;
+        public static final int fragment_scene_name = 2131299083;
+        public static final int fragment_select_category = 2131299084;
+        public static final int frequent_blank_view = 2131299095;
+        public static final int frequently_app_card = 2131299096;
+        public static final int frequently_app_rv = 2131299097;
+        public static final int frequently_app_subtitle = 2131299098;
+        public static final int gl_bandwidth = 2131299131;
+        public static final int guide_line = 2131299211;
+        public static final int high_priority_cv = 2131299271;
+        public static final int high_priority_data_tv = 2131299272;
+        public static final int high_priority_tv = 2131299275;
+        public static final int icon_image = 2131299400;
+        public static final int icon_ring = 2131299404;
+        public static final int image = 2131299411;
+        public static final int image_client_acceleration = 2131299415;
+        public static final int image_introduction = 2131299419;
+        public static final int image_rocket = 2131299421;
+        public static final int image_scene_acceleration = 2131299422;
+        public static final int info_layout = 2131299459;
+        public static final int item_appLy_select = 2131299849;
+        public static final int item_apply_all = 2131299850;
+        public static final int item_btn = 2131299851;
+        public static final int item_client_acceleration = 2131299854;
+        public static final int item_scene_acceleration = 2131299888;
+        public static final int item_scene_icon = 2131299889;
+        public static final int item_scene_name = 2131299890;
+        public static final int label = 2131300017;
+        public static final int loading_blank = 2131300262;
+        public static final int loading_indicator = 2131300269;
+        public static final int low_priority_cv = 2131300401;
+        public static final int low_priority_data_tv = 2131300402;
+        public static final int low_priority_tv = 2131300404;
+        public static final int manager_note_tv = 2131300449;
+        public static final int manager_tip_tv = 2131300452;
+        public static final int modify_icon = 2131300641;
+        public static final int more_app_subtitle = 2131300674;
+        public static final int nav_qos_info_graph = 2131300826;
+        public static final int nav_qos_init_graph = 2131300827;
+        public static final int nav_qos_scene_init_graph = 2131300828;
+        public static final int notice_isp = 2131301071;
+        public static final int omit_tv = 2131301141;
+        public static final int pag = 2131301252;
+        public static final int qos_bg_iv = 2131301693;
+        public static final int qos_fragment_container = 2131301702;
+        public static final int qos_overview_cl = 2131301713;
+        public static final int rb_kbps = 2131301795;
+        public static final int rb_mbps = 2131301796;
+        public static final int refresh_lv = 2131301856;
+        public static final int rg_unit = 2131301944;
+        public static final int rocket_iv = 2131301963;
+        public static final int root = 2131301964;
+        public static final int scene_acceleration_content = 2131302102;
+        public static final int scene_acceleration_subtitle = 2131302103;
+        public static final int scene_app_count_tv = 2131302104;
+        public static final int scene_card = 2131302105;
+        public static final int scene_card_omit_tv = 2131302106;
+        public static final int scene_create_content = 2131302107;
+        public static final int scene_create_title = 2131302108;
+        public static final int scene_enable_card = 2131302109;
+        public static final int scene_icon = 2131302110;
+        public static final int scene_icon_card = 2131302111;
+        public static final int scene_icon_iv = 2131302112;
+        public static final int scene_icon_rv = 2131302113;
+        public static final int scene_icon_subtitle = 2131302114;
+        public static final int scene_icon_view = 2131302115;
+        public static final int scene_info_card = 2131302116;
+        public static final int scene_info_view = 2131302117;
+        public static final int scene_mode_list = 2131302118;
+        public static final int scene_mode_list_card = 2131302119;
+        public static final int scene_name_input = 2131302120;
+        public static final int scene_name_subtitle = 2131302121;
+        public static final int scene_name_tv = 2131302122;
+        public static final int scene_rv = 2131302123;
+        public static final int scene_select_content = 2131302124;
+        public static final int scene_select_title = 2131302125;
+        public static final int scene_subtitle = 2131302126;
+        public static final int scroll_view = 2131302164;
+        public static final int search_bar = 2131302171;
+        public static final int selected_app_subtitle = 2131302320;
+        public static final int selected_scene_count_subtitle = 2131302322;
+        public static final int selected_scene_rv = 2131302323;
+        public static final int speed_test_ccv = 2131302798;
+        public static final int speed_test_tips_tv = 2131302804;
+        public static final int speed_test_tv = 2131302805;
+        public static final int start_icon = 2131302855;
+        public static final int sv_apps = 2131302976;
+        public static final int tag = 2131303055;
+        public static final int tf_download = 2131303151;
+        public static final int tf_upload = 2131303164;
+        public static final int title = 2131303302;
+        public static final int title_tv = 2131303317;
+        public static final int toolbar = 2131303332;
+        public static final int total_bandwidth_content = 2131303364;
+        public static final int total_bandwidth_title = 2131303368;
+        public static final int unselected_scene_rv = 2131303771;
+        public static final int unselected_scene_subtitle = 2131303772;
+        public static final int upload_icon = 2131303806;
+        public static final int upload_input = 2131303807;
+        public static final int upload_input_card = 2131303808;
+        public static final int upload_speed_tv = 2131303812;
+        public static final int upload_tip = 2131303814;
+
+        private C0337c() {
+        }
+    }
+
+    public static final class d {
+        public static final int activity_dpi_qos = 2131492991;
+        public static final int dialog_alert_custom_title = 2131493172;
+        public static final int fragment_bandwidth_set = 2131493183;
+        public static final int fragment_client_acceleration = 2131493194;
+        public static final int fragment_default_scene_info = 2131493207;
+        public static final int fragment_dpi_qos_blank = 2131493214;
+        public static final int fragment_dpi_qos_client_init = 2131493215;
+        public static final int fragment_dpi_qos_introduction = 2131493216;
+        public static final int fragment_dpi_qos_mode_select = 2131493217;
+        public static final int fragment_dpi_qos_overview = 2131493218;
+        public static final int fragment_dpi_qos_scene_info = 2131493219;
+        public static final int fragment_dpi_qos_scene_priority = 2131493220;
+        public static final int fragment_dpi_qos_select_app = 2131493221;
+        public static final int fragment_dpi_qos_select_category = 2131493222;
+        public static final int fragment_qos_scene_select = 2131493366;
+        public static final int fragment_scene_acceleration = 2131493367;
+        public static final int fragment_scene_icon_info = 2131493368;
+        public static final int fragment_scene_name_info = 2131493369;
+        public static final int fragment_scene_setting = 2131493370;
+        public static final int item_app_icon = 2131493400;
+        public static final int item_app_icon_small = 2131493401;
+        public static final int item_blank_view = 2131493406;
+        public static final int item_btn_card = 2131493407;
+        public static final int item_client_accelerate = 2131493412;
+        public static final int item_client_info = 2131493418;
+        public static final int item_custom_scene_base_info = 2131493423;
+        public static final int item_custom_scene_delete = 2131493424;
+        public static final int item_default_scene_apply = 2131493425;
+        public static final int item_dpi_qos_feature_description = 2131493436;
+        public static final int item_dpi_scene_icon = 2131493437;
+        public static final int item_dpi_scene_icon_grid = 2131493438;
+        public static final int item_dpi_search_app = 2131493439;
+        public static final int item_frequently_app = 2131493445;
+        public static final int item_scene_acceleration = 2131493504;
+        public static final int item_scene_custom = 2131493505;
+        public static final int item_scene_modify = 2131493506;
+        public static final int item_scene_setting = 2131493507;
+        public static final int mp_qos_dpi_fragment_total_bandwidth_support_change_unit = 2131493993;
+        public static final int sheet_dpi_qos_init_container = 2131494220;
+        public static final int sheet_qos_help = 2131494337;
+        public static final int sheet_select_client = 2131494353;
+
+        private d() {
+        }
+    }
+
+    public static final class e {
+        public static final int ill_scene_empty = 2131689908;
+
+        private e() {
+        }
+    }
+
+    public static final class f {
+        public static final int nav_qos_app_select_graph = 2131755018;
+        public static final int nav_qos_info_graph = 2131755019;
+        public static final int nav_qos_init_graph = 2131755020;
+        public static final int nav_qos_scene_init_graph = 2131755021;
+        public static final int nav_scene_setting_graph = 2131755022;
+
+        private f() {
+        }
+    }
+
+    public static final class g {
+        public static final int client_duration_always = 2131952660;
+        public static final int client_duration_remain = 2131952661;
+        public static final int connectivity_check_title = 2131953418;
+        public static final int device_clients_high_priority_for = 2131953608;
+        public static final int homecare_qos_bandwidth_set_total_title = 2131954243;
+        public static final int mp_qos_dpi_accelerating = 2131957249;
+        public static final int mp_qos_dpi_accelerating_app = 2131957250;
+        public static final int mp_qos_dpi_accelerating_apps = 2131957251;
+        public static final int mp_qos_dpi_accelerating_client = 2131957252;
+        public static final int mp_qos_dpi_accelerating_clients = 2131957253;
+        public static final int mp_qos_dpi_accelerating_scene = 2131957254;
+        public static final int mp_qos_dpi_accelerating_scenes = 2131957255;
+        public static final int mp_qos_dpi_activate_to_deselect = 2131957256;
+        public static final int mp_qos_dpi_activate_to_edit = 2131957257;
+        public static final int mp_qos_dpi_activate_to_edit_high_priority_duration = 2131957258;
+        public static final int mp_qos_dpi_activate_to_select = 2131957259;
+        public static final int mp_qos_dpi_added = 2131957260;
+        public static final int mp_qos_dpi_allows_direct_interaction = 2131957261;
+        public static final int mp_qos_dpi_always_high_priority = 2131957262;
+        public static final int mp_qos_dpi_client_bandwidth_range = 2131957263;
+        public static final int mp_qos_dpi_client_client_title = 2131957264;
+        public static final int mp_qos_dpi_client_high_priotity = 2131957265;
+        public static final int mp_qos_dpi_client_invalid_bandwidth = 2131957266;
+        public static final int mp_qos_dpi_client_low_priotity = 2131957267;
+        public static final int mp_qos_dpi_client_selected = 2131957268;
+        public static final int mp_qos_dpi_client_set_bandwidth_note = 2131957269;
+        public static final int mp_qos_dpi_client_set_high_client = 2131957270;
+        public static final int mp_qos_dpi_client_set_high_client_note = 2131957271;
+        public static final int mp_qos_dpi_client_set_low_client = 2131957272;
+        public static final int mp_qos_dpi_client_set_low_client_note = 2131957273;
+        public static final int mp_qos_dpi_clients_selected = 2131957274;
+        public static final int mp_qos_dpi_connect_network_type = 2131957275;
+        public static final int mp_qos_dpi_download_bandwidth_ada_tip = 2131957276;
+        public static final int mp_qos_dpi_edit_app = 2131957277;
+        public static final int mp_qos_dpi_high_priority_remain_hour = 2131957278;
+        public static final int mp_qos_dpi_high_priority_remain_hours = 2131957279;
+        public static final int mp_qos_dpi_high_priority_remain_minute = 2131957280;
+        public static final int mp_qos_dpi_high_priority_remain_minutes = 2131957281;
+        public static final int mp_qos_dpi_high_priority_remain_time = 2131957282;
+        public static final int mp_qos_dpi_icon_audio = 2131957283;
+        public static final int mp_qos_dpi_icon_file = 2131957284;
+        public static final int mp_qos_dpi_icon_game = 2131957285;
+        public static final int mp_qos_dpi_icon_home = 2131957286;
+        public static final int mp_qos_dpi_icon_light = 2131957287;
+        public static final int mp_qos_dpi_icon_like = 2131957288;
+        public static final int mp_qos_dpi_icon_media = 2131957289;
+        public static final int mp_qos_dpi_icon_meeting = 2131957290;
+        public static final int mp_qos_dpi_icon_music = 2131957291;
+        public static final int mp_qos_dpi_icon_read = 2131957292;
+        public static final int mp_qos_dpi_icon_sleep = 2131957293;
+        public static final int mp_qos_dpi_icon_social = 2131957294;
+        public static final int mp_qos_dpi_image = 2131957295;
+        public static final int mp_qos_dpi_mac_address = 2131957296;
+        public static final int mp_qos_dpi_manager_permission_note = 2131957297;
+        public static final int mp_qos_dpi_manager_permission_tip = 2131957298;
+        public static final int mp_qos_dpi_move_down = 2131957299;
+        public static final int mp_qos_dpi_move_up = 2131957300;
+        public static final int mp_qos_dpi_no_app_selected = 2131957301;
+        public static final int mp_qos_dpi_reorder = 2131957302;
+        public static final int mp_qos_dpi_show_all_apps = 2131957303;
+        public static final int mp_qos_dpi_show_selected_apps = 2131957304;
+        public static final int mp_qos_dpi_signal_strength = 2131957305;
+        public static final int mp_qos_dpi_upload_bandwidth_ada_tip = 2131957306;
+        public static final int network_qos_bandwidth_at_least = 2131957992;
+        public static final int network_qos_get_bandwidth_tip = 2131958003;
+        public static final int network_qos_max_bandwidth = 2131958004;
+        public static final int network_qos_min_bandwidth = 2131958005;
+        public static final int network_qos_more_client_affection = 2131958010;
+        public static final int network_qos_more_client_affection_performance = 2131958011;
+        public static final int online_client_with_placeholder = 2131958347;
+        public static final int online_clients_with_placeholder = 2131958348;
+        public static final int qos_accelerated_app = 2131958827;
+        public static final int qos_accelerated_apps = 2131958828;
+        public static final int qos_accelerated_client = 2131958829;
+        public static final int qos_accelerated_clients = 2131958830;
+        public static final int qos_accelerating_scene_client = 2131958831;
+        public static final int qos_accelerating_scene_clients = 2131958832;
+        public static final int qos_accelerating_scene_conferenced = 2131958833;
+        public static final int qos_accelerating_scene_custom = 2131958834;
+        public static final int qos_accelerating_scene_file_transfer = 2131958835;
+        public static final int qos_accelerating_scene_games = 2131958836;
+        public static final int qos_accelerating_scene_social = 2131958837;
+        public static final int qos_accelerating_scene_video = 2131958838;
+        public static final int qos_add_app_accelerate = 2131958841;
+        public static final int qos_add_more_subtitle = 2131958842;
+        public static final int qos_all_apps = 2131958843;
+        public static final int qos_all_apps_selected = 2131958844;
+        public static final int qos_app_selected = 2131958845;
+        public static final int qos_applied_apps = 2131958846;
+        public static final int qos_apply_all_apps = 2131958847;
+        public static final int qos_apply_all_apps_content = 2131958848;
+        public static final int qos_apply_selected_apps = 2131958849;
+        public static final int qos_apply_selected_apps_content = 2131958850;
+        public static final int qos_apps_count = 2131958851;
+        public static final int qos_apps_selected = 2131958852;
+        public static final int qos_bandwidth_connectivity_check_total_tip = 2131958860;
+        public static final int qos_bandwidth_inaccurate_tip = 2131958861;
+        public static final int qos_bandwidth_max_tips_with_placeholder = 2131958862;
+        public static final int qos_bandwidth_set_tip = 2131958865;
+        public static final int qos_bandwidth_set_total_content = 2131958867;
+        public static final int qos_bandwidth_speed_test_total_tip = 2131958868;
+        public static final int qos_bandwidth_total_bandwidth_title = 2131958869;
+        public static final int qos_client_acceleration_content = 2131958870;
+        public static final int qos_client_acceleration_subtitle = 2131958871;
+        public static final int qos_client_blank_content = 2131958872;
+        public static final int qos_client_count = 2131958873;
+        public static final int qos_client_priority_count_max = 2131958874;
+        public static final int qos_client_select_content = 2131958875;
+        public static final int qos_clients_count = 2131958876;
+        public static final int qos_clients_selected_count = 2131958877;
+        public static final int qos_connectivity_check_tips = 2131958878;
+        public static final int qos_frequently_app_empty_tip = 2131958886;
+        public static final int qos_frequently_app_subtitle = 2131958887;
+        public static final int qos_help_title = 2131958888;
+        public static final int qos_introduce_content = 2131958889;
+        public static final int qos_introduce_title = 2131958890;
+        public static final int qos_mode_select_content = 2131958897;
+        public static final int qos_mode_select_title = 2131958898;
+        public static final int qos_more_apps = 2131958899;
+        public static final int qos_multi_apps = 2131958900;
+        public static final int qos_no_added_apps = 2131958901;
+        public static final int qos_no_scene_client_content = 2131958902;
+        public static final int qos_omitted = 2131958903;
+        public static final int qos_scene_acceleration_content = 2131958905;
+        public static final int qos_scene_acceleration_content_aginet = 2131958906;
+        public static final int qos_scene_acceleration_subtitle = 2131958907;
+        public static final int qos_scene_blank_tip = 2131958908;
+        public static final int qos_scene_count = 2131958909;
+        public static final int qos_scene_create = 2131958910;
+        public static final int qos_scene_create_content = 2131958911;
+        public static final int qos_scene_custom_content = 2131958912;
+        public static final int qos_scene_custom_count_max_tip = 2131958913;
+        public static final int qos_scene_delete_alert_title = 2131958914;
+        public static final int qos_scene_icon = 2131958915;
+        public static final int qos_scene_information = 2131958916;
+        public static final int qos_scene_name = 2131958917;
+        public static final int qos_scene_name_file_transfer = 2131958918;
+        public static final int qos_scene_name_game = 2131958919;
+        public static final int qos_scene_name_online_conference = 2131958920;
+        public static final int qos_scene_name_social = 2131958921;
+        public static final int qos_scene_name_streaming_media = 2131958922;
+        public static final int qos_scene_priority_content = 2131958923;
+        public static final int qos_scene_priority_title = 2131958924;
+        public static final int qos_scene_select_content = 2131958925;
+        public static final int qos_scene_select_title = 2131958926;
+        public static final int qos_scene_selected_count_reached = 2131958927;
+        public static final int qos_scene_setting_content = 2131958928;
+        public static final int qos_scene_settings = 2131958929;
+        public static final int qos_scenes = 2131958930;
+        public static final int qos_scenes_count = 2131958931;
+        public static final int qos_select_app_count = 2131958932;
+        public static final int qos_select_apps = 2131958933;
+        public static final int qos_single_app = 2131958939;
+        public static final int qos_title = 2131958941;
+        public static final int qos_turn_off_tip = 2131958942;
+        public static final int setting_speedtest = 2131959476;
+        public static final int speed_test_empty_tip = 2131959564;
+        public static final int talkback_double_tap_drag_tip = 2131959705;
+        public static final int wireless_band_width_max_downstream_bandwidth = 2131961122;
+        public static final int wireless_band_width_max_upstream_bandwidth = 2131961123;
+
+        private g() {
+        }
+    }
+
+    private c() {
+    }
+}

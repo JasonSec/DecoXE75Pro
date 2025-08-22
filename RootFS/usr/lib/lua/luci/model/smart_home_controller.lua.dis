@@ -1,0 +1,182 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/smart_home_controller.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  3
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: CLOSURE   R1 0         ; R1 := closure(Function #0_0)
+    2 [-]: CLOSURE   R2 1         ; R2 := closure(Function #0_1)
+    3 [-]: MOVE      R0 R1        ; R0 := R1
+    4 [-]: SETTABLE  R0 K0 R2     ; R0["dispatch"] := R2
+    5 [-]: RETURN    R0 2         ; return R0
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 10
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := type
+    1 [-]: MOVE      R3 R0        ; R3 := R0
+    2 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    3 [-]: EQ        1 R2 K1      ; if R2 ~= "table" then goto 5 else goto 13
+    4 [-]: JMP       8            ; PC += 8 (goto 13)
+    5 [-]: NEWTABLE  R2 0 2       ; R2 := {} (size = 0,2)
+    6 [-]: SETTABLE  R2 K2 R0     ; R2["msg"] := R0
+    7 [-]: TESTSET   R3 R1 1      ; if R1 then R3 := R1 ; goto 10 else goto 9
+    8 [-]: JMP       1            ; PC += 1 (goto 10)
+    9 [-]: LOADK     R3 K4        ; R3 := Unknown_Type_Error
+   10 [-]: SETTABLE  R2 K3 R3     ; R2["error_code"] := R3
+   11 [-]: RETURN    R2 2         ; return R2
+   12 [-]: JMP       7            ; PC += 7 (goto 20)
+   13 [-]: NEWTABLE  R2 0 2       ; R2 := {} (size = 0,2)
+   14 [-]: SETTABLE  R2 K5 R0     ; R2["result"] := R0
+   15 [-]: TESTSET   R3 R1 1      ; if R1 then R3 := R1 ; goto 18 else goto 17
+   16 [-]: JMP       1            ; PC += 1 (goto 18)
+   17 [-]: LOADK     R3 K4        ; R3 := Unknown_Type_Error
+   18 [-]: SETTABLE  R2 K3 R3     ; R2["error_code"] := R3
+   19 [-]: RETURN    R2 2         ; return R2
+   20 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 24
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    1 [-]: TEST      R1 0         ; if R1 then goto 3 else goto 6
+    2 [-]: JMP       3            ; PC += 3 (goto 6)
+    3 [-]: GETTABLE  R3 R1 K0     ; R3 := R1["method"]
+    4 [-]: TEST      R3 1         ; if not R3 then goto 6 else goto 10
+    5 [-]: JMP       4            ; PC += 4 (goto 10)
+    6 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    7 [-]: LOADK     R4 K1        ; R4 := "invalid form"
+    8 [-]: TAILCALL  R3 2 0       ; R3 to top := R3(R4)
+    9 [-]: RETURN    R3 0         ; return R3 to top
+   10 [-]: TEST      R0 0         ; if R0 then goto 12 else goto 16
+   11 [-]: JMP       4            ; PC += 4 (goto 16)
+   12 [-]: GETTABLE  R3 R1 K0     ; R3 := R1["method"]
+   13 [-]: GETTABLE  R3 R0 R3     ; R3 := R0[R3]
+   14 [-]: TEST      R3 1         ; if not R3 then goto 16 else goto 20
+   15 [-]: JMP       4            ; PC += 4 (goto 20)
+   16 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   17 [-]: LOADK     R4 K2        ; R4 := "missing dispatch_tbl"
+   18 [-]: TAILCALL  R3 2 0       ; R3 to top := R3(R4)
+   19 [-]: RETURN    R3 0         ; return R3 to top
+   20 [-]: GETTABLE  R3 R1 K0     ; R3 := R1["method"]
+   21 [-]: GETTABLE  R3 R0 R3     ; R3 := R0[R3]
+   22 [-]: GETTABLE  R4 R1 K3     ; R4 := R1["params"]
+   23 [-]: GETTABLE  R5 R3 K4     ; R5 := R3["pre_hook"]
+   24 [-]: TEST      R5 0         ; if R5 then goto 26 else goto 38
+   25 [-]: JMP       12           ; PC += 12 (goto 38)
+   26 [-]: GETTABLE  R5 R3 K4     ; R5 := R3["pre_hook"]
+   27 [-]: MOVE      R6 R4        ; R6 := R4
+   28 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   29 [-]: MOVE      R4 R5        ; R4 := R5
+   30 [-]: GETGLOBAL R5 K5        ; R5 := type
+   31 [-]: MOVE      R6 R4        ; R6 := R4
+   32 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   33 [-]: EQ        0 R5 K6      ; if R5 == "number" then goto 35 else goto 38
+   34 [-]: JMP       3            ; PC += 3 (goto 38)
+   35 [-]: NEWTABLE  R5 0 1       ; R5 := {} (size = 0,1)
+   36 [-]: SETTABLE  R5 K7 R4     ; R5["error_code"] := R4
+   37 [-]: RETURN    R5 2         ; return R5
+   38 [-]: GETTABLE  R5 R3 K8     ; R5 := R3["ctl"]
+   39 [-]: TEST      R5 0         ; if R5 then goto 41 else goto 69
+   40 [-]: JMP       28           ; PC += 28 (goto 69)
+   41 [-]: GETTABLE  R5 R3 K9     ; R5 := R3["oper"]
+   42 [-]: TEST      R5 0         ; if R5 then goto 44 else goto 69
+   43 [-]: JMP       25           ; PC += 25 (goto 69)
+   44 [-]: GETTABLE  R5 R3 K10    ; R5 := R3["form"]
+   45 [-]: TEST      R5 0         ; if R5 then goto 47 else goto 69
+   46 [-]: JMP       22           ; PC += 22 (goto 69)
+   47 [-]: NEWTABLE  R5 0 0       ; R5 := {} (size = 0,0)
+   48 [-]: GETTABLE  R6 R3 K10    ; R6 := R3["form"]
+   49 [-]: SETTABLE  R5 K10 R6    ; R5["form"] := R6
+   50 [-]: GETTABLE  R6 R3 K9     ; R6 := R3["oper"]
+   51 [-]: SETTABLE  R5 K11 R6    ; R5["operation"] := R6
+   52 [-]: SETTABLE  R5 K3 R4     ; R5["params"] := R4
+   53 [-]: GETTABLE  R6 R1 K0     ; R6 := R1["method"]
+   54 [-]: EQ        1 R6 K12     ; if R6 ~= "query" then goto 56 else goto 63
+   55 [-]: JMP       7            ; PC += 7 (goto 63)
+   56 [-]: GETTABLE  R6 R5 K3     ; R6 := R5["params"]
+   57 [-]: TEST      R6 1         ; if not R6 then goto 59 else goto 61
+   58 [-]: JMP       2            ; PC += 2 (goto 61)
+   59 [-]: NEWTABLE  R6 0 0       ; R6 := {} (size = 0,0)
+   60 [-]: SETTABLE  R5 K3 R6     ; R5["params"] := R6
+   61 [-]: GETTABLE  R6 R5 K3     ; R6 := R5["params"]
+   62 [-]: SETTABLE  R6 K13 K14   ; R6["smart_home_cause"] := true
+   63 [-]: GETTABLE  R6 R3 K8     ; R6 := R3["ctl"]
+   64 [-]: GETTABLE  R6 R6 K15    ; R6 := R6["dispatch"]
+   65 [-]: MOVE      R7 R5        ; R7 := R5
+   66 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   67 [-]: MOVE      R4 R6        ; R4 := R6
+   68 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   69 [-]: GETTABLE  R5 R3 K16    ; R5 := R3["cb"]
+   70 [-]: TEST      R5 0         ; if R5 then goto 72 else goto 116
+   71 [-]: JMP       44           ; PC += 44 (goto 116)
+   72 [-]: TEST      R2 0         ; if R2 then goto 74 else goto 78
+   73 [-]: JMP       4            ; PC += 4 (goto 78)
+   74 [-]: GETTABLE  R5 R4 K17    ; R5 := R4["result"]
+   75 [-]: TEST      R5 0         ; if R5 then goto 77 else goto 78
+   76 [-]: JMP       1            ; PC += 1 (goto 78)
+   77 [-]: GETTABLE  R4 R4 K17    ; R4 := R4["result"]
+   78 [-]: GETTABLE  R5 R3 K16    ; R5 := R3["cb"]
+   79 [-]: MOVE      R6 R4        ; R6 := R4
+   80 [-]: CALL      R5 2 3       ; R5 to R6 := R5(R6)
+   81 [-]: GETGLOBAL R7 K5        ; R7 := type
+   82 [-]: MOVE      R8 R5        ; R8 := R5
+   83 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   84 [-]: EQ        1 R7 K6      ; if R7 ~= "number" then goto 86 else goto 91
+   85 [-]: JMP       5            ; PC += 5 (goto 91)
+   86 [-]: GETGLOBAL R7 K5        ; R7 := type
+   87 [-]: MOVE      R8 R5        ; R8 := R5
+   88 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   89 [-]: EQ        0 R7 K18     ; if R7 == "string" then goto 91 else goto 98
+   90 [-]: JMP       7            ; PC += 7 (goto 98)
+   91 [-]: NEWTABLE  R7 0 2       ; R7 := {} (size = 0,2)
+   92 [-]: GETGLOBAL R8 K19       ; R8 := tonumber
+   93 [-]: MOVE      R9 R5        ; R9 := R5
+   94 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   95 [-]: SETTABLE  R7 K7 R8     ; R7["error_code"] := R8
+   96 [-]: SETTABLE  R7 K20 R6    ; R7["msg"] := R6
+   97 [-]: RETURN    R7 2         ; return R7
+   98 [-]: GETGLOBAL R7 K5        ; R7 := type
+   99 [-]: MOVE      R8 R5        ; R8 := R5
+  100 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+  101 [-]: EQ        0 R7 K21     ; if R7 == "table" then goto 103 else goto 105
+  102 [-]: JMP       2            ; PC += 2 (goto 105)
+  103 [-]: TEST      R5 1         ; if not R5 then goto 105 else goto 106
+  104 [-]: JMP       1            ; PC += 1 (goto 106)
+  105 [-]: LOADNIL   R5 R5        ; R5 := nil
+  106 [-]: TEST      R5 0         ; if R5 then goto 108 else goto 112
+  107 [-]: JMP       4            ; PC += 4 (goto 112)
+  108 [-]: GETTABLE  R7 R5 K7     ; R7 := R5["error_code"]
+  109 [-]: EQ        1 R7 K22     ; if R7 ~= nil then goto 111 else goto 112
+  110 [-]: JMP       1            ; PC += 1 (goto 112)
+  111 [-]: RETURN    R5 2         ; return R5
+  112 [-]: NEWTABLE  R7 0 2       ; R7 := {} (size = 0,2)
+  113 [-]: SETTABLE  R7 K7 K23    ; R7["error_code"] := Unknown_Type_Error
+  114 [-]: SETTABLE  R7 K17 R5    ; R7["result"] := R5
+  115 [-]: RETURN    R7 2         ; return R7
+  116 [-]: TEST      R2 1         ; if not R2 then goto 118 else goto 122
+  117 [-]: JMP       4            ; PC += 4 (goto 122)
+  118 [-]: GETUPVAL  R5 U0        ; R5 := U0
+  119 [-]: LOADK     R6 K24       ; R6 := "No such Callback"
+  120 [-]: TAILCALL  R5 2 0       ; R5 to top := R5(R6)
+  121 [-]: RETURN    R5 0         ; return R5 to top
+  122 [-]: RETURN    R4 2         ; return R4
+  123 [-]: RETURN    R0 1         ; return 
+
+

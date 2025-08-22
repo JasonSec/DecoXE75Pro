@@ -1,0 +1,184 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/tools/debug.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.tools.debug"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: LOADK     R0 K5        ; R0 := "/dev/console"
+    6 [-]: SETGLOBAL R0 K4        ; console := R0
+    7 [-]: CLOSURE   R0 0         ; R0 := closure(Function #0_0)
+    8 [-]: SETGLOBAL R0 K6        ; print := R0
+    9 [-]: GETGLOBAL R0 K6        ; R0 := print
+   10 [-]: SETGLOBAL R0 K7        ; printf := R0
+   11 [-]: CLOSURE   R0 1         ; R0 := closure(Function #0_1)
+   12 [-]: GETGLOBAL R1 K8        ; R1 := getmetatable
+   13 [-]: GETGLOBAL R2 K9        ; R2 := _M
+   14 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   15 [-]: SETTABLE  R1 K10 R0    ; R1["__call"] := R0
+   16 [-]: CLOSURE   R1 2         ; R1 := closure(Function #0_2)
+   17 [-]: SETGLOBAL R1 K11       ; dumptable := R1
+   18 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 19
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       3
+; Max Stack Size:  11
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := io
+    1 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["open"]
+    2 [-]: GETGLOBAL R2 K2        ; R2 := console
+    3 [-]: LOADK     R3 K3        ; R3 := "a+"
+    4 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+    5 [-]: LOADK     R2 K4        ; R2 := Unknown_Type_Error
+    6 [-]: GETGLOBAL R3 K5        ; R3 := select
+    7 [-]: LOADK     R4 K6        ; R4 := "#"
+    8 [-]: VARARG    R5 0         ; R5 to top := ...
+    9 [-]: CALL      R3 0 2       ; R3 := R3(R4 to top)
+   10 [-]: LOADK     R4 K4        ; R4 := Unknown_Type_Error
+   11 [-]: FORPREP   R2 12        ; R2 -= R4; pc += 12 (goto 24)
+   12 [-]: GETGLOBAL R6 K5        ; R6 := select
+   13 [-]: MOVE      R7 R5        ; R7 := R5
+   14 [-]: VARARG    R8 0         ; R8 to top := ...
+   15 [-]: CALL      R6 0 2       ; R6 := R6(R7 to top)
+   16 [-]: SELF      R7 R1 K7     ; R8 := R1; R7 := R1["write"]
+   17 [-]: GETGLOBAL R9 K8        ; R9 := tostring
+   18 [-]: MOVE      R10 R6       ; R10 := R6
+   19 [-]: CALL      R9 2 0       ; R9 to top := R9(R10)
+   20 [-]: CALL      R7 0 1       ;  := R7(R8 to top)
+   21 [-]: SELF      R7 R1 K7     ; R8 := R1; R7 := R1["write"]
+   22 [-]: LOADK     R9 K9        ; R9 := "\t"
+   23 [-]: CALL      R7 3 1       ;  := R7(R8 to R9)
+   24 [-]: FORLOOP   R2 -13       ; R2 += R4; if R2 <= R3 then R5 := R2; PC += -13 , goto 12 end
+   25 [-]: SELF      R2 R1 K7     ; R3 := R1; R2 := R1["write"]
+   26 [-]: LOADK     R4 K10       ; R4 := "\n"
+   27 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   28 [-]: SELF      R2 R1 K11    ; R3 := R1; R2 := R1["close"]
+   29 [-]: CALL      R2 2 1       ;  := R2(R3)
+   30 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 34
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       3
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := debug
+    1 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["getinfo"]
+    2 [-]: LOADK     R3 K2        ; R3 := Unknown_Type_Error
+    3 [-]: LOADK     R4 K3        ; R4 := "Sl"
+    4 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+    5 [-]: GETGLOBAL R3 K4        ; R3 := tostring
+    6 [-]: GETTABLE  R4 R2 K5     ; R4 := R2["source"]
+    7 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    8 [-]: SELF      R3 R3 K6     ; R4 := R3; R3 := R3["sub"]
+    9 [-]: LOADK     R5 K7        ; R5 := Unknown_Type_Error
+   10 [-]: LOADK     R6 K7        ; R6 := Unknown_Type_Error
+   11 [-]: CALL      R3 4 2       ; R3 := R3(R4 to R6)
+   12 [-]: EQ        0 R3 K8      ; if R3 == "=" then goto 14 else goto 18
+   13 [-]: JMP       4            ; PC += 4 (goto 18)
+   14 [-]: GETTABLE  R3 R0 K9     ; R3 := R0["print"]
+   15 [-]: VARARG    R4 0         ; R4 to top := ...
+   16 [-]: CALL      R3 0 1       ;  := R3(R4 to top)
+   17 [-]: JMP       14           ; PC += 14 (goto 32)
+   18 [-]: LOADK     R3 K11       ; R3 := "%s:%s:"
+   19 [-]: SELF      R3 R3 K12    ; R4 := R3; R3 := R3["format"]
+   20 [-]: GETGLOBAL R5 K4        ; R5 := tostring
+   21 [-]: GETTABLE  R6 R2 K13    ; R6 := R2["short_src"]
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: GETGLOBAL R6 K4        ; R6 := tostring
+   24 [-]: GETTABLE  R7 R2 K14    ; R7 := R2["currentline"]
+   25 [-]: CALL      R6 2 0       ; R6 to top := R6(R7)
+   26 [-]: CALL      R3 0 2       ; R3 := R3(R4 to top)
+   27 [-]: SETGLOBAL R3 K10       ; prefix := R3
+   28 [-]: GETTABLE  R3 R0 K9     ; R3 := R0["print"]
+   29 [-]: GETGLOBAL R4 K10       ; R4 := prefix
+   30 [-]: VARARG    R5 0         ; R5 to top := ...
+   31 [-]: CALL      R3 0 1       ;  := R3(R4 to top)
+   32 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 51
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  15
+
+    0 [-]: TEST      R2 1         ; if not R2 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R2 K0        ; R2 := Unknown_Type_Error
+    3 [-]: TEST      R3 1         ; if not R3 then goto 5 else goto 11
+    4 [-]: JMP       6            ; PC += 6 (goto 11)
+    5 [-]: GETGLOBAL R4 K1        ; R4 := setmetatable
+    6 [-]: NEWTABLE  R5 0 0       ; R5 := {} (size = 0,0)
+    7 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+    8 [-]: SETTABLE  R6 K2 K3     ; R6["__mode"] := "k"
+    9 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   10 [-]: MOVE      R3 R4        ; R3 := R4
+   11 [-]: GETGLOBAL R4 K4        ; R4 := pairs
+   12 [-]: MOVE      R5 R0        ; R5 := R0
+   13 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+   14 [-]: JMP       44           ; PC += 44 (goto 59)
+   15 [-]: GETGLOBAL R9 K5        ; R9 := print
+   16 [-]: GETGLOBAL R10 K6       ; R10 := string
+   17 [-]: GETTABLE  R10 R10 K7   ; R10 := R10["rep"]
+   18 [-]: LOADK     R11 K8       ; R11 := "\t"
+   19 [-]: MOVE      R12 R2       ; R12 := R2
+   20 [-]: CALL      R10 3 2      ; R10 := R10(R11 to R12)
+   21 [-]: GETGLOBAL R11 K9       ; R11 := tostring
+   22 [-]: MOVE      R12 R7       ; R12 := R7
+   23 [-]: CALL      R11 2 2      ; R11 := R11(R12)
+   24 [-]: LOADK     R12 K8       ; R12 := "\t"
+   25 [-]: GETGLOBAL R13 K9       ; R13 := tostring
+   26 [-]: MOVE      R14 R8       ; R14 := R8
+   27 [-]: CALL      R13 2 2      ; R13 := R13(R14)
+   28 [-]: CONCAT    R10 R10 R13  ; R10 := concat(R10 to R13)
+   29 [-]: CALL      R9 2 1       ;  := R9(R10)
+   30 [-]: GETGLOBAL R9 K10       ; R9 := type
+   31 [-]: MOVE      R10 R8       ; R10 := R8
+   32 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   33 [-]: EQ        0 R9 K11     ; if R9 == "table" then goto 35 else goto 59
+   34 [-]: JMP       24           ; PC += 24 (goto 59)
+   35 [-]: TEST      R1 0         ; if R1 then goto 37 else goto 39
+   36 [-]: JMP       2            ; PC += 2 (goto 39)
+   37 [-]: LT        0 R2 R1      ; if R2 < R1 then goto 39 else goto 59
+   38 [-]: JMP       20           ; PC += 20 (goto 59)
+   39 [-]: GETTABLE  R9 R3 R8     ; R9 := R3[R8]
+   40 [-]: TEST      R9 1         ; if not R9 then goto 42 else goto 50
+   41 [-]: JMP       8            ; PC += 8 (goto 50)
+   42 [-]: SETTABLE  R3 R8 K12    ; R3[R8] := true
+   43 [-]: GETGLOBAL R9 K13       ; R9 := dumptable
+   44 [-]: MOVE      R10 R8       ; R10 := R8
+   45 [-]: MOVE      R11 R1       ; R11 := R1
+   46 [-]: ADD       R12 R2 K14   ; R12 := R2 + Unknown_Type_Error
+   47 [-]: MOVE      R13 R3       ; R13 := R3
+   48 [-]: CALL      R9 5 1       ;  := R9(R10 to R13)
+   49 [-]: JMP       9            ; PC += 9 (goto 59)
+   50 [-]: GETGLOBAL R9 K5        ; R9 := print
+   51 [-]: GETGLOBAL R10 K6       ; R10 := string
+   52 [-]: GETTABLE  R10 R10 K7   ; R10 := R10["rep"]
+   53 [-]: LOADK     R11 K8       ; R11 := "\t"
+   54 [-]: MOVE      R12 R2       ; R12 := R2
+   55 [-]: CALL      R10 3 2      ; R10 := R10(R11 to R12)
+   56 [-]: LOADK     R11 K15      ; R11 := "*** RECURSION ***"
+   57 [-]: CONCAT    R10 R10 R11  ; R10 := concat(R10 to R11)
+   58 [-]: CALL      R9 2 1       ;  := R9(R10)
+   59 [-]: TFORLOOP  R4 2         ; R7 to R8 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 61
+   60 [-]: JMP       -46          ; PC += -46 (goto 15)
+   61 [-]: RETURN    R0 1         ; return 
+
+

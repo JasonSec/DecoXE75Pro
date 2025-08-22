@@ -1,0 +1,139 @@
+#!/usr/bin/lua
+
+-- ### Get HomeShield pay status from cloud with interface "/v1/services/get-device-status"
+-- ### And according to the result, change HomeShield running status.
+
+local error = require "cloud_report.report_error"
+local sys   = require "luci.sys"
+local nixio = require "nixio"
+local dbg   = require "luci.tools.debug"
+local json  = require "luci.json"
+local io	= require "io"
+local uci			= require "luci.model.uci"
+local uci_r			= uci.cursor()
+local getfirm = require "luci.model.getfirm"
+
+local content_type = "Content-type: application/json"
+local url_postfix = "/v1/services/get-device-status"
+local CLOUD_HOMECARE_TOKEN_FILE = "/tmp/cloud/cloud_token_homecare"
+local RUNNING_FLAG_FILE = "/tmp/report_get_device_status_is_running"
+local CACERT_FILE = "/etc/certificate/2048_newroot.cer"
+local LOG_FILE = "/var/log/homecarecloud_get_device_status.log"
+
+local retry_count = 0
+local token
+local origin_url
+local fp
+local i = 2
+local ret
+local ownerId
+local errcode = -1
+local device_id = string.match(getfirm.getfirm_cached("DEV_ID"), "%w+")
+
+local AVIRA_CONFIG_NAME = "avira"
+local MAX_RETRY_COUNT = 3
+
+if nixio.fs.access(RUNNING_FLAG_FILE) then
+	dbg.print("Another report_get_device_status is running!")
+	return false
+end
+sys.fork_call("date | echo > '%s'" % {RUNNING_FLAG_FILE})
+
+while(retry_count < MAX_RETRY_COUNT)
+do
+	retry_count = retry_count + 1
+
+	if not nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+		sys.fork_call("cloud_getDevToken homecare")
+	end
+
+	if nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+		fp = io.open(CLOUD_HOMECARE_TOKEN_FILE, "r")
+		token = fp:read("*line")
+		origin_url = fp:read("*line")..url_postfix
+		fp:close()
+	else
+		-- try again when not get the homecare token
+		while (i > 0) do
+			sys.fork_call("cloud_getDevToken homecare")
+			if nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+				fp = io.open(CLOUD_HOMECARE_TOKEN_FILE, "r")
+				token = fp:read("*line")
+				origin_url = fp:read("*line") .. url_postfix
+				fp:close()
+				break
+			end
+			i = i - 1
+		end
+	end
+
+	if i == 0 then
+		dbg.print("can't get homecare token\n")
+        os.remove(RUNNING_FLAG_FILE)
+		return false
+	end
+
+	local data = {
+		["deviceId"] = device_id
+	}
+	local data_str = json.encode(data)
+	sys.fork_call("echo `date` >%s; echo '%s' >>%s" % {LOG_FILE, data_str, LOG_FILE})
+	dbg.print("get-device-status form HomeCareCloud  request: ", data_str)
+
+	fp = io.popen("curl -S -l -H \"%s\" -H \"Authorization: %s\" -X POST -d \'%s\' --cacert %s --connect-timeout 8 %s --retry 3 --retry-delay 1 2>>%s" % {content_type, token, data_str, CACERT_FILE, origin_url, LOG_FILE})
+
+	if fp then
+		ret = fp:read("*all")
+		fp:close()
+		sys.fork_call("echo '%s' >> %s" % {ret, LOG_FILE})
+	end
+	dbg.print("get-device-status form HomeCareCloud response:", ret)
+
+	ret = json.decode(ret)
+	if ret ~= nil then
+		errcode = tonumber(ret.errorCode)
+		if errcode == 0 then
+			retry_count = MAX_RETRY_COUNT
+		else
+			if errcode == error.ERROR_MSG.ERROR_INVALID_DEVICE_TOKEN[1] then
+				--refresh token and upload again
+				os.remove(CLOUD_HOMECARE_TOKEN_FILE)
+				os.execute("sleep 5")
+			else
+				retry_count = MAX_RETRY_COUNT
+			end
+		end
+	end
+
+end
+
+-- change homeshield status according to result
+-- API defined in https://yapi.rd.tp-link.net/project/182/interface/api/97402 (22/05/26)
+if errcode == 0 then
+	if ret.result ~= nil and ret.result.state ~= nil then
+		local deviceId = ret.result.deviceId
+		local deviceState = ret.result.state
+		local aviraServiceStatus = ret.result.aviraServiceStatus or "available"
+		if deviceId ~= nil and deviceState ~= nil and deviceId == device_id then
+			local state
+			local service
+
+			deviceState = tonumber(deviceState)
+			if deviceState == -1 then
+				state = "free"
+				service = "stop"
+			elseif deviceState == 0 then -- paid but failed to get avira license
+				state = "paid"
+				service = "stop"
+			elseif deviceState == 1 then
+				state = "paid"
+				service = "start"
+			end
+
+			sys.fork_call("/usr/sbin/aviraservice update %s %s %s" % {state, service, aviraServiceStatus})
+		end
+	end
+end
+
+os.remove(RUNNING_FLAG_FILE)
+return true

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/nav_ping" app:startDestination="@+id/PortCheckerFragment">
+    <fragment android:label="PortCheckerFragment" android:name="com.tplink.apps.feature.security.norton.view.PortCheckerFragment" android:id="@+id/PortCheckerFragment">
+        <action android:id="@+id/action_PortCheckerFragment_to_PortCheckerHistoryListFragment" app:destination="@+id/PortCheckerHistoryListFragment"/>
+        <action android:id="@+id/action_PortCheckerFragment_to_PortCheckerScanFragment" app:destination="@+id/PortCheckerScanFragment"/>
+    </fragment>
+    <fragment android:label="PortCheckerHistoryListFragment" android:name="com.tplink.apps.feature.security.norton.view.PortCheckerHistoryListFragment" android:id="@+id/PortCheckerHistoryListFragment">
+        <action android:id="@+id/action_PortCheckerHistoryListFragment_to_PortCheckerScanFragment" app:destination="@+id/PortCheckerScanFragment"/>
+    </fragment>
+    <fragment android:label="PortCheckerScanFragment" android:name="com.tplink.apps.feature.security.norton.view.PortCheckerScanFragment" android:id="@+id/PortCheckerScanFragment"/>
+</navigation>

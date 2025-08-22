@@ -1,0 +1,191 @@
+#!/usr/bin/lua
+
+local ubus   = require "ubus"
+local nixio  = require "nixio"
+local json   = require "luci.json"
+local dbg    = require "luci.tools.debug"
+local RWLocker = require("luci.model.locker").RWLocker
+local getfirm = require "luci.model.getfirm"
+local uci = require "luci.model.uci"
+
+local DEV_LIST_INFO_LOCK =  "/tmp/re_device_list.lock"
+local DEV_LIST_INFO_TMP_LOCK =  "/tmp/re_device_list_tmp.lock"
+local DEV_LIST_INFO_PATH = "/tmp/re_device_list_info"
+
+local device_list = json.decode(arg[1])
+
+function load_dev_list_info()
+    local ret = {}
+    local locker = RWLocker(DEV_LIST_INFO_LOCK)
+    locker:rlock()
+
+    local fb = io.open(DEV_LIST_INFO_PATH, "r")
+    if fb == nil then
+        dbg("error open file failed:" .. DEV_LIST_INFO_PATH)
+        ret.update_time = "0"
+        ret.device_list = {}
+        locker:ulock()
+        return ret
+    end
+    local lines = fb:read("*all")
+
+    fb:close()
+    locker:ulock()
+    local devlist_sync = json.decode(lines)
+    return devlist_sync
+end
+
+local function get_id_list_str(devid_list)
+    local id_list = ""
+    for _, devid in pairs(devid_list) do
+        if id_list == "" then
+            id_list = devid
+        else
+            id_list = id_list .. "," .. devid   
+        end
+    end
+    return id_list
+end
+
+local function is_in_devlist(devid, devlist)
+    --dbg(devid, json.encode(devlist))
+    if not devlist or not devid then
+        return false
+    end
+    for _,dev in pairs(devlist) do
+        if devid == dev.device_id then
+            return true
+        end
+    end
+    return false
+end
+
+local function remove_dev_from_list(devid, devlist)
+    if not devlist or not devid then
+        return false
+    end
+    for pos, device_id in pairs(devlist) do
+        if devid == device_id then
+            table.remove(devlist, pos)
+            return true
+        end
+    end
+    return false
+end
+
+local function request_400f( to_get_device_info_list )
+    local args = {}
+    args.opcode = tonumber(0x400F)
+    args.conn_type = "short"
+    args.target_id = get_id_list_str(to_get_device_info_list)
+    data = {}
+    data.params = {}        
+    --data.params.from = device_id 
+    args.data = data
+    dbg("send args:", json.encode(args))
+    local _ubus = ubus.connect()
+    local res = _ubus:call("sync", "request", args)
+    _ubus:close()
+    return res
+end
+
+local function handle_response(data, to_get_device_info_list)
+    local timenow = os.time()
+    local devices = {}
+    local response_dev = {}
+    if data and data.data and data.success > 0 and data.total > 0 then
+        if data.success == 1 then
+            local dev_list = data.data.result.device_list
+            for j,v_d in ipairs(dev_list) do
+                v_d.update_time = timenow
+                v_d.countdown = 3
+                devices[#devices + 1] = v_d 
+                response_dev[v_d.device_id] = true
+                remove_dev_from_list(v_d.device_id, to_get_device_info_list)
+                dbg("add dev " .. v_d.device_id)
+            end
+        else
+            for i,v_r in ipairs(data.data) do 
+                local dev_list = v_r.result.device_list
+                for j,v_d in ipairs(dev_list) do
+                    v_d.update_time = timenow
+                    v_d.countdown = 3
+                    devices[#devices + 1] = v_d 
+                    response_dev[v_d.device_id] = true
+                    remove_dev_from_list(v_d.device_id, to_get_device_info_list)
+                    dbg("add dev " .. v_d.device_id)
+                end
+            end
+        end
+
+        local dev_list_cache_new = load_dev_list_info() or {}
+        local locker = RWLocker(DEV_LIST_INFO_LOCK)
+        locker:wlock()
+        local fb = io.open(DEV_LIST_INFO_PATH, "w")
+        if fb == nil then
+            dbg("error open file failed:" .. DEV_LIST_INFO_PATH)
+            locker:ulock()
+            return false
+        end
+
+        if dev_list_cache_new.device_list then
+            for _,v_old in pairs(dev_list_cache_new.device_list) do
+                if not response_dev[v_old.device_id] then
+                    devices[#devices + 1] = v_old
+                end
+            end
+        end
+
+        dev_list_cache_new.device_list = devices
+
+        local text = json.encode(dev_list_cache_new)
+
+        fb:write(text)
+        fb:close()
+        locker:ulock()
+    end
+end
+
+function is_bind_device(devid)
+    local uci_r = uci.cursor()
+    return uci_r:get("bind_device_list", devid) and true or false
+end
+
+local function main()
+    if not device_list then
+        return 0
+    end
+
+    --等待sync list传回sync-server，否则可能无法发出请求
+    os.execute("sleep 5")
+    dbg("new devid:", json.encode(device_list))
+    
+    local my_devid = (getfirm.getfirm_cached("DEV_ID")):trim()
+    local dev_list_cache = load_dev_list_info() or {}
+    local to_get_device_info_list = {}
+
+    for _, devid in pairs(device_list) do
+        if devid ~= my_devid and not is_in_devlist(devid, dev_list_cache.device_list) and is_bind_device(devid) then
+            to_get_device_info_list[#to_get_device_info_list + 1] = devid
+        end
+    end
+    dbg(json.encode(to_get_device_info_list))
+    if #to_get_device_info_list < 1 then
+        return 0
+    end
+
+    local data = request_400f(to_get_device_info_list)
+    dbg(json.encode(data))
+    handle_response(data, to_get_device_info_list)
+
+    --if there is still devs in to_get_list, try again
+    if #to_get_device_info_list > 0 then
+        os.execute("sleep 15")
+        dbg("some dev get device info failed, try again:", json.encode(to_get_device_info_list))
+        local data = request_400f(to_get_device_info_list)
+        dbg(json.encode(data))
+        handle_response(data, to_get_device_info_list)
+    end
+end
+
+main()

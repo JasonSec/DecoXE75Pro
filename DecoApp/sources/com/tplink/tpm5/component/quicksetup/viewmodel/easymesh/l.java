@@ -1,0 +1,10 @@
+package com.tplink.tpm5.component.quicksetup.viewmodel.easymesh;
+
+import io.reactivex.z;
+import ol.o;
+
+public final /* synthetic */ class l implements o {
+    public final Object apply(Object obj) {
+        return ((z) obj).flatMap(new a());
+    }
+}

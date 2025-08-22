@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.tplink.design.list.TPListSectionView android:id="@+id/select_any_device_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/mp_iot_m6_automation_add_new_task_trigger_complete_when_deco"/>
+    <com.google.android.material.card.MaterialCardView android:id="@+id/select_any_device_cv" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/select_any_device_item_view" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionChecked="true" app:itemActionMode="1" app:itemDescription="@string/mp_iot_smart_trigger_setting_security_content" app:itemDivider="false" app:itemTitle="@string/mp_iot_smart_trigger_setting_security_threats"/>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

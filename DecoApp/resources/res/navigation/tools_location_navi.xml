@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/sdn_admin_navi" app:startDestination="@+id/locationPermissionFragment">
+    <fragment android:label="WifiInterferPermissionFragment" android:name="com.tplink.lib.networktoolsbox.ui.permission.view.WifiInterferPermissionFragment" android:id="@+id/locationPermissionFragment">
+        <action android:id="@+id/locationPermission_to_locationWhy" app:destination="@+id/wifiInterferLocationWhyFragment"/>
+    </fragment>
+    <dialog android:label="WifiInterferLocationWhyFragment" android:name="com.tplink.lib.networktoolsbox.ui.permission.view.LocationDialogFragment" android:id="@+id/wifiInterferLocationWhyFragment"/>
+</navigation>

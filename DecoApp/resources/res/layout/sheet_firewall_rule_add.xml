@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="@dimen/tpds_all_dp_20" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/tpds_all_dp_18">
+        <include android:id="@+id/firewall_rule_setting_layout" layout="@layout/layout_firewall_rule_setting"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

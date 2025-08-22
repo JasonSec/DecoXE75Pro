@@ -1,0 +1,251 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/mobile_app/nrd.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  13
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.mobile_app.nrd"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.uci"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.tools.debug"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.model.controller"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.model.app_clientmgmt"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: LOADK     R4 K9        ; R4 := "nrd_blacklist"
+   18 [-]: GETTABLE  R5 R0 K10    ; R5 := R0["cursor"]
+   19 [-]: CALL      R5 1 2       ; R5 := R5()
+   20 [-]: CLOSURE   R6 0         ; R6 := closure(Function #0_0)
+   21 [-]: CLOSURE   R7 1         ; R7 := closure(Function #0_1)
+   22 [-]: MOVE      R0 R6        ; R0 := R6
+   23 [-]: MOVE      R0 R3        ; R0 := R3
+   24 [-]: MOVE      R0 R5        ; R0 := R5
+   25 [-]: MOVE      R0 R4        ; R0 := R4
+   26 [-]: CLOSURE   R8 2         ; R8 := closure(Function #0_2)
+   27 [-]: MOVE      R0 R5        ; R0 := R5
+   28 [-]: MOVE      R0 R4        ; R0 := R4
+   29 [-]: SETGLOBAL R8 K11       ; get_blocked_list := R8
+   30 [-]: CLOSURE   R8 3         ; R8 := closure(Function #0_3)
+   31 [-]: MOVE      R0 R6        ; R0 := R6
+   32 [-]: MOVE      R0 R3        ; R0 := R3
+   33 [-]: MOVE      R0 R5        ; R0 := R5
+   34 [-]: MOVE      R0 R4        ; R0 := R4
+   35 [-]: NEWTABLE  R9 0 1       ; R9 := {} (size = 0,1)
+   36 [-]: NEWTABLE  R10 0 3      ; R10 := {} (size = 0,3)
+   37 [-]: NEWTABLE  R11 0 1      ; R11 := {} (size = 0,1)
+   38 [-]: SETTABLE  R11 K14 R7   ; R11["cb"] := R7
+   39 [-]: SETTABLE  R10 K13 R11  ; R10["block"] := R11
+   40 [-]: NEWTABLE  R11 0 1      ; R11 := {} (size = 0,1)
+   41 [-]: GETGLOBAL R12 K11      ; R12 := get_blocked_list
+   42 [-]: SETTABLE  R11 K14 R12  ; R11["cb"] := R12
+   43 [-]: SETTABLE  R10 K15 R11  ; R10["list"] := R11
+   44 [-]: NEWTABLE  R11 0 1      ; R11 := {} (size = 0,1)
+   45 [-]: SETTABLE  R11 K14 R8   ; R11["cb"] := R8
+   46 [-]: SETTABLE  R10 K16 R11  ; R10["unblock"] := R11
+   47 [-]: SETTABLE  R9 K12 R10   ; R9["black_list"] := R10
+   48 [-]: CLOSURE   R10 4        ; R10 := closure(Function #0_4)
+   49 [-]: MOVE      R0 R2        ; R0 := R2
+   50 [-]: MOVE      R0 R9        ; R0 := R9
+   51 [-]: SETGLOBAL R10 K17      ; dispatch := R10
+   52 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 22
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R0 K0        ; R0 := "invalid args"
+    3 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    4 [-]: MOVE      R2 R0        ; R2 := R0
+    5 [-]: RETURN    R1 3         ; return R1 to R2
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 28
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  15
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["client_list"]
+    3 [-]: TEST      R1 1         ; if not R1 then goto 5 else goto 8
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    6 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    7 [-]: RETURN    R1 0         ; return R1 to top
+    8 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["client_list"]
+    9 [-]: GETGLOBAL R2 K1        ; R2 := ipairs
+   10 [-]: MOVE      R3 R1        ; R3 := R1
+   11 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+   12 [-]: JMP       24           ; PC += 24 (goto 37)
+   13 [-]: NEWTABLE  R7 0 0       ; R7 := {} (size = 0,0)
+   14 [-]: GETTABLE  R8 R6 K3     ; R8 := R6["client_type"]
+   15 [-]: SETTABLE  R7 K2 R8     ; R7["type"] := R8
+   16 [-]: GETTABLE  R8 R6 K4     ; R8 := R6["name"]
+   17 [-]: SETTABLE  R7 K4 R8     ; R7["name"] := R8
+   18 [-]: GETTABLE  R8 R6 K5     ; R8 := R6["mac"]
+   19 [-]: SELF      R8 R8 K6     ; R9 := R8; R8 := R8["gsub"]
+   20 [-]: LOADK     R10 K7       ; R10 := ":"
+   21 [-]: LOADK     R11 K8       ; R11 := "-"
+   22 [-]: CALL      R8 4 2       ; R8 := R8(R9 to R11)
+   23 [-]: SELF      R8 R8 K9     ; R9 := R8; R8 := R8["upper"]
+   24 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   25 [-]: SETTABLE  R7 K5 R8     ; R7["mac"] := R8
+   26 [-]: GETUPVAL  R8 U1        ; R8 := U1
+   27 [-]: GETTABLE  R8 R8 K10    ; R8 := R8["TrimStr"]
+   28 [-]: GETTABLE  R9 R7 K5     ; R9 := R7["mac"]
+   29 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   30 [-]: GETUPVAL  R9 U2        ; R9 := U2
+   31 [-]: SELF      R9 R9 K11    ; R10 := R9; R9 := R9["section"]
+   32 [-]: GETUPVAL  R11 U3       ; R11 := U3
+   33 [-]: LOADK     R12 K12      ; R12 := "client"
+   34 [-]: MOVE      R13 R8       ; R13 := R8
+   35 [-]: MOVE      R14 R7       ; R14 := R7
+   36 [-]: CALL      R9 6 1       ;  := R9(R10 to R14)
+   37 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 39
+   38 [-]: JMP       -26          ; PC += -26 (goto 13)
+   39 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   40 [-]: SELF      R2 R2 K13    ; R3 := R2; R2 := R2["commit"]
+   41 [-]: GETUPVAL  R4 U3        ; R4 := U3
+   42 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+   43 [-]: TEST      R2 1         ; if not R2 then goto 45 else goto 48
+   44 [-]: JMP       3            ; PC += 3 (goto 48)
+   45 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   46 [-]: LOADK     R4 K14       ; R4 := "commit failed"
+   47 [-]: RETURN    R3 3         ; return R3 to R4
+   48 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   49 [-]: RETURN    R3 2         ; return R3
+   50 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 51
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    2 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    3 [-]: SELF      R3 R3 K0     ; R4 := R3; R3 := R3["foreach"]
+    4 [-]: GETUPVAL  R5 U1        ; R5 := U1
+    5 [-]: LOADK     R6 K1        ; R6 := "client"
+    6 [-]: CLOSURE   R7 0         ; R7 := closure(Function #0_2_0)
+    7 [-]: MOVE      R0 R2        ; R0 := R2
+    8 [-]: CALL      R3 5 1       ;  := R3(R4 to R7)
+    9 [-]: SETTABLE  R1 K2 R2     ; R1["client_list"] := R2
+   10 [-]: RETURN    R1 2         ; return R1
+   11 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2_0
+; Defined at line: 57
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["mac"]
+    2 [-]: SETTABLE  R1 K0 R2     ; R1["mac"] := R2
+    3 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["name"]
+    4 [-]: SETTABLE  R1 K1 R2     ; R1["name"] := R2
+    5 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["type"]
+    6 [-]: SETTABLE  R1 K2 R2     ; R1["client_type"] := R2
+    7 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    8 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    9 [-]: LEN       R3 R3        ; R3 := #R3
+   10 [-]: ADD       R3 R3 K4     ; R3 := R3 + Unknown_Type_Error
+   11 [-]: SETTABLE  R2 R3 R1     ; R2[R3] := R1
+   12 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 72
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  13
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["client_list"]
+    3 [-]: TEST      R1 1         ; if not R1 then goto 5 else goto 8
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    6 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    7 [-]: RETURN    R1 0         ; return R1 to top
+    8 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["client_list"]
+    9 [-]: GETGLOBAL R2 K1        ; R2 := ipairs
+   10 [-]: MOVE      R3 R1        ; R3 := R1
+   11 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+   12 [-]: JMP       15           ; PC += 15 (goto 28)
+   13 [-]: SELF      R7 R6 K2     ; R8 := R6; R7 := R6["gsub"]
+   14 [-]: LOADK     R9 K3        ; R9 := ":"
+   15 [-]: LOADK     R10 K4       ; R10 := "-"
+   16 [-]: CALL      R7 4 2       ; R7 := R7(R8 to R10)
+   17 [-]: SELF      R7 R7 K5     ; R8 := R7; R7 := R7["upper"]
+   18 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   19 [-]: GETUPVAL  R8 U1        ; R8 := U1
+   20 [-]: GETTABLE  R8 R8 K6     ; R8 := R8["TrimStr"]
+   21 [-]: MOVE      R9 R7        ; R9 := R7
+   22 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   23 [-]: GETUPVAL  R9 U2        ; R9 := U2
+   24 [-]: SELF      R9 R9 K7     ; R10 := R9; R9 := R9["delete"]
+   25 [-]: GETUPVAL  R11 U3       ; R11 := U3
+   26 [-]: MOVE      R12 R8       ; R12 := R8
+   27 [-]: CALL      R9 4 1       ;  := R9(R10 to R12)
+   28 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 30
+   29 [-]: JMP       -17          ; PC += -17 (goto 13)
+   30 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   31 [-]: SELF      R2 R2 K8     ; R3 := R2; R2 := R2["commit"]
+   32 [-]: GETUPVAL  R4 U3        ; R4 := U3
+   33 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+   34 [-]: TEST      R2 1         ; if not R2 then goto 36 else goto 39
+   35 [-]: JMP       3            ; PC += 3 (goto 39)
+   36 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   37 [-]: LOADK     R4 K9        ; R4 := "commit failed"
+   38 [-]: RETURN    R3 3         ; return R3 to R4
+   39 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   40 [-]: RETURN    R3 2         ; return R3
+   41 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 104
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+

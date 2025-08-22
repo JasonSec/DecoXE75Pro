@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.tplink.design.topbar.TPTopBar android:id="@+id/mp_top_bar" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.tplink.design.card.TPConstraintCardView android:id="@+id/mp_profile_name_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" app:layout_constraintTop_toTopOf="0" style="@style/Widget.TPDesign.CardView">
+            <com.tplink.design.list.TPTwoLineItemView android:id="@+id/mp_profile_name_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/mp_wl_profile_name"/>
+        </com.tplink.design.card.TPConstraintCardView>
+        <com.google.android.material.tabs.TabLayout android:layout_gravity="center_horizontal" android:id="@+id/mp_iptv_setting_tab_layout" android:background="@drawable/mp_wl_shape_rect_rounded_tab_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" android:layout_marginStart="@dimen/tpds_all_dp_16" android:layout_marginEnd="@dimen/tpds_all_dp_16" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/mp_profile_name_cv" app:layout_constraintVertical_bias="0" app:layout_goneMarginTop="@dimen/tpds_all_dp_16" app:tabGravity="0" app:tabMaxWidth="0dp" app:tabMode="1" style="@style/Widget.TPDesign.TabLayout.Surface"/>
+        <androidx.viewpager2.widget.ViewPager2 android:id="@+id/mp_iptv_setting_viewpager" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/mp_iptv_setting_tab_layout" app:layout_constraintVertical_bias="0"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="16dp" android:width="16dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@drawable/$svg_star__0" android:pathData="M12,2.0675l2.9434,6.3813l6.9785,0.8274l-5.1594,4.7713l1.3696,6.8926l-6.1321,-3.4325l-6.1321,3.4325l1.3696,-6.8926l-5.1594,-4.7713l6.9785,-0.8274z" android:strokeColor="#ffffff" android:strokeWidth="1.2" android:fillType="0"/>
+</vector>

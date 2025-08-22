@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/nav_qos_init_graph" app:startDestination="@+id/fragment_qos_mode_select">
+    <fragment android:label="DpiQosSceneSelectFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosModeSelectFragment" android:id="@+id/fragment_qos_mode_select">
+        <action android:id="@+id/action_fragmentQosModeSelect_to_fragmentBandwidth" app:destination="@+id/fragment_bandwidth" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragment_qos_mode_select_to_fragment_bandwidth_support_unit" app:destination="@+id/fragment_bandwidth_support_unit" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="BandwidthSetFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosBandwidthSetFragment" android:id="@+id/fragment_bandwidth">
+        <action android:id="@+id/action_fragmentBandwidth_to_fragmentSceneSelect" app:destination="@+id/fragment_qos_scene_select" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragmentBandwidth_to_fragmentClientInit" app:destination="@+id/fragment_qos_client_init" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="BandwidthSetSupportUnitFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosBandwidthSetSupportChangeUnitFragment" android:id="@+id/fragment_bandwidth_support_unit">
+        <action android:id="@+id/action_fragmentBandwidthSupportUnit_to_fragmentSceneSelect" app:destination="@+id/fragment_qos_scene_select" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragmentBandwidthSupportUnit_to_fragmentClientInit" app:destination="@+id/fragment_qos_client_init" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragment_bandwidth_support_unit_to_fragment_qos_client_init_high" app:destination="@+id/fragment_qos_client_init_high" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="DpiQosSceneFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosSceneSelectFragment" android:id="@+id/fragment_qos_scene_select">
+        <action android:id="@+id/action_fragmentSceneSelect_to_fragmentScenePriority" app:destination="@+id/fragment_qos_scene_priority" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragmentSceneSelect_to_fragmentSelectCategory" app:destination="@+id/fragment_qos_app_category" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragment_qos_scene_select_to_fragment_qos_client_init_high" app:destination="@+id/fragment_qos_client_init_high" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="DpiQosScenePriorityFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosScenePriorityFragment" android:id="@+id/fragment_qos_scene_priority">
+        <action android:id="@+id/action_fragmentScenePriority_to_fragmentClientInit" app:destination="@+id/fragment_qos_client_init" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragment_qos_scene_select_to_fragment_qos_client_init_high" app:destination="@+id/fragment_qos_client_init_high" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="DpiQosSelectCategoryFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosSelectCategoryFragment" android:id="@+id/fragment_qos_app_category">
+        <action android:id="@+id/action_fragmentAppCategory_to_fragmentSelectApp" app:destination="@+id/fragment_qos_app" style="@style/Widget.MP.Page.Anim"/>
+        <action android:id="@+id/action_fragmentAppCategory_to_fragmentSceneInformation" app:destination="@+id/fragment_qos_information" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="DpiQosSelectAppFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosSelectAppFragment" android:id="@+id/fragment_qos_app"/>
+    <fragment android:label="DpiQosSceneInfoFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosSceneInfoFragment" android:id="@+id/fragment_qos_information">
+        <action android:id="@+id/action_fragmentSceneInformation_to_fragmentSceneSelect" app:destination="@+id/fragment_qos_scene_select" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="DpiQosClientInitHighFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosClientInitFragment" android:id="@+id/fragment_qos_client_init_high">
+        <action android:id="@+id/action_fragment_qos_client_init_high_to_fragment_qos_client_init" app:destination="@+id/fragment_qos_client_init" style="@style/Widget.MP.Page.Anim"/>
+    </fragment>
+    <fragment android:label="DpiQosClientInitFragment" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosClientInitFragment" android:id="@+id/fragment_qos_client_init"/>
+</navigation>

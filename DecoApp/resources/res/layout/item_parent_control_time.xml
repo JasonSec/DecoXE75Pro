@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:importantForAccessibility="no">
+    <com.tplink.design.list.TPTwoLineItemView android:id="@+id/time_content_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/device_owner_daily_time_title"/>
+    <com.tplink.design.picker.TPTimePeriodPickerView android:id="@+id/time_picker_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.Picker.Time.Period.Card"/>
+</LinearLayout>

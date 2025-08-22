@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>SPF/ICON40*40/Light</title>
+    <g id="SPF/ICON40*40/Light" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-2" transform="translate(9.000000, 5.000000)">
+            <circle id="椭圆形" stroke="#4ACBD6" stroke-width="2" cx="11" cy="11" r="10"></circle>
+            <rect id="矩形" stroke="#4ACBD6" stroke-width="2" x="8" y="24" width="6" height="1"></rect>
+            <polygon id="矩形备份" fill="#4ACBD6" points="7 26 15 26 13.0187025 30 8.92043678 30"></polygon>
+            <path d="M9.99966804,4.01897008 L9.99908812,6.19530606 C7.84180879,6.44361702 6.16666667,8.27618331 6.16666667,10.5 C6.16666667,11.2237146 6.34408085,11.9059919 6.65778977,12.5057124 L4.69227751,13.422102 C4.24941341,12.5436301 4,11.5509418 4,10.5 C4,7.07849793 6.64360182,4.27444215 9.99966804,4.01897008 Z" id="形状结合" fill="#4ACBD6"></path>
+        </g>
+    </g>
+</svg>

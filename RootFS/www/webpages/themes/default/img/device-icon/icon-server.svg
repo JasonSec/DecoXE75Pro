@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>SPF/ICON40*40/Server</title>
+    <g id="SPF/ICON40*40/Server" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-3" transform="translate(5.000000, 7.000000)">
+            <rect id="矩形" stroke="#4ACBD6" stroke-width="2" x="1" y="1" width="28" height="10" rx="2.72727273"></rect>
+            <rect id="矩形备份" stroke="#4ACBD6" stroke-width="2" x="1" y="15" width="28" height="10" rx="2.72727273"></rect>
+            <path d="M5,7 C5.55228475,7 6,6.55228475 6,6 C6,5.44771525 5.55228475,5 5,5 C4.44771525,5 4,5.44771525 4,6 C4,6.55228475 4.44771525,7 5,7 Z" id="Oval备份-4" fill="#4ACBD6"></path>
+            <path d="M11,7 C11.5522847,7 12,6.55228475 12,6 C12,5.44771525 11.5522847,5 11,5 C10.4477153,5 10,5.44771525 10,6 C10,6.55228475 10.4477153,7 11,7 Z" id="Oval备份-5" fill="#4ACBD6"></path>
+            <rect id="矩形" fill="#4ACBD6" x="18" y="5" width="8" height="2"></rect>
+            <path d="M5,21 C5.55228475,21 6,20.5522847 6,20 C6,19.4477153 5.55228475,19 5,19 C4.44771525,19 4,19.4477153 4,20 C4,20.5522847 4.44771525,21 5,21 Z" id="Oval备份-4" fill="#4ACBD6"></path>
+            <path d="M11,21 C11.5522847,21 12,20.5522847 12,20 C12,19.4477153 11.5522847,19 11,19 C10.4477153,19 10,19.4477153 10,20 C10,20.5522847 10.4477153,21 11,21 Z" id="Oval备份-5" fill="#4ACBD6"></path>
+            <rect id="矩形" fill="#4ACBD6" x="18" y="19" width="8" height="2"></rect>
+        </g>
+    </g>
+</svg>

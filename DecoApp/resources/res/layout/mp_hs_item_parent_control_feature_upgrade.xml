@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:focusable="false" android:focusableInTouchMode="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:importantForAccessibility="no">
+    <com.tplink.design.text.TPTextView android:id="@+id/feature_upgrade_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:markAsAccessibilityHeader="true" style="@style/TextAppearance.TPDesign.Headline6"/>
+    <TextView android:id="@+id/feature_upgrade_detail_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_10" android:minLines="7" style="@style/TextAppearance.TPDesign.Caption"/>
+    <ImageView android:id="@+id/feature_upgrade_iv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" android:importantForAccessibility="no"/>
+</LinearLayout>

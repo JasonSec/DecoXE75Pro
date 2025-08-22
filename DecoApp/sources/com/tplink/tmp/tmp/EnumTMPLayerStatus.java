@@ -1,0 +1,8 @@
+package com.tplink.tmp.tmp;
+
+public enum EnumTMPLayerStatus {
+    TMP_LAYER_STATUS_IDLE,
+    TMP_LAYER_STATUS_CONNECTING,
+    TMP_LAYER_STATUS_CONNECTED,
+    TMP_LAYER_STATUS_DISCONNECTED
+}

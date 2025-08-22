@@ -1,0 +1,31 @@
+package com.tplink.apps.feature.security.norton.adapter;
+
+import android.content.Context;
+import com.tplink.apps.feature.security.norton.c;
+import com.tplink.design.util.accessibility.g;
+import gm.a;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Lambda;
+import kotlin.jvm.internal.f0;
+import org.jetbrains.annotations.Nullable;
+
+@Metadata(d1 = {"\u0000\b\n\u0002\u0010\u000e\n\u0002\b\u0002\u0010\u0001\u001a\u0004\u0018\u00010\u0000H\n¢\u0006\u0004\b\u0001\u0010\u0002"}, d2 = {"", "a", "()Ljava/lang/String;"}, k = 3, mv = {1, 7, 1})
+final class NortonSecurityAdapter$onBindRiskEncryptionViewHolder$1$1 extends Lambda implements a<String> {
+    final /* synthetic */ Context $context;
+
+    /* JADX INFO: super call moved to the top of the method (can break code semantics) */
+    NortonSecurityAdapter$onBindRiskEncryptionViewHolder$1$1(Context context) {
+        super(0);
+        this.$context = context;
+    }
+
+    @Nullable
+    /* renamed from: a */
+    public final String invoke() {
+        String string = this.$context.getString(c.g.mp_hs_security_norton_security_network_encryption);
+        f0.o(string, "context.getString(R.stri…urity_network_encryption)");
+        String string2 = this.$context.getString(c.g.mp_hs_security_norton_ada_not_secure);
+        f0.o(string2, "context.getString(R.stri…ty_norton_ada_not_secure)");
+        return g.u(new String[]{string, string2}, (Boolean) null, 2, (Object) null);
+    }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/voice_setting_edit_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_10" app:layout_constraintTop_toTopOf="0" style="?attr/materialCardViewStyle">
+        <com.tplink.design.text.TPTextField android:id="@+id/voice_setting_edit" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/telephony_voice_mail_setting_mail_duration" android:inputType="number" android:textDirection="anyRtl" android:textAlignment="viewStart" app:helperText="@string/telephony_voice_mail_setting_mail_duration_illusion" app:layout_constraintTop_toTopOf="0" app:suffixText="@string/home_care_antivirus_times_second">
+            <requestFocus/>
+        </com.tplink.design.text.TPTextField>
+    </com.tplink.design.card.TPConstraintCardView>
+    <TextView android:id="@+id/voice_setting_title_illusion_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing" android:layout_marginRight="@dimen/tpds_card_view_tip_margin_horizontal" android:text="@string/telephony_voice_mail_setting_mail_duration_sub_title" android:layout_marginHorizontal="@dimen/tpds_card_view_tip_margin_horizontal" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/voice_setting_edit_card" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

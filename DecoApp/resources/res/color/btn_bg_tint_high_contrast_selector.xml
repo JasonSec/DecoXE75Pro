@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:state_enabled="false" android:color="@color/tpds_btn_primary_diabled_selector"/>
+    <item android:state_pressed="true" android:color="@color/tpds_green_2c7a80" android:alpha="0.8"/>
+    <item android:color="@color/tpds_green_2c7a80"/>
+</selector>

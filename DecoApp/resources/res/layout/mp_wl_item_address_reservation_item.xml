@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.design.card.TPConstraintCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/cv_root" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.CardView">
+    <com.tplink.design.list.TPThreeLineItemView android:id="@+id/three_line_item_view" android:layout_width="match_parent" android:layout_height="wrap_content" style="?attr/threeLineItemStyle"/>
+</com.tplink.design.card.TPConstraintCardView>

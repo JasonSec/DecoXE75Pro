@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>SPF/ICON40*40/Mic</title>
+    <g id="SPF/ICON40*40/Mic" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Aginet/Icons/Client/entertainment" transform="translate(3.636364, 3.636364)">
+            <g id="编组-2" transform="translate(15.846359, 19.597550)"></g>
+            <path d="M9.36363636,7.99974909 C9.36363636,9.78514518 10.0258579,11.2466985 11.1943549,12.3636364 L21.5406053,12.3636364 C22.6992184,11.2466985 23.3636364,9.78514518 23.3636364,7.99974909 C23.3636364,4.29739581 20.1952962,1.36363636 16.3608908,1.36363636 C12.5319765,1.36363636 9.36363636,4.29739581 9.36363636,7.99974909 Z" id="Fill-8" stroke="#4ACBD6" stroke-width="2"></path>
+            <polygon id="矩形" stroke="#4ACBD6" stroke-width="2" points="11.760133 15.3636364 21.071123 15.3636364 19.0020141 28.3636364 13.8292419 28.3636364"></polygon>
+            <line x1="16.3636364" y1="29.0005432" x2="16.3636364" y2="32.7272727" id="路径-22" stroke="#4ACBD6" stroke-width="2"></line>
+            <line x1="16.3636364" y1="18.6884589" x2="16.3636364" y2="20.7890721" id="路径-22备份" stroke="#4ACBD6" stroke-width="2" stroke-linecap="square"></line>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.appbar.AppBarLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/appbar" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+    <com.tplink.design.layout.TPCollapsingToolbarLayout android:id="@+id/collapsing_toolbar" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_scrollFlags="3" app:toolbarId="@+id/collapsing_toolbar_layout">
+        <com.tplink.design.topbar.TPMaterialToolBar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:layout_collapseMode="1" app:navigationContentDescription="@string/talkback_back" app:navigationIcon="@drawable/mp_svg_nav_arrow_start"/>
+    </com.tplink.design.layout.TPCollapsingToolbarLayout>
+</com.google.android.material.appbar.AppBarLayout>

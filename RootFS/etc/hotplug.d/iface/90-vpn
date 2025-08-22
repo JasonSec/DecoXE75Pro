@@ -1,0 +1,272 @@
+#!/bin/sh
+# Copyright(c) 2011-2014 Shenzhen TP-LINK Technologies Co.Ltd.
+# file     90-vpn
+# brief    
+# author   Zhu Xianfeng<zhuxianfeng@tp-link.net>
+# version  1.0.0
+# date     02Dec14
+# history  arg 1.0.0, 02Dec14, Zhu Xianfeng, Create the file. 
+
+. /lib/functions.sh
+. /lib/functions/network.sh
+
+VPN_CLIENT_MARK=262144
+VPN_CLIENT_MASK=262144
+BRIDGE_NAME="br-lan"
+VPNC_DNS_FILE=/tmp/vpnc-dns
+WAN_DNS_FILE=/tmp/wan_dns
+DHCPD_CONFIG=/tmp/udhcpd_lan.conf
+VPN_API=/lib/vpn/vpn_api.lua
+OPENVPNC_REMOTE="/tmp/openvpnc_remote"
+openvpn=
+pptpvpn=
+l2tpvpn=
+
+check_networkip()
+{
+	local iface="$INTERFACE"
+	local iface_wan="wan"
+	local iface_internet="internet"
+	local wan_addr=
+	local internet_addr=
+	local iface_addr=
+	local dns_addr=
+	local ip_list=
+	local same_subnet=
+
+	[ ! -e ${VPN_API} ] && return 0
+
+	network_flush_cache
+
+	if [ "$iface" != "$iface_wan" -a "$iface" != "$iface_internet" ] ; then
+		network_get_ipaddr iface_addr "$iface"
+	fi
+	network_get_dnsserver dns_addr "$iface"
+	ubus list | grep -q network.interface.wan && network_get_ipaddr wan_addr "$iface_wan"
+	ubus list | grep -q network.interface.internet && network_get_ipaddr internet_addr "$iface_internet" && network_get_dnsserver dns_addr "$iface_internet"
+
+	# ip_list contain: internet_ip/wan_ip/pri_dns_ip/sec_dns_ip with
+	for ip in $iface_addr $wan_addr $internet_addr $dns_addr ; do
+		if [ -n "$ip" ] ; then
+			if [ -n "$ip_list" ] ; then
+				ip_list="$ip"",""$ip_list"
+			else
+				ip_list="$ip"
+			fi
+		fi
+	done
+
+	echo "vpn: wan ip list is $ip_list" > /dev/console
+
+	openvpn=$(lua ${VPN_API} checkconflict openvpn $ip_list)
+	pptpvpn=$(lua ${VPN_API} checkconflict pptpvpn $ip_list)
+	l2tpvpn=$(lua ${VPN_API} checkconflict l2tpvpn $ip_list)
+}
+
+openvpn_handle()
+{
+	local enabled="off"
+	local proto="udp"
+	local port="1194"
+	local access="home"
+
+	config_load openvpn
+	config_get enabled "server" "enabled"
+	config_get proto "server" "proto"
+	config_get port "server" "port"
+	config_get access "server" "access"
+
+	if [ "$enabled" != "on" ]; then
+		fw openvpn_block $proto $port
+		return 0
+	fi
+
+	if [ "$INTERFACE" = "lan" ]; then
+		/etc/init.d/openvpn restart &
+		return 0
+	fi
+
+	# firewall handle 
+	# iptables -t filter -I INPUT 1 -i eth0 -p udp --dport 1194 -j ACCEPT
+	if [ "$ACTION" = "ifup" ]; then
+		fw openvpn_access $proto $port $access
+		/etc/init.d/openvpn restart &
+	elif [ "$ACTION" = "ifdown" ]; then 
+		fw openvpn_block $proto $port $access
+		/etc/init.d/openvpn restart &
+	fi
+}
+
+pptpvpn_handle()
+{
+	local enabled="off"
+
+	config_load pptpd
+	config_get enabled "pptpd" "enabled"
+	config_get smbacc  "pptpd" "samba_access"
+
+	if [ "$enabled" != "on" ]; then
+		return 0
+	fi
+
+	# firewall handle
+	# iptables -t filter -I INPUT 1 -p tcp --dport 1723 -j ACCEPT
+	# iptables -t filter -I INPUT 1 -p gre -j ACCEPT
+	if [ "$ACTION" = "ifup" ]; then
+		fw pptp_access $smbacc
+		/etc/init.d/pptpd restart &
+	elif [ "$ACTION" = "ifdown" ]; then 
+		fw pptp_block
+		/etc/init.d/pptpd restart &
+	fi
+}
+
+l2tpvpn_handle()
+{
+	local enabled="off"
+
+	config_load l2tpoveripsec
+	config_get enabled "l2tpoveripsec" "enabled"
+	config_get encryption "l2tpoveripsec" "encryption"
+
+	if [ "$enabled" != "on" ]; then
+		return 0;
+	fi
+	if [ "$ACTION" = "ifup" -o "$ACTION" = "ifdown" ]; then
+		if [ "$encryption" = "true" ]; then
+			/etc/init.d/ipsec restart &
+		fi
+		/etc/init.d/xl2tpd restart &
+	fi
+}
+
+vpn_client_handle()
+{
+	local enabled="off"
+	local vpntype="none"
+	local client_access="list"
+	local af_inet="AF_INET"
+	local proto="udp"
+	local remoteIP=""
+	local remotePort=""
+
+	if [ "$INTERFACE" != "vpn" ]; then
+		return 0
+	fi
+	
+	config_load vpn
+	config_get enabled "client" "enabled"
+	config_get vpntype "client" "vpntype"
+	config_get client_access "client" "client_access"
+    
+	if [ "$enabled" == "off" -o "$vpntype" == "none" ]; then
+		return 0
+	fi
+
+	if [ "$vpntype" = "openvpn" -a -f "$OPENVPNC_REMOTE" ]; then
+		local remote=$(cat $OPENVPNC_REMOTE)
+		local proto=$(echo $remote | sed -r 's/.*(udp|tcp).*/\1/')
+		local af_inet=$(echo $remote | sed -r 's/.*\[(.*)\].*/\1/')
+		local remoteIP=$(echo $remote | sed -r 's/.*\](.*):.*/\1/')
+		local remotePort=$(echo $remote | sed -r 's/.*\:(.*)\.*/\1/')
+	fi
+
+	if [ "$ACTION" == "ifup" ]; then
+
+		# del old ip rules
+		vpn_rule=$(ip rule list | grep vpn)
+		if [ -n "$vpn_rule" ]; then
+			ip rule del table vpn
+		fi
+
+		# set new policy routing
+		if [ "$client_access" = "all" ]; then
+			ip rule add iif "$BRIDGE_NAME" table vpn
+
+			network_get_device vpn_inf "vpn"
+			if [ -n "$vpn_inf" ]; then
+				iptables -t mangle -F postrouting_rule_vpn_client
+				iptables -t mangle -A postrouting_rule_vpn_client -i $vpn_inf -j MARK --set-xmark $VPN_CLIENT_MARK/$VPN_CLIENT_MASK
+				iptables -t mangle -A postrouting_rule_vpn_client -o $vpn_inf -j MARK --set-xmark $VPN_CLIENT_MARK/$VPN_CLIENT_MASK
+				iptables -t mangle -A postrouting_rule_vpn_client -m mark --mark $VPN_CLIENT_MARK/$VPN_CLIENT_MASK -j CONNMARK --save-mark
+			fi
+		else
+			ip rule add fwmark $VPN_CLIENT_MARK/$VPN_CLIENT_MASK iif "$BRIDGE_NAME" table vpn
+		fi
+
+		# add vpn route to table
+		ip route flush cache
+		network_get_ipaddr vpn_gw "vpn"
+		ip route add default via $vpn_gw table vpn
+
+		#add dns rules
+		network_get_dnsserver vpn_dns vpn
+		echo $vpn_dns > $VPNC_DNS_FILE
+        for server in $vpn_dns; do
+			iptables -t mangle -A output_rule_vpn_client -d $server/32 -p udp -m udp --dport 53 -j MARK --or-mark $VPN_CLIENT_MARK
+        done
+
+		# get lan_ip and wan_dns
+		network_get_ipaddr lan_ip "lan"
+		wan_dns=$(cat $DHCPD_CONFIG | grep dns | awk '{print $3}')
+		echo $wan_dns > $WAN_DNS_FILE
+
+		killall vpnDnsproxy
+		vpnDnsproxy -l $lan_ip -w $WAN_DNS_FILE -v $VPNC_DNS_FILE
+		if [ "$vpntype" = "openvpn" ]; then
+			fw openvpnc_access $af_inet $proto $remoteIP $remotePort
+		fi
+	elif [ "$ACTION" == "ifdown" ]; then
+		ip route del default table vpn
+		ip rule del table vpn
+		ip route flush cache
+		iptables -t mangle -F output_rule_vpn_client
+		killall vpnDnsproxy
+
+		iptables -t mangle -F postrouting_rule_vpn_client
+		if [ "$vpntype" = "openvpn" ]; then
+			fw openvpnc_block $af_inet $proto $remoteIP $remotePort
+		fi
+
+#leave these clean job to vpn_stop, as these operations should be static not dynamic.
+#iptables -t mangle -F prerouting_rule_vpn_client
+#iptables -t nat -F prerouting_rule_vpn_client
+	fi	
+}
+
+vpn_client_handle
+if [ "$INTERFACE" != "wan" -a "$INTERFACE" != "internet" -a "$INTERFACE" != "lan" ]; then
+	exit 0
+fi
+
+if [ "$INTERFACE" == "wan" -o "$INTERFACE" == "internet" ]; then
+	[ "$ACTION" == "ifup" ] && check_networkip
+fi
+
+if [ "$openvpn" = "true" ]; then
+	echo "IPConflict: openvpn server - wan or internet, stop openvpn server " > /dev/console
+	/etc/init.d/openvpn stop &
+	uci set openvpn.server.enabled='off'
+	uci commit openvpn
+else
+	openvpn_handle
+fi
+
+if [ "$pptpvpn" = "true" ]; then
+	echo "IPConflict: pptpvpn server - wan or internet, stop pptpvpn server " > /dev/console
+	/etc/init.d/pptpd stop &
+	uci set pptpd.pptpd.enabled='off'
+	uci commit pptpd
+else
+	pptpvpn_handle
+fi
+
+if [ "$l2tpvpn" = "true" ]; then
+	echo "IPConflict: l2tpvpn server - wan or internet, stop l2tpvpn server " > /dev/console
+	/etc/init.d/xl2tpd stop &
+	uci set l2tpoveripsec.l2tpoveripsec.enabled='off'
+	uci commit l2tpoveripsec
+else
+	l2tpvpn_handle
+fi
+

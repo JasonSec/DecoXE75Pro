@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:shape="ring" android:useLevel="false" android:innerRadius="30dp" android:thickness="3dp">
+    <gradient android:startColor="?attr/colorPrimary" android:endColor="@color/tpds_transparent" android:useLevel="false" android:angle="0" android:type="sweep" android:centerY="0.5"/>
+</shape>

@@ -1,0 +1,68 @@
+package com.google.photos.vision.barhopper;
+
+import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzed;
+import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzfp;
+
+public final class o0 extends zzed implements zzfp {
+    /* access modifiers changed from: private */
+    public static final o0 zza;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private String zzh = "";
+
+    static {
+        o0 o0Var = new o0();
+        zza = o0Var;
+        zzed.zzU(o0.class, o0Var);
+    }
+
+    private o0() {
+    }
+
+    public static o0 b() {
+        return zza;
+    }
+
+    public final int c() {
+        int a10 = n0.a(this.zze);
+        if (a10 == 0) {
+            return 1;
+        }
+        return a10;
+    }
+
+    public final String zzc() {
+        return this.zzf;
+    }
+
+    public final String zzd() {
+        return this.zzh;
+    }
+
+    public final String zze() {
+        return this.zzg;
+    }
+
+    /* access modifiers changed from: protected */
+    public final Object zzg(int i10, Object obj, Object obj2) {
+        int i11 = i10 - 1;
+        if (i11 == 0) {
+            return (byte) 1;
+        }
+        if (i11 == 2) {
+            return zzed.zzR(zza, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဈ\u0001\u0003ဈ\u0002\u0004ဈ\u0003", new Object[]{"zzd", "zze", m0.f26818a, "zzf", "zzg", "zzh"});
+        } else if (i11 == 3) {
+            return new o0();
+        } else {
+            if (i11 == 4) {
+                return new k0((b) null);
+            }
+            if (i11 != 5) {
+                return null;
+            }
+            return zza;
+        }
+    }
+}

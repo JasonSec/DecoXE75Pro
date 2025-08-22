@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/device_type_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_28" android:importantForAccessibility="yes" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/device_type_sl" android:layout_width="match_parent" android:layout_height="wrap_content" android:importantForAccessibility="no" app:itemDivider="false" app:itemEndIcon="@drawable/mp_svg_arrow_end" app:itemTitle="@string/mp_ad_mesh_add_mesh_device" app:layout_constraintTop_toTopOf="0"/>
+        <ImageView android:id="@+id/device_type_iv" android:background="@mipmap/mp_ad_ic_device_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@mipmap/mp_ad_ic_device_bg" android:scaleType="fitXY" android:importantForAccessibility="no" app:layout_constraintTop_toBottomOf="@+id/device_type_sl"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

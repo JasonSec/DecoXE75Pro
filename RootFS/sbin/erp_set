@@ -1,0 +1,24 @@
+#!/bin/sh
+
+. /lib/functions.sh
+
+config_load erp
+config_get wifi_status wifi_network enable '1'
+
+if [ "$wifi_status" == "1" ]; then
+#Exit erp mode
+    wifi
+	/etc/init.d/awn restart
+	/etc/init.d/apsd restart
+	/etc/init.d/wpsd restart
+	/etc/init.d/iot-wifi-center restart
+	/etc/init.d/iot_network restart
+	/etc/init.d/nrd restart
+else
+#Enter erp mode
+	wifi down
+	sleep 1
+	rmmod wifi_3_0
+	rmmod wifi_2_0
+	rmmod qca_ol
+fi

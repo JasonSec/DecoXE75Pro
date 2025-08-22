@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.design.card.TPConstraintCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/tpds_card_view_spacing" style="?attr/materialCardViewStyle">
+    <com.tplink.design.list.TPSingleLineItemView android:id="@+id/device_title_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="0"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/same_deco_rv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintTop_toBottomOf="@+id/device_title_tv"/>
+    <com.tplink.design.list.TPSingleLineItemView android:id="@+id/usb_device_setting" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemEndIcon="@drawable/mp_svg_arrow_end" app:itemTitle="@string/usb_usb_setting" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/same_deco_rv"/>
+</com.tplink.design.card.TPConstraintCardView>

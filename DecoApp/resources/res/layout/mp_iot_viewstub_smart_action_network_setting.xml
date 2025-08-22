@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.tplink.design.list.TPListSectionView android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/mp_iot_smart_action_setting_set_device_as"/>
+    <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/enable_item_view" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemTitle="@string/mp_iot_device_clients_ai_chose"/>
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/disable_item_view" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionChecked="true" app:itemActionMode="1" app:itemDivider="false" app:itemTitle="@string/mp_iot_smart_action_network_device_not_priority" app:layout_constraintTop_toBottomOf="@+id/enable_item_view"/>
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/high_priority_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemDivider="false" app:itemTitle="@string/mp_iot_device_clients_ai_chose" app:layout_constraintTop_toBottomOf="@+id/disable_item_view"/>
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/middle_priority_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemDivider="false" app:itemTitle="@string/mp_iot_middle_priority" app:layout_constraintTop_toBottomOf="@+id/high_priority_item"/>
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/low_priority_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemDivider="false" app:itemTitle="@string/mp_iot_low_priority" app:layout_constraintTop_toBottomOf="@+id/middle_priority_item"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/iotdevice_to_be_removed_list_rv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_6" app:layout_constraintTop_toTopOf="0"/>
+    <com.tplink.design.divider.MaterialDivider android:id="@+id/iotdevice_to_be_removed_list_divider" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/iotdevice_to_be_removed_list_rv"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

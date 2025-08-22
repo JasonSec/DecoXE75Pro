@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/nav_mount_guide" app:startDestination="@+id/mountingGuideFragment">
+    <fragment android:label="" android:name="com.tplink.apps.feature.advanced.more.mountingguide.view.MountingGuideFragment" android:id="@+id/mountingGuideFragment">
+        <action android:id="@+id/action_mountingGuideFragment_to_mountPlaceStartFragment" app:destination="@+id/mountPlaceStartFragment"/>
+    </fragment>
+    <fragment android:label="" android:name="com.tplink.apps.feature.advanced.more.mountingguide.view.MountPlaceStartFragment" android:id="@+id/mountPlaceStartFragment"/>
+</navigation>

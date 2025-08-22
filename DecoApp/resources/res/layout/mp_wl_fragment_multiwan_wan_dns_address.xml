@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/dns_address_type_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" app:layout_constraintTop_toTopOf="0" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/dns_address_auto_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemTitle="@string/mp_wl_auto"/>
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/dns_address_manual_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemDivider="false" app:itemTitle="@string/mp_wl_manual" app:layout_constraintTop_toBottomOf="@+id/dns_address_auto_item"/>
+    </com.tplink.design.card.TPConstraintCardView>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/dns_address_manual_input_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" app:layout_constraintTop_toBottomOf="@+id/dns_address_type_card" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.text.TPTextField android:id="@+id/primary_dns_input" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/mp_wl_primary_dns" app:editTextHint="@string/common_required"/>
+        <com.tplink.design.text.TPTextField android:id="@+id/second_dns_input" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/mp_wl_secondary_dns" app:editTextHint="@string/common_optional" app:layout_constraintTop_toBottomOf="@+id/primary_dns_input"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

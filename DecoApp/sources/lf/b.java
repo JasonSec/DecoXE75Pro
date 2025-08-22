@@ -1,0 +1,17 @@
+package lf;
+
+import ol.g;
+
+public final /* synthetic */ class b implements g {
+
+    /* renamed from: a  reason: collision with root package name */
+    public final /* synthetic */ h f67213a;
+
+    public /* synthetic */ b(h hVar) {
+        this.f67213a = hVar;
+    }
+
+    public final void accept(Object obj) {
+        this.f67213a.u((io.reactivex.disposables.b) obj);
+    }
+}

@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?><!--更新于2019/12/7-->
+<settings>
+    <server name="Aletai" cc="CN" country="China" host="speedtest5.xj.chinamobile.com:8080"
+        id="17222" lat="47.8449" lon="88.1413" sponsor="China Mobile Group XinJiang"
+        url="http://speedtest5.xj.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Harbin" cc="CN" country="China" host="5gtest.hl.chinamobile.com:8080" id="26656"
+        lat="45.7500" lon="126.6333" sponsor="ChinaMobile-HeiLongjiang"
+        url="http://5gtest.hl.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Changchun" cc="CN" country="China" host="speedtest1.jlinfo.jl.cn:8080" id="9484"
+        lat="43.8800" lon="125.3228" sponsor="China Unicom"
+        url="http://speedtest1.jlinfo.jl.cn:8080/speedtest/upload.php"
+        url2="http://speedtest2.jlinfo.jl.cn/speedtest/upload.php" />
+    <server name="Urumqi" cc="CN" country="China" host="4g.xj169.com:8080" id="6144" lat="43.7958"
+        lon="87.6089" sponsor="xjunicom" url="http://4g.xj169.com:8080/speedtest/upload.php"
+        url2="http://3g.xj169.com/speedtest/upload.php" />
+    <server name="Urumqi" cc="CN" country="China" host="speedtest6.xj.chinamobile.com:8080"
+        id="26938" lat="43.7958" lon="87.6089" sponsor="Urumqi CMCC 5G"
+        url="http://speedtest6.xj.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Urumqi" cc="CN" country="China" host="speedtest1.xj.chinamobile.com:8080"
+        id="16858" lat="43.7958" lon="87.6089" sponsor="China Mobile Group XinJiang"
+        url="http://speedtest1.xj.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Urumqi" cc="CN" country="China" host="speedtest.open189.net:8080" id="27575"
+        lat="43.7958" lon="87.6089" sponsor="XinJiang Telecom Cloud"
+        url="http://speedtest.open189.net:8080/speedtest/upload.php" />
+    <server name="Shenyang" cc="CN" country="China" host="speedtest1.ln.chinamobile.com:8080"
+        id="16167" lat="41.7333" lon="123.8833" sponsor="ChinaMobile, Liaoning Branch"
+        url="http://speedtest1.ln.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Hohhot" cc="CN" country="China" host="speedtest1.nm.chinamobile.com:8080"
+        id="27019" lat="40.8424" lon="111.7500" sponsor="China Mobile Group Inner Monglia Co.Ltd"
+        url="http://speedtest1.nm.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Beijing" cc="CN" country="China" host="www2.unicomtest.com:8080" id="5145"
+        lat="39.9139" lon="116.3917" sponsor="Beijing Unicom"
+        url="http://www2.unicomtest.com:8080/speedtest/upload.php"
+        url2="http://www3.unicomtest.com/speedtest/upload.php" />
+    <server name="Beijing" cc="CN" country="China" host="bj3.unicomtest.com:8080" id="5505"
+        lat="39.9139" lon="116.3917" sponsor="Beijing Broadband Network"
+        url="http://bj3.unicomtest.com:8080/speedtest/upload.php"
+        url2="http://bj4.unicomtest.com/speedtest/upload.php" />
+    <server name="Beijing" cc="CN" country="China" host="speedtest.bmcc.com.cn:8080" id="25858"
+        lat="39.9139" lon="116.3917" sponsor="China Mobile Group Beijing Co.Ltd"
+        url="http://speedtest.bmcc.com.cn:8080/speedtest/upload.php" />
+    <server name="Beijing" cc="CN" country="China" host="speedtest25.jillbanging.com:8080"
+        id="27377" lat="39.9139" lon="116.3917" sponsor="China Telecom 5G"
+        url="http://speedtest25.jillbanging.com:8080/speedtest/upload.php" />
+    <server name="Kashi" cc="CN" country="China" host="speedtest3.xj.chinamobile.com:8080"
+        id="17245" lat="39.4677" lon="75.9938" sponsor="China Mobile Group XinJiang"
+        url="http://speedtest3.xj.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Tianjin" cc="CN" country="CN" host="speedtest1.tj.chinamobile.com:8080" id="17184"
+        lat="39.3434" lon="117.3616" sponsor="China Mobile TianJin-5G"
+        url="http://speedtest1.tj.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="TianJin" cc="CN" country="China" host="speedtest3.online.tj.cn:8080" id="27154"
+        lat="39.1333" lon="117.1833" sponsor="ChinaUnicom-5G"
+        url="http://speedtest3.online.tj.cn:8080/speedtest/upload.php" />
+    <server name="Yinchuan" cc="CN" country="China" host="speedtest.nx.chinamobile.com:8080"
+        id="26940" lat="38.4872" lon="106.2309" sponsor="ChinaMobile,Ningxia"
+        url="http://speedtest.nx.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Shijiazhuang" cc="CN" country="CN" host="speedtest1.he.chinamobile.com:8080"
+        id="17223" lat="38.0428" lon="114.5149" sponsor="chinamobile, hebei"
+        url="http://speedtest1.he.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Taiyuan" cc="CN" country="China" host="testsx.njgean.com:8080" id="26501"
+        lat="37.8694" lon="112.5603" sponsor="shanxi CMCC 5G"
+        url="http://testsx.njgean.com:8080/speedtest/upload.php" />
+    <server name="Hetian" cc="CN" country="China" host="speedtest2.xj.chinamobile.com:8080"
+        id="17227" lat="37.1142" lon="79.9222" sponsor="China Mobile Group XinJiang"
+        url="http://speedtest2.xj.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Jinan" cc="CN" country="China" host="5g.unicomjnwy.com:8080" id="26180"
+        lat="36.6667" lon="116.9833" sponsor="Shandong Unicom 5G"
+        url="http://5g.unicomjnwy.com:8080/speedtest/upload.php" />
+    <server name="Jinan" cc="CN" country="China" host="speedtest2.sd.huawei.com:8080" id="25881"
+        lat="36.6667" lon="116.9833" sponsor="ShanDong CMCC 5G"
+        url="http://speedtest.sd.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Xining" cc="CN" country="China" host="speedtest.qh.chinamobile.com:8080"
+        id="29083" lat="36.6171" lon="101.7782" sponsor="qh_5g_speedtest"
+        url="http://speedtest.qh.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Ningxia" cc="CN" country="China" host="221.199.9.35:8080" id="5509" lat="36.6000"
+        lon="105.3200" sponsor="Chinaunicom Ningxia branch"
+        url="http://221.199.9.35:8080/speedtest/upload.php"
+        url2="http://221.199.9.35/speedtest2/upload.php" />
+    <server name="Qingdao" cc="CN" country="China" host="speedtest1.sd.huawei.com:8080" id="27100"
+        lat="36.0671" lon="120.3826" sponsor="ShanDong CMCC 5G"
+        url="http://speedtest1.sd.huawei.com:8080/speedtest/upload.php" />
+    <server name="Lanzhou" cc="CN" country="China" host="lanzhouunicom.com:8080" id="4690"
+        lat="36.0333" lon="103.8000" sponsor="China Unicom Lanzhou Branch Co.Ltd"
+        url="http://lanzhouunicom.com:8080/speedtest/upload.php"
+        url2="http://www.lanzhouunicom.net/speedtest/upload.php" />
+    <server name="Lanzhou" cc="CN" country="China" host="speedtest1.gs.chinamobile.com:8080"
+        id="16145" lat="36.0333" lon="103.8000" sponsor="Lanzhou,China Mobile,Gansu"
+        url="http://speedtest1.gs.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Lanzhou" cc="CN" country="China" host="speedtest.bajianjun.com:8080" id="3973"
+        lat="36.0333" lon="103.8000" sponsor="China Telecom"
+        url="http://speedtest.bajianjun.com:8080/speedtest/upload.php"
+        url2="http://cesu.bajianjun.com/speedtest/upload.php" />
+    <server name="Linyi" cc="CN" country="China" host="speedtest3.sd.huawei.com:8080" id="27151"
+        lat="35.1047" lon="118.3564" sponsor="ShanDong CMCC 5G"
+        url="http://speedtest3.sd.huawei.com:8080/speedtest/upload.php" />
+    <server name="Zhengzhou" cc="CN" country="China" host="5ghenan.ha.chinamobile.com:8080"
+        id="26331" lat="34.7466" lon="113.6253" sponsor="Henan CMCC 5G"
+        url="http://5ghenan.ha.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Lianyungang" cc="CN" country="China"
+        host="4glianyungang1.speedtest.jsinfo.net:8080" id="5317" lat="34.6000" lon="119.1667"
+        sponsor="China Telecom JiangSu 5G"
+        url="http://4glianyungang1.speedtest.jsinfo.net:8080/speedtest/upload.php" />
+    <server name="xi‘an" cc="CN" country="China" host="speedtest1.sn.chinamobile.com:8080"
+        id="26380" lat="34.3416" lon="108.9398" sponsor="Shaanxi china mobile"
+        url="http://speedtest1.sn.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Xi'an" cc="CN" country="China" host="xatest.wo-xa.com:8080" id="4863"
+        lat="34.2667" lon="108.9000" sponsor="Xi'an branch,Chinaunicom"
+        url="http://xatest.wo-xa.com:8080/speedtest/upload.php"
+        url2="http://xatest.woi029.com/speedtest/upload.aspx" />
+    <server name="Xi'an" cc="CN" country="China" host="speedtest.one-punch.win:8080" id="29105"
+        lat="34.2667" lon="108.9000" sponsor="xi'an CMCC 5G"
+        url="http://speedtest.one-punch.win:8080/speedtest/upload.php" />
+    <server name="Suzhou" cc="CN" country="China" host="4gsuzhou1.speedtest.jsinfo.net:8080"
+        id="5396" lat="34.2600" lon="117.2100" sponsor="China Telecom JiangSu 5G"
+        url="http://4gsuzhou1.speedtest.jsinfo.net:8080/speedtest/upload.php"
+        url2="http://4gxuzhou2.speedtest.jsinfo.net/speedtest/upload.php" />
+    <server name="ZhenJiang" cc="CN" country="China" host="speedtest.zjmobile.com:8080" id="17320"
+        lat="32.2069" lon="119.4490" sponsor="China Mobile JiangSu 5G"
+        url="http://speedtest.zjmobile.com:8080/speedtest/upload.php" />
+    <server name="Nanjing" cc="CN" country="China" host="speedtest02.js165.com:8080" id="13704"
+        lat="32.0602" lon="118.7968" sponsor="China Unicom"
+        url="http://speedtest02.js165.com:8080/speedtest/upload.php" />
+    <server name="Nanjing" cc="CN" country="China" host="owa.eastcom-sw.com:8080" id="27249"
+        lat="32.0602" lon="118.7968" sponsor="China Mobile jiangsu 5G"
+        url="http://owa.eastcom-sw.com:8080/speedtest/upload.php" />
+    <server name="Nanjing" cc="CN" country="China" host="5gnanjing.speedtest.jsinfo.net:8080"
+        id="26352" lat="32.0500" lon="118.7667" sponsor="China Telecom JiangSu 5G"
+        url="http://5gnanjing.speedtest.jsinfo.net:8080/speedtest/upload.php" />
+    <server name="Hefei" cc="CN" country="CN" host="speedtest1.ah163.com:8080" id="17145"
+        lat="31.8667" lon="117.2833" sponsor="China Telecom AnHui 5G"
+        url="http://speedtest1.ah163.com:8080/speedtest/upload.php" />
+    <server name="Hefei" cc="CN" country="China" host="speedtest2.ah.chinamobile.com:8080"
+        id="26404" lat="31.8667" lon="117.2833" sponsor="安徽移动5G"
+        url="http://speedtest2.ah.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Hefei" cc="CN" country="China" host="112.122.10.26:8080" id="5724" lat="31.8667"
+        lon="117.2833" sponsor="ChinaUnicom" url="http://112.122.10.26:8080/speedtest/upload.php"
+        url2="http://speedtest1.ah165.net/speedtest/upload.php" />
+    <server name="Wuxi" cc="CN" country="China" host="cmnet-speed.com:8080" id="26850" lat="31.5667"
+        lon="120.3000" sponsor="China Mobile 5G"
+        url="http://cmnet-speed.com:8080/speedtest/upload.php" />
+    <server name="Shanghai" cc="CN" country="China" host="speedtest.shunicomtest.com:8080"
+        id="21005" lat="31.2000" lon="121.5000" sponsor="China Unicom"
+        url="http://speedtest.shunicomtest.com:8080/speedtest/upload.php" />
+    <server name="Shanghai" cc="CN" country="China" host="speedtest1.online.sh.cn:8080" id="3633"
+        lat="31.2000" lon="121.5000" sponsor="China Telecom"
+        url="http://speedtest1.online.sh.cn:8080/speedtest/upload.php" />
+    <server name="Shanghai" cc="CN" country="China" host="cmshqzst.com:8080" id="30154"
+        lat="31.2000" lon="121.5000" sponsor="SH-ChinaMobile"
+        url="http://cmshqzst.com:8080/speedtest/upload.php" />
+    <server name="ShangHai" cc="CN" country="China" host="5g.shunicomtest.com:8080" id="24447"
+        lat="31.2000" lon="121.5000" sponsor="China Unicom 5G"
+        url="http://5g.shunicomtest.com:8080/speedtest/upload.php" />
+    <server name="Shanghai" cc="CN" country="China" host="speedtest4.sh.chinamobile.com:8080"
+        id="25637" lat="31.2000" lon="121.5000" sponsor="Chinamobile-5G"
+        url="http://speedtest4.sh.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Chengdu" cc="CN" country="China" host="speedtest1.wangjia.net:8080" id="2461"
+        lat="30.6586" lon="104.0647" sponsor="China Unicom"
+        url="http://speedtest1.wangjia.net:8080/speedtest/upload.php"
+        url2="http://speedtest2.wangjia.net/speedtest/upload.php" />
+    <server name="Chengdu" cc="CN" country="China" host="speedtest2.sc.chinamobile.com:8080"
+        id="24337" lat="30.6586" lon="104.0647" sponsor="China Mobile Group Sichuan Co.,Ltd."
+        url="http://speedtest2.sc.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Wuhan" cc="CN" country="China" host="vipspeedtest8.wuhan.net.cn:8080" id="29353"
+        lat="30.5833" lon="114.2833" sponsor="wuhan hello 5G"
+        url="http://vipspeedtest8.wuhan.net.cn:8080/speedtest/upload.php" />
+    <server name="Wuhan" cc="CN" country="China" host="113.57.249.2:8080" id="5485" lat="30.5833"
+        lon="114.2833" sponsor="China Unicom,Hubei Branch"
+        url="http://113.57.249.2:8080/speedtest/upload.php"
+        url2="http://hbcu.f3322.org/speedtest/upload.php" />
+    <server name="Wuhan" cc="CN" country="China" host="speedtest1.hb.chinamobile.com:8080"
+        id="26547" lat="30.5833" lon="114.2833" sponsor="China Mobile HuBei CO., Ltd"
+        url="http://speedtest1.hb.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Wuhan" cc="CN" country="China" host="vipspeedtest1.wuhan.net.cn:8080" id="23844"
+        lat="30.5833" lon="114.2833" sponsor="China Telecom Wuhan Branch"
+        url="http://vipspeedtest1.wuhan.net.cn:8080/speedtest/upload.php" />
+    <server name="成都" cc="CN" country="China" host="speedtest1.sc.189.cn:8080" id="29071"
+        lat="30.5728" lon="104.0668" sponsor="四川电信"
+        url="http://speedtest1.sc.189.cn:8080/speedtest/upload.php" />
+    <server name="Hangzhou" cc="CN" country="China" host="ltetest1.139site.com:8080" id="4647"
+        lat="30.2500" lon="120.1667" sponsor="China Mobile Group Zhejiang Co.,Ltd"
+        url="http://ltetest1.139site.com:8080/speedtest/upload.php"
+        url2="http://ltetest2.139site.com/speedtest/upload.php" />
+    <server name="Hangzhou" cc="CN" country="China" host="122.229.136.10:8080" id="7509"
+        lat="30.2500" lon="120.1667" sponsor="China Telecom ZheJiang Branch"
+        url="http://122.229.136.10:8080/speedtest/upload.php"
+        url2="http://122.229.136.10/speedtest2/upload.php" />
+    <server name="Ningbo" cc="CN" country="China" host="ltetest3.139site.com:8080" id="6715"
+        lat="29.8667" lon="121.5500" sponsor="China Mobile Zhejiang 5G"
+        url="http://ltetest3.139site.com:8080/speedtest/upload.php"
+        url2="http://ltetest4.139site.com/speedtest/upload.php" />
+    <server name="Lhasa" cc="CN" country="China" host="speedtest1.xz.chinamobile.com:8080"
+        id="18444" lat="29.6500" lon="91.1000" sponsor="China Mobile Group Tibet"
+        url="http://speedtest1.xz.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Chongqing" cc="CN" country="CN" host="speedtest2.cq.chinamobile.com:8080"
+        id="17584" lat="29.5583" lon="106.5667" sponsor="Chongqing Mobile Company"
+        url="http://speedtest2.cq.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Chongqing" cc="CN" country="China" host="speed.cqtelecom.com.cn:8080" id="19076"
+        lat="29.5583" lon="106.5667" sponsor="China Telecom"
+        url="http://speed.cqtelecom.com.cn:8080/speedtest/upload.php" />
+    <server name="Chongqing" cc="CN" country="China" host="speedtest1.cqccn.com:8080" id="5530"
+        lat="29.5583" lon="106.5667" sponsor="CCN"
+        url="http://speedtest1.cqccn.com:8080/speedtest/upload.php" />
+    <server name="Zhuzhou" cc="CN" country="China" host="speedtest02.hn165.com:8080" id="26677"
+        lat="27.8280" lon="113.1339" sponsor="Changsha, Hunan Unicom"
+        url="http://speedtest02.hn165.com/speedtest/upload.php" />
+    <server name="Guiyang" cc="CN" country="China" host="speedtest1.gz.chinamobile.com:8080"
+        id="16398" lat="26.6500" lon="106.6333" sponsor="China Mobile,GuiZhou"
+        url="http://speedtest1.gz.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Fuzhou" cc="CN" country="China" host="upload1.testspeed.kaopuyun.com:8080"
+        id="4884" lat="26.0761" lon="119.3064" sponsor="China Unicom FuJian"
+        url="http://upload1.testspeed.kaopuyun.com:8080/speedtest/upload.php"
+        url2="http://upload2.testspeed.kaopuyun.com/speedtest/upload.php" />
+    <server name="Fuzhou" cc="CN" country="China" host="speedtest1.fj.chinamobile.com:8080"
+        id="16171" lat="26.0761" lon="119.3064" sponsor="Fuzhou China Mobile,Fujian"
+        url="http://speedtest1.fj.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Kunming" cc="CN" country="China" host="speedtest1.yncuc.net:8080" id="5103"
+        lat="25.0667" lon="102.6833" sponsor="Yunnan Chinaunicom"
+        url="http://speedtest1.yncuc.net:8080/speedtest/upload.php"
+        url2="http://speedtest2.yncuc.net/speedtest/upload.php" />
+    <server name="Kunming" cc="CN" country="China" host="speedtest1.yn.chinamobile.com:8080"
+        id="26728" lat="25.0667" lon="102.6833" sponsor="ChinaMobile"
+        url="http://speedtest1.yn.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Guangzhou" cc="CN" country="China" host="speedtest1.gzuni.com:8080" id="26678"
+        lat="23.1333" lon="113.2667" sponsor="Guangzhou Unicom 5G"
+        url="http://speedtest1.gzuni.com:8080/speedtest/upload.php" />
+    <server name="Guangzhou" cc="CN" country="China" host="speedtest1.gd.chinamobile.com:8080"
+        id="6611" lat="23.1333" lon="113.2667" sponsor="China Mobile,Guangdong"
+        url="http://speedtest1.gd.chinamobile.com:8080/speedtest/upload.php"
+        url2="http://gzcmcc2.gd.chinamobile.com/speedtest/upload.php" />
+    <server name="Guangzhou" cc="CN" country="China" host="www.gdspeedtest.com:8080" id="27594"
+        lat="23.1333" lon="113.2667" sponsor="ChinaTelecom 5G"
+        url="http://www.gdspeedtest.com:8080/speedtest/upload.php" />
+    <server name="Nanning" cc="CN" country="China" host="speedtest1.gx.chinamobile.com:8080"
+        id="15863" lat="22.8167" lon="108.3167" sponsor="GX ChinaMobile"
+        url="http://speedtest1.gx.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Nanning" cc="CN" country="China" host="speed4.gxmenjin.com:8080" id="27810"
+        lat="22.8167" lon="108.3167" sponsor="GX-Telecom"
+        url="http://speed4.gxmenjin.com:8080/speedtest/upload.php" />
+    <server name="ShenZhen" cc="CN" country="China" host="speedtest.75510010.com:8080" id="16192"
+        lat="22.5333" lon="114.1333" sponsor="ShenZhen Unicom"
+        url="http://speedtest.75510010.com:8080/speedtest/upload.php" />
+    <server name="Shenzhen" cc="CN" country="China" host="speedtest3.gd.chinamobile.com:8080"
+        id="4515" lat="22.5333" lon="114.1333" sponsor="China Mobile,Guangdong"
+        url="http://speedtest3.gd.chinamobile.com:8080/speedtest/upload.php"
+        url2="http://speedtestsz2.gd.chinamobile.com/speedtest/upload.php" />
+    <server name="Chai Wan" cc="CN" country="Hong Kong" host="speedtest05.fpt.vn:8080" id="18745"
+        lat="22.2700" lon="114.2400" sponsor="FPT Telecom"
+        url="http://speedtest05.fpt.vn:8080/speedtest/upload.php" />
+    <server name="Haikou" cc="CN" country="China" host="speedtest1.hi.chinamobile.com:8080"
+        id="16503" lat="20.0428" lon="110.3417" sponsor="Chinamobile,Hainan"
+        url="http://speedtest1.hi.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="NanChang" cc="CN" country="China" host="speedtest.nc.jx.chinamobile.com:8080"
+        id="25883" lat="28.6829" lon="115.8582" sponsor="China Mobile JX"
+        url="http://speedtest.nc.jx.chinamobile.com:8080/speedtest/upload.php" />
+    <server name="Changsha" cc="CN" country="China" host="speedtest01.hn165.com:8080" id="4870"
+        lat="28.1961" lon="112.9722" sponsor="Changsha, Hunan Unicom,Server1"
+        url="http://speedtest01.hn165.com:8080/speedtest/upload.php"
+        url2="http://speedtest02.hn165.com/speedtest/upload.php" />
+    <server name="Changsha" cc="CN" country="China" host="mygod998.vicp.net:8080" id="28225"
+        lat="28.1961" lon="112.9722" sponsor="Hunan Telecom 5G"
+        url="http://mygod998.vicp.net/speedtest/upload.aspx" />
+    <server name="ChangSha" cc="CN" country="China" host="speedtest2.hn.chinamobile.com:8080"
+        id="28491" lat="28.1854" lon="113.0325" sponsor="China Mobile HuNan 5G"
+        url="http://speedtest2.hn.chinamobile.com/upload.php" />
+    <!--HK-->
+    <server name="Tai Po" cc="HK" country="Hong Kong" host="csl2.hkspeedtest.com:8080" id="14903"
+        lat="22.4423" lon="114.1655" sponsor="CSL"
+        url="http://csl2.hkspeedtest.com:8080/speedtest/upload.php" />
+    <server name="Hong Kong" cc="HK" country="Hong Kong" host="hkg02.speedtest.rfchost.com:8080"
+        id="22991" lat="22.3964" lon="114.1095"
+        sponsor="Shanghai Huajuan Information Technology Co., Ltd."
+        url="http://hkg02.speedtest.rfchost.com:8080/speedtest/upload.php" />
+    <server name="Shatin" cc="HK" country="Hong Kong"
+        host="ookla-speedtest.hgconair.hgc.com.hk:8080" id="16176" lat="22.3771" lon="114.1974"
+        sponsor="HGC Global Communications Limited"
+        url="http://ookla-speedtest.hgconair.hgc.com.hk:8080/speedtest/upload.php" />
+    <server name="New Territories" cc="HK" country="Hong Kong" host="speedtest.wproserve.com:8080"
+        id="14429" lat="22.3704" lon="114.1234" sponsor="W Professional Services Limited"
+        url="http://speedtest.wproserve.com:8080/speedtest/upload.php" />
+    <server name="Kwai Chung" cc="HK" country="Hong Kong" host="csl.hkspeedtest.com:8080" id="13538"
+        lat="22.3668" lon="114.1302" sponsor="CSL"
+        url="http://csl.hkspeedtest.com:8080/speedtest/upload.php" />
+    <server name="Hong Kong" cc="HK" country="China" host="www.suntechspeedtest.com:8080" id="1536"
+        lat="22.2500" lon="114.1667" sponsor="STC"
+        url="http://www.suntechspeedtest.com:8080/speedtest/upload.php"
+        url2="http://www2.suntechspeedtest.com/speedtest/upload.jsp" />
+    <server name="Hong Kong" cc="HK" country="Hong Kong" host="speedtesthk.gemnet.mn:8080"
+        id="21182" lat="22.2500" lon="114.1667" sponsor="Gemnet LLC"
+        url="http://speedtesthk.gemnet.mn:8080/speedtest/upload.php" />
+    <server name="Hong Kong" cc="HK" country="Hong Kong" host="hk.ap.speedtest.i3d.net:8080"
+        id="22126" lat="22.2500" lon="114.1667" sponsor="i3D.net"
+        url="http://hk.ap.speedtest.i3d.net:8080/speedtest/upload.php" />
+    <server name="Hong Kong" cc="HK" country="Hong Kong" host="speedtest.telin.hk:8080" id="26461"
+        lat="22.2500" lon="114.1667" sponsor="Telin"
+        url="http://speedtest.telin.hk:8080/speedtest/upload.php" />
+    <server name="Hong Kong" cc="HK" country="China" host="shenron.smartone.com:8080" id="19036"
+        lat="22.2500" lon="114.1667" sponsor="SmarTone"
+        url="http://shenron.smartone.com:8080/speedtest/upload.php" />
+    <server name="Hong Kong" cc="HK" country="China" host="speedtest.website-solution.net:8080"
+        id="2993" lat="22.2500" lon="114.1667" sponsor="Website Solution Limited"
+        url="http://speedtest.website-solution.net:8080/speedtest/upload.php"
+        url2="http://speedtest.wssdns.net/speedtest/upload.php" />
+    <server name="Hong Kong" cc="HK" country="Hong Kong" host="hon.speedtest.gtt.net:8080"
+        id="24375" lat="22.2500" lon="114.1667" sponsor="GTT.net"
+        url="http://hon.speedtest.gtt.net:8080/speedtest/upload.php" />
+    <server name="Hong Kong" cc="HK" country="Hong Kong" host="lg-hkg.fdcservers.net:8080"
+        id="28912" lat="22.2500" lon="114.1667" sponsor="fdcservers.net"
+        url="https://lg-hkg.fdcservers.net/speedtest/upload.php" />
+    <server name="Hong Kong" cc="HK" country="Hong Kong" host="speed.netx.hk:8080" id="25943"
+        lat="22.2500" lon="114.1667" sponsor="netX.HK"
+        url="http://speed.netx.hk:8080/speedtest/upload.php" />
+</settings>

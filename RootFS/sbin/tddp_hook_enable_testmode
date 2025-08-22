@@ -1,0 +1,28 @@
+#!/bin/sh
+
+. /lib/functions.sh
+
+config_load wifi
+config_get factory_mode ap factorymode '0'
+
+if [ "$factory_mode" == "1" ]; then
+	uci set wireless.wifi0.disabled=0
+	uci set wireless.wifi1.disabled=0
+	uci set network.lan.ipaddr=192.168.0.1
+	uci commit
+	wifi down
+
+	sleep 2
+
+	insmod diagchar
+	rmmod wifi_3_0
+	rmmod wifi_2_0
+	rmmod qca_ol
+	insmod qca_ol soc_probe_module_load=1 fbc_enabled=1 hw_mode_id=1 testmode=1 cfg80211_config=1
+	insmod wifi_3_0
+	insmod wifi_2_0
+
+	diag_socket_app -a 192.168.0.100&
+	/etc/init.d/ftm start
+	ftm -n -dd&
+fi

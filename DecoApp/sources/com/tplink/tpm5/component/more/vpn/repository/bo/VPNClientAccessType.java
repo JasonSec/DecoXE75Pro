@@ -1,0 +1,31 @@
+package com.tplink.tpm5.component.more.vpn.repository.bo;
+
+import java.lang.annotation.RetentionPolicy;
+import kotlin.Metadata;
+import kotlin.annotation.AnnotationRetention;
+import kotlin.annotation.Retention;
+import org.jetbrains.annotations.NotNull;
+
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u001b\n\u0002\b\u0002\b\u0002\u0018\u0000 \u00022\u00020\u0001:\u0001\u0002B\u0000¨\u0006\u0003"}, d2 = {"Lcom/tplink/tpm5/component/more/vpn/repository/bo/VPNClientAccessType;", "", "Companion", "deco_3.9.98_20250714064516_distRelease"}, k = 1, mv = {1, 7, 1}, xi = 48)
+@Retention(AnnotationRetention.SOURCE)
+@java.lang.annotation.Retention(RetentionPolicy.SOURCE)
+public @interface VPNClientAccessType {
+    @NotNull
+    public static final Companion Companion = Companion.$$INSTANCE;
+    @NotNull
+    public static final String HOME = "home";
+    @NotNull
+    public static final String INTERNET = "internet";
+
+    @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004XT¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004XT¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lcom/tplink/tpm5/component/more/vpn/repository/bo/VPNClientAccessType$Companion;", "", "()V", "HOME", "", "INTERNET", "deco_3.9.98_20250714064516_distRelease"}, k = 1, mv = {1, 7, 1}, xi = 48)
+    public static final class Companion {
+        static final /* synthetic */ Companion $$INSTANCE = new Companion();
+        @NotNull
+        public static final String HOME = "home";
+        @NotNull
+        public static final String INTERNET = "internet";
+
+        private Companion() {
+        }
+    }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:paddingBottom="@dimen/tpds_all_dp_44" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.tplink.design.card.TPConstraintCardView android:id="@+id/login_page_terms_cv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="0" style="?attr/materialCardViewStyle">
+            <com.tplink.design.list.TPSingleLineItemView android:id="@+id/login_page_terms_switch" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="3" app:itemDivider="false" app:itemTitle="@string/about_item_title_terms"/>
+        </com.tplink.design.card.TPConstraintCardView>
+        <com.tplink.design.card.TPConstraintCardView android:id="@+id/login_page_terms_text_cv" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" app:layout_constraintTop_toBottomOf="@+id/login_page_terms_cv" style="?attr/materialCardViewStyle">
+            <com.tplink.design.text.TPTextField android:id="@+id/login_page_terms_custom_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/captive_portal_terms_pop_up_contents" android:inputType="textMultiLine" app:errorEnabled="true" app:layout_constraintTop_toTopOf="0" style="@style/Widget.TPDesign.TextInputLayout"/>
+        </com.tplink.design.card.TPConstraintCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

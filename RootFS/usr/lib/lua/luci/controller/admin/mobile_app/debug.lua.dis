@@ -1,0 +1,488 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/mobile_app/debug.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.mobile_app.debug"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.controller"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.tools.debug"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.sys"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "nixio.fs"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_0)
+   18 [-]: SETGLOBAL R4 K9        ; stop_tm := R4
+   19 [-]: CLOSURE   R4 1         ; R4 := closure(Function #0_1)
+   20 [-]: SETGLOBAL R4 K10       ; start_tm := R4
+   21 [-]: CLOSURE   R4 2         ; R4 := closure(Function #0_2)
+   22 [-]: MOVE      R0 R1        ; R0 := R1
+   23 [-]: MOVE      R0 R3        ; R0 := R3
+   24 [-]: MOVE      R0 R2        ; R0 := R2
+   25 [-]: SETGLOBAL R4 K11       ; start_qlog := R4
+   26 [-]: CLOSURE   R4 3         ; R4 := closure(Function #0_3)
+   27 [-]: MOVE      R0 R1        ; R0 := R1
+   28 [-]: MOVE      R0 R2        ; R0 := R2
+   29 [-]: SETGLOBAL R4 K12       ; stop_qlog := R4
+   30 [-]: CLOSURE   R4 4         ; R4 := closure(Function #0_4)
+   31 [-]: MOVE      R0 R1        ; R0 := R1
+   32 [-]: MOVE      R0 R2        ; R0 := R2
+   33 [-]: SETGLOBAL R4 K13       ; start_simplecom := R4
+   34 [-]: CLOSURE   R4 5         ; R4 := closure(Function #0_5)
+   35 [-]: MOVE      R0 R1        ; R0 := R1
+   36 [-]: MOVE      R0 R2        ; R0 := R2
+   37 [-]: SETGLOBAL R4 K14       ; stop_simplecom := R4
+   38 [-]: CLOSURE   R4 6         ; R4 := closure(Function #0_6)
+   39 [-]: MOVE      R0 R1        ; R0 := R1
+   40 [-]: MOVE      R0 R3        ; R0 := R3
+   41 [-]: MOVE      R0 R2        ; R0 := R2
+   42 [-]: SETGLOBAL R4 K15       ; start_tty2tcp := R4
+   43 [-]: CLOSURE   R4 7         ; R4 := closure(Function #0_7)
+   44 [-]: MOVE      R0 R1        ; R0 := R1
+   45 [-]: MOVE      R0 R2        ; R0 := R2
+   46 [-]: SETGLOBAL R4 K16       ; stop_tty2tcp := R4
+   47 [-]: NEWTABLE  R4 0 4       ; R4 := {} (size = 0,4)
+   48 [-]: NEWTABLE  R5 0 2       ; R5 := {} (size = 0,2)
+   49 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   50 [-]: GETGLOBAL R7 K9        ; R7 := stop_tm
+   51 [-]: SETTABLE  R6 K19 R7    ; R6["cb"] := R7
+   52 [-]: SETTABLE  R5 K18 R6    ; R5["stop"] := R6
+   53 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   54 [-]: GETGLOBAL R7 K10       ; R7 := start_tm
+   55 [-]: SETTABLE  R6 K19 R7    ; R6["cb"] := R7
+   56 [-]: SETTABLE  R5 K20 R6    ; R5["start"] := R6
+   57 [-]: SETTABLE  R4 K17 R5    ; R4["tm"] := R5
+   58 [-]: NEWTABLE  R5 0 2       ; R5 := {} (size = 0,2)
+   59 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   60 [-]: GETGLOBAL R7 K11       ; R7 := start_qlog
+   61 [-]: SETTABLE  R6 K19 R7    ; R6["cb"] := R7
+   62 [-]: SETTABLE  R5 K20 R6    ; R5["start"] := R6
+   63 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   64 [-]: GETGLOBAL R7 K12       ; R7 := stop_qlog
+   65 [-]: SETTABLE  R6 K19 R7    ; R6["cb"] := R7
+   66 [-]: SETTABLE  R5 K18 R6    ; R5["stop"] := R6
+   67 [-]: SETTABLE  R4 K21 R5    ; R4["qlog"] := R5
+   68 [-]: NEWTABLE  R5 0 2       ; R5 := {} (size = 0,2)
+   69 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   70 [-]: GETGLOBAL R7 K13       ; R7 := start_simplecom
+   71 [-]: SETTABLE  R6 K19 R7    ; R6["cb"] := R7
+   72 [-]: SETTABLE  R5 K20 R6    ; R5["start"] := R6
+   73 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   74 [-]: GETGLOBAL R7 K14       ; R7 := stop_simplecom
+   75 [-]: SETTABLE  R6 K19 R7    ; R6["cb"] := R7
+   76 [-]: SETTABLE  R5 K18 R6    ; R5["stop"] := R6
+   77 [-]: SETTABLE  R4 K22 R5    ; R4["simplecom"] := R5
+   78 [-]: NEWTABLE  R5 0 2       ; R5 := {} (size = 0,2)
+   79 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   80 [-]: GETGLOBAL R7 K15       ; R7 := start_tty2tcp
+   81 [-]: SETTABLE  R6 K19 R7    ; R6["cb"] := R7
+   82 [-]: SETTABLE  R5 K20 R6    ; R5["start"] := R6
+   83 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   84 [-]: GETGLOBAL R7 K16       ; R7 := stop_tty2tcp
+   85 [-]: SETTABLE  R6 K19 R7    ; R6["cb"] := R7
+   86 [-]: SETTABLE  R5 K18 R6    ; R5["stop"] := R6
+   87 [-]: SETTABLE  R4 K23 R5    ; R4["tty2tcp"] := R5
+   88 [-]: CLOSURE   R5 8         ; R5 := closure(Function #0_8)
+   89 [-]: MOVE      R0 R0        ; R0 := R0
+   90 [-]: MOVE      R0 R4        ; R0 := R4
+   91 [-]: SETGLOBAL R5 K24       ; dispatch := R5
+   92 [-]: CLOSURE   R5 9         ; R5 := closure(Function #0_9)
+   93 [-]: SETGLOBAL R5 K25       ; index := R5
+   94 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 21
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.subprocess"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["call"]
+    4 [-]: NEWTABLE  R2 2 0       ; R2 := {} (size = 2,0)
+    5 [-]: LOADK     R3 K3        ; R3 := "/etc/init.d/tm_shn"
+    6 [-]: LOADK     R4 K4        ; R4 := "stop"
+    7 [-]: SETLIST   R2 2 1       ; R2[0] to R2[1] := R3 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=2, c=1, FPF=50
+    8 [-]: CALL      R1 2 1       ;  := R1(R2)
+    9 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   10 [-]: RETURN    R1 2         ; return R1
+   11 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 30
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.subprocess"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["call"]
+    4 [-]: NEWTABLE  R2 2 0       ; R2 := {} (size = 2,0)
+    5 [-]: LOADK     R3 K3        ; R3 := "/etc/init.d/tm_shn"
+    6 [-]: LOADK     R4 K4        ; R4 := "start"
+    7 [-]: SETLIST   R2 2 1       ; R2[0] to R2[1] := R3 to R4 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=2, c=1, FPF=50
+    8 [-]: CALL      R1 2 1       ;  := R1(R2)
+    9 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   10 [-]: RETURN    R1 2         ; return R1
+   11 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 36
+; #Upvalues:       3
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: LOADK     R0 K0        ; R0 := "/tmp/not_disconnect_wifi"
+    1 [-]: LOADK     R1 K1        ; R1 := "/tmp/not_disconnect_eth"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := io
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["popen"]
+    4 [-]: LOADK     R3 K4        ; R3 := "pgrep QLog"
+    5 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    6 [-]: GETGLOBAL R3 K5        ; R3 := require
+    7 [-]: LOADK     R4 K6        ; R4 := "luci.model.mode"
+    8 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    9 [-]: TEST      R2 0         ; if R2 then goto 11 else goto 67
+   10 [-]: JMP       56           ; PC += 56 (goto 67)
+   11 [-]: SELF      R4 R2 K7     ; R5 := R2; R4 := R2["read"]
+   12 [-]: LOADK     R6 K8        ; R6 := "*n"
+   13 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   14 [-]: TEST      R4 0         ; if R4 then goto 16 else goto 23
+   15 [-]: JMP       7            ; PC += 7 (goto 23)
+   16 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   17 [-]: GETTABLE  R5 R5 K9     ; R5 := R5["print"]
+   18 [-]: LOADK     R6 K10       ; R6 := "QLog already running, pid="
+   19 [-]: MOVE      R7 R4        ; R7 := R4
+   20 [-]: CONCAT    R6 R6 R7     ; R6 := concat(R6 to R7)
+   21 [-]: CALL      R5 2 1       ;  := R5(R6)
+   22 [-]: JMP       42           ; PC += 42 (goto 65)
+   23 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   24 [-]: GETTABLE  R5 R5 K9     ; R5 := R5["print"]
+   25 [-]: LOADK     R6 K11       ; R6 := "start QLog at 9000"
+   26 [-]: CALL      R5 2 1       ;  := R5(R6)
+   27 [-]: GETTABLE  R5 R3 K12    ; R5 := R3["mobile_modem_communicate_type_get"]
+   28 [-]: CALL      R5 1 2       ; R5 := R5()
+   29 [-]: EQ        0 R5 K13     ; if R5 == "usb" then goto 31 else goto 49
+   30 [-]: JMP       18           ; PC += 18 (goto 49)
+   31 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   32 [-]: GETTABLE  R5 R5 K14    ; R5 := R5["access"]
+   33 [-]: LOADK     R6 K15       ; R6 := "/dev/ttyUSB0"
+   34 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   35 [-]: TEST      R5 1         ; if not R5 then goto 37 else goto 49
+   36 [-]: JMP       12           ; PC += 12 (goto 49)
+   37 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   38 [-]: GETTABLE  R5 R5 K9     ; R5 := R5["print"]
+   39 [-]: LOADK     R6 K16       ; R6 := "/dev/ttyUSB0 not exist, insmod usbserial.ko first"
+   40 [-]: CALL      R5 2 1       ;  := R5(R6)
+   41 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   42 [-]: GETTABLE  R5 R5 K17    ; R5 := R5["call"]
+   43 [-]: LOADK     R6 K18       ; R6 := "insmod /lib/modules/*/kernel/drivers/usb/serial/usbserial.ko"
+   44 [-]: CALL      R5 2 1       ;  := R5(R6)
+   45 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   46 [-]: GETTABLE  R5 R5 K17    ; R5 := R5["call"]
+   47 [-]: LOADK     R6 K19       ; R6 := "insmod /lib/modules/*/kernel/drivers/usb/serial/tpserial.ko"
+   48 [-]: CALL      R5 2 1       ;  := R5(R6)
+   49 [-]: GETGLOBAL R5 K20       ; R5 := os
+   50 [-]: GETTABLE  R5 R5 K21    ; R5 := R5["execute"]
+   51 [-]: LOADK     R6 K22       ; R6 := "echo -n \'1\' > "
+   52 [-]: MOVE      R7 R0        ; R7 := R0
+   53 [-]: CONCAT    R6 R6 R7     ; R6 := concat(R6 to R7)
+   54 [-]: CALL      R5 2 1       ;  := R5(R6)
+   55 [-]: GETGLOBAL R5 K20       ; R5 := os
+   56 [-]: GETTABLE  R5 R5 K21    ; R5 := R5["execute"]
+   57 [-]: LOADK     R6 K22       ; R6 := "echo -n \'1\' > "
+   58 [-]: MOVE      R7 R1        ; R7 := R1
+   59 [-]: CONCAT    R6 R6 R7     ; R6 := concat(R6 to R7)
+   60 [-]: CALL      R5 2 1       ;  := R5(R6)
+   61 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   62 [-]: GETTABLE  R5 R5 K23    ; R5 := R5["fork_exec"]
+   63 [-]: LOADK     R6 K24       ; R6 := "QLog -s 9000 &"
+   64 [-]: CALL      R5 2 1       ;  := R5(R6)
+   65 [-]: SELF      R5 R2 K25    ; R6 := R2; R5 := R2["close"]
+   66 [-]: CALL      R5 2 1       ;  := R5(R6)
+   67 [-]: LOADBOOL  R4 1 0       ; R4 := true
+   68 [-]: RETURN    R4 2         ; return R4
+   69 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 64
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: LOADK     R0 K0        ; R0 := "/tmp/not_disconnect_wifi"
+    1 [-]: LOADK     R1 K1        ; R1 := "/tmp/not_disconnect_eth"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := io
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["popen"]
+    4 [-]: LOADK     R3 K4        ; R3 := "pgrep QLog"
+    5 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    6 [-]: TEST      R2 0         ; if R2 then goto 8 else goto 36
+    7 [-]: JMP       28           ; PC += 28 (goto 36)
+    8 [-]: SELF      R3 R2 K5     ; R4 := R2; R3 := R2["read"]
+    9 [-]: LOADK     R5 K6        ; R5 := "*n"
+   10 [-]: CALL      R3 3 2       ; R3 := R3(R4 to R5)
+   11 [-]: GETGLOBAL R4 K7        ; R4 := os
+   12 [-]: GETTABLE  R4 R4 K8     ; R4 := R4["execute"]
+   13 [-]: LOADK     R5 K9        ; R5 := "rm -f "
+   14 [-]: MOVE      R6 R0        ; R6 := R0
+   15 [-]: LOADK     R7 K10       ; R7 := " "
+   16 [-]: MOVE      R8 R1        ; R8 := R1
+   17 [-]: CONCAT    R5 R5 R8     ; R5 := concat(R5 to R8)
+   18 [-]: CALL      R4 2 1       ;  := R4(R5)
+   19 [-]: TEST      R3 0         ; if R3 then goto 21 else goto 30
+   20 [-]: JMP       9            ; PC += 9 (goto 30)
+   21 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   22 [-]: GETTABLE  R4 R4 K11    ; R4 := R4["print"]
+   23 [-]: LOADK     R5 K12       ; R5 := "killall QLog"
+   24 [-]: CALL      R4 2 1       ;  := R4(R5)
+   25 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   26 [-]: GETTABLE  R4 R4 K13    ; R4 := R4["call"]
+   27 [-]: LOADK     R5 K14       ; R5 := "killall -9 QLog"
+   28 [-]: CALL      R4 2 1       ;  := R4(R5)
+   29 [-]: JMP       4            ; PC += 4 (goto 34)
+   30 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   31 [-]: GETTABLE  R4 R4 K11    ; R4 := R4["print"]
+   32 [-]: LOADK     R5 K15       ; R5 := "QLog not running"
+   33 [-]: CALL      R4 2 1       ;  := R4(R5)
+   34 [-]: SELF      R4 R2 K16    ; R5 := R2; R4 := R2["close"]
+   35 [-]: CALL      R4 2 1       ;  := R4(R5)
+   36 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   37 [-]: RETURN    R3 2         ; return R3
+   38 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 83
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := io
+    1 [-]: GETTABLE  R0 R0 K1     ; R0 := R0["popen"]
+    2 [-]: LOADK     R1 K2        ; R1 := "pgrep -x simplecom"
+    3 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    4 [-]: TEST      R0 0         ; if R0 then goto 6 else goto 28
+    5 [-]: JMP       22           ; PC += 22 (goto 28)
+    6 [-]: SELF      R1 R0 K3     ; R2 := R0; R1 := R0["read"]
+    7 [-]: LOADK     R3 K4        ; R3 := "*n"
+    8 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+    9 [-]: TEST      R1 0         ; if R1 then goto 11 else goto 18
+   10 [-]: JMP       7            ; PC += 7 (goto 18)
+   11 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   12 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["print"]
+   13 [-]: LOADK     R3 K6        ; R3 := "simplecom already running, pid="
+   14 [-]: MOVE      R4 R1        ; R4 := R1
+   15 [-]: CONCAT    R3 R3 R4     ; R3 := concat(R3 to R4)
+   16 [-]: CALL      R2 2 1       ;  := R2(R3)
+   17 [-]: JMP       8            ; PC += 8 (goto 26)
+   18 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   19 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["print"]
+   20 [-]: LOADK     R3 K7        ; R3 := "start simplecom at 9999"
+   21 [-]: CALL      R2 2 1       ;  := R2(R3)
+   22 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   23 [-]: GETTABLE  R2 R2 K8     ; R2 := R2["fork_exec"]
+   24 [-]: LOADK     R3 K9        ; R3 := "simplecom -t &"
+   25 [-]: CALL      R2 2 1       ;  := R2(R3)
+   26 [-]: SELF      R2 R0 K10    ; R3 := R0; R2 := R0["close"]
+   27 [-]: CALL      R2 2 1       ;  := R2(R3)
+   28 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   29 [-]: RETURN    R1 2         ; return R1
+   30 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 98
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := io
+    1 [-]: GETTABLE  R0 R0 K1     ; R0 := R0["popen"]
+    2 [-]: LOADK     R1 K2        ; R1 := "pgrep -x simplecom"
+    3 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    4 [-]: TEST      R0 0         ; if R0 then goto 6 else goto 26
+    5 [-]: JMP       20           ; PC += 20 (goto 26)
+    6 [-]: SELF      R1 R0 K3     ; R2 := R0; R1 := R0["read"]
+    7 [-]: LOADK     R3 K4        ; R3 := "*n"
+    8 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+    9 [-]: TEST      R1 0         ; if R1 then goto 11 else goto 20
+   10 [-]: JMP       9            ; PC += 9 (goto 20)
+   11 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   12 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["print"]
+   13 [-]: LOADK     R3 K6        ; R3 := "killall simplecom"
+   14 [-]: CALL      R2 2 1       ;  := R2(R3)
+   15 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   16 [-]: GETTABLE  R2 R2 K7     ; R2 := R2["call"]
+   17 [-]: LOADK     R3 K8        ; R3 := "killall -9 simplecom"
+   18 [-]: CALL      R2 2 1       ;  := R2(R3)
+   19 [-]: JMP       4            ; PC += 4 (goto 24)
+   20 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   21 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["print"]
+   22 [-]: LOADK     R3 K9        ; R3 := "simplecom not running"
+   23 [-]: CALL      R2 2 1       ;  := R2(R3)
+   24 [-]: SELF      R2 R0 K10    ; R3 := R0; R2 := R0["close"]
+   25 [-]: CALL      R2 2 1       ;  := R2(R3)
+   26 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   27 [-]: RETURN    R1 2         ; return R1
+   28 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 113
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 8
+    1 [-]: JMP       6            ; PC += 6 (goto 8)
+    2 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["ipaddr"]
+    3 [-]: TEST      R1 0         ; if R1 then goto 5 else goto 8
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["port"]
+    6 [-]: TEST      R1 1         ; if not R1 then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: LOADK     R1 K2        ; R1 := Unknown_Type_Error
+    9 [-]: LOADK     R2 K3        ; R2 := "invalid args"
+   10 [-]: RETURN    R1 3         ; return R1 to R2
+   11 [-]: GETGLOBAL R1 K4        ; R1 := io
+   12 [-]: GETTABLE  R1 R1 K5     ; R1 := R1["popen"]
+   13 [-]: LOADK     R2 K6        ; R2 := "pgrep tty2tcp"
+   14 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   15 [-]: SELF      R2 R1 K7     ; R3 := R1; R2 := R1["read"]
+   16 [-]: LOADK     R4 K8        ; R4 := "*n"
+   17 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+   18 [-]: SELF      R3 R1 K9     ; R4 := R1; R3 := R1["close"]
+   19 [-]: CALL      R3 2 1       ;  := R3(R4)
+   20 [-]: TEST      R2 0         ; if R2 then goto 22 else goto 29
+   21 [-]: JMP       7            ; PC += 7 (goto 29)
+   22 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   23 [-]: GETTABLE  R3 R3 K10    ; R3 := R3["print"]
+   24 [-]: LOADK     R4 K11       ; R4 := "tty2tcp already running, pid="
+   25 [-]: MOVE      R5 R2        ; R5 := R2
+   26 [-]: CONCAT    R4 R4 R5     ; R4 := concat(R4 to R5)
+   27 [-]: CALL      R3 2 1       ;  := R3(R4)
+   28 [-]: JMP       31           ; PC += 31 (goto 60)
+   29 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   30 [-]: GETTABLE  R3 R3 K10    ; R3 := R3["print"]
+   31 [-]: LOADK     R4 K12       ; R4 := "start tty2tcp"
+   32 [-]: CALL      R3 2 1       ;  := R3(R4)
+   33 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   34 [-]: GETTABLE  R3 R3 K13    ; R3 := R3["access"]
+   35 [-]: LOADK     R4 K14       ; R4 := "/dev/ttyUSB0"
+   36 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   37 [-]: TEST      R3 1         ; if not R3 then goto 39 else goto 51
+   38 [-]: JMP       12           ; PC += 12 (goto 51)
+   39 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   40 [-]: GETTABLE  R3 R3 K10    ; R3 := R3["print"]
+   41 [-]: LOADK     R4 K15       ; R4 := "/dev/ttyUSB0 not exist, insmod usbserial.ko first"
+   42 [-]: CALL      R3 2 1       ;  := R3(R4)
+   43 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   44 [-]: GETTABLE  R3 R3 K16    ; R3 := R3["call"]
+   45 [-]: LOADK     R4 K17       ; R4 := "insmod /lib/modules/*/kernel/drivers/usb/serial/usbserial.ko"
+   46 [-]: CALL      R3 2 1       ;  := R3(R4)
+   47 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   48 [-]: GETTABLE  R3 R3 K16    ; R3 := R3["call"]
+   49 [-]: LOADK     R4 K18       ; R4 := "insmod /lib/modules/*/kernel/drivers/usb/serial/tpserial.ko"
+   50 [-]: CALL      R3 2 1       ;  := R3(R4)
+   51 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   52 [-]: GETTABLE  R3 R3 K19    ; R3 := R3["fork_exec"]
+   53 [-]: LOADK     R4 K20       ; R4 := "tty2tcp -c -a "
+   54 [-]: GETTABLE  R5 R0 K0     ; R5 := R0["ipaddr"]
+   55 [-]: LOADK     R6 K21       ; R6 := " -p "
+   56 [-]: GETTABLE  R7 R0 K1     ; R7 := R0["port"]
+   57 [-]: LOADK     R8 K22       ; R8 := " &"
+   58 [-]: CONCAT    R4 R4 R8     ; R4 := concat(R4 to R8)
+   59 [-]: CALL      R3 2 1       ;  := R3(R4)
+   60 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   61 [-]: RETURN    R3 2         ; return R3
+   62 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 136
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := io
+    1 [-]: GETTABLE  R0 R0 K1     ; R0 := R0["popen"]
+    2 [-]: LOADK     R1 K2        ; R1 := "pgrep tty2tcp"
+    3 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    4 [-]: SELF      R1 R0 K3     ; R2 := R0; R1 := R0["read"]
+    5 [-]: LOADK     R3 K4        ; R3 := "*n"
+    6 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+    7 [-]: SELF      R2 R0 K5     ; R3 := R0; R2 := R0["close"]
+    8 [-]: CALL      R2 2 1       ;  := R2(R3)
+    9 [-]: TEST      R1 0         ; if R1 then goto 11 else goto 20
+   10 [-]: JMP       9            ; PC += 9 (goto 20)
+   11 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   12 [-]: GETTABLE  R2 R2 K6     ; R2 := R2["print"]
+   13 [-]: LOADK     R3 K7        ; R3 := "killall tty2tcp"
+   14 [-]: CALL      R2 2 1       ;  := R2(R3)
+   15 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   16 [-]: GETTABLE  R2 R2 K8     ; R2 := R2["call"]
+   17 [-]: LOADK     R3 K9        ; R3 := "killall -9 tty2tcp"
+   18 [-]: CALL      R2 2 1       ;  := R2(R3)
+   19 [-]: JMP       4            ; PC += 4 (goto 24)
+   20 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   21 [-]: GETTABLE  R2 R2 K6     ; R2 := R2["print"]
+   22 [-]: LOADK     R3 K10       ; R3 := "tty2tcp not running"
+   23 [-]: CALL      R2 2 1       ;  := R2(R3)
+   24 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   25 [-]: RETURN    R2 2         ; return R2
+   26 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_8
+; Defined at line: 170
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_9
+; Defined at line: 174
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: RETURN    R0 1         ; return 
+
+

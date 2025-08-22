@@ -1,0 +1,182 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/tools/tipc_status_check.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  11
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.tools.debug"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K2        ; R2 := "nixio"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: GETGLOBAL R2 K0        ; R2 := require
+    7 [-]: LOADK     R3 K3        ; R3 := "luci.model.sync"
+    8 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    9 [-]: GETGLOBAL R3 K0        ; R3 := require
+   10 [-]: LOADK     R4 K4        ; R4 := "nixio.fs"
+   11 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   12 [-]: GETTABLE  R4 R1 K5     ; R4 := R1["bin"]
+   13 [-]: GETGLOBAL R5 K0        ; R5 := require
+   14 [-]: LOADK     R6 K6        ; R6 := "luci.json"
+   15 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   16 [-]: GETGLOBAL R6 K0        ; R6 := require
+   17 [-]: LOADK     R7 K7        ; R7 := "luci.model.subprocess"
+   18 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   19 [-]: LOADK     R7 K8        ; R7 := Unknown_Type_Error
+   20 [-]: CLOSURE   R8 0         ; R8 := closure(Function #0_0)
+   21 [-]: MOVE      R0 R0        ; R0 := R0
+   22 [-]: CLOSURE   R9 1         ; R9 := closure(Function #0_1)
+   23 [-]: MOVE      R0 R2        ; R0 := R2
+   24 [-]: MOVE      R0 R8        ; R0 := R8
+   25 [-]: MOVE      R0 R7        ; R0 := R7
+   26 [-]: MOVE      R0 R0        ; R0 := R0
+   27 [-]: MOVE      R10 R9       ; R10 := R9
+   28 [-]: CALL      R10 1 1      ;  := R10()
+   29 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 12
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: LOADBOOL  R0 0 0       ; R0 := false
+    1 [-]: LOADK     R1 K0        ; R1 := "/tmp/onboarding"
+    2 [-]: LOADNIL   R2 R3        ; R2 to R3 := nil
+    3 [-]: GETGLOBAL R4 K1        ; R4 := require
+    4 [-]: LOADK     R5 K2        ; R5 := "nixio.fs"
+    5 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+    6 [-]: GETTABLE  R5 R4 K3     ; R5 := R4["access"]
+    7 [-]: MOVE      R6 R1        ; R6 := R1
+    8 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+    9 [-]: TEST      R5 0         ; if R5 then goto 11 else goto 37
+   10 [-]: JMP       26           ; PC += 26 (goto 37)
+   11 [-]: GETGLOBAL R5 K4        ; R5 := io
+   12 [-]: GETTABLE  R5 R5 K5     ; R5 := R5["open"]
+   13 [-]: MOVE      R6 R1        ; R6 := R1
+   14 [-]: LOADK     R7 K6        ; R7 := "r"
+   15 [-]: CALL      R5 3 2       ; R5 := R5(R6 to R7)
+   16 [-]: MOVE      R2 R5        ; R2 := R5
+   17 [-]: TEST      R2 1         ; if not R2 then goto 19 else goto 23
+   18 [-]: JMP       4            ; PC += 4 (goto 23)
+   19 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   20 [-]: LOADK     R6 K7        ; R6 := "open onboarding file with unexpect error"
+   21 [-]: CALL      R5 2 1       ;  := R5(R6)
+   22 [-]: RETURN    R0 2         ; return R0
+   23 [-]: SELF      R5 R2 K8     ; R6 := R2; R5 := R2["read"]
+   24 [-]: LOADK     R7 K9        ; R7 := "*line"
+   25 [-]: CALL      R5 3 2       ; R5 := R5(R6 to R7)
+   26 [-]: MOVE      R3 R5        ; R3 := R5
+   27 [-]: SELF      R5 R2 K10    ; R6 := R2; R5 := R2["close"]
+   28 [-]: CALL      R5 2 1       ;  := R5(R6)
+   29 [-]: TEST      R3 0         ; if R3 then goto 31 else goto 37
+   30 [-]: JMP       6            ; PC += 6 (goto 37)
+   31 [-]: GETGLOBAL R5 K11       ; R5 := tostring
+   32 [-]: MOVE      R6 R3        ; R6 := R3
+   33 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   34 [-]: EQ        0 R5 K12     ; if R5 == "1" then goto 36 else goto 37
+   35 [-]: JMP       1            ; PC += 1 (goto 37)
+   36 [-]: LOADBOOL  R0 1 0       ; R0 := true
+   37 [-]: RETURN    R0 2         ; return R0
+   38 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 35
+; #Upvalues:       4
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["get_role"]
+    2 [-]: CALL      R0 1 2       ; R0 := R0()
+    3 [-]: EQ        1 R0 K1      ; if R0 ~= "UNBIND" then goto 5 else goto 9
+    4 [-]: JMP       4            ; PC += 4 (goto 9)
+    5 [-]: GETUPVAL  R0 U1        ; R0 := U1
+    6 [-]: CALL      R0 1 2       ; R0 := R0()
+    7 [-]: TEST      R0 0         ; if R0 then goto 9 else goto 11
+    8 [-]: JMP       2            ; PC += 2 (goto 11)
+    9 [-]: LOADK     R0 K2        ; R0 := Unknown_Type_Error
+   10 [-]: RETURN    R0 2         ; return R0
+   11 [-]: GETGLOBAL R0 K3        ; R0 := require
+   12 [-]: LOADK     R1 K4        ; R1 := "luci.model.uci"
+   13 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+   14 [-]: GETTABLE  R1 R0 K5     ; R1 := R0["cursor_state"]
+   15 [-]: CALL      R1 1 2       ; R1 := R1()
+   16 [-]: SELF      R2 R1 K6     ; R3 := R1; R2 := R1["get"]
+   17 [-]: LOADK     R4 K7        ; R4 := "wifi"
+   18 [-]: LOADK     R5 K8        ; R5 := "ap"
+   19 [-]: LOADK     R6 K9        ; R6 := "factorymode"
+   20 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   21 [-]: TEST      R2 1         ; if not R2 then goto 23 else goto 24
+   22 [-]: JMP       1            ; PC += 1 (goto 24)
+   23 [-]: LOADK     R2 K2        ; R2 := Unknown_Type_Error
+   24 [-]: GETGLOBAL R3 K10       ; R3 := tonumber
+   25 [-]: MOVE      R4 R2        ; R4 := R2
+   26 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   27 [-]: EQ        0 R3 K11     ; if R3 == Unknown_Type_Error then goto 29 else goto 31
+   28 [-]: JMP       2            ; PC += 2 (goto 31)
+   29 [-]: LOADK     R3 K2        ; R3 := Unknown_Type_Error
+   30 [-]: RETURN    R3 2         ; return R3
+   31 [-]: GETGLOBAL R3 K12       ; R3 := io
+   32 [-]: GETTABLE  R3 R3 K13    ; R3 := R3["popen"]
+   33 [-]: LOADK     R4 K14       ; R4 := "cat /proc/tipc"
+   34 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   35 [-]: SELF      R3 R3 K15    ; R4 := R3; R3 := R3["read"]
+   36 [-]: LOADK     R5 K16       ; R5 := "*all"
+   37 [-]: CALL      R3 3 2       ; R3 := R3(R4 to R5)
+   38 [-]: TEST      R3 0         ; if R3 then goto 40 else goto 78
+   39 [-]: JMP       38           ; PC += 38 (goto 78)
+   40 [-]: GETGLOBAL R4 K10       ; R4 := tonumber
+   41 [-]: MOVE      R5 R3        ; R5 := R3
+   42 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   43 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   44 [-]: LT        0 R5 R4      ; if R5 < R4 then goto 46 else goto 78
+   45 [-]: JMP       32           ; PC += 32 (goto 78)
+   46 [-]: GETUPVAL  R4 U3        ; R4 := U3
+   47 [-]: LOADK     R5 K17       ; R5 := "find tipc retry time abnormal:"
+   48 [-]: MOVE      R6 R3        ; R6 := R3
+   49 [-]: CALL      R4 3 1       ;  := R4(R5 to R6)
+   50 [-]: GETGLOBAL R4 K18       ; R4 := os
+   51 [-]: GETTABLE  R4 R4 K19    ; R4 := R4["execute"]
+   52 [-]: LOADK     R5 K20       ; R5 := "/etc/init.d/nrd stop;/etc/init.d/conn-indicator stop;/etc/init.d/bandwidth_control stop;/etc/init.d/tipc-server stop;/etc/init.d/tipc-tfstats stop"
+   53 [-]: CALL      R4 2 1       ;  := R4(R5)
+   54 [-]: GETGLOBAL R4 K18       ; R4 := os
+   55 [-]: GETTABLE  R4 R4 K19    ; R4 := R4["execute"]
+   56 [-]: LOADK     R5 K21       ; R5 := "rmmod tipc"
+   57 [-]: CALL      R4 2 1       ;  := R4(R5)
+   58 [-]: GETGLOBAL R4 K18       ; R4 := os
+   59 [-]: GETTABLE  R4 R4 K19    ; R4 := R4["execute"]
+   60 [-]: LOADK     R5 K22       ; R5 := "sleep 3"
+   61 [-]: CALL      R4 2 1       ;  := R4(R5)
+   62 [-]: GETGLOBAL R4 K18       ; R4 := os
+   63 [-]: GETTABLE  R4 R4 K19    ; R4 := R4["execute"]
+   64 [-]: LOADK     R5 K23       ; R5 := "insmod tipc"
+   65 [-]: CALL      R4 2 1       ;  := R4(R5)
+   66 [-]: GETGLOBAL R4 K18       ; R4 := os
+   67 [-]: GETTABLE  R4 R4 K19    ; R4 := R4["execute"]
+   68 [-]: LOADK     R5 K24       ; R5 := "sleep 2"
+   69 [-]: CALL      R4 2 1       ;  := R4(R5)
+   70 [-]: GETGLOBAL R4 K18       ; R4 := os
+   71 [-]: GETTABLE  R4 R4 K19    ; R4 := R4["execute"]
+   72 [-]: LOADK     R5 K25       ; R5 := "rm /tmp/tipc_run*"
+   73 [-]: CALL      R4 2 1       ;  := R4(R5)
+   74 [-]: GETGLOBAL R4 K18       ; R4 := os
+   75 [-]: GETTABLE  R4 R4 K19    ; R4 := R4["execute"]
+   76 [-]: LOADK     R5 K26       ; R5 := "/etc/init.d/nrd start;/etc/init.d/conn-indicator start;/etc/init.d/bandwidth_control start;/etc/init.d/tipc-server start;/etc/init.d/tipc-tfstats start"
+   77 [-]: CALL      R4 2 1       ;  := R4(R5)
+   78 [-]: GETGLOBAL R4 K18       ; R4 := os
+   79 [-]: GETTABLE  R4 R4 K19    ; R4 := R4["execute"]
+   80 [-]: LOADK     R5 K27       ; R5 := "echo flush > /proc/tipc"
+   81 [-]: CALL      R4 2 1       ;  := R4(R5)
+   82 [-]: RETURN    R0 1         ; return 
+
+

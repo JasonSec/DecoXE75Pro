@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/mp_wl_nav_ip_mac_binding" app:startDestination="@+id/mpWlIPMacBindingFragment">
+    <fragment android:name="com.tplink.apps.feature.nat.ipmacbinding.view.IpMacBindingFragment" android:id="@+id/mpWlIPMacBindingFragment">
+        <action android:id="@+id/mp_wl_action_ipMacBindingFragment_to_bindingDetailFragment" app:destination="@+id/mpBindingDetailFragment"/>
+    </fragment>
+    <fragment android:name="com.tplink.apps.feature.nat.ipmacbinding.view.BindingDetailFragment" android:id="@+id/mpBindingDetailFragment"/>
+</navigation>

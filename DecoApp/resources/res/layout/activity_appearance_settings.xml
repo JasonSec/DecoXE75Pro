@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/bg_cl" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/mp_toolbar"/>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/appearance_setting_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" app:layout_constraintTop_toBottomOf="@+id/toolbar" style="?attr/materialCardViewStyle">
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/light_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemTitle="@string/appearance_setting_light"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/dark_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemTitle="@string/appearance_setting_dark" app:layout_constraintTop_toBottomOf="@+id/light_item"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/auto_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemContent="@string/appearance_setting_auto_description" app:itemDivider="false" app:itemTitle="@string/appearance_setting_follow_system" app:layout_constraintTop_toBottomOf="@+id/dark_item"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

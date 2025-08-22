@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/mp_toolbar"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:fillViewport="true" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/usb3_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:layout_constraintTop_toTopOf="0" style="?attr/materialCardViewStyle">
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/usb3_interference" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionLoadingEnable="true" app:itemActionMode="3" app:itemDescription="@string/usb_interference_tip" app:itemTitle="@string/usb_interference_title"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/usb_server_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" app:layout_constraintTop_toBottomOf="@+id/usb3_card" style="?attr/materialCardViewStyle">
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/usb_server" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/usb_media_server" app:layout_constraintTop_toTopOf="0"/>
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/usb_media" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/usb_media_sharing" app:layout_constraintTop_toBottomOf="@+id/usb_server"/>
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/usb_network_neighborhood" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemContent="@string/common_off" app:itemTitle="@string/usb_network_neighborhood" app:layout_constraintTop_toBottomOf="@+id/usb_media"/>
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/usb_ftp_local" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemContent="@string/common_off" app:itemTitle="@string/usb_ftp_local" app:layout_constraintTop_toBottomOf="@+id/usb_network_neighborhood"/>
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/usb_ftp_internet" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemContent="@string/common_off" app:itemDivider="false" app:itemTitle="@string/usb_ftp_internet" app:layout_constraintTop_toBottomOf="@+id/usb_ftp_local"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <TextView android:id="@+id/setting_ftp_internet_tv" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing" android:text="@string/usb_ftp_internet_setting_tips" android:layout_marginStart="@dimen/tpds_card_view_margin_horizontal" android:layout_marginEnd="@dimen/tpds_card_view_margin_horizontal" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/usb_server_card" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

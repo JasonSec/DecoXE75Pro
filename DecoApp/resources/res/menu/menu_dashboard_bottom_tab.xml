@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item android:icon="@drawable/selector_bottom_tab_network" android:id="@+id/tab_network" android:title="@string/homecare_network_scanner_type_network"/>
+    <item android:icon="@drawable/selector_bottom_tab_security" android:id="@+id/tab_security" android:title="@string/common_security"/>
+    <item android:icon="@drawable/selector_bottom_tab_family" android:id="@+id/tab_family" android:title="@string/m6_setting_setting_parent_control"/>
+    <item android:icon="@drawable/selector_bottom_tab_more" android:id="@+id/tab_more" android:title="@string/m6_setting_more_title"/>
+</menu>

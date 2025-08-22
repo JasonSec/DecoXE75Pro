@@ -1,0 +1,6 @@
+#!/bin/sh
+
+if [ "$FAPEVENT" == "FAPIPCHANGE" ]; then
+    echo "====> FAP changes it's ip, notify Hue" > /dev/console
+    killall -SIGUSR1 philips-hue
+fi

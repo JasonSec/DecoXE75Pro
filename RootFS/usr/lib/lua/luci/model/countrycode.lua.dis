@@ -1,0 +1,28 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/countrycode.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.countrycode"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: NEWTABLE  R0 0 8       ; R0 := {} (size = 0,8)
+    6 [-]: SETTABLE  R0 K5 K6     ; R0["EU-45550000"] := "B17F9460903DF1F5D1F9B57F0A4CDBC3"
+    7 [-]: SETTABLE  R0 K7 K8     ; R0["UK-45550000"] := "B738F4380F9FC6F407AC7F3A328F088D"
+    8 [-]: SETTABLE  R0 K9 K10    ; R0["JP-4A500000"] := "89FDC218CC92B827BB8C93811374FBD8"
+    9 [-]: SETTABLE  R0 K11 K12   ; R0["CA-43410000"] := "55135E958712D6DDA08C6FEDDFCB9FF1"
+   10 [-]: SETTABLE  R0 K13 K14   ; R0["AU-41550000"] := "9AD2259159734D58F6E8251724423413"
+   11 [-]: SETTABLE  R0 K15 K16   ; R0["US-55530000"] := "7749026B08870AC771F8D9B39DDF8019"
+   12 [-]: SETTABLE  R0 K17 K18   ; R0["SW-53570000"] := "1B5BA762C4DF9F5DCDD4D5948CE8AD5E"
+   13 [-]: SETTABLE  R0 K19 K20   ; R0["KR-4B520000"] := "9881FE1976F6265627C3455818486947"
+   14 [-]: SETGLOBAL R0 K4        ; DEVICE_COUNTRY_OEMID_TBL := R0
+   15 [-]: RETURN    R0 1         ; return 
+
+

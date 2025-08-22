@@ -1,0 +1,18 @@
+#!/bin/sh /etc/rc.common
+# Copyright (c) 2020 TP-LINK Technologies Co.Ltd.
+
+START=99
+
+USE_PROCD=1
+
+
+start_service() {
+    local wifinetwork_enable=$(uci get erp.wifi_network.enable)
+    local support_erp=$(uci -c /etc/profile.d get profile.erp.support)
+    [ -z "$wifinetwork_enable" ] && wifinetwork_enable="1"
+    [ -z "$wifinetwork_enable" ] && support_erp="no"
+    if [ "$wifinetwork_enable" = "0" -a "$support_erp" = "yes" ]; then
+        uci set erp.wifi_network.enable=1
+        uci commit erp
+    fi
+}

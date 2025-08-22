@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.tplink.design.text.TPTextField android:id="@+id/add_website_et" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/security_whitelist_add_hit" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" app:boxStrokeWidth="0dp" app:boxStrokeWidthFocused="0dp" app:errorEnabled="true" style="@style/Widget.TPDesign.TextInputLayout.SingleLine">
+        <requestFocus/>
+    </com.tplink.design.text.TPTextField>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_16" android:layout_marginRight="@dimen/tpds_all_dp_16" android:text="@string/security_allow_list_add_tip" android:layout_marginHorizontal="@dimen/tpds_all_dp_16" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+</LinearLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item>
+        <shape android:shape="ring" android:useLevel="false" android:innerRadius="138dp" android:thickness="2dp">
+            <solid android:color="#1affffff"/>
+            <size android:height="280dp" android:width="280dp"/>
+        </shape>
+    </item>
+    <item android:gravity="center">
+        <shape android:shape="ring" android:useLevel="false" android:innerRadius="103dp" android:thickness="2dp">
+            <solid android:color="#42ffffff"/>
+        </shape>
+    </item>
+</layer-list>

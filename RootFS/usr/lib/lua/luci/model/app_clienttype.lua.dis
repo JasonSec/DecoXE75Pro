@@ -1,0 +1,67 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/app_clienttype.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.app_clienttype"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: NEWTABLE  R0 7 0       ; R0 := {} (size = 7,0)
+    6 [-]: LOADK     R1 K5        ; R1 := "pc"
+    7 [-]: LOADK     R2 K6        ; R2 := "phone"
+    8 [-]: LOADK     R3 K7        ; R3 := "laptop"
+    9 [-]: LOADK     R4 K8        ; R4 := "tablet"
+   10 [-]: LOADK     R5 K9        ; R5 := "entertainment"
+   11 [-]: LOADK     R6 K10       ; R6 := "printer"
+   12 [-]: LOADK     R7 K11       ; R7 := "iot_device"
+   13 [-]: SETLIST   R0 7 1       ; R0[0] to R0[6] := R1 to R7 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=0, b=7, c=1, FPF=50
+   14 [-]: SETGLOBAL R0 K4        ; ROUTE_CLIENT_TYPE_TBL := R0
+   15 [-]: NEWTABLE  R0 0 26      ; R0 := {} (size = 0,26)
+   16 [-]: SETTABLE  R0 K13 K5    ; R0["Desktop/Laptop"] := "pc"
+   17 [-]: SETTABLE  R0 K14 K15   ; R0["Router"] := "other"
+   18 [-]: SETTABLE  R0 K16 K6    ; R0["VoIP Phone"] := "phone"
+   19 [-]: SETTABLE  R0 K17 K15   ; R0["Miscellaneous"] := "other"
+   20 [-]: SETTABLE  R0 K18 K9    ; R0["IPTV"] := "entertainment"
+   21 [-]: SETTABLE  R0 K19 K6    ; R0["Smartphone"] := "phone"
+   22 [-]: SETTABLE  R0 K20 K15   ; R0["UPS"] := "other"
+   23 [-]: SETTABLE  R0 K21 K15   ; R0["Wireless Router"] := "other"
+   24 [-]: SETTABLE  R0 K22 K11   ; R0["IP Network Camera"] := "iot_device"
+   25 [-]: SETTABLE  R0 K23 K15   ; R0["VoIP Gateway"] := "other"
+   26 [-]: SETTABLE  R0 K24 K10   ; R0["Printer"] := "printer"
+   27 [-]: SETTABLE  R0 K25 K15   ; R0["Wireless Access Point"] := "other"
+   28 [-]: SETTABLE  R0 K26 K15   ; R0["Switch"] := "other"
+   29 [-]: SETTABLE  R0 K27 K15   ; R0["Wireless Controller"] := "other"
+   30 [-]: SETTABLE  R0 K28 K9    ; R0["Media Link Controller"] := "entertainment"
+   31 [-]: SETTABLE  R0 K29 K15   ; R0["Network Diagnostics"] := "other"
+   32 [-]: SETTABLE  R0 K30 K9    ; R0["Game Console"] := "entertainment"
+   33 [-]: SETTABLE  R0 K31 K15   ; R0["NAS"] := "other"
+   34 [-]: SETTABLE  R0 K32 K15   ; R0["PDA"] := "other"
+   35 [-]: SETTABLE  R0 K33 K9    ; R0["Multimedia Device"] := "entertainment"
+   36 [-]: SETTABLE  R0 K34 K8    ; R0["eBook Reader"] := "tablet"
+   37 [-]: SETTABLE  R0 K35 K10   ; R0["Scanner"] := "printer"
+   38 [-]: SETTABLE  R0 K36 K9    ; R0["Video Conferencing"] := "entertainment"
+   39 [-]: SETTABLE  R0 K37 K9    ; R0["DVR"] := "entertainment"
+   40 [-]: SETTABLE  R0 K38 K5    ; R0["Thin Client"] := "pc"
+   41 [-]: SETTABLE  R0 K39 K6    ; R0["Phone"] := "phone"
+   42 [-]: SETTABLE  R0 K40 K6    ; R0["Video Phone"] := "phone"
+   43 [-]: SETTABLE  R0 K41 K5    ; R0["Workstation"] := "pc"
+   44 [-]: SETTABLE  R0 K42 K7    ; R0["Apple iOS Device"] := "laptop"
+   45 [-]: SETTABLE  R0 K43 K8    ; R0["Tablet"] := "tablet"
+   46 [-]: SETTABLE  R0 K44 K9    ; R0["SmartTV"] := "entertainment"
+   47 [-]: SETTABLE  R0 K45 K8    ; R0["Android Device"] := "tablet"
+   48 [-]: SETTABLE  R0 K46 K15   ; R0["Smart Switch"] := "other"
+   49 [-]: SETTABLE  R0 K47 K9    ; R0["Projector"] := "entertainment"
+   50 [-]: SETTABLE  R0 K48 K11   ; R0["Wireless Lighting"] := "iot_device"
+   51 [-]: SETTABLE  R0 K49 K9    ; R0["SmartWatch"] := "entertainment"
+   52 [-]: SETTABLE  R0 K50 K9    ; R0["Walkman"] := "entertainment"
+   53 [-]: SETGLOBAL R0 K12       ; TM_CLIENT_TYPE_TBL := R0
+   54 [-]: RETURN    R0 1         ; return 
+
+

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/tools_margin_24" android:layout_marginEnd="@dimen/tools_margin_24" style="@style/Widget.NetworkTools.CardView">
+    <com.tplink.design.list.TPSingleLineItemView android:id="@+id/guide_place_iv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitleTextAppearance="@style/TextAppearance.TPDesign.Body1"/>
+</com.google.android.material.card.MaterialCardView>

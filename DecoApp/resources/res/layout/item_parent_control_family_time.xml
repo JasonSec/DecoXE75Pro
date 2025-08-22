@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/family_time_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/tpds_all_dp_16" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/family_time_lv" android:clickable="false" android:layout_width="0dp" android:layout_height="wrap_content" app:itemDivider="false" app:itemEndIcon="@drawable/mp_svg_arrow_end" app:itemStartIcon="@drawable/svg_family_time" app:itemTitle="@string/family_care_family_time" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <include android:id="@+id/layout_count_down" android:layout_width="0dp" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/family_time_lv" layout="@layout/layout_parent_control_family_count_down"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</LinearLayout>

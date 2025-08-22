@@ -1,0 +1,68 @@
+#!/usr/bin/luammi
+
+local dbg = require "luci.tools.debug"
+local sys = require "luci.sys"
+local sync = require "luci.model.sync"
+local uci = require "luci.model.uci"
+local uci_r = uci.cursor_state()
+local cfg = require "luci.sys.config"
+local AVIRA_CONFIG_NAME	= "avira"
+local PC_AVIRA_CONFIG_NAME = "homecare_avira"
+
+-- paid to free
+local state = uci_r:get(AVIRA_CONFIG_NAME, "info", "state") 
+local isChange = false
+
+if state == "free" then
+	dbg.print("!!!!!!homecare_check for free")
+	uci_r:foreach(PC_AVIRA_CONFIG_NAME, "owner",
+		function(section)
+			-- ban the profile first
+			--local bt_mode = section.bt_mode
+			--local tl_enable = section.tl_enable
+			--local bt_enable = section.bt_enable
+			--local ot_enable = section.ot_enable
+
+			--if tl_enable == "1" or ot_enable == "1" then
+			--	uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "false")
+            --	isChange = true
+			--else
+			--	if bt_mode ~= "daily" and bt_enable == "1" then
+			--		uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "false")
+            --    	isChange = true
+			--	end
+			--end
+
+			--profile is always available
+			if section.available and section.available == "false" then
+				uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "true")
+				isChange = true
+			end
+
+		end	
+	)
+
+end
+
+if state == "paid" then
+	dbg.print("!!!!!!homecare_check for paid")
+	uci_r:foreach(PC_AVIRA_CONFIG_NAME, "owner",
+		function(section)
+			if section.available and section.available == "false" then
+				uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "true")
+				isChange = true
+			end
+
+		end	
+	)
+
+end
+
+-- looks dirty
+if isChange then
+    uci_r:rawcommit(PC_AVIRA_CONFIG_NAME)
+    cfg.saveconfig("user-config")
+    cfg.save_config_version("0")
+    sync.sync_boost()
+    sys.fork_exec("/etc/init.d/parental_control reload")
+end

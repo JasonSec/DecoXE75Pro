@@ -1,0 +1,18 @@
+#!/bin/sh
+
+if [ "$SRCMODE" = "RE" ] && [ "$DSTMODE" = "FAP" -o "$DSTMODE" = "HAP" ]; then
+    MODE=RE2AP
+elif [ "$SRCMODE" = "FAP" -o "$SRCMODE" = "HAP" ] && [ "$DSTMODE" = "RE" ]; then
+    MODE=AP2RE
+fi
+
+case "$POINT" in
+    END)
+        case "$MODE" in
+            #RE2AP) ubus send smartip '{"action":2,"status":4}';;
+			RE2AP) killall -SIGUSR1 iot-netdev;;
+            #AP2RE) ubus send smartip '{"action":2,"status":5}';;
+			AP2RE) killall -SIGUSR2 iot-netdev;;
+        esac
+        ;;
+esac

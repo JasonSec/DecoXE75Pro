@@ -1,0 +1,41 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/version.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  6
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := pcall
+    1 [-]: GETGLOBAL R1 K1        ; R1 := dofile
+    2 [-]: GETGLOBAL R2 K2        ; R2 := _G
+    3 [-]: GETGLOBAL R3 K3        ; R3 := module
+    4 [-]: LOADK     R4 K4        ; R4 := "luci.version"
+    5 [-]: CALL      R3 2 1       ;  := R3(R4)
+    6 [-]: MOVE      R3 R0        ; R3 := R0
+    7 [-]: MOVE      R4 R1        ; R4 := R1
+    8 [-]: LOADK     R5 K5        ; R5 := "/etc/openwrt_release"
+    9 [-]: CALL      R3 3 2       ; R3 := R3(R4 to R5)
+   10 [-]: TEST      R3 0         ; if R3 then goto 12 else goto 20
+   11 [-]: JMP       8            ; PC += 8 (goto 20)
+   12 [-]: GETTABLE  R3 R2 K6     ; R3 := R2["DISTRIB_DESCRIPTION"]
+   13 [-]: TEST      R3 0         ; if R3 then goto 15 else goto 20
+   14 [-]: JMP       5            ; PC += 5 (goto 20)
+   15 [-]: LOADK     R3 K8        ; R3 := ""
+   16 [-]: SETGLOBAL R3 K7        ; distname := R3
+   17 [-]: GETTABLE  R3 R2 K6     ; R3 := R2["DISTRIB_DESCRIPTION"]
+   18 [-]: SETGLOBAL R3 K9        ; distversion := R3
+   19 [-]: JMP       4            ; PC += 4 (goto 24)
+   20 [-]: LOADK     R3 K10       ; R3 := "OpenWrt Firmware"
+   21 [-]: SETGLOBAL R3 K7        ; distname := R3
+   22 [-]: LOADK     R3 K11       ; R3 := "Chaos Calmer (915a795+r49254)"
+   23 [-]: SETGLOBAL R3 K9        ; distversion := R3
+   24 [-]: LOADK     R3 K13       ; R3 := "LuCI Trunk"
+   25 [-]: SETGLOBAL R3 K12       ; luciname := R3
+   26 [-]: LOADK     R3 K15       ; R3 := "unknown"
+   27 [-]: SETGLOBAL R3 K14       ; luciversion := R3
+   28 [-]: RETURN    R0 1         ; return 
+
+

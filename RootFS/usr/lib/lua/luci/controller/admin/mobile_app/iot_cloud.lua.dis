@@ -1,0 +1,113 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/mobile_app/iot_cloud.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.mobile_app.iot_cloud"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.tools.debug"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.json"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: CLOSURE   R2 0         ; R2 := closure(Function #0_0)
+   12 [-]: MOVE      R0 R0        ; R0 := R0
+   13 [-]: MOVE      R0 R1        ; R0 := R1
+   14 [-]: NEWTABLE  R3 0 1       ; R3 := {} (size = 0,1)
+   15 [-]: NEWTABLE  R4 0 1       ; R4 := {} (size = 0,1)
+   16 [-]: SETTABLE  R4 K8 R2     ; R4["cb"] := R2
+   17 [-]: SETTABLE  R3 K7 R4     ; R3["iot_cloud_req"] := R4
+   18 [-]: CLOSURE   R4 1         ; R4 := closure(Function #0_1)
+   19 [-]: MOVE      R0 R3        ; R0 := R3
+   20 [-]: SETGLOBAL R4 K9        ; dispatch := R4
+   21 [-]: CLOSURE   R4 2         ; R4 := closure(Function #0_2)
+   22 [-]: SETGLOBAL R4 K10       ; index := R4
+   23 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 16
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := require
+    1 [-]: LOADK     R2 K1        ; R2 := "cloud.tp_apps.alexa"
+    2 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    3 [-]: GETGLOBAL R2 K0        ; R2 := require
+    4 [-]: LOADK     R3 K2        ; R3 := "cloud.tp_apps.ifttt"
+    5 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    6 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+    7 [-]: GETUPVAL  R4 U0        ; R4 := U0
+    8 [-]: GETTABLE  R4 R4 K3     ; R4 := R4["print"]
+    9 [-]: LOADK     R5 K4        ; R5 := "recv iot_cloud_req params: "
+   10 [-]: GETUPVAL  R6 U1        ; R6 := U1
+   11 [-]: GETTABLE  R6 R6 K5     ; R6 := R6["encode"]
+   12 [-]: MOVE      R7 R0        ; R7 := R0
+   13 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   14 [-]: CONCAT    R5 R5 R6     ; R5 := concat(R5 to R6)
+   15 [-]: CALL      R4 2 1       ;  := R4(R5)
+   16 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["type"]
+   17 [-]: EQ        0 R4 K7      ; if R4 == "alexa" then goto 19 else goto 24
+   18 [-]: JMP       5            ; PC += 5 (goto 24)
+   19 [-]: GETTABLE  R4 R1 K8     ; R4 := R1["run"]
+   20 [-]: GETTABLE  R5 R0 K9     ; R5 := R0["data"]
+   21 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   22 [-]: MOVE      R3 R4        ; R3 := R4
+   23 [-]: JMP       14           ; PC += 14 (goto 38)
+   24 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["type"]
+   25 [-]: EQ        0 R4 K10     ; if R4 == "ifttt" then goto 27 else goto 32
+   26 [-]: JMP       5            ; PC += 5 (goto 32)
+   27 [-]: GETTABLE  R4 R2 K8     ; R4 := R2["run"]
+   28 [-]: GETTABLE  R5 R0 K9     ; R5 := R0["data"]
+   29 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   30 [-]: MOVE      R3 R4        ; R3 := R4
+   31 [-]: JMP       6            ; PC += 6 (goto 38)
+   32 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   33 [-]: GETTABLE  R4 R4 K3     ; R4 := R4["print"]
+   34 [-]: LOADK     R5 K11       ; R5 := "iot_cloud_req type error:  "
+   35 [-]: GETTABLE  R6 R0 K6     ; R6 := R0["type"]
+   36 [-]: CONCAT    R5 R5 R6     ; R5 := concat(R5 to R6)
+   37 [-]: CALL      R4 2 1       ;  := R4(R5)
+   38 [-]: RETURN    R3 2         ; return R3
+   39 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 37
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := require
+    1 [-]: LOADK     R2 K1        ; R2 := "luci.model.controller"
+    2 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    3 [-]: GETTABLE  R2 R1 K2     ; R2 := R1["simple_dispatch"]
+    4 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    5 [-]: MOVE      R4 R0        ; R4 := R0
+    6 [-]: TAILCALL  R2 3 0       ; R2 to top := R2(R3 to R4)
+    7 [-]: RETURN    R2 0         ; return R2 to top
+    8 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 42
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: RETURN    R0 1         ; return 
+
+

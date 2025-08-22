@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item android:icon="@drawable/svg_search" android:id="@+id/common_search" android:visible="true" android:orderInCategory="100" android:title="@string/client_search_menu_talkback_desc" android:contentDescription="@string/client_search_menu_talkback_desc" app:showAsAction="ifRoom"/>
+    <item android:icon="@drawable/mp_svg_nav_block" android:id="@+id/common_block" android:visible="true" android:orderInCategory="100" android:title="@string/block_list_title" android:contentDescription="@string/block_list_title" app:showAsAction="ifRoom"/>
+    <item android:icon="@drawable/svg_clear" android:id="@+id/common_clear" android:visible="false" android:orderInCategory="100" android:title="@string/common_clear_all" android:contentDescription="@string/common_clear_all" app:showAsAction="ifRoom"/>
+</menu>

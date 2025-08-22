@@ -1,0 +1,383 @@
+{
+    "version": 1,
+    "timestamp": 1631494051,
+    "data": [
+        {
+            "module": "tpra",
+            "detail": [
+                {
+                    "category": "Camera",
+                    "model": "KC100"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC100(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC100(UN)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC100(CA)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC100(EU)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC100(JP)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC105(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC105(CA)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC105(EU)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC105(JP)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC105(UN)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC110"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC110(UN)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC110(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC115"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC115(UN)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC115(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC115(JP)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "EC60(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "EC70(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC120"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC120(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC120(UN)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC120(CA)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC120(EU)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC120(JP)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC125(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC125(UN)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC200(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC200(EU)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC200(UN)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC200(JP)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC300"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC300(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC300(AU)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC310"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC310(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC400(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC400(UN)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC401(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC411S(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC410S(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC410S(UN)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KC420WS(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KD110(US)"
+                },
+                {
+                    "category": "Camera",
+                    "model": "KD110(US)"
+                },
+                {
+                    "category": "Light Strip",
+                    "model": "KL400L5(US)",
+                    "invalid_condition": {
+                        "target_component_support": "iot_light_strip"
+                    }
+                },
+                {
+                    "category": "Light Strip",
+                    "model": "KL400L10(US)",
+                    "invalid_condition": {
+                        "target_component_support": "iot_light_strip"
+                    }
+                },
+                {
+                    "category": "Light Strip",
+                    "model": "KL420L5(US)",
+                    "invalid_condition": {
+                        "target_component_support": "iot_light_strip"
+                    }
+                },
+                {
+                    "category": "Light Strip",
+                    "model": "KL430(US)"
+                },
+                {
+                    "category": "Light Strip",
+                    "model": "KL430(UN)"
+                },
+                {
+                    "category": "Light Strip",
+                    "model": "KL430E(UN)"
+                }
+            ],
+            "model_list": [
+                "KC100",
+                "KC100(US)",
+                "KC100(UN)",
+                "KC100(CA)",
+                "KC100(EU)",
+                "KC100(JP)",
+                "KC105(US)",
+                "KC105(CA)",
+                "KC105(EU)",
+                "KC105(JP)",
+                "KC105(UN)",
+                "KC110",
+                "KC110(UN)",
+                "KC110(US)",
+                "KC115",
+                "KC115(UN)",
+                "KC115(US)",
+                "KC115(JP)",
+                "EC60(US)",
+                "EC70(US)",
+                "KC120",
+                "KC120(US)",
+                "KC120(UN)",
+                "KC120(CA)",
+                "KC120(EU)",
+                "KC120(JP)",
+                "KC125(US)",
+                "KC125(UN)",
+                "KC200(US)",
+                "KC200(EU)",
+                "KC200(UN)",
+                "KC200(JP)",
+                "KC300",
+                "KC300(US)",
+                "KC300(AU)",
+                "KC310",
+                "KC310(US)",
+                "KC400(US)",
+                "KC400(UN)",
+                "KC401(US)",
+                "KC411S(US)",
+                "KC410S(US)",
+                "KC410S(UN)",
+                "KC420WS(US)",
+                "KD110(US)",
+                "KL400L5(US)",
+                "KL400L10(US)",
+                "KL420L5(US)",
+                "KL430(US)",
+                "KL430(UN)",
+                "KL430E(UN)"
+            ]
+        },
+        {
+            "module": "tapo",
+            "detail": [
+                {
+                    "category": "Camera",
+                    "model":"C100"
+                },
+                {
+                    "category": "Camera",
+                    "model":"C200"
+                },
+                {
+                    "category": "Camera",
+                    "model":"C310"
+                },
+                {
+                    "category": "Camera",
+                    "model":"TC60"
+                },
+                {
+                    "category": "Camera",
+                    "model":"TC70"
+                },
+                {
+                    "category": "Camera",
+                    "model":"C110"
+                },
+                {
+                    "category": "Camera",
+                    "model":"C210"
+                },
+                {
+                    "category": "Camera",
+                    "model":"C320WS"
+                },
+                {
+                    "category": "Light Strip",
+                    "model": "L900",
+                    "invalid_condition": {
+                        "target_component_support": "iot_light_strip"
+                    }
+                },
+                {
+                    "category": "Light Strip",
+                    "model": "L920",
+                    "invalid_condition": {
+                        "target_component_support": "iot_light_strip"
+                    }
+                },
+                {
+                    "category": "Light Strip",
+                    "model": "L930",
+                    "invalid_condition": {
+                        "target_component_support": "iot_light_strip"
+                    }
+                },
+                {
+                    "category": "Switch",
+                    "model":"S210"
+                },
+                {
+                    "category": "Switch",
+                    "model":"S220"
+                },
+                {
+                    "category": "Switch",
+                    "model":"S540"
+                },
+                {
+                    "category": "Switch",
+                    "model":"S120"
+                },
+                {
+                    "category": "Energy Control",
+                    "model":"E100"
+                },
+                {
+                    "category": "Energy Control",
+                    "model":"E200"
+                }
+            ],
+            "model_list":[
+                "C100",
+                "C200",
+                "C310",
+                "TC60",
+                "TC70",
+                "C110",
+                "C210",
+                "C320WS",
+                "L900",
+                "L920",
+                "L930",
+                "S210",
+                "S220",
+                "S540",
+                "S120",
+                "E100",
+                "E200"
+            ]
+        }
+    ]
+}
+

@@ -1,0 +1,17 @@
+package com.tplink.libtpnetwork.mesh.repository;
+
+import ol.a;
+
+public final /* synthetic */ class w0 implements a {
+
+    /* renamed from: a  reason: collision with root package name */
+    public final /* synthetic */ s1 f56741a;
+
+    public /* synthetic */ w0(s1 s1Var) {
+        this.f56741a = s1Var;
+    }
+
+    public final void run() {
+        this.f56741a.t0();
+    }
+}

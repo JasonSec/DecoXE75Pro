@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="128dp" android:width="144dp" android:viewportWidth="144" android:viewportHeight="128">
+    <group>
+        <clip-path android:pathData="M0.77,0.27h142.46v127.47h-142.46z"/>
+        <path android:fillColor="#ebedf1" android:pathData="M73.5,102.24C94.62,102.24 111.74,85.12 111.74,64C111.74,42.88 94.62,25.76 73.5,25.76C52.38,25.76 35.26,42.88 35.26,64C35.26,85.12 52.38,102.24 73.5,102.24Z"/>
+        <path android:fillColor="@drawable/$mp_hs_security_norton_svg_no_wifi__0" android:pathData="M83.25,85.74C101.47,85.74 116.24,70.97 116.24,52.75C116.24,34.53 101.47,19.76 83.25,19.76C65.03,19.76 50.26,34.53 50.26,52.75C50.26,70.97 65.03,85.74 83.25,85.74Z"/>
+        <path android:fillColor="#00000000" android:pathData="M21.04,72.62C10.77,80.55 5.33,87.41 7.16,91.34C10.84,99.22 42.42,92.27 77.69,75.82C112.97,59.37 138.59,39.64 134.92,31.76C133.26,28.21 125.93,27.67 115.14,29.66" android:strokeColor="#e6e6e6" android:strokeWidth="1.4996" android:strokeLineCap="round" android:strokeAlpha="0.5"/>
+        <path android:fillColor="#c9ced6" android:pathData="M26.26,18.26C31.23,18.26 35.26,14.23 35.26,9.26C35.26,4.29 31.23,0.27 26.26,0.27C21.29,0.27 17.26,4.29 17.26,9.26C17.26,14.23 21.29,18.26 26.26,18.26Z" android:fillAlpha="0.2"/>
+        <path android:fillColor="#c9ced6" android:pathData="M72.75,127.73C97.18,127.73 116.99,124.04 116.99,119.49C116.99,114.93 97.18,111.24 72.75,111.24C48.32,111.24 28.51,114.93 28.51,119.49C28.51,124.04 48.32,127.73 72.75,127.73Z" android:fillAlpha="0.3"/>
+    </group>
+</vector>

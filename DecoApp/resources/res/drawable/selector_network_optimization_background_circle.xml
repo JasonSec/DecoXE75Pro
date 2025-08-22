@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item android:state_enabled="true">
+        <shape android:shape="oval">
+            <size android:height="80dp" android:width="80dp"/>
+            <gradient android:startColor="#ffccf6ff" android:endColor="#ff9ce5f4" android:angle="0" android:type="radial" android:gradientRadius="80dp"/>
+        </shape>
+    </item>
+    <item android:state_enabled="false">
+        <shape android:shape="oval">
+            <size android:height="80dp" android:width="80dp"/>
+            <solid android:color="#ccffffff"/>
+        </shape>
+    </item>
+</selector>

@@ -1,0 +1,90 @@
+#!/usr/bin/lua
+
+local nixio  = require "nixio"
+local json   = require "luci.json"
+local dbg    = require "luci.tools.debug"
+local RWLocker = require("luci.model.locker").RWLocker
+
+local DEV_LIST_INFO_LOCK =  "/tmp/re_device_list.lock"
+local DEV_LIST_INFO_TMP_LOCK =  "/tmp/re_device_list_tmp.lock"
+local DEV_LIST_INFO_PATH = "/tmp/re_device_list_info"
+
+local device_info = arg[1]
+
+local function load_devlist_cache()
+    local ret = {}
+    local fb = io.open(DEV_LIST_INFO_PATH, "r")
+    if fb == nil then
+        dbg("error open file failed:" .. DEV_LIST_INFO_PATH)
+        ret.update_time = "0"
+        ret.device_list = {}
+        return ret
+    end
+    local lines = fb:read("*all")
+    fb:close()
+    return json.decode(lines)
+end
+
+local function handle_response(data)
+    local timenow = os.time()
+    local devices = {}
+    local dev_info = data.device_list[1]
+    dev_info.update_time = timenow
+    dev_info.countdown = 3
+    dbg(json.encode(dev_info))
+    local device_list = {} 
+
+    local locker = RWLocker(DEV_LIST_INFO_LOCK)
+    locker:wlock()
+    local dev_list_cache_old = load_devlist_cache() or {}
+
+    local found = false
+    if dev_list_cache_old.device_list then
+        for _,v_old in pairs(dev_list_cache_old.device_list) do
+            --保留其他设备信息
+            if v_old.device_id ~= dev_info.device_id  then
+                device_list[#device_list + 1] = v_old
+            elseif  v_old.update_time and tonumber(v_old.update_time) > timenow then
+                locker:ulock()
+                dbg("cache update after running, exit")
+                return false
+            else
+                found = true
+                dbg("tipc update dev:", dev_info.device_id)
+                device_list[#device_list + 1] = dev_info
+            end
+        end
+    end
+    if not found then
+        dbg("tipc add new dev:", dev_info.device_id)
+        device_list[#device_list + 1] = dev_info
+    end
+
+    dev_list_cache_old.device_list = device_list
+    if not dev_list_cache_old.update_time then
+        dev_list_cache_old.update_time = timenow
+    end
+    local text = json.encode(dev_list_cache_old)
+
+    local fb = io.open(DEV_LIST_INFO_PATH, "w")
+    if fb == nil then
+        dbg("error open file failed:" .. DEV_LIST_INFO_PATH)
+        locker:ulock()
+        return false
+    end
+    fb:write(text)
+    fb:close()
+    locker:ulock()
+end
+-- end
+
+local function main()
+    local device_info = json.decode(device_info)
+    if not device_info then
+        return
+    end
+
+    handle_response(device_info)
+end
+
+main()

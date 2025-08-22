@@ -1,0 +1,50 @@
+package com.tplink.lib.networktoolsbox.common.utils.tracker.model;
+
+import kotlin.Metadata;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+@Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\f\u001a\u00020\rHÖ\u0001J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0010"}, d2 = {"Lcom/tplink/lib/networktoolsbox/common/utils/tracker/model/GATimeMSec;", "", "time", "", "(J)V", "getTime", "()J", "component1", "copy", "equals", "", "other", "hashCode", "", "toString", "", "libNetworkToolsBox_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+public final class GATimeMSec {
+    private final long time;
+
+    public GATimeMSec(long j10) {
+        this.time = j10;
+    }
+
+    public static /* synthetic */ GATimeMSec copy$default(GATimeMSec gATimeMSec, long j10, int i10, Object obj) {
+        if ((i10 & 1) != 0) {
+            j10 = gATimeMSec.time;
+        }
+        return gATimeMSec.copy(j10);
+    }
+
+    public final long component1() {
+        return this.time;
+    }
+
+    @NotNull
+    public final GATimeMSec copy(long j10) {
+        return new GATimeMSec(j10);
+    }
+
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof GATimeMSec) && this.time == ((GATimeMSec) obj).time;
+    }
+
+    public final long getTime() {
+        return this.time;
+    }
+
+    public int hashCode() {
+        return Long.hashCode(this.time);
+    }
+
+    @NotNull
+    public String toString() {
+        return "GATimeMSec(time=" + this.time + ')';
+    }
+}

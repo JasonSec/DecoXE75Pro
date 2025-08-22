@@ -1,0 +1,45 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2017 Tp-link.com
+# Author: Xu Shengfu <xushengfu@tp-link.com.cn>
+# Date: 27Nov17
+
+START=85
+
+USE_PROCD=1
+PROG=/usr/sbin/tipc-server
+
+. /lib/functions.sh
+
+start_service() {
+
+    # handle update from old version
+    /usr/sbin/tipc_compatibility_check
+
+    config_load tipc_config
+    config_get_bool enabled settings 'enabled' '0'
+    [ "$enabled" -gt 0 ] && {
+        /usr/sbin/load_tipc_config
+    }
+    config_clear
+
+
+    procd_open_instance
+    procd_set_param command "$PROG" -l i
+    procd_set_param respawn
+    procd_close_instance
+    touch /tmp/tipc_running_flag
+}
+
+reload_tipc() {
+    rm /tmp/tipc_running_flag
+    stop 
+    start 
+}
+
+reload_service() {
+    reload_tipc > /dev/null 2>&1 &
+}
+
+service_triggers() {
+	procd_add_reload_trigger "tipc_config"
+}

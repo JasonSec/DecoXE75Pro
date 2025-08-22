@@ -1,0 +1,95 @@
+#!/bin/sh /etc/rc.common
+
+START=66
+STOP=34
+
+PC_LIBDIR=/lib/parental_control
+. $PC_LIBDIR/core_check.sh
+
+
+start () {
+	local ret
+	ret=$(is_pctl_necessary)
+	if [ "$ret" == "0" ];then
+		echo "===aviraserviceselector=== no need to start" > /dev/console
+		return
+	fi
+	echo "### aviraserviceselector start ###" > /dev/console
+
+	export LD_LIBRARY_PATH=/usr/lib/avira:$LD_LIBRARY_PATH
+	export PATH=/usr/bin/avira:$PATH
+	local username=$(uci get cloud_config.device_status.accountid)
+	local userid=$(echo "$username" | md5sum)
+	userid=${userid:0:32}
+
+	local deviceid=$(echo "dev_id:"$(getfirm DEV_ID) | md5sum)
+	deviceid=${deviceid:0:32}
+
+	local hardwareid=$(echo $userid$deviceid | md5sum)
+	hardwareid=${hardwareid:0:32}
+
+	local model=$(getfirm MODEL)
+	local hw_version=$(getfirm HARDVERSION)
+	local sw_version=$(getfirm SOFTVERSION)
+
+	local paired=$(uci get cloud_config.device_status.bind_status)
+
+	if [ "$paired" == "1" ]; then
+		paired="true"
+	else 
+		paired="false"
+	fi
+
+	local activated="true"
+
+	local gateway="true"
+
+	#tmp solution
+	local tmp_hardwareid
+	tmp_hardwareid=${hardwareid:0:4}"-"
+	tmp_hardwareid=${tmp_hardwareid}${hardwareid:4:4}"-"
+	tmp_hardwareid=${tmp_hardwareid}${hardwareid:8:4}"-"
+	tmp_hardwareid=${tmp_hardwareid}${hardwareid:12:4}"-"
+	tmp_hardwareid=${tmp_hardwareid}${hardwareid:16:4}"-"
+	tmp_hardwareid=${tmp_hardwareid}${hardwareid:20:4}
+	tmp_hardwareid=$(echo $tmp_hardwareid | tr 'a-z' 'A-Z')
+	
+	echo "# this file is generated automatically, don't edit" > /tmp/avira.conf
+	echo "paired=$paired" >> /tmp/avira.conf
+	echo "activated=$activated" >> /tmp/avira.conf
+	echo "userid=$userid" >> /tmp/avira.conf
+	echo "hardwareid=$hardwareid" >> /tmp/avira.conf
+	echo "deviceid=$deviceid" >> /tmp/avira.conf
+	echo "gateway=$gateway" >> /tmp/avira.conf
+	echo "hw_model=$model $hw_version" >> /tmp/avira.conf
+	echo "sw_version=$sw_version" >> /tmp/avira.conf
+	
+	# #add by chenrui
+	# #add crontab task for report_upload_bind
+	# local bin_name="/usr/sbin/report_upload_bind"
+	# local minute=1
+	# local cron_name="*/${minute} * * * * ${bin_name}"
+	# local cron_root="/etc/crontabs/root"
+	# local cron_name_file="/tmp/cron_name_file"
+	# local old_cron_name=`grep "${bin_name}" "${cron_root}"`
+	# echo "${cron_name}" > "${cron_name_file}"
+	# if [ "x${old_cron_name}" != "x" -a "${cron_name}" != "${old_cron_name}" ];then
+	# 	crontab -l | grep -v "${old_cron_name}" | cat - "${cron_name_file}" | crontab -
+	# elif [ "x${old_cron_name}" == "x" ]; then
+	# 	crontab -l | cat - "${cron_name_file}" | crontab -
+	# fi
+	# rm -f ${cron_name_file}
+	# #add end
+		
+	service_start /usr/bin/avira/aviraserviceselector/aviraserviceselector
+}
+
+stop() {
+		echo "### aviraserviceselector stop ###" > /dev/console
+        service_stop /usr/bin/avira/aviraserviceselector/aviraserviceselector
+}
+
+
+reload() {
+	killall -SIGHUP aviraserviceselector
+}

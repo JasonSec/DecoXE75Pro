@@ -1,0 +1,80 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/iotErrCode.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.iotErrCode"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: LOADK     R0 K5        ; R0 := Unknown_Type_Error
+    6 [-]: SETGLOBAL R0 K4        ; IOT_OK := R0
+    7 [-]: LOADK     R0 K7        ; R0 := Unknown_Type_Error
+    8 [-]: SETGLOBAL R0 K6        ; IOT_GENERAL_ERR := R0
+    9 [-]: LOADK     R0 K9        ; R0 := Unknown_Type_Error
+   10 [-]: SETGLOBAL R0 K8        ; IOT_ERR_SHOW_MSG := R0
+   11 [-]: LOADK     R0 K11       ; R0 := Unknown_Type_Error
+   12 [-]: SETGLOBAL R0 K10       ; IOT_ERR_DEV_ERROR := R0
+   13 [-]: LOADK     R0 K13       ; R0 := Unknown_Type_Error
+   14 [-]: SETGLOBAL R0 K12       ; IOT_ERR_DEV_NOT_FOUND := R0
+   15 [-]: LOADK     R0 K15       ; R0 := Unknown_Type_Error
+   16 [-]: SETGLOBAL R0 K14       ; IOT_ERR_DEV_OFFLINE := R0
+   17 [-]: LOADK     R0 K17       ; R0 := Unknown_Type_Error
+   18 [-]: SETGLOBAL R0 K16       ; IOT_ERR_NOT_WORK_IN_AP_MODE := R0
+   19 [-]: LOADK     R0 K19       ; R0 := Unknown_Type_Error
+   20 [-]: SETGLOBAL R0 K18       ; IOT_ERR_COORDINATOR_FAILED := R0
+   21 [-]: LOADK     R0 K21       ; R0 := Unknown_Type_Error
+   22 [-]: SETGLOBAL R0 K20       ; IOT_ERR_NEST_LIMIT_REACHABLE := R0
+   23 [-]: LOADK     R0 K23       ; R0 := Unknown_Type_Error
+   24 [-]: SETGLOBAL R0 K22       ; IOT_ERR_NEST_CONN_FAIL := R0
+   25 [-]: LOADK     R0 K25       ; R0 := Unknown_Type_Error
+   26 [-]: SETGLOBAL R0 K24       ; IOT_ERR_NEST_REQ_TIMEOUT := R0
+   27 [-]: LOADK     R0 K27       ; R0 := Unknown_Type_Error
+   28 [-]: SETGLOBAL R0 K26       ; IOT_ERR_NEST_BAD_REQ := R0
+   29 [-]: LOADK     R0 K29       ; R0 := Unknown_Type_Error
+   30 [-]: SETGLOBAL R0 K28       ; IOT_ERR_NEST_SERVER_ERROR := R0
+   31 [-]: LOADK     R0 K31       ; R0 := Unknown_Type_Error
+   32 [-]: SETGLOBAL R0 K30       ; IOT_ERR_NEST_UNAUTH_TOKEN := R0
+   33 [-]: LOADK     R0 K33       ; R0 := Unknown_Type_Error
+   34 [-]: SETGLOBAL R0 K32       ; IOT_ERR_HUE_BRIDGE_RESET := R0
+   35 [-]: LOADK     R0 K35       ; R0 := Unknown_Type_Error
+   36 [-]: SETGLOBAL R0 K34       ; IOT_SCENE_INVALID_RULE := R0
+   37 [-]: LOADK     R0 K37       ; R0 := Unknown_Type_Error
+   38 [-]: SETGLOBAL R0 K36       ; IOT_SCENE_INVALID_ID := R0
+   39 [-]: LOADK     R0 K39       ; R0 := Unknown_Type_Error
+   40 [-]: SETGLOBAL R0 K38       ; IOT_SCENE_TOO_MANY := R0
+   41 [-]: LOADK     R0 K41       ; R0 := Unknown_Type_Error
+   42 [-]: SETGLOBAL R0 K40       ; IOT_TASK_INVALID_RULE := R0
+   43 [-]: LOADK     R0 K43       ; R0 := Unknown_Type_Error
+   44 [-]: SETGLOBAL R0 K42       ; IOT_TASK_INVALID_ID := R0
+   45 [-]: LOADK     R0 K45       ; R0 := Unknown_Type_Error
+   46 [-]: SETGLOBAL R0 K44       ; IOT_TASK_TOO_MANY := R0
+   47 [-]: LOADK     R0 K47       ; R0 := Unknown_Type_Error
+   48 [-]: SETGLOBAL R0 K46       ; IOT_TASK_LOOPBACK := R0
+   49 [-]: LOADK     R0 K49       ; R0 := Unknown_Type_Error
+   50 [-]: SETGLOBAL R0 K48       ; IOT_ACT_INVALID_RULE := R0
+   51 [-]: LOADK     R0 K51       ; R0 := Unknown_Type_Error
+   52 [-]: SETGLOBAL R0 K50       ; IOT_ACT_INVALID_ID := R0
+   53 [-]: LOADK     R0 K53       ; R0 := Unknown_Type_Error
+   54 [-]: SETGLOBAL R0 K52       ; IOT_ACT_NOT_ENOUGH := R0
+   55 [-]: LOADK     R0 K55       ; R0 := Unknown_Type_Error
+   56 [-]: SETGLOBAL R0 K54       ; IOT_ACT_TOO_MANY := R0
+   57 [-]: LOADK     R0 K57       ; R0 := Unknown_Type_Error
+   58 [-]: SETGLOBAL R0 K56       ; IOT_TRIG_INVALID_RULE := R0
+   59 [-]: LOADK     R0 K59       ; R0 := Unknown_Type_Error
+   60 [-]: SETGLOBAL R0 K58       ; IOT_TRIG_INVALID_ID := R0
+   61 [-]: LOADK     R0 K61       ; R0 := Unknown_Type_Error
+   62 [-]: SETGLOBAL R0 K60       ; IOT_TRIG_NOT_ENOUGH := R0
+   63 [-]: LOADK     R0 K63       ; R0 := Unknown_Type_Error
+   64 [-]: SETGLOBAL R0 K62       ; IOT_TRIG_TOO_MANY := R0
+   65 [-]: LOADK     R0 K65       ; R0 := Unknown_Type_Error
+   66 [-]: SETGLOBAL R0 K64       ; IOT_AUTO_INVALID_DEVLIST := R0
+   67 [-]: RETURN    R0 1         ; return 
+
+

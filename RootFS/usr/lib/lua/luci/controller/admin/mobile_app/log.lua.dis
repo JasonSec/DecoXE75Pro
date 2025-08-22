@@ -1,0 +1,233 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/mobile_app/log.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  9
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.mobile_app.log"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.uci"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.model.controller"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.model.subprocess"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.tools.debug"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "luci.tools.datatypes"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: GETTABLE  R5 R0 K10    ; R5 := R0["cursor"]
+   21 [-]: CALL      R5 1 2       ; R5 := R5()
+   22 [-]: CLOSURE   R6 0         ; R6 := closure(Function #0_0)
+   23 [-]: MOVE      R0 R5        ; R0 := R5
+   24 [-]: SETGLOBAL R6 K11       ; log_read := R6
+   25 [-]: CLOSURE   R6 1         ; R6 := closure(Function #0_1)
+   26 [-]: MOVE      R0 R4        ; R0 := R4
+   27 [-]: MOVE      R0 R5        ; R0 := R5
+   28 [-]: SETGLOBAL R6 K12       ; log_write := R6
+   29 [-]: CLOSURE   R6 2         ; R6 := closure(Function #0_2)
+   30 [-]: MOVE      R0 R2        ; R0 := R2
+   31 [-]: SETGLOBAL R6 K13       ; log_load := R6
+   32 [-]: NEWTABLE  R6 0 3       ; R6 := {} (size = 0,3)
+   33 [-]: NEWTABLE  R7 0 1       ; R7 := {} (size = 0,1)
+   34 [-]: GETGLOBAL R8 K11       ; R8 := log_read
+   35 [-]: SETTABLE  R7 K15 R8    ; R7["cb"] := R8
+   36 [-]: SETTABLE  R6 K14 R7    ; R6["read"] := R7
+   37 [-]: NEWTABLE  R7 0 1       ; R7 := {} (size = 0,1)
+   38 [-]: GETGLOBAL R8 K12       ; R8 := log_write
+   39 [-]: SETTABLE  R7 K15 R8    ; R7["cb"] := R8
+   40 [-]: SETTABLE  R6 K16 R7    ; R6["write"] := R7
+   41 [-]: NEWTABLE  R7 0 1       ; R7 := {} (size = 0,1)
+   42 [-]: GETGLOBAL R8 K13       ; R8 := log_load
+   43 [-]: SETTABLE  R7 K15 R8    ; R7["cb"] := R8
+   44 [-]: SETTABLE  R6 K17 R7    ; R6["load"] := R7
+   45 [-]: CLOSURE   R7 3         ; R7 := closure(Function #0_3)
+   46 [-]: MOVE      R0 R1        ; R0 := R1
+   47 [-]: MOVE      R0 R6        ; R0 := R6
+   48 [-]: SETGLOBAL R7 K18       ; dispatch := R7
+   49 [-]: CLOSURE   R7 4         ; R7 := closure(Function #0_4)
+   50 [-]: SETGLOBAL R7 K19       ; index := R7
+   51 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 11
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["foreach"]
+    3 [-]: LOADK     R3 K1        ; R3 := "system"
+    4 [-]: LOADK     R4 K1        ; R4 := "system"
+    5 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_0_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    8 [-]: RETURN    R0 2         ; return R0
+    9 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0_0
+; Defined at line: 14
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["log_size"]
+    2 [-]: SETTABLE  R1 K0 R2     ; R1["size"] := R2
+    3 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    4 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["log_ip"]
+    5 [-]: SETTABLE  R1 K2 R2     ; R1["ip"] := R2
+    6 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    7 [-]: GETTABLE  R2 R0 K5     ; R2 := R0["log_port"]
+    8 [-]: SETTABLE  R1 K4 R2     ; R1["port"] := R2
+    9 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 22
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["size"]
+    2 [-]: TEST      R2 0         ; if R2 then goto 4 else goto 14
+    3 [-]: JMP       10           ; PC += 10 (goto 14)
+    4 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    5 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["range"]
+    6 [-]: GETTABLE  R3 R0 K0     ; R3 := R0["size"]
+    7 [-]: LOADK     R4 K2        ; R4 := Unknown_Type_Error
+    8 [-]: LOADK     R5 K3        ; R5 := Unknown_Type_Error
+    9 [-]: CALL      R2 4 2       ; R2 := R2(R3 to R5)
+   10 [-]: TEST      R2 0         ; if R2 then goto 12 else goto 14
+   11 [-]: JMP       2            ; PC += 2 (goto 14)
+   12 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["size"]
+   13 [-]: SETTABLE  R1 K4 R2     ; R1["log_size"] := R2
+   14 [-]: GETTABLE  R2 R0 K5     ; R2 := R0["ip"]
+   15 [-]: TEST      R2 0         ; if R2 then goto 17 else goto 28
+   16 [-]: JMP       11           ; PC += 11 (goto 28)
+   17 [-]: GETTABLE  R2 R0 K5     ; R2 := R0["ip"]
+   18 [-]: EQ        1 R2 K6      ; if R2 ~= "" then goto 20 else goto 26
+   19 [-]: JMP       6            ; PC += 6 (goto 26)
+   20 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   21 [-]: GETTABLE  R2 R2 K7     ; R2 := R2["ipaddr"]
+   22 [-]: GETTABLE  R3 R0 K5     ; R3 := R0["ip"]
+   23 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   24 [-]: TEST      R2 0         ; if R2 then goto 26 else goto 28
+   25 [-]: JMP       2            ; PC += 2 (goto 28)
+   26 [-]: GETTABLE  R2 R0 K5     ; R2 := R0["ip"]
+   27 [-]: SETTABLE  R1 K8 R2     ; R1["log_ip"] := R2
+   28 [-]: GETTABLE  R2 R0 K9     ; R2 := R0["port"]
+   29 [-]: TEST      R2 0         ; if R2 then goto 31 else goto 39
+   30 [-]: JMP       8            ; PC += 8 (goto 39)
+   31 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   32 [-]: GETTABLE  R2 R2 K9     ; R2 := R2["port"]
+   33 [-]: GETTABLE  R3 R0 K9     ; R3 := R0["port"]
+   34 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   35 [-]: TEST      R2 0         ; if R2 then goto 37 else goto 39
+   36 [-]: JMP       2            ; PC += 2 (goto 39)
+   37 [-]: GETTABLE  R2 R0 K9     ; R2 := R0["port"]
+   38 [-]: SETTABLE  R1 K10 R2    ; R1["log_port"] := R2
+   39 [-]: GETGLOBAL R2 K11       ; R2 := next
+   40 [-]: MOVE      R3 R1        ; R3 := R1
+   41 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   42 [-]: TEST      R2 0         ; if R2 then goto 44 else goto 63
+   43 [-]: JMP       19           ; PC += 19 (goto 63)
+   44 [-]: LOADNIL   R2 R2        ; R2 := nil
+   45 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   46 [-]: SELF      R3 R3 K12    ; R4 := R3; R3 := R3["foreach"]
+   47 [-]: LOADK     R5 K13       ; R5 := "system"
+   48 [-]: LOADK     R6 K13       ; R6 := "system"
+   49 [-]: CLOSURE   R7 0         ; R7 := closure(Function #0_1_0)
+   50 [-]: MOVE      R0 R2        ; R0 := R2
+   51 [-]: CALL      R3 5 1       ;  := R3(R4 to R7)
+   52 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   53 [-]: SELF      R3 R3 K14    ; R4 := R3; R3 := R3["tset"]
+   54 [-]: LOADK     R5 K13       ; R5 := "system"
+   55 [-]: MOVE      R6 R2        ; R6 := R2
+   56 [-]: MOVE      R7 R1        ; R7 := R1
+   57 [-]: CALL      R3 5 1       ;  := R3(R4 to R7)
+   58 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   59 [-]: SELF      R3 R3 K15    ; R4 := R3; R3 := R3["commit"]
+   60 [-]: LOADK     R5 K13       ; R5 := "system"
+   61 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+   62 [-]: CLOSE     R2           ; close all upvalues in R2 to top
+   63 [-]: GETGLOBAL R2 K16       ; R2 := log_read
+   64 [-]: TAILCALL  R2 1 0       ; R2 to top := R2()
+   65 [-]: RETURN    R2 0         ; return R2 to top
+   66 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1_0
+; Defined at line: 38
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0[".name"]
+    1 [-]: SETUPVAL  R1 U0        ; U0 := R1
+    2 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 47
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["ltn12_popen"]
+    2 [-]: NEWTABLE  R2 1 0       ; R2 := {} (size = 1,0)
+    3 [-]: LOADK     R3 K1        ; R3 := "logread"
+    4 [-]: SETLIST   R2 1 1       ; R2[0] := R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=2, b=1, c=1, FPF=50
+    5 [-]: TAILCALL  R1 2 0       ; R1 to top := R1(R2)
+    6 [-]: RETURN    R1 0         ; return R1 to top
+    7 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 58
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 62
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: RETURN    R0 1         ; return 
+
+

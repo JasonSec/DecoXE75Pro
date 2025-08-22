@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Mesh.Default">
+        <item name="?0x101058c">false</item>
+        <item name="borderlessButtonStyle">@style/Widget.Mesh.Button.TextButton</item>
+        <item name="checkboxStyle">@style/Widget.Mesh.CheckBox</item>
+        <item name="floatingActionButtonStyle">@style/Widget.Mesh.FloatingActionButton</item>
+        <item name="highContrastBackgroundColorPrimary">@color/tpds_color_primary</item>
+        <item name="highContrastBackgroundColorYellow">@color/tpds_yellow</item>
+        <item name="highContrastTabTextColor">@color/tpds_text_color_secondary</item>
+        <item name="highContrastTextColorPurple">@color/report_device_purple</item>
+        <item name="highContrastThemeOverlay">@style/ThemeOverlay.Mesh.Default.HighContrast</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Mesh.Button.OutlinedButton</item>
+        <item name="materialButtonStyle">@style/Widget.Mesh.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.Mesh.CardView</item>
+        <item name="meshButtonColorSurfaceThemeOverlay">@style/ThemeOverlay.Mesh.Button.ColorSurface</item>
+        <item name="radioButtonStyle">@style/Widget.Mesh.RadioButton</item>
+        <item name="switchStyle">@style/Widget.Mesh.Switch</item>
+        <item name="tabStyle">@style/Widget.Mesh.TabLayout</item>
+    </style>
+    <style name="Theme.Mesh.Full">
+        <item name="?0x101058c">false</item>
+    </style>
+    <style name="Theme.NetworkTool.FullScreen">
+        <item name="?0x101058c">false</item>
+    </style>
+    <style name="Theme.NetworkTools.Base">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="?0x101058c">false</item>
+        <item name="checkboxStyle">@style/Widget.NetworkTools.CheckBox</item>
+        <item name="colorAccent">@color/tools_colorAccent</item>
+        <item name="highContrastThemeOverlay">@style/ThemeOverlay.Theme.NetworkTools.Base.HighContrast</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.NetworkTools.OutlineButton</item>
+        <item name="materialButtonStyle">@style/Widget.NetworkTools.SolidButton.Normal</item>
+        <item name="toolbarStyle">@style/Widget.NetworkTools.Toolbar</item>
+        <item name="tools_background_accent">@color/tools_transparent</item>
+        <item name="tools_card_accent">@color/tools_colorAccent</item>
+        <item name="tools_material_button_bottom_style">@style/Widget.NetworkTools.SolidButton.Normal.Bottom</item>
+        <item name="tools_material_button_style">@style/Widget.NetworkTools.SolidButton.Normal</item>
+    </style>
+</resources>

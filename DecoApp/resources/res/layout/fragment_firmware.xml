@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include android:id="@+id/manager_tip_layout" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_16" android:layout_marginRight="@dimen/tpds_all_dp_16" android:layout_marginBottom="@dimen/tpds_all_dp_16" android:layout_marginHorizontal="@dimen/tpds_all_dp_16" layout="@layout/layout_manage_page_tip"/>
+        <include android:id="@+id/ll_update_loading" layout="@layout/layout_firmware_loading"/>
+        <include android:id="@+id/ll_auto_update_entry" android:visibility="gone" layout="@layout/layout_auto_update_entry"/>
+        <include android:id="@+id/rl_check_fail" android:visibility="gone" layout="@layout/layout_firmware_check_fail"/>
+        <include android:id="@+id/ll_update_content" android:visibility="gone" layout="@layout/layout_firmware_content"/>
+        <include android:id="@+id/ll_update_download" android:visibility="gone" layout="@layout/layout_firmware_update"/>
+        <include android:id="@+id/ll_update_remain" android:visibility="gone" layout="@layout/layout_firmware_remain_time"/>
+        <include android:id="@+id/ll_sync_fail" android:visibility="gone" layout="@layout/layout_firmware_sync_fail"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

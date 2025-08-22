@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:fillViewport="true" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        <LinearLayout android:orientation="vertical" android:paddingBottom="@dimen/tpds_card_view_spacing" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <androidx.fragment.app.FragmentContainerView android:id="@+id/advanced_ll" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" android:layout_marginBottom="@dimen/tpds_all_dp_16" android:layout_marginVertical="@dimen/tpds_all_dp_16"/>
+            <TextView android:id="@+id/tips_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_20" android:layout_marginTop="@dimen/tpds_all_dp_20" android:layout_marginRight="@dimen/tpds_all_dp_20" android:text="@string/system_management_content_tip" android:layout_marginHorizontal="@dimen/tpds_all_dp_20" app:layout_constraintTop_toTopOf="0" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+            <TextView android:id="@+id/restricted_tv" android:focusable="false" android:focusableInTouchMode="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_20" android:layout_marginTop="@dimen/tpds_all_dp_10" android:layout_marginRight="@dimen/tpds_all_dp_20" android:importantForAccessibility="no" android:layout_marginHorizontal="@dimen/tpds_all_dp_20" app:layout_constraintTop_toBottomOf="@+id/tips_tv" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+            <com.tplink.design.list.TPListSectionView android:id="@+id/app_management_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/toolbar" style="@style/Widget.TPDesign.List.Section"/>
+            <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.CardView">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/app_management_rv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintTop_toTopOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.list.TPListSectionView android:id="@+id/system_permissions_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/toolbar" style="@style/Widget.TPDesign.List.Section"/>
+            <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.CardView">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/system_permissions_rv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintTop_toTopOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.list.TPListSectionView android:id="@+id/system_tools_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/toolbar" style="@style/Widget.TPDesign.List.Section"/>
+            <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.CardView">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/system_tools_rv" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintTop_toTopOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

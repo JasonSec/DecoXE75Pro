@@ -1,0 +1,16 @@
+#!/bin/sh
+
+if [ "$SRCMODE" = "NONE" -o "$SRCMODE" = "RE" ] && [ "$DSTMODE" = "FAP" -o "$DSTMODE" = "HAP" ]; then
+    MODE=RE2AP
+elif [ "$SRCMODE" = "NONE" -o "$SRCMODE" = "FAP" -o "$SRCMODE" = "HAP" ] && [ "$DSTMODE" = "RE" ]; then
+    MODE=AP2RE
+fi
+
+if [ "$POINT" != "END" ] || [ "$MODE" != "RE2AP" -a "$MODE" != "AP2RE" ]; then
+    exit 0
+fi
+
+echo "mode changed restart hyfi-bridging" > /dev/console
+/etc/init.d/hyfi-bridging start
+
+

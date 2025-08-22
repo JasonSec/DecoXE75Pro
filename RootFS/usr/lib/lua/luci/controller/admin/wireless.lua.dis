@@ -1,0 +1,2402 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/wireless.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  39
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.wireless"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "ubus"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "nixio"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.model.uci"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.sys"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "luci.tools.debug"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: GETGLOBAL R5 K4        ; R5 := require
+   21 [-]: LOADK     R6 K10       ; R6 := "luci.model.controller"
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: GETTABLE  R6 R1 K11    ; R6 := R1["fs"]
+   24 [-]: GETGLOBAL R7 K4        ; R7 := require
+   25 [-]: LOADK     R8 K12       ; R8 := "luci.json"
+   26 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   27 [-]: GETGLOBAL R8 K4        ; R8 := require
+   28 [-]: LOADK     R9 K13       ; R9 := "luci.model.app_cloudfirm"
+   29 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   30 [-]: GETGLOBAL R9 K4        ; R9 := require
+   31 [-]: LOADK     R10 K14      ; R10 := "luci.model.log"
+   32 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   33 [-]: GETTABLE  R10 R2 K15   ; R10 := R2["cursor"]
+   34 [-]: CALL      R10 1 2      ; R10 := R10()
+   35 [-]: LOADK     R11 K16      ; R11 := Unknown_Type_Error
+   36 [-]: LOADK     R12 K17      ; R12 := "/tmp/location"
+   37 [-]: LOADK     R13 K18      ; R13 := "/tmp/gid"
+   38 [-]: LOADK     R14 K19      ; R14 := "/tmp/run/ntpd.uptime"
+   39 [-]: LOADK     R15 K20      ; R15 := "/tmp/work_mode"
+   40 [-]: NEWTABLE  R16 0 4      ; R16 := {} (size = 0,4)
+   41 [-]: SETTABLE  R16 K21 K22  ; R16["UNAVAILABLE"] := "unavailable"
+   42 [-]: SETTABLE  R16 K23 K24  ; R16["RE_MoveCloser"] := "far"
+   43 [-]: SETTABLE  R16 K25 K26  ; R16["RE_MoveFarther"] := "good"
+   44 [-]: SETTABLE  R16 K27 K26  ; R16["RE_LocationSuitable"] := "good"
+   45 [-]: CLOSURE   R17 0        ; R17 := closure(Function #0_0)
+   46 [-]: CLOSURE   R18 1        ; R18 := closure(Function #0_1)
+   47 [-]: MOVE      R0 R15       ; R0 := R15
+   48 [-]: MOVE      R0 R7        ; R0 := R7
+   49 [-]: CLOSURE   R19 2        ; R19 := closure(Function #0_2)
+   50 [-]: MOVE      R0 R17       ; R0 := R17
+   51 [-]: CLOSURE   R20 3        ; R20 := closure(Function #0_3)
+   52 [-]: MOVE      R0 R4        ; R0 := R4
+   53 [-]: MOVE      R0 R17       ; R0 := R17
+   54 [-]: MOVE      R0 R19       ; R0 := R19
+   55 [-]: MOVE      R0 R7        ; R0 := R7
+   56 [-]: MOVE      R0 R10       ; R0 := R10
+   57 [-]: MOVE      R0 R9        ; R0 := R9
+   58 [-]: MOVE      R0 R1        ; R0 := R1
+   59 [-]: MOVE      R0 R11       ; R0 := R11
+   60 [-]: MOVE      R0 R18       ; R0 := R18
+   61 [-]: MOVE      R0 R8        ; R0 := R8
+   62 [-]: MOVE      R0 R6        ; R0 := R6
+   63 [-]: MOVE      R0 R14       ; R0 := R14
+   64 [-]: CLOSURE   R21 4        ; R21 := closure(Function #0_4)
+   65 [-]: MOVE      R0 R0        ; R0 := R0
+   66 [-]: MOVE      R0 R4        ; R0 := R4
+   67 [-]: CLOSURE   R22 5        ; R22 := closure(Function #0_5)
+   68 [-]: MOVE      R0 R1        ; R0 := R1
+   69 [-]: CLOSURE   R23 6        ; R23 := closure(Function #0_6)
+   70 [-]: MOVE      R0 R4        ; R0 := R4
+   71 [-]: MOVE      R0 R21       ; R0 := R21
+   72 [-]: MOVE      R0 R10       ; R0 := R10
+   73 [-]: MOVE      R0 R1        ; R0 := R1
+   74 [-]: MOVE      R0 R9        ; R0 := R9
+   75 [-]: MOVE      R0 R22       ; R0 := R22
+   76 [-]: CLOSURE   R24 7        ; R24 := closure(Function #0_7)
+   77 [-]: MOVE      R0 R17       ; R0 := R17
+   78 [-]: MOVE      R0 R6        ; R0 := R6
+   79 [-]: MOVE      R0 R12       ; R0 := R12
+   80 [-]: MOVE      R0 R13       ; R0 := R13
+   81 [-]: MOVE      R0 R7        ; R0 := R7
+   82 [-]: MOVE      R0 R3        ; R0 := R3
+   83 [-]: CLOSURE   R25 8        ; R25 := closure(Function #0_8)
+   84 [-]: MOVE      R0 R8        ; R0 := R8
+   85 [-]: MOVE      R0 R6        ; R0 := R6
+   86 [-]: MOVE      R0 R12       ; R0 := R12
+   87 [-]: MOVE      R0 R4        ; R0 := R4
+   88 [-]: MOVE      R0 R16       ; R0 := R16
+   89 [-]: CLOSURE   R26 9        ; R26 := closure(Function #0_9)
+   90 [-]: CLOSURE   R27 10       ; R27 := closure(Function #0_10)
+   91 [-]: MOVE      R0 R17       ; R0 := R17
+   92 [-]: CLOSURE   R28 11       ; R28 := closure(Function #0_11)
+   93 [-]: CLOSURE   R29 12       ; R29 := closure(Function #0_12)
+   94 [-]: MOVE      R0 R17       ; R0 := R17
+   95 [-]: CLOSURE   R30 13       ; R30 := closure(Function #0_13)
+   96 [-]: CLOSURE   R31 14       ; R31 := closure(Function #0_14)
+   97 [-]: CLOSURE   R32 15       ; R32 := closure(Function #0_15)
+   98 [-]: CLOSURE   R33 16       ; R33 := closure(Function #0_16)
+   99 [-]: MOVE      R0 R17       ; R0 := R17
+  100 [-]: CLOSURE   R34 17       ; R34 := closure(Function #0_17)
+  101 [-]: CLOSURE   R35 18       ; R35 := closure(Function #0_18)
+  102 [-]: MOVE      R0 R17       ; R0 := R17
+  103 [-]: MOVE      R0 R7        ; R0 := R7
+  104 [-]: NEWTABLE  R36 0 7      ; R36 := {} (size = 0,7)
+  105 [-]: NEWTABLE  R37 0 2      ; R37 := {} (size = 0,2)
+  106 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  107 [-]: SETTABLE  R38 K30 R23  ; R38["cb"] := R23
+  108 [-]: SETTABLE  R37 K29 R38  ; R37["read"] := R38
+  109 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  110 [-]: SETTABLE  R38 K30 R20  ; R38["cb"] := R20
+  111 [-]: SETTABLE  R37 K31 R38  ; R37["write"] := R38
+  112 [-]: SETTABLE  R36 K28 R37  ; R36["wlan"] := R37
+  113 [-]: NEWTABLE  R37 0 2      ; R37 := {} (size = 0,2)
+  114 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  115 [-]: SETTABLE  R38 K30 R26  ; R38["cb"] := R26
+  116 [-]: SETTABLE  R37 K29 R38  ; R37["read"] := R38
+  117 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  118 [-]: SETTABLE  R38 K30 R27  ; R38["cb"] := R27
+  119 [-]: SETTABLE  R37 K31 R38  ; R37["write"] := R38
+  120 [-]: SETTABLE  R36 K32 R37  ; R36["operation_mode"] := R37
+  121 [-]: NEWTABLE  R37 0 2      ; R37 := {} (size = 0,2)
+  122 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  123 [-]: SETTABLE  R38 K30 R25  ; R38["cb"] := R25
+  124 [-]: SETTABLE  R37 K29 R38  ; R37["read"] := R38
+  125 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  126 [-]: SETTABLE  R38 K30 R24  ; R38["cb"] := R24
+  127 [-]: SETTABLE  R37 K34 R38  ; R37["check"] := R38
+  128 [-]: SETTABLE  R36 K33 R37  ; R36["bridge"] := R37
+  129 [-]: NEWTABLE  R37 0 2      ; R37 := {} (size = 0,2)
+  130 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  131 [-]: SETTABLE  R38 K30 R28  ; R38["cb"] := R28
+  132 [-]: SETTABLE  R37 K29 R38  ; R37["read"] := R38
+  133 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  134 [-]: SETTABLE  R38 K30 R29  ; R38["cb"] := R29
+  135 [-]: SETTABLE  R37 K31 R38  ; R37["write"] := R38
+  136 [-]: SETTABLE  R36 K35 R37  ; R36["ieee80211r"] := R37
+  137 [-]: NEWTABLE  R37 0 2      ; R37 := {} (size = 0,2)
+  138 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  139 [-]: SETTABLE  R38 K30 R31  ; R38["cb"] := R31
+  140 [-]: SETTABLE  R37 K31 R38  ; R37["write"] := R38
+  141 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  142 [-]: SETTABLE  R38 K30 R30  ; R38["cb"] := R30
+  143 [-]: SETTABLE  R37 K29 R38  ; R37["read"] := R38
+  144 [-]: SETTABLE  R36 K36 R37  ; R36["beamforming"] := R37
+  145 [-]: NEWTABLE  R37 0 2      ; R37 := {} (size = 0,2)
+  146 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  147 [-]: SETTABLE  R38 K30 R32  ; R38["cb"] := R32
+  148 [-]: SETTABLE  R37 K29 R38  ; R37["read"] := R38
+  149 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  150 [-]: SETTABLE  R38 K30 R33  ; R38["cb"] := R33
+  151 [-]: SETTABLE  R37 K31 R38  ; R37["write"] := R38
+  152 [-]: SETTABLE  R36 K37 R37  ; R36["bandwidth_enhance"] := R37
+  153 [-]: NEWTABLE  R37 0 2      ; R37 := {} (size = 0,2)
+  154 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  155 [-]: SETTABLE  R38 K30 R34  ; R38["cb"] := R34
+  156 [-]: SETTABLE  R37 K29 R38  ; R37["read"] := R38
+  157 [-]: NEWTABLE  R38 0 1      ; R38 := {} (size = 0,1)
+  158 [-]: SETTABLE  R38 K30 R35  ; R38["cb"] := R35
+  159 [-]: SETTABLE  R37 K31 R38  ; R37["write"] := R38
+  160 [-]: SETTABLE  R36 K38 R37  ; R36["power"] := R37
+  161 [-]: CLOSURE   R37 19       ; R37 := closure(Function #0_19)
+  162 [-]: MOVE      R0 R5        ; R0 := R5
+  163 [-]: MOVE      R0 R36       ; R0 := R36
+  164 [-]: SETGLOBAL R37 K39      ; dispatch := R37
+  165 [-]: CLOSURE   R37 20       ; R37 := closure(Function #0_20)
+  166 [-]: MOVE      R0 R5        ; R0 := R5
+  167 [-]: SETGLOBAL R37 K40      ; _index := R37
+  168 [-]: CLOSURE   R37 21       ; R37 := closure(Function #0_21)
+  169 [-]: SETGLOBAL R37 K41      ; index := R37
+  170 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 42
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R0 K0        ; R0 := "invalid args"
+    3 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    4 [-]: MOVE      R2 R0        ; R2 := R0
+    5 [-]: RETURN    R1 3         ; return R1 to R2
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 48
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := io
+    1 [-]: GETTABLE  R0 R0 K1     ; R0 := R0["open"]
+    2 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    3 [-]: LOADK     R2 K2        ; R2 := "r"
+    4 [-]: CALL      R0 3 2       ; R0 := R0(R1 to R2)
+    5 [-]: TEST      R0 1         ; if not R0 then goto 7 else goto 10
+    6 [-]: JMP       3            ; PC += 3 (goto 10)
+    7 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    8 [-]: LOADK     R2 K3        ; R2 := "open file failed"
+    9 [-]: RETURN    R1 3         ; return R1 to R2
+   10 [-]: GETUPVAL  R1 U1        ; R1 := U1
+   11 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["decode"]
+   12 [-]: SELF      R2 R0 K5     ; R3 := R0; R2 := R0["read"]
+   13 [-]: LOADK     R4 K6        ; R4 := "*a"
+   14 [-]: CALL      R2 3 0       ; R2 to top := R2(R3 to R4)
+   15 [-]: CALL      R1 0 2       ; R1 := R1(R2 to top)
+   16 [-]: SELF      R2 R0 K7     ; R3 := R0; R2 := R0["close"]
+   17 [-]: CALL      R2 2 1       ;  := R2(R3)
+   18 [-]: TEST      R1 1         ; if not R1 then goto 20 else goto 23
+   19 [-]: JMP       3            ; PC += 3 (goto 23)
+   20 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   21 [-]: LOADK     R3 K8        ; R3 := "falied to get work_mode info"
+   22 [-]: RETURN    R2 3         ; return R2 to R3
+   23 [-]: GETTABLE  R2 R1 K9     ; R2 := R1["cap_mac"]
+   24 [-]: TEST      R2 0         ; if R2 then goto 26 else goto 34
+   25 [-]: JMP       8            ; PC += 8 (goto 34)
+   26 [-]: GETTABLE  R2 R1 K9     ; R2 := R1["cap_mac"]
+   27 [-]: SELF      R2 R2 K10    ; R3 := R2; R2 := R2["gsub"]
+   28 [-]: LOADK     R4 K11       ; R4 := ":"
+   29 [-]: LOADK     R5 K12       ; R5 := "-"
+   30 [-]: CALL      R2 4 2       ; R2 := R2(R3 to R5)
+   31 [-]: SELF      R2 R2 K13    ; R3 := R2; R2 := R2["upper"]
+   32 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   33 [-]: SETTABLE  R1 K9 R2     ; R1["cap_mac"] := R2
+   34 [-]: GETTABLE  R2 R1 K9     ; R2 := R1["cap_mac"]
+   35 [-]: GETTABLE  R3 R1 K14    ; R3 := R1["work_mode"]
+   36 [-]: RETURN    R2 3         ; return R2 to R3
+   37 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 69
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    3 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: GETGLOBAL R1 K0        ; R1 := tonumber
+    6 [-]: MOVE      R2 R0        ; R2 := R0
+    7 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    8 [-]: LE        0 K1 R1      ; if Unknown_Type_Error <= R1 then goto 10 else goto 18
+    9 [-]: JMP       8            ; PC += 8 (goto 18)
+   10 [-]: GETGLOBAL R1 K0        ; R1 := tonumber
+   11 [-]: MOVE      R2 R0        ; R2 := R0
+   12 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   13 [-]: LE        0 R1 K2      ; if R1 <= Unknown_Type_Error then goto 15 else goto 18
+   14 [-]: JMP       3            ; PC += 3 (goto 18)
+   15 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   16 [-]: RETURN    R1 2         ; return R1
+   17 [-]: JMP       2            ; PC += 2 (goto 20)
+   18 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   19 [-]: RETURN    R1 2         ; return R1
+   20 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 80
+; #Upvalues:       12
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  19
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := mode
+    1 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["isp_provider_get"]
+    2 [-]: CALL      R1 1 2       ; R1 := R1()
+    3 [-]: EQ        1 R1 K2      ; if R1 ~= nil then goto 5 else goto 124
+    4 [-]: JMP       119          ; PC += 119 (goto 124)
+    5 [-]: EQ        0 R1 K3      ; if R1 == "nzvdf" then goto 7 else goto 124
+    6 [-]: JMP       117          ; PC += 117 (goto 124)
+    7 [-]: GETGLOBAL R2 K4        ; R2 := require
+    8 [-]: LOADK     R3 K5        ; R3 := "luci.model.app_wifi"
+    9 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   10 [-]: GETTABLE  R2 R2 K6     ; R2 := R2["Wifi"]
+   11 [-]: CALL      R2 1 2       ; R2 := R2()
+   12 [-]: TEST      R0 1         ; if not R0 then goto 14 else goto 21
+   13 [-]: JMP       7            ; PC += 7 (goto 21)
+   14 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   15 [-]: GETTABLE  R3 R3 K7     ; R3 := R3["print"]
+   16 [-]: LOADK     R4 K8        ; R4 := "set_wifi: params not found."
+   17 [-]: CALL      R3 2 1       ;  := R3(R4)
+   18 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   19 [-]: TAILCALL  R3 1 0       ; R3 to top := R3()
+   20 [-]: RETURN    R3 0         ; return R3 to top
+   21 [-]: SELF      R3 R2 K9     ; R4 := R2; R3 := R2["get_dfs_nol_channels"]
+   22 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   23 [-]: TEST      R3 0         ; if R3 then goto 25 else goto 85
+   24 [-]: JMP       60           ; PC += 60 (goto 85)
+   25 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+   26 [-]: TEST      R4 0         ; if R4 then goto 28 else goto 55
+   27 [-]: JMP       27           ; PC += 27 (goto 55)
+   28 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+   29 [-]: GETTABLE  R4 R4 K11    ; R4 := R4["radio"]
+   30 [-]: GETTABLE  R4 R4 K12    ; R4 := R4["channel"]
+   31 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   32 [-]: MOVE      R6 R4        ; R6 := R4
+   33 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   34 [-]: TEST      R5 0         ; if R5 then goto 36 else goto 55
+   35 [-]: JMP       19           ; PC += 19 (goto 55)
+   36 [-]: GETGLOBAL R5 K13       ; R5 := ipairs
+   37 [-]: MOVE      R6 R3        ; R6 := R3
+   38 [-]: CALL      R5 2 4       ; R5 to R7 := R5(R6)
+   39 [-]: JMP       13           ; PC += 13 (goto 53)
+   40 [-]: GETGLOBAL R10 K14      ; R10 := tonumber
+   41 [-]: MOVE      R11 R4       ; R11 := R4
+   42 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   43 [-]: EQ        0 R10 R9     ; if R10 == R9 then goto 45 else goto 53
+   44 [-]: JMP       8            ; PC += 8 (goto 53)
+   45 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   46 [-]: GETTABLE  R10 R10 K7   ; R10 := R10["print"]
+   47 [-]: LOADK     R11 K15      ; R11 := "=== radar detected "
+   48 [-]: MOVE      R12 R4       ; R12 := R4
+   49 [-]: LOADK     R13 K16      ; R13 := " is in nol list, unable to set this channel ==="
+   50 [-]: CONCAT    R11 R11 R13  ; R11 := concat(R11 to R13)
+   51 [-]: CALL      R10 2 1      ;  := R10(R11)
+   52 [-]: SETTABLE  R0 K10 K2    ; R0["band5_1"] := nil
+   53 [-]: TFORLOOP  R5 2         ; R8 to R9 := R5(R6,R7); if R8 ~= nil then R7 := R8 else goto 55
+   54 [-]: JMP       -15          ; PC += -15 (goto 40)
+   55 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+   56 [-]: TEST      R4 0         ; if R4 then goto 58 else goto 85
+   57 [-]: JMP       27           ; PC += 27 (goto 85)
+   58 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+   59 [-]: GETTABLE  R4 R4 K11    ; R4 := R4["radio"]
+   60 [-]: GETTABLE  R4 R4 K12    ; R4 := R4["channel"]
+   61 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   62 [-]: MOVE      R6 R4        ; R6 := R4
+   63 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   64 [-]: TEST      R5 0         ; if R5 then goto 66 else goto 85
+   65 [-]: JMP       19           ; PC += 19 (goto 85)
+   66 [-]: GETGLOBAL R5 K13       ; R5 := ipairs
+   67 [-]: MOVE      R6 R3        ; R6 := R3
+   68 [-]: CALL      R5 2 4       ; R5 to R7 := R5(R6)
+   69 [-]: JMP       13           ; PC += 13 (goto 83)
+   70 [-]: GETGLOBAL R10 K14      ; R10 := tonumber
+   71 [-]: MOVE      R11 R4       ; R11 := R4
+   72 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   73 [-]: EQ        0 R10 R9     ; if R10 == R9 then goto 75 else goto 83
+   74 [-]: JMP       8            ; PC += 8 (goto 83)
+   75 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   76 [-]: GETTABLE  R10 R10 K7   ; R10 := R10["print"]
+   77 [-]: LOADK     R11 K15      ; R11 := "=== radar detected "
+   78 [-]: MOVE      R12 R4       ; R12 := R4
+   79 [-]: LOADK     R13 K16      ; R13 := " is in nol list, unable to set this channel ==="
+   80 [-]: CONCAT    R11 R11 R13  ; R11 := concat(R11 to R13)
+   81 [-]: CALL      R10 2 1      ;  := R10(R11)
+   82 [-]: SETTABLE  R0 K17 K2    ; R0["band5_2"] := nil
+   83 [-]: TFORLOOP  R5 2         ; R8 to R9 := R5(R6,R7); if R8 ~= nil then R7 := R8 else goto 85
+   84 [-]: JMP       -15          ; PC += -15 (goto 70)
+   85 [-]: NEWTABLE  R4 0 0       ; R4 := {} (size = 0,0)
+   86 [-]: SETTABLE  R4 K18 R0    ; R4["params"] := R0
+   87 [-]: LOADNIL   R5 R5        ; R5 := nil
+   88 [-]: LOADK     R6 K19       ; R6 := "/tmp/set_wifi_info"
+   89 [-]: GETGLOBAL R7 K20       ; R7 := io
+   90 [-]: GETTABLE  R7 R7 K21    ; R7 := R7["open"]
+   91 [-]: MOVE      R8 R6        ; R8 := R6
+   92 [-]: LOADK     R9 K22       ; R9 := "w"
+   93 [-]: CALL      R7 3 2       ; R7 := R7(R8 to R9)
+   94 [-]: MOVE      R5 R7        ; R5 := R7
+   95 [-]: TEST      R5 0         ; if R5 then goto 97 else goto 106
+   96 [-]: JMP       9            ; PC += 9 (goto 106)
+   97 [-]: SELF      R7 R5 K23    ; R8 := R5; R7 := R5["write"]
+   98 [-]: GETUPVAL  R9 U3        ; R9 := U3
+   99 [-]: GETTABLE  R9 R9 K24    ; R9 := R9["encode"]
+  100 [-]: MOVE      R10 R4       ; R10 := R4
+  101 [-]: CALL      R9 2 0       ; R9 to top := R9(R10)
+  102 [-]: CALL      R7 0 1       ;  := R7(R8 to top)
+  103 [-]: SELF      R7 R5 K25    ; R8 := R5; R7 := R5["close"]
+  104 [-]: CALL      R7 2 1       ;  := R7(R8)
+  105 [-]: JMP       3            ; PC += 3 (goto 109)
+  106 [-]: LOADBOOL  R7 0 0       ; R7 := false
+  107 [-]: LOADK     R8 K26       ; R8 := "set_wifi error!"
+  108 [-]: RETURN    R7 3         ; return R7 to R8
+  109 [-]: LOADK     R7 K27       ; R7 := "tmpcli -o 0x4008 -I "
+  110 [-]: MOVE      R8 R6        ; R8 := R6
+  111 [-]: CONCAT    R7 R7 R8     ; R7 := concat(R7 to R8)
+  112 [-]: GETGLOBAL R8 K28       ; R8 := os
+  113 [-]: GETTABLE  R8 R8 K29    ; R8 := R8["execute"]
+  114 [-]: MOVE      R9 R7        ; R9 := R7
+  115 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+  116 [-]: TEST      R8 1         ; if not R8 then goto 118 else goto 675
+  117 [-]: JMP       557          ; PC += 557 (goto 675)
+  118 [-]: GETGLOBAL R9 K28       ; R9 := os
+  119 [-]: GETTABLE  R9 R9 K29    ; R9 := R9["execute"]
+  120 [-]: LOADK     R10 K30      ; R10 := "rm "
+  121 [-]: MOVE      R11 R6       ; R11 := R6
+  122 [-]: CALL      R9 3 1       ;  := R9(R10 to R11)
+  123 [-]: JMP       551          ; PC += 551 (goto 675)
+  124 [-]: TEST      R0 1         ; if not R0 then goto 126 else goto 133
+  125 [-]: JMP       7            ; PC += 7 (goto 133)
+  126 [-]: GETUPVAL  R2 U0        ; R2 := U0
+  127 [-]: GETTABLE  R2 R2 K7     ; R2 := R2["print"]
+  128 [-]: LOADK     R3 K8        ; R3 := "set_wifi: params not found."
+  129 [-]: CALL      R2 2 1       ;  := R2(R3)
+  130 [-]: GETUPVAL  R2 U1        ; R2 := U1
+  131 [-]: TAILCALL  R2 1 0       ; R2 to top := R2()
+  132 [-]: RETURN    R2 0         ; return R2 to top
+  133 [-]: LOADNIL   R2 R3        ; R2 to R3 := nil
+  134 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  135 [-]: TEST      R4 0         ; if R4 then goto 137 else goto 144
+  136 [-]: JMP       7            ; PC += 7 (goto 144)
+  137 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  138 [-]: GETTABLE  R4 R4 K32    ; R4 := R4["host"]
+  139 [-]: TEST      R4 0         ; if R4 then goto 141 else goto 171
+  140 [-]: JMP       30           ; PC += 30 (goto 171)
+  141 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  142 [-]: GETTABLE  R2 R4 K32    ; R2 := R4["host"]
+  143 [-]: JMP       27           ; PC += 27 (goto 171)
+  144 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  145 [-]: TEST      R4 0         ; if R4 then goto 147 else goto 154
+  146 [-]: JMP       7            ; PC += 7 (goto 154)
+  147 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  148 [-]: GETTABLE  R4 R4 K32    ; R4 := R4["host"]
+  149 [-]: TEST      R4 0         ; if R4 then goto 151 else goto 171
+  150 [-]: JMP       20           ; PC += 20 (goto 171)
+  151 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  152 [-]: GETTABLE  R2 R4 K32    ; R2 := R4["host"]
+  153 [-]: JMP       17           ; PC += 17 (goto 171)
+  154 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  155 [-]: TEST      R4 0         ; if R4 then goto 157 else goto 164
+  156 [-]: JMP       7            ; PC += 7 (goto 164)
+  157 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  158 [-]: GETTABLE  R4 R4 K32    ; R4 := R4["host"]
+  159 [-]: TEST      R4 0         ; if R4 then goto 161 else goto 171
+  160 [-]: JMP       10           ; PC += 10 (goto 171)
+  161 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  162 [-]: GETTABLE  R2 R4 K32    ; R2 := R4["host"]
+  163 [-]: JMP       7            ; PC += 7 (goto 171)
+  164 [-]: GETUPVAL  R4 U0        ; R4 := U0
+  165 [-]: GETTABLE  R4 R4 K7     ; R4 := R4["print"]
+  166 [-]: LOADK     R5 K8        ; R5 := "set_wifi: params not found."
+  167 [-]: CALL      R4 2 1       ;  := R4(R5)
+  168 [-]: GETUPVAL  R4 U1        ; R4 := U1
+  169 [-]: TAILCALL  R4 1 0       ; R4 to top := R4()
+  170 [-]: RETURN    R4 0         ; return R4 to top
+  171 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  172 [-]: TEST      R4 0         ; if R4 then goto 174 else goto 181
+  173 [-]: JMP       7            ; PC += 7 (goto 181)
+  174 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  175 [-]: GETTABLE  R4 R4 K33    ; R4 := R4["guest"]
+  176 [-]: TEST      R4 0         ; if R4 then goto 178 else goto 208
+  177 [-]: JMP       30           ; PC += 30 (goto 208)
+  178 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  179 [-]: GETTABLE  R3 R4 K33    ; R3 := R4["guest"]
+  180 [-]: JMP       27           ; PC += 27 (goto 208)
+  181 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  182 [-]: TEST      R4 0         ; if R4 then goto 184 else goto 191
+  183 [-]: JMP       7            ; PC += 7 (goto 191)
+  184 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  185 [-]: GETTABLE  R4 R4 K33    ; R4 := R4["guest"]
+  186 [-]: TEST      R4 0         ; if R4 then goto 188 else goto 208
+  187 [-]: JMP       20           ; PC += 20 (goto 208)
+  188 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  189 [-]: GETTABLE  R3 R4 K33    ; R3 := R4["guest"]
+  190 [-]: JMP       17           ; PC += 17 (goto 208)
+  191 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  192 [-]: TEST      R4 0         ; if R4 then goto 194 else goto 201
+  193 [-]: JMP       7            ; PC += 7 (goto 201)
+  194 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  195 [-]: GETTABLE  R4 R4 K33    ; R4 := R4["guest"]
+  196 [-]: TEST      R4 0         ; if R4 then goto 198 else goto 208
+  197 [-]: JMP       10           ; PC += 10 (goto 208)
+  198 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  199 [-]: GETTABLE  R3 R4 K33    ; R3 := R4["guest"]
+  200 [-]: JMP       7            ; PC += 7 (goto 208)
+  201 [-]: GETUPVAL  R4 U0        ; R4 := U0
+  202 [-]: GETTABLE  R4 R4 K7     ; R4 := R4["print"]
+  203 [-]: LOADK     R5 K8        ; R5 := "set_wifi: params not found."
+  204 [-]: CALL      R4 2 1       ;  := R4(R5)
+  205 [-]: GETUPVAL  R4 U1        ; R4 := U1
+  206 [-]: TAILCALL  R4 1 0       ; R4 to top := R4()
+  207 [-]: RETURN    R4 0         ; return R4 to top
+  208 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  209 [-]: TEST      R4 0         ; if R4 then goto 211 else goto 219
+  210 [-]: JMP       8            ; PC += 8 (goto 219)
+  211 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  212 [-]: GETTABLE  R4 R4 K32    ; R4 := R4["host"]
+  213 [-]: TEST      R4 0         ; if R4 then goto 215 else goto 219
+  214 [-]: JMP       4            ; PC += 4 (goto 219)
+  215 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  216 [-]: GETTABLE  R4 R4 K32    ; R4 := R4["host"]
+  217 [-]: GETTABLE  R4 R4 K35    ; R4 := R4["enable"]
+  218 [-]: SETTABLE  R2 K34 R4    ; R2["enable_2g"] := R4
+  219 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  220 [-]: TEST      R4 0         ; if R4 then goto 222 else goto 231
+  221 [-]: JMP       9            ; PC += 9 (goto 231)
+  222 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  223 [-]: GETTABLE  R4 R4 K32    ; R4 := R4["host"]
+  224 [-]: TEST      R4 0         ; if R4 then goto 226 else goto 242
+  225 [-]: JMP       16           ; PC += 16 (goto 242)
+  226 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  227 [-]: GETTABLE  R4 R4 K32    ; R4 := R4["host"]
+  228 [-]: GETTABLE  R4 R4 K35    ; R4 := R4["enable"]
+  229 [-]: SETTABLE  R2 K36 R4    ; R2["enable_5g"] := R4
+  230 [-]: JMP       11           ; PC += 11 (goto 242)
+  231 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  232 [-]: TEST      R4 0         ; if R4 then goto 234 else goto 242
+  233 [-]: JMP       8            ; PC += 8 (goto 242)
+  234 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  235 [-]: GETTABLE  R4 R4 K32    ; R4 := R4["host"]
+  236 [-]: TEST      R4 0         ; if R4 then goto 238 else goto 242
+  237 [-]: JMP       4            ; PC += 4 (goto 242)
+  238 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  239 [-]: GETTABLE  R4 R4 K32    ; R4 := R4["host"]
+  240 [-]: GETTABLE  R4 R4 K35    ; R4 := R4["enable"]
+  241 [-]: SETTABLE  R2 K36 R4    ; R2["enable_5g"] := R4
+  242 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  243 [-]: TEST      R4 0         ; if R4 then goto 245 else goto 253
+  244 [-]: JMP       8            ; PC += 8 (goto 253)
+  245 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  246 [-]: GETTABLE  R4 R4 K33    ; R4 := R4["guest"]
+  247 [-]: TEST      R4 0         ; if R4 then goto 249 else goto 253
+  248 [-]: JMP       4            ; PC += 4 (goto 253)
+  249 [-]: GETTABLE  R4 R0 K31    ; R4 := R0["band2_4"]
+  250 [-]: GETTABLE  R4 R4 K33    ; R4 := R4["guest"]
+  251 [-]: GETTABLE  R4 R4 K35    ; R4 := R4["enable"]
+  252 [-]: SETTABLE  R3 K34 R4    ; R3["enable_2g"] := R4
+  253 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  254 [-]: TEST      R4 0         ; if R4 then goto 256 else goto 265
+  255 [-]: JMP       9            ; PC += 9 (goto 265)
+  256 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  257 [-]: GETTABLE  R4 R4 K33    ; R4 := R4["guest"]
+  258 [-]: TEST      R4 0         ; if R4 then goto 260 else goto 276
+  259 [-]: JMP       16           ; PC += 16 (goto 276)
+  260 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["band5_1"]
+  261 [-]: GETTABLE  R4 R4 K33    ; R4 := R4["guest"]
+  262 [-]: GETTABLE  R4 R4 K35    ; R4 := R4["enable"]
+  263 [-]: SETTABLE  R3 K36 R4    ; R3["enable_5g"] := R4
+  264 [-]: JMP       11           ; PC += 11 (goto 276)
+  265 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  266 [-]: TEST      R4 0         ; if R4 then goto 268 else goto 276
+  267 [-]: JMP       8            ; PC += 8 (goto 276)
+  268 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  269 [-]: GETTABLE  R4 R4 K33    ; R4 := R4["guest"]
+  270 [-]: TEST      R4 0         ; if R4 then goto 272 else goto 276
+  271 [-]: JMP       4            ; PC += 4 (goto 276)
+  272 [-]: GETTABLE  R4 R0 K17    ; R4 := R0["band5_2"]
+  273 [-]: GETTABLE  R4 R4 K33    ; R4 := R4["guest"]
+  274 [-]: GETTABLE  R4 R4 K35    ; R4 := R4["enable"]
+  275 [-]: SETTABLE  R3 K36 R4    ; R3["enable_5g"] := R4
+  276 [-]: GETUPVAL  R4 U4        ; R4 := U4
+  277 [-]: SELF      R4 R4 K37    ; R5 := R4; R4 := R4["get"]
+  278 [-]: LOADK     R6 K38       ; R6 := "wifi"
+  279 [-]: LOADK     R7 K39       ; R7 := "ap"
+  280 [-]: LOADK     R8 K34       ; R8 := "enable_2g"
+  281 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+  282 [-]: GETUPVAL  R5 U4        ; R5 := U4
+  283 [-]: SELF      R5 R5 K37    ; R6 := R5; R5 := R5["get"]
+  284 [-]: LOADK     R7 K38       ; R7 := "wifi"
+  285 [-]: LOADK     R8 K39       ; R8 := "ap"
+  286 [-]: LOADK     R9 K36       ; R9 := "enable_5g"
+  287 [-]: CALL      R5 5 2       ; R5 := R5(R6 to R9)
+  288 [-]: TEST      R2 0         ; if R2 then goto 290 else goto 315
+  289 [-]: JMP       25           ; PC += 25 (goto 315)
+  290 [-]: GETTABLE  R6 R2 K34    ; R6 := R2["enable_2g"]
+  291 [-]: EQ        0 R6 K40     ; if R6 == false then goto 293 else goto 299
+  292 [-]: JMP       6            ; PC += 6 (goto 299)
+  293 [-]: GETTABLE  R6 R2 K36    ; R6 := R2["enable_5g"]
+  294 [-]: EQ        0 R6 K40     ; if R6 == false then goto 296 else goto 299
+  295 [-]: JMP       3            ; PC += 3 (goto 299)
+  296 [-]: LOADK     R6 K41       ; R6 := Unknown_Type_Error
+  297 [-]: LOADK     R7 K42       ; R7 := "2.4G and 5G of main network cannot be closed at the same time."
+  298 [-]: RETURN    R6 3         ; return R6 to R7
+  299 [-]: GETTABLE  R6 R2 K34    ; R6 := R2["enable_2g"]
+  300 [-]: EQ        0 R6 K40     ; if R6 == false then goto 302 else goto 307
+  301 [-]: JMP       5            ; PC += 5 (goto 307)
+  302 [-]: EQ        0 R5 K43     ; if R5 == "0" then goto 304 else goto 307
+  303 [-]: JMP       3            ; PC += 3 (goto 307)
+  304 [-]: LOADK     R6 K41       ; R6 := Unknown_Type_Error
+  305 [-]: LOADK     R7 K42       ; R7 := "2.4G and 5G of main network cannot be closed at the same time."
+  306 [-]: RETURN    R6 3         ; return R6 to R7
+  307 [-]: GETTABLE  R6 R2 K36    ; R6 := R2["enable_5g"]
+  308 [-]: EQ        0 R6 K40     ; if R6 == false then goto 310 else goto 315
+  309 [-]: JMP       5            ; PC += 5 (goto 315)
+  310 [-]: EQ        0 R4 K43     ; if R4 == "0" then goto 312 else goto 315
+  311 [-]: JMP       3            ; PC += 3 (goto 315)
+  312 [-]: LOADK     R6 K41       ; R6 := Unknown_Type_Error
+  313 [-]: LOADK     R7 K42       ; R7 := "2.4G and 5G of main network cannot be closed at the same time."
+  314 [-]: RETURN    R6 3         ; return R6 to R7
+  315 [-]: LOADNIL   R6 R8        ; R6 to R8 := nil
+  316 [-]: GETTABLE  R9 R0 K31    ; R9 := R0["band2_4"]
+  317 [-]: TEST      R9 0         ; if R9 then goto 319 else goto 325
+  318 [-]: JMP       6            ; PC += 6 (goto 325)
+  319 [-]: GETTABLE  R9 R0 K31    ; R9 := R0["band2_4"]
+  320 [-]: GETTABLE  R9 R9 K11    ; R9 := R9["radio"]
+  321 [-]: TEST      R9 0         ; if R9 then goto 323 else goto 325
+  322 [-]: JMP       2            ; PC += 2 (goto 325)
+  323 [-]: GETTABLE  R9 R0 K31    ; R9 := R0["band2_4"]
+  324 [-]: GETTABLE  R6 R9 K11    ; R6 := R9["radio"]
+  325 [-]: GETTABLE  R9 R0 K10    ; R9 := R0["band5_1"]
+  326 [-]: TEST      R9 0         ; if R9 then goto 328 else goto 334
+  327 [-]: JMP       6            ; PC += 6 (goto 334)
+  328 [-]: GETTABLE  R9 R0 K10    ; R9 := R0["band5_1"]
+  329 [-]: GETTABLE  R9 R9 K11    ; R9 := R9["radio"]
+  330 [-]: TEST      R9 0         ; if R9 then goto 332 else goto 334
+  331 [-]: JMP       2            ; PC += 2 (goto 334)
+  332 [-]: GETTABLE  R9 R0 K10    ; R9 := R0["band5_1"]
+  333 [-]: GETTABLE  R7 R9 K11    ; R7 := R9["radio"]
+  334 [-]: GETTABLE  R9 R0 K17    ; R9 := R0["band5_2"]
+  335 [-]: TEST      R9 0         ; if R9 then goto 337 else goto 343
+  336 [-]: JMP       6            ; PC += 6 (goto 343)
+  337 [-]: GETTABLE  R9 R0 K17    ; R9 := R0["band5_2"]
+  338 [-]: GETTABLE  R9 R9 K11    ; R9 := R9["radio"]
+  339 [-]: TEST      R9 0         ; if R9 then goto 341 else goto 343
+  340 [-]: JMP       2            ; PC += 2 (goto 343)
+  341 [-]: GETTABLE  R9 R0 K17    ; R9 := R0["band5_2"]
+  342 [-]: GETTABLE  R8 R9 K11    ; R8 := R9["radio"]
+  343 [-]: GETGLOBAL R9 K4        ; R9 := require
+  344 [-]: LOADK     R10 K5       ; R10 := "luci.model.app_wifi"
+  345 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+  346 [-]: GETTABLE  R9 R9 K6     ; R9 := R9["Wifi"]
+  347 [-]: CALL      R9 1 2       ; R9 := R9()
+  348 [-]: TEST      R3 0         ; if R3 then goto 350 else goto 496
+  349 [-]: JMP       146          ; PC += 146 (goto 496)
+  350 [-]: MOVE      R0 R3        ; R0 := R3
+  351 [-]: NEWTABLE  R10 0 0      ; R10 := {} (size = 0,0)
+  352 [-]: GETTABLE  R11 R0 K34   ; R11 := R0["enable_2g"]
+  353 [-]: EQ        1 R11 K2     ; if R11 ~= nil then goto 355 else goto 361
+  354 [-]: JMP       6            ; PC += 6 (goto 361)
+  355 [-]: GETTABLE  R11 R0 K34   ; R11 := R0["enable_2g"]
+  356 [-]: EQ        0 R11 K44    ; if R11 == true then goto 358 else goto 360
+  357 [-]: JMP       2            ; PC += 2 (goto 360)
+  358 [-]: SETTABLE  R10 K34 K45  ; R10["enable_2g"] := "1"
+  359 [-]: JMP       1            ; PC += 1 (goto 361)
+  360 [-]: SETTABLE  R10 K34 K43  ; R10["enable_2g"] := "0"
+  361 [-]: GETTABLE  R11 R0 K36   ; R11 := R0["enable_5g"]
+  362 [-]: EQ        1 R11 K2     ; if R11 ~= nil then goto 364 else goto 370
+  363 [-]: JMP       6            ; PC += 6 (goto 370)
+  364 [-]: GETTABLE  R11 R0 K36   ; R11 := R0["enable_5g"]
+  365 [-]: EQ        0 R11 K44    ; if R11 == true then goto 367 else goto 369
+  366 [-]: JMP       2            ; PC += 2 (goto 369)
+  367 [-]: SETTABLE  R10 K36 K45  ; R10["enable_5g"] := "1"
+  368 [-]: JMP       1            ; PC += 1 (goto 370)
+  369 [-]: SETTABLE  R10 K36 K43  ; R10["enable_5g"] := "0"
+  370 [-]: GETTABLE  R11 R10 K36  ; R11 := R10["enable_5g"]
+  371 [-]: EQ        0 R11 K43    ; if R11 == "0" then goto 373 else goto 383
+  372 [-]: JMP       10           ; PC += 10 (goto 383)
+  373 [-]: GETTABLE  R11 R10 K34  ; R11 := R10["enable_2g"]
+  374 [-]: EQ        0 R11 K43    ; if R11 == "0" then goto 376 else goto 383
+  375 [-]: JMP       7            ; PC += 7 (goto 383)
+  376 [-]: SETTABLE  R10 K35 K43  ; R10["enable"] := "0"
+  377 [-]: GETUPVAL  R11 U5       ; R11 := U5
+  378 [-]: GETTABLE  R11 R11 K46  ; R11 := R11["sys_info"]
+  379 [-]: LOADK     R12 K47      ; R12 := "guest-eth:set_wifi"
+  380 [-]: LOADK     R13 K48      ; R13 := "disable guest network"
+  381 [-]: CALL      R11 3 1      ;  := R11(R12 to R13)
+  382 [-]: JMP       6            ; PC += 6 (goto 389)
+  383 [-]: SETTABLE  R10 K35 K45  ; R10["enable"] := "1"
+  384 [-]: GETUPVAL  R11 U5       ; R11 := U5
+  385 [-]: GETTABLE  R11 R11 K46  ; R11 := R11["sys_info"]
+  386 [-]: LOADK     R12 K47      ; R12 := "guest-eth:set_wifi"
+  387 [-]: LOADK     R13 K49      ; R13 := "enable guest network"
+  388 [-]: CALL      R11 3 1      ;  := R11(R12 to R13)
+  389 [-]: GETTABLE  R11 R0 K50   ; R11 := R0["ssid"]
+  390 [-]: TEST      R11 0        ; if R11 then goto 392 else goto 414
+  391 [-]: JMP       22           ; PC += 22 (goto 414)
+  392 [-]: GETUPVAL  R11 U6       ; R11 := U6
+  393 [-]: GETTABLE  R11 R11 K51  ; R11 := R11["bin"]
+  394 [-]: GETTABLE  R11 R11 K52  ; R11 := R11["b64decode"]
+  395 [-]: GETTABLE  R12 R0 K50   ; R12 := R0["ssid"]
+  396 [-]: CALL      R11 2 2      ; R11 := R11(R12)
+  397 [-]: SETTABLE  R10 K50 R11  ; R10["ssid"] := R11
+  398 [-]: GETTABLE  R11 R10 K50  ; R11 := R10["ssid"]
+  399 [-]: TEST      R11 1        ; if not R11 then goto 401 else goto 404
+  400 [-]: JMP       3            ; PC += 3 (goto 404)
+  401 [-]: LOADBOOL  R11 0 0      ; R11 := false
+  402 [-]: LOADK     R12 K53      ; R12 := "ssid: base64 decode failed."
+  403 [-]: RETURN    R11 3        ; return R11 to R12
+  404 [-]: GETGLOBAL R11 K54      ; R11 := string
+  405 [-]: GETTABLE  R11 R11 K55  ; R11 := R11["len"]
+  406 [-]: GETTABLE  R12 R10 K50  ; R12 := R10["ssid"]
+  407 [-]: CALL      R11 2 2      ; R11 := R11(R12)
+  408 [-]: GETUPVAL  R12 U7       ; R12 := U7
+  409 [-]: LT        0 R12 R11    ; if R12 < R11 then goto 411 else goto 414
+  410 [-]: JMP       3            ; PC += 3 (goto 414)
+  411 [-]: LOADBOOL  R12 0 0      ; R12 := false
+  412 [-]: LOADK     R13 K56      ; R13 := "guest ssid is too long"
+  413 [-]: RETURN    R12 3        ; return R12 to R13
+  414 [-]: GETTABLE  R11 R0 K57   ; R11 := R0["password"]
+  415 [-]: TEST      R11 0        ; if R11 then goto 417 else goto 429
+  416 [-]: JMP       12           ; PC += 12 (goto 429)
+  417 [-]: GETTABLE  R11 R0 K57   ; R11 := R0["password"]
+  418 [-]: EQ        1 R11 K58    ; if R11 ~= "" then goto 420 else goto 428
+  419 [-]: JMP       8            ; PC += 8 (goto 428)
+  420 [-]: SETTABLE  R10 K59 K45  ; R10["encryption"] := "1"
+  421 [-]: GETUPVAL  R11 U6       ; R11 := U6
+  422 [-]: GETTABLE  R11 R11 K51  ; R11 := R11["bin"]
+  423 [-]: GETTABLE  R11 R11 K52  ; R11 := R11["b64decode"]
+  424 [-]: GETTABLE  R12 R0 K57   ; R12 := R0["password"]
+  425 [-]: CALL      R11 2 2      ; R11 := R11(R12)
+  426 [-]: SETTABLE  R10 K57 R11  ; R10["password"] := R11
+  427 [-]: JMP       1            ; PC += 1 (goto 429)
+  428 [-]: SETTABLE  R10 K59 K43  ; R10["encryption"] := "0"
+  429 [-]: GETTABLE  R11 R0 K60   ; R11 := R0["vlan_id"]
+  430 [-]: TEST      R11 0        ; if R11 then goto 432 else goto 477
+  431 [-]: JMP       45           ; PC += 45 (goto 477)
+  432 [-]: GETUPVAL  R11 U4       ; R11 := U4
+  433 [-]: SELF      R11 R11 K37  ; R12 := R11; R11 := R11["get"]
+  434 [-]: LOADK     R13 K61      ; R13 := "network"
+  435 [-]: LOADK     R14 K62      ; R14 := "vlan"
+  436 [-]: LOADK     R15 K63      ; R15 := "id"
+  437 [-]: CALL      R11 5 2      ; R11 := R11(R12 to R15)
+  438 [-]: TEST      R11 1        ; if not R11 then goto 440 else goto 441
+  439 [-]: JMP       1            ; PC += 1 (goto 441)
+  440 [-]: LOADK     R11 K64      ; R11 := Unknown_Type_Error
+  441 [-]: GETUPVAL  R12 U5       ; R12 := U5
+  442 [-]: GETTABLE  R12 R12 K46  ; R12 := R12["sys_info"]
+  443 [-]: LOADK     R13 K47      ; R13 := "guest-eth:set_wifi"
+  444 [-]: LOADK     R14 K65      ; R14 := "set vlan id "
+  445 [-]: GETTABLE  R15 R0 K60   ; R15 := R0["vlan_id"]
+  446 [-]: CONCAT    R14 R14 R15  ; R14 := concat(R14 to R15)
+  447 [-]: CALL      R12 3 1      ;  := R12(R13 to R14)
+  448 [-]: GETGLOBAL R12 K14      ; R12 := tonumber
+  449 [-]: MOVE      R13 R11      ; R13 := R11
+  450 [-]: CALL      R12 2 2      ; R12 := R12(R13)
+  451 [-]: GETGLOBAL R13 K14      ; R13 := tonumber
+  452 [-]: GETTABLE  R14 R0 K60   ; R14 := R0["vlan_id"]
+  453 [-]: CALL      R13 2 2      ; R13 := R13(R14)
+  454 [-]: EQ        0 R12 R13    ; if R12 == R13 then goto 456 else goto 464
+  455 [-]: JMP       8            ; PC += 8 (goto 464)
+  456 [-]: GETUPVAL  R12 U5       ; R12 := U5
+  457 [-]: GETTABLE  R12 R12 K46  ; R12 := R12["sys_info"]
+  458 [-]: LOADK     R13 K66      ; R13 := "luci_app:guest-eth"
+  459 [-]: LOADK     R14 K67      ; R14 := "guest vlan id can not be same as wan"
+  460 [-]: CALL      R12 3 1      ;  := R12(R13 to R14)
+  461 [-]: LOADK     R12 K68      ; R12 := Unknown_Type_Error
+  462 [-]: LOADK     R13 K67      ; R13 := "guest vlan id can not be same as wan"
+  463 [-]: RETURN    R12 3        ; return R12 to R13
+  464 [-]: GETTABLE  R12 R0 K60   ; R12 := R0["vlan_id"]
+  465 [-]: SETTABLE  R10 K60 R12  ; R10["vlan_id"] := R12
+  466 [-]: SETTABLE  R10 K69 K45  ; R10["vlan_enable"] := "1"
+  467 [-]: GETUPVAL  R12 U5       ; R12 := U5
+  468 [-]: GETTABLE  R12 R12 K46  ; R12 := R12["sys_info"]
+  469 [-]: LOADK     R13 K66      ; R13 := "luci_app:guest-eth"
+  470 [-]: LOADK     R14 K70      ; R14 := "guest vlan is set to "
+  471 [-]: GETGLOBAL R15 K71      ; R15 := tostring
+  472 [-]: GETTABLE  R16 R10 K60  ; R16 := R10["vlan_id"]
+  473 [-]: CALL      R15 2 2      ; R15 := R15(R16)
+  474 [-]: CONCAT    R14 R14 R15  ; R14 := concat(R14 to R15)
+  475 [-]: CALL      R12 3 1      ;  := R12(R13 to R14)
+  476 [-]: JMP       5            ; PC += 5 (goto 482)
+  477 [-]: GETUPVAL  R11 U5       ; R11 := U5
+  478 [-]: GETTABLE  R11 R11 K46  ; R11 := R11["sys_info"]
+  479 [-]: LOADK     R12 K47      ; R12 := "guest-eth:set_wifi"
+  480 [-]: LOADK     R13 K72      ; R13 := "decos connect by wireless without eth vlanid"
+  481 [-]: CALL      R11 3 1      ;  := R11(R12 to R13)
+  482 [-]: SETTABLE  R10 K73 K45  ; R10["usr_set"] := "1"
+  483 [-]: GETUPVAL  R11 U5       ; R11 := U5
+  484 [-]: GETTABLE  R11 R11 K46  ; R11 := R11["sys_info"]
+  485 [-]: LOADK     R12 K47      ; R12 := "guest-eth:set_wifi"
+  486 [-]: LOADK     R13 K74      ; R13 := "save guest config"
+  487 [-]: GETUPVAL  R14 U3       ; R14 := U3
+  488 [-]: GETTABLE  R14 R14 K24  ; R14 := R14["encode"]
+  489 [-]: MOVE      R15 R10      ; R15 := R10
+  490 [-]: CALL      R14 2 2      ; R14 := R14(R15)
+  491 [-]: CONCAT    R13 R13 R14  ; R13 := concat(R13 to R14)
+  492 [-]: CALL      R11 3 1      ;  := R11(R12 to R13)
+  493 [-]: SELF      R11 R9 K75   ; R12 := R9; R11 := R9["set_guest"]
+  494 [-]: MOVE      R13 R10      ; R13 := R10
+  495 [-]: CALL      R11 3 1      ;  := R11(R12 to R13)
+  496 [-]: TEST      R2 0         ; if R2 then goto 498 else goto 623
+  497 [-]: JMP       125          ; PC += 125 (goto 623)
+  498 [-]: MOVE      R0 R2        ; R0 := R2
+  499 [-]: NEWTABLE  R10 0 0      ; R10 := {} (size = 0,0)
+  500 [-]: GETTABLE  R11 R0 K34   ; R11 := R0["enable_2g"]
+  501 [-]: EQ        1 R11 K2     ; if R11 ~= nil then goto 503 else goto 509
+  502 [-]: JMP       6            ; PC += 6 (goto 509)
+  503 [-]: GETTABLE  R11 R0 K34   ; R11 := R0["enable_2g"]
+  504 [-]: EQ        0 R11 K44    ; if R11 == true then goto 506 else goto 508
+  505 [-]: JMP       2            ; PC += 2 (goto 508)
+  506 [-]: SETTABLE  R10 K34 K45  ; R10["enable_2g"] := "1"
+  507 [-]: JMP       1            ; PC += 1 (goto 509)
+  508 [-]: SETTABLE  R10 K34 K43  ; R10["enable_2g"] := "0"
+  509 [-]: GETTABLE  R11 R0 K36   ; R11 := R0["enable_5g"]
+  510 [-]: EQ        1 R11 K2     ; if R11 ~= nil then goto 512 else goto 518
+  511 [-]: JMP       6            ; PC += 6 (goto 518)
+  512 [-]: GETTABLE  R11 R0 K36   ; R11 := R0["enable_5g"]
+  513 [-]: EQ        0 R11 K44    ; if R11 == true then goto 515 else goto 517
+  514 [-]: JMP       2            ; PC += 2 (goto 517)
+  515 [-]: SETTABLE  R10 K36 K45  ; R10["enable_5g"] := "1"
+  516 [-]: JMP       1            ; PC += 1 (goto 518)
+  517 [-]: SETTABLE  R10 K36 K43  ; R10["enable_5g"] := "0"
+  518 [-]: GETTABLE  R11 R10 K36  ; R11 := R10["enable_5g"]
+  519 [-]: EQ        0 R11 K43    ; if R11 == "0" then goto 521 else goto 526
+  520 [-]: JMP       5            ; PC += 5 (goto 526)
+  521 [-]: GETTABLE  R11 R10 K34  ; R11 := R10["enable_2g"]
+  522 [-]: EQ        0 R11 K43    ; if R11 == "0" then goto 524 else goto 526
+  523 [-]: JMP       2            ; PC += 2 (goto 526)
+  524 [-]: SETTABLE  R10 K35 K43  ; R10["enable"] := "0"
+  525 [-]: JMP       1            ; PC += 1 (goto 527)
+  526 [-]: SETTABLE  R10 K35 K45  ; R10["enable"] := "1"
+  527 [-]: GETTABLE  R11 R0 K50   ; R11 := R0["ssid"]
+  528 [-]: TEST      R11 0        ; if R11 then goto 530 else goto 565
+  529 [-]: JMP       35           ; PC += 35 (goto 565)
+  530 [-]: GETUPVAL  R11 U6       ; R11 := U6
+  531 [-]: GETTABLE  R11 R11 K51  ; R11 := R11["bin"]
+  532 [-]: GETTABLE  R11 R11 K52  ; R11 := R11["b64decode"]
+  533 [-]: GETTABLE  R12 R0 K50   ; R12 := R0["ssid"]
+  534 [-]: CALL      R11 2 2      ; R11 := R11(R12)
+  535 [-]: SETTABLE  R10 K50 R11  ; R10["ssid"] := R11
+  536 [-]: GETTABLE  R11 R10 K50  ; R11 := R10["ssid"]
+  537 [-]: TEST      R11 1        ; if not R11 then goto 539 else goto 542
+  538 [-]: JMP       3            ; PC += 3 (goto 542)
+  539 [-]: LOADBOOL  R11 0 0      ; R11 := false
+  540 [-]: LOADK     R12 K53      ; R12 := "ssid: base64 decode failed."
+  541 [-]: RETURN    R11 3        ; return R11 to R12
+  542 [-]: GETGLOBAL R11 K54      ; R11 := string
+  543 [-]: GETTABLE  R11 R11 K55  ; R11 := R11["len"]
+  544 [-]: GETTABLE  R12 R10 K50  ; R12 := R10["ssid"]
+  545 [-]: CALL      R11 2 2      ; R11 := R11(R12)
+  546 [-]: GETUPVAL  R12 U7       ; R12 := U7
+  547 [-]: LT        0 R12 R11    ; if R12 < R11 then goto 549 else goto 552
+  548 [-]: JMP       3            ; PC += 3 (goto 552)
+  549 [-]: LOADBOOL  R12 0 0      ; R12 := false
+  550 [-]: LOADK     R13 K76      ; R13 := "ap ssid is too long"
+  551 [-]: RETURN    R12 3        ; return R12 to R13
+  552 [-]: NEWTABLE  R12 0 0      ; R12 := {} (size = 0,0)
+  553 [-]: GETTABLE  R13 R0 K50   ; R13 := R0["ssid"]
+  554 [-]: SETTABLE  R12 K77 R13  ; R12["group_name"] := R13
+  555 [-]: GETUPVAL  R13 U8       ; R13 := U8
+  556 [-]: CALL      R13 1 3      ; R13 to R14 := R13()
+  557 [-]: EQ        1 R13 K40    ; if R13 ~= false then goto 559 else goto 565
+  558 [-]: JMP       6            ; PC += 6 (goto 565)
+  559 [-]: EQ        1 R14 K78    ; if R14 ~= "RE" then goto 561 else goto 565
+  560 [-]: JMP       4            ; PC += 4 (goto 565)
+  561 [-]: GETUPVAL  R15 U9       ; R15 := U9
+  562 [-]: GETTABLE  R15 R15 K79  ; R15 := R15["cloud_update_feature_info"]
+  563 [-]: MOVE      R16 R12      ; R16 := R12
+  564 [-]: CALL      R15 2 1      ;  := R15(R16)
+  565 [-]: GETTABLE  R11 R0 K57   ; R11 := R0["password"]
+  566 [-]: TEST      R11 0        ; if R11 then goto 568 else goto 611
+  567 [-]: JMP       43           ; PC += 43 (goto 611)
+  568 [-]: GETTABLE  R11 R0 K57   ; R11 := R0["password"]
+  569 [-]: EQ        1 R11 K58    ; if R11 ~= "" then goto 571 else goto 579
+  570 [-]: JMP       8            ; PC += 8 (goto 579)
+  571 [-]: SETTABLE  R10 K59 K45  ; R10["encryption"] := "1"
+  572 [-]: GETUPVAL  R11 U6       ; R11 := U6
+  573 [-]: GETTABLE  R11 R11 K51  ; R11 := R11["bin"]
+  574 [-]: GETTABLE  R11 R11 K52  ; R11 := R11["b64decode"]
+  575 [-]: GETTABLE  R12 R0 K57   ; R12 := R0["password"]
+  576 [-]: CALL      R11 2 2      ; R11 := R11(R12)
+  577 [-]: SETTABLE  R10 K57 R11  ; R10["password"] := R11
+  578 [-]: JMP       1            ; PC += 1 (goto 580)
+  579 [-]: SETTABLE  R10 K59 K43  ; R10["encryption"] := "0"
+  580 [-]: GETUPVAL  R11 U4       ; R11 := U4
+  581 [-]: SELF      R11 R11 K37  ; R12 := R11; R11 := R11["get"]
+  582 [-]: LOADK     R13 K38      ; R13 := "wifi"
+  583 [-]: LOADK     R14 K39      ; R14 := "ap"
+  584 [-]: LOADK     R15 K57      ; R15 := "password"
+  585 [-]: CALL      R11 5 2      ; R11 := R11(R12 to R15)
+  586 [-]: GETTABLE  R12 R10 K57  ; R12 := R10["password"]
+  587 [-]: EQ        1 R11 R12    ; if R11 ~= R12 then goto 589 else goto 611
+  588 [-]: JMP       22           ; PC += 22 (goto 611)
+  589 [-]: GETGLOBAL R12 K28      ; R12 := os
+  590 [-]: GETTABLE  R12 R12 K80  ; R12 := R12["time"]
+  591 [-]: CALL      R12 1 2      ; R12 := R12()
+  592 [-]: LOADNIL   R13 R13      ; R13 := nil
+  593 [-]: GETUPVAL  R14 U10      ; R14 := U10
+  594 [-]: GETTABLE  R14 R14 K81  ; R14 := R14["access"]
+  595 [-]: GETUPVAL  R15 U11      ; R15 := U11
+  596 [-]: CALL      R14 2 2      ; R14 := R14(R15)
+  597 [-]: TEST      R14 0        ; if R14 then goto 599 else goto 601
+  598 [-]: JMP       2            ; PC += 2 (goto 601)
+  599 [-]: LOADK     R13 K45      ; R13 := "1"
+  600 [-]: JMP       1            ; PC += 1 (goto 602)
+  601 [-]: LOADK     R13 K43      ; R13 := "0"
+  602 [-]: GETGLOBAL R14 K4       ; R14 := require
+  603 [-]: LOADK     R15 K82      ; R15 := "luci.model.message_center"
+  604 [-]: CALL      R14 2 2      ; R14 := R14(R15)
+  605 [-]: GETTABLE  R14 R14 K83  ; R14 := R14["Msgcenter"]
+  606 [-]: CALL      R14 1 2      ; R14 := R14()
+  607 [-]: SELF      R15 R14 K84  ; R16 := R14; R15 := R14["set_wifi_pwd_chng_time"]
+  608 [-]: MOVE      R17 R12      ; R17 := R12
+  609 [-]: MOVE      R18 R13      ; R18 := R13
+  610 [-]: CALL      R15 4 1      ;  := R15(R16 to R18)
+  611 [-]: GETTABLE  R11 R0 K85   ; R11 := R0["enable_hide_ssid"]
+  612 [-]: EQ        1 R11 K2     ; if R11 ~= nil then goto 614 else goto 620
+  613 [-]: JMP       6            ; PC += 6 (goto 620)
+  614 [-]: GETTABLE  R11 R0 K85   ; R11 := R0["enable_hide_ssid"]
+  615 [-]: EQ        0 R11 K44    ; if R11 == true then goto 617 else goto 619
+  616 [-]: JMP       2            ; PC += 2 (goto 619)
+  617 [-]: SETTABLE  R10 K86 K45  ; R10["hidessid"] := "1"
+  618 [-]: JMP       1            ; PC += 1 (goto 620)
+  619 [-]: SETTABLE  R10 K86 K43  ; R10["hidessid"] := "0"
+  620 [-]: SELF      R11 R9 K87   ; R12 := R9; R11 := R9["set_ap"]
+  621 [-]: MOVE      R13 R10      ; R13 := R10
+  622 [-]: CALL      R11 3 1      ;  := R11(R12 to R13)
+  623 [-]: TEST      R6 0         ; if R6 then goto 625 else goto 634
+  624 [-]: JMP       9            ; PC += 9 (goto 634)
+  625 [-]: GETTABLE  R10 R6 K35   ; R10 := R6["enable"]
+  626 [-]: EQ        0 R10 K40    ; if R10 == false then goto 628 else goto 630
+  627 [-]: JMP       2            ; PC += 2 (goto 630)
+  628 [-]: SETTABLE  R6 K35 K43   ; R6["enable"] := "0"
+  629 [-]: JMP       1            ; PC += 1 (goto 631)
+  630 [-]: SETTABLE  R6 K35 K45   ; R6["enable"] := "1"
+  631 [-]: SELF      R10 R9 K88   ; R11 := R9; R10 := R9["set_radio_2g"]
+  632 [-]: MOVE      R12 R6       ; R12 := R6
+  633 [-]: CALL      R10 3 1      ;  := R10(R11 to R12)
+  634 [-]: TEST      R7 0         ; if R7 then goto 636 else goto 645
+  635 [-]: JMP       9            ; PC += 9 (goto 645)
+  636 [-]: GETTABLE  R10 R7 K35   ; R10 := R7["enable"]
+  637 [-]: EQ        0 R10 K40    ; if R10 == false then goto 639 else goto 641
+  638 [-]: JMP       2            ; PC += 2 (goto 641)
+  639 [-]: SETTABLE  R7 K35 K43   ; R7["enable"] := "0"
+  640 [-]: JMP       1            ; PC += 1 (goto 642)
+  641 [-]: SETTABLE  R7 K35 K45   ; R7["enable"] := "1"
+  642 [-]: SELF      R10 R9 K89   ; R11 := R9; R10 := R9["set_radio_5g"]
+  643 [-]: MOVE      R12 R7       ; R12 := R7
+  644 [-]: CALL      R10 3 1      ;  := R10(R11 to R12)
+  645 [-]: TEST      R8 0         ; if R8 then goto 647 else goto 656
+  646 [-]: JMP       9            ; PC += 9 (goto 656)
+  647 [-]: GETTABLE  R10 R8 K35   ; R10 := R8["enable"]
+  648 [-]: EQ        0 R10 K40    ; if R10 == false then goto 650 else goto 652
+  649 [-]: JMP       2            ; PC += 2 (goto 652)
+  650 [-]: SETTABLE  R8 K35 K43   ; R8["enable"] := "0"
+  651 [-]: JMP       1            ; PC += 1 (goto 653)
+  652 [-]: SETTABLE  R8 K35 K45   ; R8["enable"] := "1"
+  653 [-]: SELF      R10 R9 K90   ; R11 := R9; R10 := R9["set_radio_5g_2"]
+  654 [-]: MOVE      R12 R8       ; R12 := R8
+  655 [-]: CALL      R10 3 1      ;  := R10(R11 to R12)
+  656 [-]: LOADNIL   R10 R10      ; R10 := nil
+  657 [-]: TEST      R2 1         ; if not R2 then goto 659 else goto 667
+  658 [-]: JMP       8            ; PC += 8 (goto 667)
+  659 [-]: TEST      R3 1         ; if not R3 then goto 661 else goto 667
+  660 [-]: JMP       6            ; PC += 6 (goto 667)
+  661 [-]: TEST      R6 1         ; if not R6 then goto 663 else goto 667
+  662 [-]: JMP       4            ; PC += 4 (goto 667)
+  663 [-]: TEST      R7 1         ; if not R7 then goto 665 else goto 667
+  664 [-]: JMP       2            ; PC += 2 (goto 667)
+  665 [-]: TEST      R8 0         ; if R8 then goto 667 else goto 675
+  666 [-]: JMP       8            ; PC += 8 (goto 675)
+  667 [-]: SELF      R11 R9 K91   ; R12 := R9; R11 := R9["commit"]
+  668 [-]: CALL      R11 2 2      ; R11 := R11(R12)
+  669 [-]: MOVE      R10 R11      ; R10 := R11
+  670 [-]: TEST      R10 1        ; if not R10 then goto 672 else goto 675
+  671 [-]: JMP       3            ; PC += 3 (goto 675)
+  672 [-]: LOADBOOL  R11 0 0      ; R11 := false
+  673 [-]: LOADK     R12 K92      ; R12 := "uci commit failed."
+  674 [-]: RETURN    R11 3        ; return R11 to R12
+  675 [-]: LOADBOOL  R2 1 0       ; R2 := true
+  676 [-]: RETURN    R2 2         ; return R2
+  677 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 472
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["connect"]
+    2 [-]: CALL      R0 1 2       ; R0 := R0()
+    3 [-]: SELF      R1 R0 K1     ; R2 := R0; R1 := R0["call"]
+    4 [-]: LOADK     R3 K2        ; R3 := "sync"
+    5 [-]: LOADK     R4 K3        ; R4 := "list"
+    6 [-]: NEWTABLE  R5 0 0       ; R5 := {} (size = 0,0)
+    7 [-]: CALL      R1 5 2       ; R1 := R1(R2 to R5)
+    8 [-]: SELF      R2 R0 K4     ; R3 := R0; R2 := R0["close"]
+    9 [-]: CALL      R2 2 1       ;  := R2(R3)
+   10 [-]: GETGLOBAL R2 K5        ; R2 := pairs
+   11 [-]: MOVE      R3 R1        ; R3 := R1
+   12 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+   13 [-]: JMP       11           ; PC += 11 (goto 25)
+   14 [-]: TEST      R6 0         ; if R6 then goto 16 else goto 25
+   15 [-]: JMP       9            ; PC += 9 (goto 25)
+   16 [-]: GETTABLE  R7 R6 K6     ; R7 := R6["eth_backhual"]
+   17 [-]: TEST      R7 0         ; if R7 then goto 19 else goto 25
+   18 [-]: JMP       6            ; PC += 6 (goto 25)
+   19 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   20 [-]: GETTABLE  R7 R7 K7     ; R7 := R7["print"]
+   21 [-]: GETTABLE  R8 R6 K6     ; R8 := R6["eth_backhual"]
+   22 [-]: CALL      R7 2 1       ;  := R7(R8)
+   23 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   24 [-]: RETURN    R7 2         ; return R7
+   25 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 27
+   26 [-]: JMP       -13          ; PC += -13 (goto 14)
+   27 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   28 [-]: RETURN    R2 2         ; return R2
+   29 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 489
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.mode"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["is_iot_network_support"]
+    4 [-]: CALL      R1 1 2       ; R1 := R1()
+    5 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    6 [-]: EQ        0 R1 K3      ; if R1 == true then goto 8 else goto 70
+    7 [-]: JMP       62           ; PC += 62 (goto 70)
+    8 [-]: GETGLOBAL R3 K0        ; R3 := require
+    9 [-]: LOADK     R4 K4        ; R4 := "luci.model.app_wifi"
+   10 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   11 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["Wifi"]
+   12 [-]: CALL      R3 1 2       ; R3 := R3()
+   13 [-]: SELF      R4 R3 K6     ; R5 := R3; R4 := R3["get_iot"]
+   14 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   15 [-]: GETTABLE  R5 R4 K7     ; R5 := R4["enable"]
+   16 [-]: EQ        0 R5 K8      ; if R5 == "0" then goto 18 else goto 20
+   17 [-]: JMP       2            ; PC += 2 (goto 20)
+   18 [-]: SETTABLE  R2 K7 K9     ; R2["enable"] := false
+   19 [-]: JMP       1            ; PC += 1 (goto 21)
+   20 [-]: SETTABLE  R2 K7 K3     ; R2["enable"] := true
+   21 [-]: GETTABLE  R5 R4 K10    ; R5 := R4["ssid"]
+   22 [-]: TEST      R5 0         ; if R5 then goto 24 else goto 31
+   23 [-]: JMP       7            ; PC += 7 (goto 31)
+   24 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   25 [-]: GETTABLE  R5 R5 K11    ; R5 := R5["bin"]
+   26 [-]: GETTABLE  R5 R5 K12    ; R5 := R5["b64encode"]
+   27 [-]: GETTABLE  R6 R4 K10    ; R6 := R4["ssid"]
+   28 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   29 [-]: SETTABLE  R2 K10 R5    ; R2["ssid"] := R5
+   30 [-]: JMP       1            ; PC += 1 (goto 32)
+   31 [-]: SETTABLE  R2 K10 K13   ; R2["ssid"] := ""
+   32 [-]: GETTABLE  R5 R4 K14    ; R5 := R4["password"]
+   33 [-]: TEST      R5 0         ; if R5 then goto 35 else goto 45
+   34 [-]: JMP       10           ; PC += 10 (goto 45)
+   35 [-]: GETTABLE  R5 R4 K15    ; R5 := R4["encryption"]
+   36 [-]: EQ        0 R5 K16     ; if R5 == "1" then goto 38 else goto 45
+   37 [-]: JMP       7            ; PC += 7 (goto 45)
+   38 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   39 [-]: GETTABLE  R5 R5 K11    ; R5 := R5["bin"]
+   40 [-]: GETTABLE  R5 R5 K12    ; R5 := R5["b64encode"]
+   41 [-]: GETTABLE  R6 R4 K14    ; R6 := R4["password"]
+   42 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   43 [-]: SETTABLE  R2 K14 R5    ; R2["password"] := R5
+   44 [-]: JMP       1            ; PC += 1 (goto 46)
+   45 [-]: SETTABLE  R2 K14 K13   ; R2["password"] := ""
+   46 [-]: GETTABLE  R5 R4 K17    ; R5 := R4["enable_2g"]
+   47 [-]: EQ        0 R5 K8      ; if R5 == "0" then goto 49 else goto 51
+   48 [-]: JMP       2            ; PC += 2 (goto 51)
+   49 [-]: SETTABLE  R2 K17 K9    ; R2["enable_2g"] := false
+   50 [-]: JMP       1            ; PC += 1 (goto 52)
+   51 [-]: SETTABLE  R2 K17 K3    ; R2["enable_2g"] := true
+   52 [-]: GETTABLE  R5 R4 K18    ; R5 := R4["enable_5g"]
+   53 [-]: EQ        0 R5 K8      ; if R5 == "0" then goto 55 else goto 57
+   54 [-]: JMP       2            ; PC += 2 (goto 57)
+   55 [-]: SETTABLE  R2 K18 K9    ; R2["enable_5g"] := false
+   56 [-]: JMP       1            ; PC += 1 (goto 58)
+   57 [-]: SETTABLE  R2 K18 K3    ; R2["enable_5g"] := true
+   58 [-]: GETTABLE  R5 R4 K19    ; R5 := R4["enc_tencryptionype"]
+   59 [-]: EQ        0 R5 K8      ; if R5 == "0" then goto 61 else goto 63
+   60 [-]: JMP       2            ; PC += 2 (goto 63)
+   61 [-]: SETTABLE  R2 K20 K21   ; R2["encryption_mode"] := "none"
+   62 [-]: JMP       7            ; PC += 7 (goto 70)
+   63 [-]: GETTABLE  R5 R4 K22    ; R5 := R4["enc_type"]
+   64 [-]: EQ        0 R5 K23     ; if R5 == nil then goto 66 else goto 68
+   65 [-]: JMP       2            ; PC += 2 (goto 68)
+   66 [-]: SETTABLE  R2 K20 K24   ; R2["encryption_mode"] := "wpa2"
+   67 [-]: JMP       2            ; PC += 2 (goto 70)
+   68 [-]: GETTABLE  R5 R4 K22    ; R5 := R4["enc_type"]
+   69 [-]: SETTABLE  R2 K20 R5    ; R2["encryption_mode"] := R5
+   70 [-]: RETURN    R2 2         ; return R2
+   71 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 542
+; #Upvalues:       6
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  45
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["print"]
+    2 [-]: LOADK     R1 K1        ; R1 := "get_wifi: start."
+    3 [-]: CALL      R0 2 1       ;  := R0(R1)
+    4 [-]: GETGLOBAL R0 K2        ; R0 := require
+    5 [-]: LOADK     R1 K3        ; R1 := "luci.model.app_wifi"
+    6 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    7 [-]: GETTABLE  R0 R0 K4     ; R0 := R0["Wifi"]
+    8 [-]: CALL      R0 1 2       ; R0 := R0()
+    9 [-]: SELF      R1 R0 K5     ; R2 := R0; R1 := R0["get_all"]
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: SELF      R2 R0 K6     ; R3 := R0; R2 := R0["get_cur_channel"]
+   12 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   13 [-]: LOADNIL   R3 R14       ; R3 to R14 := nil
+   14 [-]: GETGLOBAL R15 K2       ; R15 := require
+   15 [-]: LOADK     R16 K7       ; R16 := "luci.model.mode"
+   16 [-]: CALL      R15 2 2      ; R15 := R15(R16)
+   17 [-]: GETTABLE  R16 R15 K8   ; R16 := R15["is_band_5g2_in_network"]
+   18 [-]: CALL      R16 1 2      ; R16 := R16()
+   19 [-]: GETTABLE  R17 R15 K9   ; R17 := R15["is_band_6g_in_network"]
+   20 [-]: CALL      R17 1 2      ; R17 := R17()
+   21 [-]: GETTABLE  R18 R15 K10  ; R18 := R15["is_band_6g2_in_network"]
+   22 [-]: CALL      R18 1 2      ; R18 := R18()
+   23 [-]: GETUPVAL  R19 U1       ; R19 := U1
+   24 [-]: CALL      R19 1 2      ; R19 := R19()
+   25 [-]: GETUPVAL  R20 U2       ; R20 := U2
+   26 [-]: GETTABLE  R20 R20 K11  ; R20 := R20["get"]
+   27 [-]: LOADK     R21 K12      ; R21 := "erp"
+   28 [-]: LOADK     R22 K13      ; R22 := "wifi_network"
+   29 [-]: LOADK     R23 K14      ; R23 := "enable"
+   30 [-]: CALL      R20 4 2      ; R20 := R20(R21 to R23)
+   31 [-]: TEST      R20 1        ; if not R20 then goto 33 else goto 34
+   32 [-]: JMP       1            ; PC += 1 (goto 34)
+   33 [-]: LOADK     R20 K15      ; R20 := Unknown_Type_Error
+   34 [-]: GETGLOBAL R21 K2       ; R21 := require
+   35 [-]: LOADK     R22 K7       ; R22 := "luci.model.mode"
+   36 [-]: CALL      R21 2 2      ; R21 := R21(R22)
+   37 [-]: GETTABLE  R22 R21 K16  ; R22 := R21["is_iot_support"]
+   38 [-]: CALL      R22 1 2      ; R22 := R22()
+   39 [-]: NEWTABLE  R23 0 0      ; R23 := {} (size = 0,0)
+   40 [-]: GETTABLE  R24 R1 K17   ; R24 := R1["ap"]
+   41 [-]: GETTABLE  R25 R24 K14  ; R25 := R24["enable"]
+   42 [-]: EQ        0 R25 K18    ; if R25 == "0" then goto 44 else goto 46
+   43 [-]: JMP       2            ; PC += 2 (goto 46)
+   44 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   45 [-]: JMP       1            ; PC += 1 (goto 47)
+   46 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   47 [-]: GETTABLE  R25 R24 K19  ; R25 := R24["enable_2g"]
+   48 [-]: EQ        1 R25 K18    ; if R25 ~= "0" then goto 50 else goto 52
+   49 [-]: JMP       2            ; PC += 2 (goto 52)
+   50 [-]: EQ        0 R20 K18    ; if R20 == "0" then goto 52 else goto 54
+   51 [-]: JMP       2            ; PC += 2 (goto 54)
+   52 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   53 [-]: JMP       6            ; PC += 6 (goto 60)
+   54 [-]: GETTABLE  R25 R24 K19  ; R25 := R24["enable_2g"]
+   55 [-]: EQ        0 R25 K20    ; if R25 == "1" then goto 57 else goto 59
+   56 [-]: JMP       2            ; PC += 2 (goto 59)
+   57 [-]: LOADBOOL  R4 1 0       ; R4 := true
+   58 [-]: JMP       1            ; PC += 1 (goto 60)
+   59 [-]: MOVE      R4 R3        ; R4 := R3
+   60 [-]: SETTABLE  R23 K14 R4   ; R23["enable"] := R4
+   61 [-]: GETUPVAL  R25 U3       ; R25 := U3
+   62 [-]: GETTABLE  R25 R25 K22  ; R25 := R25["bin"]
+   63 [-]: GETTABLE  R25 R25 K23  ; R25 := R25["b64encode"]
+   64 [-]: GETTABLE  R26 R24 K21  ; R26 := R24["ssid"]
+   65 [-]: CALL      R25 2 2      ; R25 := R25(R26)
+   66 [-]: SETTABLE  R23 K21 R25  ; R23["ssid"] := R25
+   67 [-]: GETTABLE  R25 R24 K24  ; R25 := R24["encryption"]
+   68 [-]: EQ        0 R25 K20    ; if R25 == "1" then goto 70 else goto 77
+   69 [-]: JMP       7            ; PC += 7 (goto 77)
+   70 [-]: GETUPVAL  R25 U3       ; R25 := U3
+   71 [-]: GETTABLE  R25 R25 K22  ; R25 := R25["bin"]
+   72 [-]: GETTABLE  R25 R25 K23  ; R25 := R25["b64encode"]
+   73 [-]: GETTABLE  R26 R24 K25  ; R26 := R24["password"]
+   74 [-]: CALL      R25 2 2      ; R25 := R25(R26)
+   75 [-]: SETTABLE  R23 K25 R25  ; R23["password"] := R25
+   76 [-]: JMP       1            ; PC += 1 (goto 78)
+   77 [-]: SETTABLE  R23 K25 K26  ; R23["password"] := ""
+   78 [-]: GETTABLE  R25 R24 K27  ; R25 := R24["hidessid"]
+   79 [-]: EQ        0 R25 K20    ; if R25 == "1" then goto 81 else goto 83
+   80 [-]: JMP       2            ; PC += 2 (goto 83)
+   81 [-]: SETTABLE  R23 K28 K29  ; R23["enable_hide_ssid"] := true
+   82 [-]: JMP       1            ; PC += 1 (goto 84)
+   83 [-]: SETTABLE  R23 K28 K30  ; R23["enable_hide_ssid"] := false
+   84 [-]: GETTABLE  R25 R1 K32   ; R25 := R1["radio_2g"]
+   85 [-]: GETTABLE  R25 R25 K33  ; R25 := R25["hwmode"]
+   86 [-]: TEST      R25 1        ; if not R25 then goto 88 else goto 89
+   87 [-]: JMP       1            ; PC += 1 (goto 89)
+   88 [-]: LOADK     R25 K34      ; R25 := "802.11b/g/n mixed"
+   89 [-]: SETTABLE  R23 K31 R25  ; R23["mode"] := R25
+   90 [-]: GETTABLE  R25 R1 K32   ; R25 := R1["radio_2g"]
+   91 [-]: GETTABLE  R25 R25 K36  ; R25 := R25["htmode"]
+   92 [-]: TEST      R25 1        ; if not R25 then goto 94 else goto 95
+   93 [-]: JMP       1            ; PC += 1 (goto 95)
+   94 [-]: LOADK     R25 K37      ; R25 := "Auto"
+   95 [-]: SETTABLE  R23 K35 R25  ; R23["channel_width"] := R25
+   96 [-]: GETTABLE  R25 R2 K39   ; R25 := R2["band2_4"]
+   97 [-]: GETTABLE  R25 R25 K38  ; R25 := R25["channel"]
+   98 [-]: TEST      R25 1        ; if not R25 then goto 100 else goto 101
+   99 [-]: JMP       1            ; PC += 1 (goto 101)
+  100 [-]: LOADK     R25 K40      ; R25 := Unknown_Type_Error
+  101 [-]: SETTABLE  R23 K38 R25  ; R23["channel"] := R25
+  102 [-]: NEWTABLE  R25 0 0      ; R25 := {} (size = 0,0)
+  103 [-]: GETTABLE  R26 R24 K41  ; R26 := R24["enable_5g"]
+  104 [-]: EQ        1 R26 K18    ; if R26 ~= "0" then goto 106 else goto 108
+  105 [-]: JMP       2            ; PC += 2 (goto 108)
+  106 [-]: EQ        0 R20 K18    ; if R20 == "0" then goto 108 else goto 110
+  107 [-]: JMP       2            ; PC += 2 (goto 110)
+  108 [-]: LOADBOOL  R5 0 0       ; R5 := false
+  109 [-]: JMP       6            ; PC += 6 (goto 116)
+  110 [-]: GETTABLE  R26 R24 K41  ; R26 := R24["enable_5g"]
+  111 [-]: EQ        0 R26 K20    ; if R26 == "1" then goto 113 else goto 115
+  112 [-]: JMP       2            ; PC += 2 (goto 115)
+  113 [-]: LOADBOOL  R5 1 0       ; R5 := true
+  114 [-]: JMP       1            ; PC += 1 (goto 116)
+  115 [-]: MOVE      R5 R3        ; R5 := R3
+  116 [-]: SETTABLE  R25 K14 R5   ; R25["enable"] := R5
+  117 [-]: GETUPVAL  R26 U3       ; R26 := U3
+  118 [-]: GETTABLE  R26 R26 K22  ; R26 := R26["bin"]
+  119 [-]: GETTABLE  R26 R26 K23  ; R26 := R26["b64encode"]
+  120 [-]: GETTABLE  R27 R24 K21  ; R27 := R24["ssid"]
+  121 [-]: CALL      R26 2 2      ; R26 := R26(R27)
+  122 [-]: SETTABLE  R25 K21 R26  ; R25["ssid"] := R26
+  123 [-]: GETTABLE  R26 R24 K24  ; R26 := R24["encryption"]
+  124 [-]: EQ        0 R26 K20    ; if R26 == "1" then goto 126 else goto 133
+  125 [-]: JMP       7            ; PC += 7 (goto 133)
+  126 [-]: GETUPVAL  R26 U3       ; R26 := U3
+  127 [-]: GETTABLE  R26 R26 K22  ; R26 := R26["bin"]
+  128 [-]: GETTABLE  R26 R26 K23  ; R26 := R26["b64encode"]
+  129 [-]: GETTABLE  R27 R24 K25  ; R27 := R24["password"]
+  130 [-]: CALL      R26 2 2      ; R26 := R26(R27)
+  131 [-]: SETTABLE  R25 K25 R26  ; R25["password"] := R26
+  132 [-]: JMP       1            ; PC += 1 (goto 134)
+  133 [-]: SETTABLE  R25 K25 K26  ; R25["password"] := ""
+  134 [-]: GETTABLE  R26 R24 K27  ; R26 := R24["hidessid"]
+  135 [-]: EQ        0 R26 K20    ; if R26 == "1" then goto 137 else goto 139
+  136 [-]: JMP       2            ; PC += 2 (goto 139)
+  137 [-]: SETTABLE  R25 K28 K29  ; R25["enable_hide_ssid"] := true
+  138 [-]: JMP       1            ; PC += 1 (goto 140)
+  139 [-]: SETTABLE  R25 K28 K30  ; R25["enable_hide_ssid"] := false
+  140 [-]: GETTABLE  R26 R1 K42   ; R26 := R1["radio_5g"]
+  141 [-]: GETTABLE  R26 R26 K33  ; R26 := R26["hwmode"]
+  142 [-]: TEST      R26 1        ; if not R26 then goto 144 else goto 145
+  143 [-]: JMP       1            ; PC += 1 (goto 145)
+  144 [-]: LOADK     R26 K34      ; R26 := "802.11b/g/n mixed"
+  145 [-]: SETTABLE  R25 K31 R26  ; R25["mode"] := R26
+  146 [-]: GETTABLE  R26 R1 K42   ; R26 := R1["radio_5g"]
+  147 [-]: GETTABLE  R26 R26 K36  ; R26 := R26["htmode"]
+  148 [-]: TEST      R26 1        ; if not R26 then goto 150 else goto 151
+  149 [-]: JMP       1            ; PC += 1 (goto 151)
+  150 [-]: LOADK     R26 K37      ; R26 := "Auto"
+  151 [-]: SETTABLE  R25 K35 R26  ; R25["channel_width"] := R26
+  152 [-]: GETTABLE  R26 R2 K43   ; R26 := R2["band5_1"]
+  153 [-]: GETTABLE  R26 R26 K38  ; R26 := R26["channel"]
+  154 [-]: TEST      R26 1        ; if not R26 then goto 156 else goto 157
+  155 [-]: JMP       1            ; PC += 1 (goto 157)
+  156 [-]: LOADK     R26 K40      ; R26 := Unknown_Type_Error
+  157 [-]: SETTABLE  R25 K38 R26  ; R25["channel"] := R26
+  158 [-]: NEWTABLE  R26 0 0      ; R26 := {} (size = 0,0)
+  159 [-]: GETTABLE  R27 R1 K44   ; R27 := R1["guest"]
+  160 [-]: GETTABLE  R28 R27 K14  ; R28 := R27["enable"]
+  161 [-]: EQ        0 R28 K20    ; if R28 == "1" then goto 163 else goto 165
+  162 [-]: JMP       2            ; PC += 2 (goto 165)
+  163 [-]: LOADBOOL  R9 1 0       ; R9 := true
+  164 [-]: JMP       1            ; PC += 1 (goto 166)
+  165 [-]: LOADBOOL  R9 0 0       ; R9 := false
+  166 [-]: EQ        0 R9 K29     ; if R9 == true then goto 168 else goto 182
+  167 [-]: JMP       14           ; PC += 14 (goto 182)
+  168 [-]: GETTABLE  R28 R27 K19  ; R28 := R27["enable_2g"]
+  169 [-]: EQ        1 R28 K18    ; if R28 ~= "0" then goto 171 else goto 173
+  170 [-]: JMP       2            ; PC += 2 (goto 173)
+  171 [-]: EQ        0 R20 K18    ; if R20 == "0" then goto 173 else goto 175
+  172 [-]: JMP       2            ; PC += 2 (goto 175)
+  173 [-]: LOADBOOL  R10 0 0      ; R10 := false
+  174 [-]: JMP       10           ; PC += 10 (goto 185)
+  175 [-]: GETTABLE  R28 R27 K19  ; R28 := R27["enable_2g"]
+  176 [-]: EQ        0 R28 K20    ; if R28 == "1" then goto 178 else goto 180
+  177 [-]: JMP       2            ; PC += 2 (goto 180)
+  178 [-]: LOADBOOL  R10 1 0      ; R10 := true
+  179 [-]: JMP       5            ; PC += 5 (goto 185)
+  180 [-]: MOVE      R10 R9       ; R10 := R9
+  181 [-]: JMP       3            ; PC += 3 (goto 185)
+  182 [-]: EQ        0 R9 K30     ; if R9 == false then goto 184 else goto 185
+  183 [-]: JMP       1            ; PC += 1 (goto 185)
+  184 [-]: LOADBOOL  R10 0 0      ; R10 := false
+  185 [-]: SETTABLE  R26 K14 R10  ; R26["enable"] := R10
+  186 [-]: GETUPVAL  R28 U3       ; R28 := U3
+  187 [-]: GETTABLE  R28 R28 K22  ; R28 := R28["bin"]
+  188 [-]: GETTABLE  R28 R28 K23  ; R28 := R28["b64encode"]
+  189 [-]: GETTABLE  R29 R27 K21  ; R29 := R27["ssid"]
+  190 [-]: CALL      R28 2 2      ; R28 := R28(R29)
+  191 [-]: SETTABLE  R26 K21 R28  ; R26["ssid"] := R28
+  192 [-]: GETTABLE  R28 R27 K24  ; R28 := R27["encryption"]
+  193 [-]: EQ        0 R28 K20    ; if R28 == "1" then goto 195 else goto 202
+  194 [-]: JMP       7            ; PC += 7 (goto 202)
+  195 [-]: GETUPVAL  R28 U3       ; R28 := U3
+  196 [-]: GETTABLE  R28 R28 K22  ; R28 := R28["bin"]
+  197 [-]: GETTABLE  R28 R28 K23  ; R28 := R28["b64encode"]
+  198 [-]: GETTABLE  R29 R27 K25  ; R29 := R27["password"]
+  199 [-]: CALL      R28 2 2      ; R28 := R28(R29)
+  200 [-]: SETTABLE  R26 K25 R28  ; R26["password"] := R28
+  201 [-]: JMP       1            ; PC += 1 (goto 203)
+  202 [-]: SETTABLE  R26 K25 K26  ; R26["password"] := ""
+  203 [-]: NEWTABLE  R28 0 0      ; R28 := {} (size = 0,0)
+  204 [-]: EQ        0 R9 K29     ; if R9 == true then goto 206 else goto 220
+  205 [-]: JMP       14           ; PC += 14 (goto 220)
+  206 [-]: GETTABLE  R29 R27 K41  ; R29 := R27["enable_5g"]
+  207 [-]: EQ        1 R29 K18    ; if R29 ~= "0" then goto 209 else goto 211
+  208 [-]: JMP       2            ; PC += 2 (goto 211)
+  209 [-]: EQ        0 R20 K18    ; if R20 == "0" then goto 211 else goto 213
+  210 [-]: JMP       2            ; PC += 2 (goto 213)
+  211 [-]: LOADBOOL  R11 0 0      ; R11 := false
+  212 [-]: JMP       10           ; PC += 10 (goto 223)
+  213 [-]: GETTABLE  R29 R27 K41  ; R29 := R27["enable_5g"]
+  214 [-]: EQ        0 R29 K20    ; if R29 == "1" then goto 216 else goto 218
+  215 [-]: JMP       2            ; PC += 2 (goto 218)
+  216 [-]: LOADBOOL  R11 1 0      ; R11 := true
+  217 [-]: JMP       5            ; PC += 5 (goto 223)
+  218 [-]: MOVE      R11 R9       ; R11 := R9
+  219 [-]: JMP       3            ; PC += 3 (goto 223)
+  220 [-]: EQ        0 R9 K30     ; if R9 == false then goto 222 else goto 223
+  221 [-]: JMP       1            ; PC += 1 (goto 223)
+  222 [-]: LOADBOOL  R11 0 0      ; R11 := false
+  223 [-]: SETTABLE  R28 K14 R11  ; R28["enable"] := R11
+  224 [-]: GETUPVAL  R29 U3       ; R29 := U3
+  225 [-]: GETTABLE  R29 R29 K22  ; R29 := R29["bin"]
+  226 [-]: GETTABLE  R29 R29 K23  ; R29 := R29["b64encode"]
+  227 [-]: GETTABLE  R30 R27 K21  ; R30 := R27["ssid"]
+  228 [-]: CALL      R29 2 2      ; R29 := R29(R30)
+  229 [-]: SETTABLE  R28 K21 R29  ; R28["ssid"] := R29
+  230 [-]: GETTABLE  R29 R27 K24  ; R29 := R27["encryption"]
+  231 [-]: EQ        0 R29 K20    ; if R29 == "1" then goto 233 else goto 240
+  232 [-]: JMP       7            ; PC += 7 (goto 240)
+  233 [-]: GETUPVAL  R29 U3       ; R29 := U3
+  234 [-]: GETTABLE  R29 R29 K22  ; R29 := R29["bin"]
+  235 [-]: GETTABLE  R29 R29 K23  ; R29 := R29["b64encode"]
+  236 [-]: GETTABLE  R30 R27 K25  ; R30 := R27["password"]
+  237 [-]: CALL      R29 2 2      ; R29 := R29(R30)
+  238 [-]: SETTABLE  R28 K25 R29  ; R28["password"] := R29
+  239 [-]: JMP       1            ; PC += 1 (goto 241)
+  240 [-]: SETTABLE  R28 K25 K26  ; R28["password"] := ""
+  241 [-]: GETUPVAL  R29 U2       ; R29 := U2
+  242 [-]: SELF      R29 R29 K11  ; R30 := R29; R29 := R29["get"]
+  243 [-]: LOADK     R31 K45      ; R31 := "sysmode"
+  244 [-]: LOADK     R32 K45      ; R32 := "sysmode"
+  245 [-]: LOADK     R33 K31      ; R33 := "mode"
+  246 [-]: CALL      R29 5 2      ; R29 := R29(R30 to R33)
+  247 [-]: TEST      R29 1        ; if not R29 then goto 249 else goto 250
+  248 [-]: JMP       1            ; PC += 1 (goto 250)
+  249 [-]: LOADK     R29 K46      ; R29 := "Router"
+  250 [-]: EQ        0 R29 K46    ; if R29 == "Router" then goto 252 else goto 274
+  251 [-]: JMP       22           ; PC += 22 (goto 274)
+  252 [-]: GETTABLE  R30 R27 K47  ; R30 := R27["vlan_id"]
+  253 [-]: EQ        1 R30 K48    ; if R30 ~= nil then goto 255 else goto 263
+  254 [-]: JMP       8            ; PC += 8 (goto 263)
+  255 [-]: GETGLOBAL R30 K49      ; R30 := tonumber
+  256 [-]: GETTABLE  R31 R27 K47  ; R31 := R27["vlan_id"]
+  257 [-]: CALL      R30 2 2      ; R30 := R30(R31)
+  258 [-]: SETTABLE  R26 K47 R30  ; R26["vlan_id"] := R30
+  259 [-]: GETGLOBAL R30 K49      ; R30 := tonumber
+  260 [-]: GETTABLE  R31 R27 K47  ; R31 := R27["vlan_id"]
+  261 [-]: CALL      R30 2 2      ; R30 := R30(R31)
+  262 [-]: SETTABLE  R28 K47 R30  ; R28["vlan_id"] := R30
+  263 [-]: SETTABLE  R26 K50 R19  ; R26["need_set_vlan"] := R19
+  264 [-]: SETTABLE  R28 K50 R19  ; R28["need_set_vlan"] := R19
+  265 [-]: GETUPVAL  R30 U4       ; R30 := U4
+  266 [-]: GETTABLE  R30 R30 K51  ; R30 := R30["sys_info"]
+  267 [-]: LOADK     R31 K52      ; R31 := "luci_app:guest-eth"
+  268 [-]: LOADK     R32 K53      ; R32 := "guest network need set vlan state "
+  269 [-]: GETGLOBAL R33 K54      ; R33 := tostring
+  270 [-]: MOVE      R34 R19      ; R34 := R19
+  271 [-]: CALL      R33 2 2      ; R33 := R33(R34)
+  272 [-]: CONCAT    R32 R32 R33  ; R32 := concat(R32 to R33)
+  273 [-]: CALL      R30 3 1      ;  := R30(R31 to R32)
+  274 [-]: NEWTABLE  R30 0 0      ; R30 := {} (size = 0,0)
+  275 [-]: EQ        0 R22 K29    ; if R22 == true then goto 277 else goto 280
+  276 [-]: JMP       3            ; PC += 3 (goto 280)
+  277 [-]: GETUPVAL  R31 U5       ; R31 := U5
+  278 [-]: CALL      R31 1 2      ; R31 := R31()
+  279 [-]: MOVE      R30 R31      ; R30 := R31
+  280 [-]: SELF      R31 R0 K55   ; R32 := R0; R31 := R0["get_backhaul_channel"]
+  281 [-]: CALL      R31 2 2      ; R31 := R31(R32)
+  282 [-]: NEWTABLE  R32 0 0      ; R32 := {} (size = 0,0)
+  283 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  284 [-]: SETTABLE  R32 K39 R33  ; R32["band2_4"] := R33
+  285 [-]: GETTABLE  R33 R32 K39  ; R33 := R32["band2_4"]
+  286 [-]: SETTABLE  R33 K56 R23  ; R33["host"] := R23
+  287 [-]: GETTABLE  R33 R32 K39  ; R33 := R32["band2_4"]
+  288 [-]: GETTABLE  R34 R31 K39  ; R34 := R31["band2_4"]
+  289 [-]: SETTABLE  R33 K57 R34  ; R33["backhaul"] := R34
+  290 [-]: GETTABLE  R33 R32 K39  ; R33 := R32["band2_4"]
+  291 [-]: SETTABLE  R33 K44 R26  ; R33["guest"] := R26
+  292 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  293 [-]: SETTABLE  R32 K43 R33  ; R32["band5_1"] := R33
+  294 [-]: GETTABLE  R33 R32 K43  ; R33 := R32["band5_1"]
+  295 [-]: SETTABLE  R33 K56 R25  ; R33["host"] := R25
+  296 [-]: GETTABLE  R33 R32 K43  ; R33 := R32["band5_1"]
+  297 [-]: GETTABLE  R34 R31 K43  ; R34 := R31["band5_1"]
+  298 [-]: SETTABLE  R33 K57 R34  ; R33["backhaul"] := R34
+  299 [-]: GETTABLE  R33 R32 K43  ; R33 := R32["band5_1"]
+  300 [-]: SETTABLE  R33 K44 R28  ; R33["guest"] := R28
+  301 [-]: EQ        0 R16 K29    ; if R16 == true then goto 303 else goto 448
+  302 [-]: JMP       145          ; PC += 145 (goto 448)
+  303 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  304 [-]: GETTABLE  R34 R24 K58  ; R34 := R24["enable_5g2"]
+  305 [-]: EQ        1 R34 K18    ; if R34 ~= "0" then goto 307 else goto 309
+  306 [-]: JMP       2            ; PC += 2 (goto 309)
+  307 [-]: EQ        0 R20 K18    ; if R20 == "0" then goto 309 else goto 312
+  308 [-]: JMP       3            ; PC += 3 (goto 312)
+  309 [-]: LOADBOOL  R34 0 0      ; R34 := false
+  310 [-]: SETGLOBAL R34 K59      ; host_enable_5g2 := R34
+  311 [-]: JMP       7            ; PC += 7 (goto 319)
+  312 [-]: GETTABLE  R34 R24 K58  ; R34 := R24["enable_5g2"]
+  313 [-]: EQ        0 R34 K20    ; if R34 == "1" then goto 315 else goto 318
+  314 [-]: JMP       3            ; PC += 3 (goto 318)
+  315 [-]: LOADBOOL  R34 1 0      ; R34 := true
+  316 [-]: SETGLOBAL R34 K59      ; host_enable_5g2 := R34
+  317 [-]: JMP       1            ; PC += 1 (goto 319)
+  318 [-]: MOVE      R6 R5        ; R6 := R5
+  319 [-]: GETGLOBAL R34 K59      ; R34 := host_enable_5g2
+  320 [-]: TEST      R34 1        ; if not R34 then goto 322 else goto 323
+  321 [-]: JMP       1            ; PC += 1 (goto 323)
+  322 [-]: LOADBOOL  R34 0 0      ; R34 := false
+  323 [-]: SETTABLE  R33 K14 R34  ; R33["enable"] := R34
+  324 [-]: GETUPVAL  R34 U3       ; R34 := U3
+  325 [-]: GETTABLE  R34 R34 K22  ; R34 := R34["bin"]
+  326 [-]: GETTABLE  R34 R34 K23  ; R34 := R34["b64encode"]
+  327 [-]: GETTABLE  R35 R24 K21  ; R35 := R24["ssid"]
+  328 [-]: CALL      R34 2 2      ; R34 := R34(R35)
+  329 [-]: TEST      R34 1        ; if not R34 then goto 331 else goto 332
+  330 [-]: JMP       1            ; PC += 1 (goto 332)
+  331 [-]: LOADK     R34 K26      ; R34 := ""
+  332 [-]: SETTABLE  R33 K21 R34  ; R33["ssid"] := R34
+  333 [-]: GETTABLE  R34 R24 K24  ; R34 := R24["encryption"]
+  334 [-]: EQ        0 R34 K20    ; if R34 == "1" then goto 336 else goto 343
+  335 [-]: JMP       7            ; PC += 7 (goto 343)
+  336 [-]: GETUPVAL  R34 U3       ; R34 := U3
+  337 [-]: GETTABLE  R34 R34 K22  ; R34 := R34["bin"]
+  338 [-]: GETTABLE  R34 R34 K23  ; R34 := R34["b64encode"]
+  339 [-]: GETTABLE  R35 R24 K25  ; R35 := R24["password"]
+  340 [-]: CALL      R34 2 2      ; R34 := R34(R35)
+  341 [-]: SETTABLE  R33 K25 R34  ; R33["password"] := R34
+  342 [-]: JMP       1            ; PC += 1 (goto 344)
+  343 [-]: SETTABLE  R33 K25 K26  ; R33["password"] := ""
+  344 [-]: GETTABLE  R34 R24 K27  ; R34 := R24["hidessid"]
+  345 [-]: EQ        0 R34 K20    ; if R34 == "1" then goto 347 else goto 349
+  346 [-]: JMP       2            ; PC += 2 (goto 349)
+  347 [-]: SETTABLE  R33 K28 K29  ; R33["enable_hide_ssid"] := true
+  348 [-]: JMP       1            ; PC += 1 (goto 350)
+  349 [-]: SETTABLE  R33 K28 K30  ; R33["enable_hide_ssid"] := false
+  350 [-]: GETTABLE  R34 R1 K60   ; R34 := R1["radio_5g_2"]
+  351 [-]: GETTABLE  R34 R34 K33  ; R34 := R34["hwmode"]
+  352 [-]: TEST      R34 1        ; if not R34 then goto 354 else goto 355
+  353 [-]: JMP       1            ; PC += 1 (goto 355)
+  354 [-]: LOADK     R34 K34      ; R34 := "802.11b/g/n mixed"
+  355 [-]: SETTABLE  R33 K31 R34  ; R33["mode"] := R34
+  356 [-]: GETTABLE  R34 R1 K60   ; R34 := R1["radio_5g_2"]
+  357 [-]: GETTABLE  R34 R34 K36  ; R34 := R34["htmode"]
+  358 [-]: TEST      R34 1        ; if not R34 then goto 360 else goto 361
+  359 [-]: JMP       1            ; PC += 1 (goto 361)
+  360 [-]: LOADK     R34 K37      ; R34 := "Auto"
+  361 [-]: SETTABLE  R33 K35 R34  ; R33["channel_width"] := R34
+  362 [-]: GETTABLE  R34 R2 K61   ; R34 := R2["band5_2"]
+  363 [-]: TEST      R34 0        ; if R34 then goto 365 else goto 369
+  364 [-]: JMP       4            ; PC += 4 (goto 369)
+  365 [-]: GETTABLE  R34 R2 K61   ; R34 := R2["band5_2"]
+  366 [-]: GETTABLE  R34 R34 K38  ; R34 := R34["channel"]
+  367 [-]: TEST      R34 1        ; if not R34 then goto 369 else goto 370
+  368 [-]: JMP       1            ; PC += 1 (goto 370)
+  369 [-]: LOADK     R34 K40      ; R34 := Unknown_Type_Error
+  370 [-]: SETTABLE  R33 K38 R34  ; R33["channel"] := R34
+  371 [-]: GETTABLE  R34 R21 K62  ; R34 := R21["isp_provider_get"]
+  372 [-]: CALL      R34 1 2      ; R34 := R34()
+  373 [-]: EQ        1 R34 K48    ; if R34 ~= nil then goto 375 else goto 385
+  374 [-]: JMP       10           ; PC += 10 (goto 385)
+  375 [-]: EQ        0 R34 K63    ; if R34 == "nzvdf" then goto 377 else goto 385
+  376 [-]: JMP       8            ; PC += 8 (goto 385)
+  377 [-]: SELF      R35 R0 K64   ; R36 := R0; R35 := R0["get_supported_channel_all"]
+  378 [-]: CALL      R35 2 2      ; R35 := R35(R36)
+  379 [-]: GETTABLE  R36 R35 K39  ; R36 := R35["band2_4"]
+  380 [-]: SETTABLE  R23 K65 R36  ; R23["support_channel"] := R36
+  381 [-]: GETTABLE  R36 R35 K43  ; R36 := R35["band5_1"]
+  382 [-]: SETTABLE  R25 K65 R36  ; R25["support_channel"] := R36
+  383 [-]: GETTABLE  R36 R35 K61  ; R36 := R35["band5_2"]
+  384 [-]: SETTABLE  R33 K65 R36  ; R33["support_channel"] := R36
+  385 [-]: NEWTABLE  R35 0 0      ; R35 := {} (size = 0,0)
+  386 [-]: EQ        0 R9 K29     ; if R9 == true then goto 388 else goto 403
+  387 [-]: JMP       15           ; PC += 15 (goto 403)
+  388 [-]: GETTABLE  R36 R27 K58  ; R36 := R27["enable_5g2"]
+  389 [-]: EQ        1 R36 K18    ; if R36 ~= "0" then goto 391 else goto 393
+  390 [-]: JMP       2            ; PC += 2 (goto 393)
+  391 [-]: EQ        0 R20 K18    ; if R20 == "0" then goto 393 else goto 396
+  392 [-]: JMP       3            ; PC += 3 (goto 396)
+  393 [-]: LOADBOOL  R36 0 0      ; R36 := false
+  394 [-]: SETGLOBAL R36 K66      ; guest_enable_5g2 := R36
+  395 [-]: JMP       10           ; PC += 10 (goto 406)
+  396 [-]: GETTABLE  R36 R27 K58  ; R36 := R27["enable_5g2"]
+  397 [-]: EQ        0 R36 K20    ; if R36 == "1" then goto 399 else goto 401
+  398 [-]: JMP       2            ; PC += 2 (goto 401)
+  399 [-]: LOADBOOL  R12 1 0      ; R12 := true
+  400 [-]: JMP       5            ; PC += 5 (goto 406)
+  401 [-]: MOVE      R12 R11      ; R12 := R11
+  402 [-]: JMP       3            ; PC += 3 (goto 406)
+  403 [-]: EQ        0 R9 K30     ; if R9 == false then goto 405 else goto 406
+  404 [-]: JMP       1            ; PC += 1 (goto 406)
+  405 [-]: LOADBOOL  R12 0 0      ; R12 := false
+  406 [-]: TESTSET   R36 R12 1    ; if R12 then R36 := R12 ; goto 409 else goto 408
+  407 [-]: JMP       1            ; PC += 1 (goto 409)
+  408 [-]: LOADBOOL  R36 0 0      ; R36 := false
+  409 [-]: SETTABLE  R35 K14 R36  ; R35["enable"] := R36
+  410 [-]: GETUPVAL  R36 U3       ; R36 := U3
+  411 [-]: GETTABLE  R36 R36 K22  ; R36 := R36["bin"]
+  412 [-]: GETTABLE  R36 R36 K23  ; R36 := R36["b64encode"]
+  413 [-]: GETTABLE  R37 R27 K21  ; R37 := R27["ssid"]
+  414 [-]: CALL      R36 2 2      ; R36 := R36(R37)
+  415 [-]: TEST      R36 1        ; if not R36 then goto 417 else goto 418
+  416 [-]: JMP       1            ; PC += 1 (goto 418)
+  417 [-]: LOADK     R36 K26      ; R36 := ""
+  418 [-]: SETTABLE  R35 K21 R36  ; R35["ssid"] := R36
+  419 [-]: GETTABLE  R36 R27 K24  ; R36 := R27["encryption"]
+  420 [-]: EQ        0 R36 K20    ; if R36 == "1" then goto 422 else goto 429
+  421 [-]: JMP       7            ; PC += 7 (goto 429)
+  422 [-]: GETUPVAL  R36 U3       ; R36 := U3
+  423 [-]: GETTABLE  R36 R36 K22  ; R36 := R36["bin"]
+  424 [-]: GETTABLE  R36 R36 K23  ; R36 := R36["b64encode"]
+  425 [-]: GETTABLE  R37 R27 K25  ; R37 := R27["password"]
+  426 [-]: CALL      R36 2 2      ; R36 := R36(R37)
+  427 [-]: SETTABLE  R35 K25 R36  ; R35["password"] := R36
+  428 [-]: JMP       1            ; PC += 1 (goto 430)
+  429 [-]: SETTABLE  R35 K25 K26  ; R35["password"] := ""
+  430 [-]: NEWTABLE  R36 0 0      ; R36 := {} (size = 0,0)
+  431 [-]: SETTABLE  R32 K61 R36  ; R32["band5_2"] := R36
+  432 [-]: GETTABLE  R36 R32 K61  ; R36 := R32["band5_2"]
+  433 [-]: TESTSET   R37 R33 1    ; if R33 then R37 := R33 ; goto 436 else goto 435
+  434 [-]: JMP       1            ; PC += 1 (goto 436)
+  435 [-]: LOADK     R37 K26      ; R37 := ""
+  436 [-]: SETTABLE  R36 K56 R37  ; R36["host"] := R37
+  437 [-]: GETTABLE  R36 R32 K61  ; R36 := R32["band5_2"]
+  438 [-]: TESTSET   R37 R35 1    ; if R35 then R37 := R35 ; goto 441 else goto 440
+  439 [-]: JMP       1            ; PC += 1 (goto 441)
+  440 [-]: LOADK     R37 K26      ; R37 := ""
+  441 [-]: SETTABLE  R36 K44 R37  ; R36["guest"] := R37
+  442 [-]: GETTABLE  R36 R32 K61  ; R36 := R32["band5_2"]
+  443 [-]: GETTABLE  R37 R31 K61  ; R37 := R31["band5_2"]
+  444 [-]: TEST      R37 1        ; if not R37 then goto 446 else goto 447
+  445 [-]: JMP       1            ; PC += 1 (goto 447)
+  446 [-]: LOADK     R37 K26      ; R37 := ""
+  447 [-]: SETTABLE  R36 K57 R37  ; R36["backhaul"] := R37
+  448 [-]: EQ        0 R17 K29    ; if R17 == true then goto 450 else goto 577
+  449 [-]: JMP       127          ; PC += 127 (goto 577)
+  450 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  451 [-]: GETTABLE  R34 R24 K67  ; R34 := R24["enable_6g"]
+  452 [-]: EQ        1 R34 K18    ; if R34 ~= "0" then goto 454 else goto 456
+  453 [-]: JMP       2            ; PC += 2 (goto 456)
+  454 [-]: EQ        0 R20 K18    ; if R20 == "0" then goto 456 else goto 458
+  455 [-]: JMP       2            ; PC += 2 (goto 458)
+  456 [-]: LOADBOOL  R7 0 0       ; R7 := false
+  457 [-]: JMP       6            ; PC += 6 (goto 464)
+  458 [-]: GETTABLE  R34 R24 K67  ; R34 := R24["enable_6g"]
+  459 [-]: EQ        0 R34 K20    ; if R34 == "1" then goto 461 else goto 463
+  460 [-]: JMP       2            ; PC += 2 (goto 463)
+  461 [-]: LOADBOOL  R7 1 0       ; R7 := true
+  462 [-]: JMP       1            ; PC += 1 (goto 464)
+  463 [-]: LOADBOOL  R7 0 0       ; R7 := false
+  464 [-]: SETTABLE  R33 K14 R7   ; R33["enable"] := R7
+  465 [-]: GETTABLE  R34 R24 K68  ; R34 := R24["ssid_6g"]
+  466 [-]: EQ        1 R34 K48    ; if R34 ~= nil then goto 468 else goto 474
+  467 [-]: JMP       6            ; PC += 6 (goto 474)
+  468 [-]: GETUPVAL  R34 U3       ; R34 := U3
+  469 [-]: GETTABLE  R34 R34 K22  ; R34 := R34["bin"]
+  470 [-]: GETTABLE  R34 R34 K23  ; R34 := R34["b64encode"]
+  471 [-]: GETTABLE  R35 R24 K68  ; R35 := R24["ssid_6g"]
+  472 [-]: CALL      R34 2 2      ; R34 := R34(R35)
+  473 [-]: SETTABLE  R33 K21 R34  ; R33["ssid"] := R34
+  474 [-]: GETTABLE  R34 R24 K69  ; R34 := R24["encryption_6g"]
+  475 [-]: EQ        0 R34 K20    ; if R34 == "1" then goto 477 else goto 487
+  476 [-]: JMP       10           ; PC += 10 (goto 487)
+  477 [-]: GETTABLE  R34 R24 K70  ; R34 := R24["password_6g"]
+  478 [-]: EQ        1 R34 K48    ; if R34 ~= nil then goto 480 else goto 487
+  479 [-]: JMP       7            ; PC += 7 (goto 487)
+  480 [-]: GETUPVAL  R34 U3       ; R34 := U3
+  481 [-]: GETTABLE  R34 R34 K22  ; R34 := R34["bin"]
+  482 [-]: GETTABLE  R34 R34 K23  ; R34 := R34["b64encode"]
+  483 [-]: GETTABLE  R35 R24 K70  ; R35 := R24["password_6g"]
+  484 [-]: CALL      R34 2 2      ; R34 := R34(R35)
+  485 [-]: SETTABLE  R33 K25 R34  ; R33["password"] := R34
+  486 [-]: JMP       1            ; PC += 1 (goto 488)
+  487 [-]: SETTABLE  R33 K25 K26  ; R33["password"] := ""
+  488 [-]: GETTABLE  R34 R24 K71  ; R34 := R24["hidessid_6g"]
+  489 [-]: EQ        0 R34 K20    ; if R34 == "1" then goto 491 else goto 493
+  490 [-]: JMP       2            ; PC += 2 (goto 493)
+  491 [-]: SETTABLE  R33 K28 K29  ; R33["enable_hide_ssid"] := true
+  492 [-]: JMP       1            ; PC += 1 (goto 494)
+  493 [-]: SETTABLE  R33 K28 K30  ; R33["enable_hide_ssid"] := false
+  494 [-]: GETTABLE  R34 R1 K72   ; R34 := R1["radio_6g"]
+  495 [-]: GETTABLE  R34 R34 K33  ; R34 := R34["hwmode"]
+  496 [-]: TEST      R34 1        ; if not R34 then goto 498 else goto 499
+  497 [-]: JMP       1            ; PC += 1 (goto 499)
+  498 [-]: LOADK     R34 K34      ; R34 := "802.11b/g/n mixed"
+  499 [-]: SETTABLE  R33 K31 R34  ; R33["mode"] := R34
+  500 [-]: GETTABLE  R34 R1 K72   ; R34 := R1["radio_6g"]
+  501 [-]: GETTABLE  R34 R34 K36  ; R34 := R34["htmode"]
+  502 [-]: TEST      R34 1        ; if not R34 then goto 504 else goto 505
+  503 [-]: JMP       1            ; PC += 1 (goto 505)
+  504 [-]: LOADK     R34 K37      ; R34 := "Auto"
+  505 [-]: SETTABLE  R33 K35 R34  ; R33["channel_width"] := R34
+  506 [-]: GETTABLE  R34 R2 K73   ; R34 := R2["band6"]
+  507 [-]: TEST      R34 0        ; if R34 then goto 509 else goto 513
+  508 [-]: JMP       4            ; PC += 4 (goto 513)
+  509 [-]: GETTABLE  R34 R2 K73   ; R34 := R2["band6"]
+  510 [-]: GETTABLE  R34 R34 K38  ; R34 := R34["channel"]
+  511 [-]: TEST      R34 1        ; if not R34 then goto 513 else goto 514
+  512 [-]: JMP       1            ; PC += 1 (goto 514)
+  513 [-]: LOADK     R34 K40      ; R34 := Unknown_Type_Error
+  514 [-]: SETTABLE  R33 K38 R34  ; R33["channel"] := R34
+  515 [-]: NEWTABLE  R34 0 0      ; R34 := {} (size = 0,0)
+  516 [-]: EQ        0 R9 K29     ; if R9 == true then goto 518 else goto 532
+  517 [-]: JMP       14           ; PC += 14 (goto 532)
+  518 [-]: GETTABLE  R35 R27 K67  ; R35 := R27["enable_6g"]
+  519 [-]: EQ        1 R35 K18    ; if R35 ~= "0" then goto 521 else goto 523
+  520 [-]: JMP       2            ; PC += 2 (goto 523)
+  521 [-]: EQ        0 R20 K18    ; if R20 == "0" then goto 523 else goto 525
+  522 [-]: JMP       2            ; PC += 2 (goto 525)
+  523 [-]: LOADBOOL  R13 0 0      ; R13 := false
+  524 [-]: JMP       10           ; PC += 10 (goto 535)
+  525 [-]: GETTABLE  R35 R27 K67  ; R35 := R27["enable_6g"]
+  526 [-]: EQ        0 R35 K20    ; if R35 == "1" then goto 528 else goto 530
+  527 [-]: JMP       2            ; PC += 2 (goto 530)
+  528 [-]: LOADBOOL  R13 1 0      ; R13 := true
+  529 [-]: JMP       5            ; PC += 5 (goto 535)
+  530 [-]: LOADBOOL  R13 0 0      ; R13 := false
+  531 [-]: JMP       3            ; PC += 3 (goto 535)
+  532 [-]: EQ        0 R9 K30     ; if R9 == false then goto 534 else goto 535
+  533 [-]: JMP       1            ; PC += 1 (goto 535)
+  534 [-]: LOADBOOL  R13 0 0      ; R13 := false
+  535 [-]: SETTABLE  R34 K14 R13  ; R34["enable"] := R13
+  536 [-]: GETTABLE  R35 R27 K68  ; R35 := R27["ssid_6g"]
+  537 [-]: EQ        1 R35 K48    ; if R35 ~= nil then goto 539 else goto 545
+  538 [-]: JMP       6            ; PC += 6 (goto 545)
+  539 [-]: GETUPVAL  R35 U3       ; R35 := U3
+  540 [-]: GETTABLE  R35 R35 K22  ; R35 := R35["bin"]
+  541 [-]: GETTABLE  R35 R35 K23  ; R35 := R35["b64encode"]
+  542 [-]: GETTABLE  R36 R27 K68  ; R36 := R27["ssid_6g"]
+  543 [-]: CALL      R35 2 2      ; R35 := R35(R36)
+  544 [-]: SETTABLE  R34 K21 R35  ; R34["ssid"] := R35
+  545 [-]: GETTABLE  R35 R27 K69  ; R35 := R27["encryption_6g"]
+  546 [-]: EQ        0 R35 K20    ; if R35 == "1" then goto 548 else goto 558
+  547 [-]: JMP       10           ; PC += 10 (goto 558)
+  548 [-]: GETTABLE  R35 R27 K70  ; R35 := R27["password_6g"]
+  549 [-]: EQ        1 R35 K48    ; if R35 ~= nil then goto 551 else goto 558
+  550 [-]: JMP       7            ; PC += 7 (goto 558)
+  551 [-]: GETUPVAL  R35 U3       ; R35 := U3
+  552 [-]: GETTABLE  R35 R35 K22  ; R35 := R35["bin"]
+  553 [-]: GETTABLE  R35 R35 K23  ; R35 := R35["b64encode"]
+  554 [-]: GETTABLE  R36 R27 K70  ; R36 := R27["password_6g"]
+  555 [-]: CALL      R35 2 2      ; R35 := R35(R36)
+  556 [-]: SETTABLE  R34 K25 R35  ; R34["password"] := R35
+  557 [-]: JMP       1            ; PC += 1 (goto 559)
+  558 [-]: SETTABLE  R34 K25 K26  ; R34["password"] := ""
+  559 [-]: NEWTABLE  R35 0 0      ; R35 := {} (size = 0,0)
+  560 [-]: SETTABLE  R32 K73 R35  ; R32["band6"] := R35
+  561 [-]: GETTABLE  R35 R32 K73  ; R35 := R32["band6"]
+  562 [-]: TESTSET   R36 R33 1    ; if R33 then R36 := R33 ; goto 565 else goto 564
+  563 [-]: JMP       1            ; PC += 1 (goto 565)
+  564 [-]: LOADK     R36 K26      ; R36 := ""
+  565 [-]: SETTABLE  R35 K56 R36  ; R35["host"] := R36
+  566 [-]: GETTABLE  R35 R32 K73  ; R35 := R32["band6"]
+  567 [-]: TESTSET   R36 R34 1    ; if R34 then R36 := R34 ; goto 570 else goto 569
+  568 [-]: JMP       1            ; PC += 1 (goto 570)
+  569 [-]: LOADK     R36 K26      ; R36 := ""
+  570 [-]: SETTABLE  R35 K44 R36  ; R35["guest"] := R36
+  571 [-]: GETTABLE  R35 R32 K73  ; R35 := R32["band6"]
+  572 [-]: GETTABLE  R36 R31 K73  ; R36 := R31["band6"]
+  573 [-]: TEST      R36 1        ; if not R36 then goto 575 else goto 576
+  574 [-]: JMP       1            ; PC += 1 (goto 576)
+  575 [-]: LOADK     R36 K26      ; R36 := ""
+  576 [-]: SETTABLE  R35 K57 R36  ; R35["backhaul"] := R36
+  577 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  578 [-]: GETTABLE  R34 R1 K74   ; R34 := R1["ext_ap"]
+  579 [-]: EQ        0 R18 K29    ; if R18 == true then goto 581 else goto 633
+  580 [-]: JMP       52           ; PC += 52 (goto 633)
+  581 [-]: EQ        1 R34 K48    ; if R34 ~= nil then goto 583 else goto 633
+  582 [-]: JMP       50           ; PC += 50 (goto 633)
+  583 [-]: GETTABLE  R35 R34 K75  ; R35 := R34["enable_6g2"]
+  584 [-]: EQ        0 R35 K18    ; if R35 == "0" then goto 586 else goto 588
+  585 [-]: JMP       2            ; PC += 2 (goto 588)
+  586 [-]: LOADBOOL  R8 0 0       ; R8 := false
+  587 [-]: JMP       6            ; PC += 6 (goto 594)
+  588 [-]: GETTABLE  R35 R34 K75  ; R35 := R34["enable_6g2"]
+  589 [-]: EQ        0 R35 K20    ; if R35 == "1" then goto 591 else goto 593
+  590 [-]: JMP       2            ; PC += 2 (goto 593)
+  591 [-]: LOADBOOL  R8 1 0       ; R8 := true
+  592 [-]: JMP       1            ; PC += 1 (goto 594)
+  593 [-]: MOVE      R8 R3        ; R8 := R3
+  594 [-]: SETTABLE  R33 K14 R8   ; R33["enable"] := R8
+  595 [-]: GETTABLE  R35 R24 K68  ; R35 := R24["ssid_6g"]
+  596 [-]: TEST      R35 0        ; if R35 then goto 598 else goto 605
+  597 [-]: JMP       7            ; PC += 7 (goto 605)
+  598 [-]: GETUPVAL  R35 U3       ; R35 := U3
+  599 [-]: GETTABLE  R35 R35 K22  ; R35 := R35["bin"]
+  600 [-]: GETTABLE  R35 R35 K23  ; R35 := R35["b64encode"]
+  601 [-]: GETTABLE  R36 R24 K68  ; R36 := R24["ssid_6g"]
+  602 [-]: CALL      R35 2 2      ; R35 := R35(R36)
+  603 [-]: SETTABLE  R33 K21 R35  ; R33["ssid"] := R35
+  604 [-]: JMP       1            ; PC += 1 (goto 606)
+  605 [-]: SETTABLE  R33 K21 K26  ; R33["ssid"] := ""
+  606 [-]: GETTABLE  R35 R24 K69  ; R35 := R24["encryption_6g"]
+  607 [-]: EQ        0 R35 K20    ; if R35 == "1" then goto 609 else goto 619
+  608 [-]: JMP       10           ; PC += 10 (goto 619)
+  609 [-]: GETTABLE  R35 R24 K70  ; R35 := R24["password_6g"]
+  610 [-]: TEST      R35 0        ; if R35 then goto 612 else goto 619
+  611 [-]: JMP       7            ; PC += 7 (goto 619)
+  612 [-]: GETUPVAL  R35 U3       ; R35 := U3
+  613 [-]: GETTABLE  R35 R35 K22  ; R35 := R35["bin"]
+  614 [-]: GETTABLE  R35 R35 K23  ; R35 := R35["b64encode"]
+  615 [-]: GETTABLE  R36 R24 K70  ; R36 := R24["password_6g"]
+  616 [-]: CALL      R35 2 2      ; R35 := R35(R36)
+  617 [-]: SETTABLE  R33 K25 R35  ; R33["password"] := R35
+  618 [-]: JMP       1            ; PC += 1 (goto 620)
+  619 [-]: SETTABLE  R33 K25 K26  ; R33["password"] := ""
+  620 [-]: GETTABLE  R35 R24 K71  ; R35 := R24["hidessid_6g"]
+  621 [-]: EQ        0 R35 K20    ; if R35 == "1" then goto 623 else goto 625
+  622 [-]: JMP       2            ; PC += 2 (goto 625)
+  623 [-]: SETTABLE  R33 K28 K29  ; R33["enable_hide_ssid"] := true
+  624 [-]: JMP       1            ; PC += 1 (goto 626)
+  625 [-]: SETTABLE  R33 K28 K30  ; R33["enable_hide_ssid"] := false
+  626 [-]: SETTABLE  R33 K76 K29  ; R33["enable_wpa3"] := true
+  627 [-]: GETTABLE  R35 R24 K69  ; R35 := R24["encryption_6g"]
+  628 [-]: EQ        0 R35 K18    ; if R35 == "0" then goto 630 else goto 632
+  629 [-]: JMP       2            ; PC += 2 (goto 632)
+  630 [-]: SETTABLE  R33 K77 K78  ; R33["encryption_mode"] := "owe"
+  631 [-]: JMP       1            ; PC += 1 (goto 633)
+  632 [-]: SETTABLE  R33 K77 K79  ; R33["encryption_mode"] := "wpa3"
+  633 [-]: NEWTABLE  R35 0 0      ; R35 := {} (size = 0,0)
+  634 [-]: GETTABLE  R36 R1 K80   ; R36 := R1["ext_guest"]
+  635 [-]: EQ        0 R18 K29    ; if R18 == true then goto 637 else goto 725
+  636 [-]: JMP       88           ; PC += 88 (goto 725)
+  637 [-]: EQ        1 R36 K48    ; if R36 ~= nil then goto 639 else goto 725
+  638 [-]: JMP       86           ; PC += 86 (goto 725)
+  639 [-]: EQ        0 R9 K29     ; if R9 == true then goto 641 else goto 653
+  640 [-]: JMP       12           ; PC += 12 (goto 653)
+  641 [-]: GETTABLE  R37 R36 K75  ; R37 := R36["enable_6g2"]
+  642 [-]: EQ        0 R37 K20    ; if R37 == "1" then goto 644 else goto 646
+  643 [-]: JMP       2            ; PC += 2 (goto 646)
+  644 [-]: LOADBOOL  R14 1 0      ; R14 := true
+  645 [-]: JMP       10           ; PC += 10 (goto 656)
+  646 [-]: GETTABLE  R37 R36 K75  ; R37 := R36["enable_6g2"]
+  647 [-]: EQ        0 R37 K18    ; if R37 == "0" then goto 649 else goto 651
+  648 [-]: JMP       2            ; PC += 2 (goto 651)
+  649 [-]: LOADBOOL  R14 0 0      ; R14 := false
+  650 [-]: JMP       5            ; PC += 5 (goto 656)
+  651 [-]: MOVE      R14 R9       ; R14 := R9
+  652 [-]: JMP       3            ; PC += 3 (goto 656)
+  653 [-]: EQ        0 R9 K30     ; if R9 == false then goto 655 else goto 656
+  654 [-]: JMP       1            ; PC += 1 (goto 656)
+  655 [-]: LOADBOOL  R14 0 0      ; R14 := false
+  656 [-]: SETTABLE  R35 K76 K29  ; R35["enable_wpa3"] := true
+  657 [-]: GETTABLE  R37 R27 K69  ; R37 := R27["encryption_6g"]
+  658 [-]: EQ        0 R37 K18    ; if R37 == "0" then goto 660 else goto 662
+  659 [-]: JMP       2            ; PC += 2 (goto 662)
+  660 [-]: SETTABLE  R35 K77 K78  ; R35["encryption_mode"] := "owe"
+  661 [-]: JMP       1            ; PC += 1 (goto 663)
+  662 [-]: SETTABLE  R35 K77 K79  ; R35["encryption_mode"] := "wpa3"
+  663 [-]: SETTABLE  R35 K14 R14  ; R35["enable"] := R14
+  664 [-]: GETTABLE  R37 R27 K68  ; R37 := R27["ssid_6g"]
+  665 [-]: TEST      R37 0        ; if R37 then goto 667 else goto 674
+  666 [-]: JMP       7            ; PC += 7 (goto 674)
+  667 [-]: GETUPVAL  R37 U3       ; R37 := U3
+  668 [-]: GETTABLE  R37 R37 K22  ; R37 := R37["bin"]
+  669 [-]: GETTABLE  R37 R37 K23  ; R37 := R37["b64encode"]
+  670 [-]: GETTABLE  R38 R27 K68  ; R38 := R27["ssid_6g"]
+  671 [-]: CALL      R37 2 2      ; R37 := R37(R38)
+  672 [-]: SETTABLE  R35 K21 R37  ; R35["ssid"] := R37
+  673 [-]: JMP       1            ; PC += 1 (goto 675)
+  674 [-]: SETTABLE  R35 K21 K26  ; R35["ssid"] := ""
+  675 [-]: GETTABLE  R37 R27 K69  ; R37 := R27["encryption_6g"]
+  676 [-]: EQ        0 R37 K20    ; if R37 == "1" then goto 678 else goto 688
+  677 [-]: JMP       10           ; PC += 10 (goto 688)
+  678 [-]: GETTABLE  R37 R27 K70  ; R37 := R27["password_6g"]
+  679 [-]: TEST      R37 0        ; if R37 then goto 681 else goto 688
+  680 [-]: JMP       7            ; PC += 7 (goto 688)
+  681 [-]: GETUPVAL  R37 U3       ; R37 := U3
+  682 [-]: GETTABLE  R37 R37 K22  ; R37 := R37["bin"]
+  683 [-]: GETTABLE  R37 R37 K23  ; R37 := R37["b64encode"]
+  684 [-]: GETTABLE  R38 R27 K70  ; R38 := R27["password_6g"]
+  685 [-]: CALL      R37 2 2      ; R37 := R37(R38)
+  686 [-]: SETTABLE  R35 K25 R37  ; R35["password"] := R37
+  687 [-]: JMP       1            ; PC += 1 (goto 689)
+  688 [-]: SETTABLE  R35 K25 K26  ; R35["password"] := ""
+  689 [-]: GETTABLE  R37 R27 K81  ; R37 := R27["host_isolation"]
+  690 [-]: EQ        0 R37 K18    ; if R37 == "0" then goto 692 else goto 694
+  691 [-]: JMP       2            ; PC += 2 (goto 694)
+  692 [-]: SETTABLE  R35 K81 K30  ; R35["host_isolation"] := false
+  693 [-]: JMP       1            ; PC += 1 (goto 695)
+  694 [-]: SETTABLE  R35 K81 K29  ; R35["host_isolation"] := true
+  695 [-]: GETTABLE  R37 R27 K82  ; R37 := R27["access_duration"]
+  696 [-]: TEST      R37 1        ; if not R37 then goto 698 else goto 699
+  697 [-]: JMP       1            ; PC += 1 (goto 699)
+  698 [-]: LOADK     R37 K83      ; R37 := "-1"
+  699 [-]: SETTABLE  R35 K82 R37  ; R35["access_duration"] := R37
+  700 [-]: GETTABLE  R37 R27 K84  ; R37 := R27["remain_time"]
+  701 [-]: SETTABLE  R35 K84 R37  ; R35["remain_time"] := R37
+  702 [-]: NEWTABLE  R37 0 0      ; R37 := {} (size = 0,0)
+  703 [-]: SETTABLE  R35 K85 R37  ; R35["bandwidth_limit"] := R37
+  704 [-]: GETTABLE  R37 R35 K85  ; R37 := R35["bandwidth_limit"]
+  705 [-]: GETTABLE  R38 R27 K86  ; R38 := R27["bw_limit_enable"]
+  706 [-]: EQ        0 R38 K20    ; if R38 == "1" then goto 708 else goto 711
+  707 [-]: JMP       3            ; PC += 3 (goto 711)
+  708 [-]: LOADBOOL  R38 1 0      ; R38 := true
+  709 [-]: TEST      R38 1        ; if not R38 then goto 711 else goto 712
+  710 [-]: JMP       1            ; PC += 1 (goto 712)
+  711 [-]: LOADBOOL  R38 0 0      ; R38 := false
+  712 [-]: SETTABLE  R37 K14 R38  ; R37["enable"] := R38
+  713 [-]: GETTABLE  R37 R35 K85  ; R37 := R35["bandwidth_limit"]
+  714 [-]: GETTABLE  R38 R27 K88  ; R38 := R27["bw_limit_down"]
+  715 [-]: TEST      R38 1        ; if not R38 then goto 717 else goto 718
+  716 [-]: JMP       1            ; PC += 1 (goto 718)
+  717 [-]: LOADK     R38 K89      ; R38 := Unknown_Type_Error
+  718 [-]: SETTABLE  R37 K87 R38  ; R37["downstream_bandwidth"] := R38
+  719 [-]: GETTABLE  R37 R35 K85  ; R37 := R35["bandwidth_limit"]
+  720 [-]: GETTABLE  R38 R27 K91  ; R38 := R27["bw_limit_up"]
+  721 [-]: TEST      R38 1        ; if not R38 then goto 723 else goto 724
+  722 [-]: JMP       1            ; PC += 1 (goto 724)
+  723 [-]: LOADK     R38 K89      ; R38 := Unknown_Type_Error
+  724 [-]: SETTABLE  R37 K90 R38  ; R37["upstream_bandwidth"] := R38
+  725 [-]: EQ        0 R18 K29    ; if R18 == true then goto 727 else goto 736
+  726 [-]: JMP       9            ; PC += 9 (goto 736)
+  727 [-]: NEWTABLE  R37 0 0      ; R37 := {} (size = 0,0)
+  728 [-]: SETTABLE  R32 K92 R37  ; R32["band6_2"] := R37
+  729 [-]: GETTABLE  R37 R32 K92  ; R37 := R32["band6_2"]
+  730 [-]: SETTABLE  R37 K56 R33  ; R37["host"] := R33
+  731 [-]: GETTABLE  R37 R32 K92  ; R37 := R32["band6_2"]
+  732 [-]: SETTABLE  R37 K44 R35  ; R37["guest"] := R35
+  733 [-]: GETTABLE  R37 R32 K92  ; R37 := R32["band6_2"]
+  734 [-]: GETTABLE  R38 R31 K92  ; R38 := R31["band6_2"]
+  735 [-]: SETTABLE  R37 K57 R38  ; R37["backhaul"] := R38
+  736 [-]: EQ        0 R22 K29    ; if R22 == true then goto 738 else goto 745
+  737 [-]: JMP       7            ; PC += 7 (goto 745)
+  738 [-]: NEWTABLE  R37 0 0      ; R37 := {} (size = 0,0)
+  739 [-]: SETTABLE  R32 K93 R37  ; R32["iot"] := R37
+  740 [-]: GETTABLE  R37 R32 K93  ; R37 := R32["iot"]
+  741 [-]: TESTSET   R38 R30 1    ; if R30 then R38 := R30 ; goto 744 else goto 743
+  742 [-]: JMP       1            ; PC += 1 (goto 744)
+  743 [-]: LOADK     R38 K26      ; R38 := ""
+  744 [-]: SETTABLE  R37 K56 R38  ; R37["host"] := R38
+  745 [-]: LOADK     R37 K94      ; R37 := "45470000"
+  746 [-]: LOADK     R38 K95      ; R38 := "55530000"
+  747 [-]: GETGLOBAL R39 K2       ; R39 := require
+  748 [-]: LOADK     R40 K96      ; R40 := "luci.model.getfirm"
+  749 [-]: CALL      R39 2 2      ; R39 := R39(R40)
+  750 [-]: GETTABLE  R40 R39 K97  ; R40 := R39["getfirm_cached"]
+  751 [-]: LOADK     R41 K98      ; R41 := "SPECIAL_ID"
+  752 [-]: CALL      R40 2 2      ; R40 := R40(R41)
+  753 [-]: TEST      R40 1        ; if not R40 then goto 755 else goto 756
+  754 [-]: JMP       1            ; PC += 1 (goto 756)
+  755 [-]: MOVE      R40 R38      ; R40 := R38
+  756 [-]: SELF      R40 R40 K99  ; R41 := R40; R40 := R40["trim"]
+  757 [-]: CALL      R40 2 2      ; R40 := R40(R41)
+  758 [-]: EQ        1 R40 R37    ; if R40 ~= R37 then goto 760 else goto 761
+  759 [-]: JMP       1            ; PC += 1 (goto 761)
+  760 [-]: LOADBOOL  R41 0 1      ; R41 := false; goto 762
+  761 [-]: LOADBOOL  R41 1 0      ; R41 := true
+  762 [-]: SETTABLE  R32 K100 R41 ; R32["is_eg"] := R41
+  763 [-]: GETUPVAL  R41 U0       ; R41 := U0
+  764 [-]: GETTABLE  R41 R41 K0   ; R41 := R41["print"]
+  765 [-]: LOADK     R42 K101     ; R42 := "get_wifi: end. is_eg="
+  766 [-]: GETGLOBAL R43 K54      ; R43 := tostring
+  767 [-]: GETTABLE  R44 R32 K100 ; R44 := R32["is_eg"]
+  768 [-]: CALL      R43 2 2      ; R43 := R43(R44)
+  769 [-]: CONCAT    R42 R42 R43  ; R42 := concat(R42 to R43)
+  770 [-]: CALL      R41 2 1      ;  := R41(R42)
+  771 [-]: RETURN    R32 2        ; return R32
+  772 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 950
+; #Upvalues:       6
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    3 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["group_id"]
+    6 [-]: TEST      R1 0         ; if R1 then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["group_key"]
+    9 [-]: TEST      R1 1         ; if not R1 then goto 11 else goto 14
+   10 [-]: JMP       3            ; PC += 3 (goto 14)
+   11 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   12 [-]: LOADK     R2 K2        ; R2 := "no group id/key"
+   13 [-]: RETURN    R1 3         ; return R1 to R2
+   14 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["group_id"]
+   15 [-]: EQ        1 R1 K3      ; if R1 ~= "" then goto 17 else goto 20
+   16 [-]: JMP       3            ; PC += 3 (goto 20)
+   17 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["group_key"]
+   18 [-]: EQ        0 R1 K3      ; if R1 == "" then goto 20 else goto 23
+   19 [-]: JMP       3            ; PC += 3 (goto 23)
+   20 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   21 [-]: LOADK     R2 K4        ; R2 := "group id/key is illegal"
+   22 [-]: RETURN    R1 3         ; return R1 to R2
+   23 [-]: GETUPVAL  R1 U1        ; R1 := U1
+   24 [-]: GETTABLE  R1 R1 K5     ; R1 := R1["access"]
+   25 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   26 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   27 [-]: TEST      R1 0         ; if R1 then goto 29 else goto 38
+   28 [-]: JMP       9            ; PC += 9 (goto 38)
+   29 [-]: GETUPVAL  R1 U1        ; R1 := U1
+   30 [-]: GETTABLE  R1 R1 K6     ; R1 := R1["remove"]
+   31 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   32 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   33 [-]: TEST      R1 1         ; if not R1 then goto 35 else goto 38
+   34 [-]: JMP       3            ; PC += 3 (goto 38)
+   35 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   36 [-]: LOADK     R2 K7        ; R2 := "clear location status failed"
+   37 [-]: RETURN    R1 3         ; return R1 to R2
+   38 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+   39 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["group_id"]
+   40 [-]: SETTABLE  R1 K8 R2     ; R1["gid"] := R2
+   41 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["group_key"]
+   42 [-]: SETTABLE  R1 K9 R2     ; R1["key"] := R2
+   43 [-]: GETTABLE  R2 R0 K10    ; R2 := R0["backhaul"]
+   44 [-]: SETTABLE  R1 K10 R2    ; R1["backhaul"] := R2
+   45 [-]: GETGLOBAL R2 K11       ; R2 := io
+   46 [-]: GETTABLE  R2 R2 K12    ; R2 := R2["open"]
+   47 [-]: GETUPVAL  R3 U3        ; R3 := U3
+   48 [-]: LOADK     R4 K13       ; R4 := "w"
+   49 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+   50 [-]: TEST      R2 1         ; if not R2 then goto 52 else goto 54
+   51 [-]: JMP       2            ; PC += 2 (goto 54)
+   52 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   53 [-]: RETURN    R3 2         ; return R3
+   54 [-]: GETUPVAL  R3 U4        ; R3 := U4
+   55 [-]: GETTABLE  R3 R3 K14    ; R3 := R3["encode"]
+   56 [-]: MOVE      R4 R1        ; R4 := R1
+   57 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   58 [-]: SELF      R4 R2 K15    ; R5 := R2; R4 := R2["write"]
+   59 [-]: MOVE      R6 R3        ; R6 := R3
+   60 [-]: CALL      R4 3 1       ;  := R4(R5 to R6)
+   61 [-]: SELF      R4 R2 K16    ; R5 := R2; R4 := R2["close"]
+   62 [-]: CALL      R4 2 1       ;  := R4(R5)
+   63 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   64 [-]: GETTABLE  R4 R4 K5     ; R4 := R4["access"]
+   65 [-]: GETUPVAL  R5 U3        ; R5 := U3
+   66 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   67 [-]: TEST      R4 1         ; if not R4 then goto 69 else goto 72
+   68 [-]: JMP       3            ; PC += 3 (goto 72)
+   69 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   70 [-]: LOADK     R5 K17       ; R5 := "set gid failed."
+   71 [-]: RETURN    R4 3         ; return R4 to R5
+   72 [-]: GETUPVAL  R4 U5        ; R4 := U5
+   73 [-]: GETTABLE  R4 R4 K18    ; R4 := R4["fork_exec"]
+   74 [-]: LOADK     R5 K19       ; R5 := "/etc/init.d/awn restart"
+   75 [-]: CALL      R4 2 1       ;  := R4(R5)
+   76 [-]: LOADBOOL  R4 1 0       ; R4 := true
+   77 [-]: RETURN    R4 2         ; return R4
+   78 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_8
+; Defined at line: 991
+; #Upvalues:       5
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: SETTABLE  R0 K0 K1     ; R0["status"] := "getting"
+    2 [-]: SETTABLE  R0 K2 K3     ; R0["support_plc"] := false
+    3 [-]: SETTABLE  R0 K4 K5     ; R0["location"] := "good"
+    4 [-]: GETGLOBAL R1 K6        ; R1 := require
+    5 [-]: LOADK     R2 K7        ; R2 := "luci.model.app_wifi"
+    6 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    7 [-]: GETTABLE  R1 R1 K8     ; R1 := R1["Wifi"]
+    8 [-]: CALL      R1 1 2       ; R1 := R1()
+    9 [-]: GETTABLE  R2 R1 K9     ; R2 := R1["get_plc_status"]
+   10 [-]: CALL      R2 1 2       ; R2 := R2()
+   11 [-]: TEST      R2 0         ; if R2 then goto 13 else goto 14
+   12 [-]: JMP       1            ; PC += 1 (goto 14)
+   13 [-]: SETTABLE  R0 K2 K10    ; R0["support_plc"] := true
+   14 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   15 [-]: GETTABLE  R3 R3 K11    ; R3 := R3["check_online_status"]
+   16 [-]: CALL      R3 1 2       ; R3 := R3()
+   17 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   18 [-]: GETTABLE  R4 R4 K12    ; R4 := R4["access"]
+   19 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   20 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   21 [-]: TEST      R4 0         ; if R4 then goto 23 else goto 59
+   22 [-]: JMP       36           ; PC += 36 (goto 59)
+   23 [-]: GETGLOBAL R4 K13       ; R4 := io
+   24 [-]: GETTABLE  R4 R4 K14    ; R4 := R4["open"]
+   25 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   26 [-]: LOADK     R6 K15       ; R6 := "r"
+   27 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   28 [-]: TEST      R4 1         ; if not R4 then goto 30 else goto 33
+   29 [-]: JMP       3            ; PC += 3 (goto 33)
+   30 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   31 [-]: LOADK     R6 K16       ; R6 := "open status file failed."
+   32 [-]: RETURN    R5 3         ; return R5 to R6
+   33 [-]: SELF      R5 R4 K17    ; R6 := R4; R5 := R4["read"]
+   34 [-]: LOADK     R7 K18       ; R7 := "*a"
+   35 [-]: CALL      R5 3 2       ; R5 := R5(R6 to R7)
+   36 [-]: SELF      R6 R4 K19    ; R7 := R4; R6 := R4["close"]
+   37 [-]: CALL      R6 2 1       ;  := R6(R7)
+   38 [-]: SELF      R6 R5 K20    ; R7 := R5; R6 := R5["trim"]
+   39 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   40 [-]: GETUPVAL  R7 U3        ; R7 := U3
+   41 [-]: GETTABLE  R7 R7 K21    ; R7 := R7["print"]
+   42 [-]: LOADK     R8 K22       ; R8 := "wifi_location_status: "
+   43 [-]: MOVE      R9 R6        ; R9 := R6
+   44 [-]: CONCAT    R8 R8 R9     ; R8 := concat(R8 to R9)
+   45 [-]: CALL      R7 2 1       ;  := R7(R8)
+   46 [-]: GETUPVAL  R7 U4        ; R7 := U4
+   47 [-]: GETTABLE  R7 R7 R6     ; R7 := R7[R6]
+   48 [-]: TEST      R7 0         ; if R7 then goto 50 else goto 59
+   49 [-]: JMP       9            ; PC += 9 (goto 59)
+   50 [-]: EQ        0 R7 K23     ; if R7 == "unavailable" then goto 52 else goto 55
+   51 [-]: JMP       3            ; PC += 3 (goto 55)
+   52 [-]: SETTABLE  R0 K0 K24    ; R0["status"] := "done"
+   53 [-]: SETTABLE  R0 K4 R7     ; R0["location"] := R7
+   54 [-]: JMP       4            ; PC += 4 (goto 59)
+   55 [-]: TEST      R3 0         ; if R3 then goto 57 else goto 59
+   56 [-]: JMP       2            ; PC += 2 (goto 59)
+   57 [-]: SETTABLE  R0 K0 K24    ; R0["status"] := "done"
+   58 [-]: SETTABLE  R0 K4 R7     ; R0["location"] := R7
+   59 [-]: RETURN    R0 2         ; return R0
+   60 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_9
+; Defined at line: 1031
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.app_wifi"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETTABLE  R0 R0 K2     ; R0 := R0["Wifi"]
+    4 [-]: CALL      R0 1 2       ; R0 := R0()
+    5 [-]: SELF      R1 R0 K3     ; R2 := R0; R1 := R0["get_mode"]
+    6 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    7 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    8 [-]: SETTABLE  R2 K4 R1     ; R2["mode"] := R1
+    9 [-]: RETURN    R2 2         ; return R2
+   10 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_10
+; Defined at line: 1040
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    3 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["mode"]
+    6 [-]: EQ        1 R1 K1      ; if R1 ~= "AP" then goto 8 else goto 10
+    7 [-]: JMP       2            ; PC += 2 (goto 10)
+    8 [-]: EQ        0 R1 K2      ; if R1 == "RE" then goto 10 else goto 19
+    9 [-]: JMP       9            ; PC += 9 (goto 19)
+   10 [-]: GETGLOBAL R2 K3        ; R2 := require
+   11 [-]: LOADK     R3 K4        ; R3 := "luci.model.app_wifi"
+   12 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   13 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["Wifi"]
+   14 [-]: CALL      R2 1 2       ; R2 := R2()
+   15 [-]: SELF      R3 R2 K6     ; R4 := R2; R3 := R2["set_mode"]
+   16 [-]: MOVE      R5 R1        ; R5 := R1
+   17 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+   18 [-]: JMP       3            ; PC += 3 (goto 22)
+   19 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   20 [-]: TAILCALL  R2 1 0       ; R2 to top := R2()
+   21 [-]: RETURN    R2 0         ; return R2 to top
+   22 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   23 [-]: RETURN    R2 2         ; return R2
+   24 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_11
+; Defined at line: 1057
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.app_wifi"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETTABLE  R0 R0 K2     ; R0 := R0["Wifi"]
+    4 [-]: CALL      R0 1 2       ; R0 := R0()
+    5 [-]: SELF      R1 R0 K3     ; R2 := R0; R1 := R0["get_11r"]
+    6 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    7 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    8 [-]: SETTABLE  R2 K4 R1     ; R2["enable"] := R1
+    9 [-]: RETURN    R2 2         ; return R2
+   10 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_12
+; Defined at line: 1065
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["enable"]
+    1 [-]: EQ        1 R2 K1      ; if R2 ~= nil then goto 3 else goto 25
+    2 [-]: JMP       22           ; PC += 22 (goto 25)
+    3 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["enable"]
+    4 [-]: EQ        0 R2 K2      ; if R2 == true then goto 6 else goto 8
+    5 [-]: JMP       2            ; PC += 2 (goto 8)
+    6 [-]: LOADK     R1 K3        ; R1 := "1"
+    7 [-]: JMP       8            ; PC += 8 (goto 16)
+    8 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["enable"]
+    9 [-]: EQ        0 R2 K4      ; if R2 == false then goto 11 else goto 13
+   10 [-]: JMP       2            ; PC += 2 (goto 13)
+   11 [-]: LOADK     R1 K5        ; R1 := "0"
+   12 [-]: JMP       3            ; PC += 3 (goto 16)
+   13 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   14 [-]: TAILCALL  R2 1 0       ; R2 to top := R2()
+   15 [-]: RETURN    R2 0         ; return R2 to top
+   16 [-]: GETGLOBAL R2 K6        ; R2 := require
+   17 [-]: LOADK     R3 K7        ; R3 := "luci.model.app_wifi"
+   18 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   19 [-]: GETTABLE  R2 R2 K8     ; R2 := R2["Wifi"]
+   20 [-]: CALL      R2 1 2       ; R2 := R2()
+   21 [-]: SELF      R3 R2 K9     ; R4 := R2; R3 := R2["set_11r"]
+   22 [-]: MOVE      R5 R1        ; R5 := R1
+   23 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+   24 [-]: JMP       3            ; PC += 3 (goto 28)
+   25 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   26 [-]: TAILCALL  R2 1 0       ; R2 to top := R2()
+   27 [-]: RETURN    R2 0         ; return R2 to top
+   28 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   29 [-]: RETURN    R2 2         ; return R2
+   30 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_13
+; Defined at line: 1085
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.app_wifi"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETTABLE  R0 R0 K2     ; R0 := R0["Wifi"]
+    4 [-]: CALL      R0 1 2       ; R0 := R0()
+    5 [-]: SELF      R1 R0 K3     ; R2 := R0; R1 := R0["get_beamforming"]
+    6 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    7 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    8 [-]: SETTABLE  R2 K4 R1     ; R2["enable"] := R1
+    9 [-]: RETURN    R2 2         ; return R2
+   10 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_14
+; Defined at line: 1094
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["enable"]
+    1 [-]: EQ        1 R2 K1      ; if R2 ~= nil then goto 3 else goto 20
+    2 [-]: JMP       17           ; PC += 17 (goto 20)
+    3 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["enable"]
+    4 [-]: EQ        0 R2 K2      ; if R2 == true then goto 6 else goto 8
+    5 [-]: JMP       2            ; PC += 2 (goto 8)
+    6 [-]: LOADK     R1 K3        ; R1 := "1"
+    7 [-]: JMP       4            ; PC += 4 (goto 12)
+    8 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["enable"]
+    9 [-]: EQ        0 R2 K4      ; if R2 == false then goto 11 else goto 12
+   10 [-]: JMP       1            ; PC += 1 (goto 12)
+   11 [-]: LOADK     R1 K5        ; R1 := "0"
+   12 [-]: GETGLOBAL R2 K6        ; R2 := require
+   13 [-]: LOADK     R3 K7        ; R3 := "luci.model.app_wifi"
+   14 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   15 [-]: GETTABLE  R2 R2 K8     ; R2 := R2["Wifi"]
+   16 [-]: CALL      R2 1 2       ; R2 := R2()
+   17 [-]: SELF      R3 R2 K9     ; R4 := R2; R3 := R2["set_beamforming"]
+   18 [-]: MOVE      R5 R1        ; R5 := R1
+   19 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+   20 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   21 [-]: RETURN    R2 2         ; return R2
+   22 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_15
+; Defined at line: 1111
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.app_wifi"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETTABLE  R0 R0 K2     ; R0 := R0["Wifi"]
+    4 [-]: CALL      R0 1 2       ; R0 := R0()
+    5 [-]: SELF      R1 R0 K3     ; R2 := R0; R1 := R0["get_bandwidth"]
+    6 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    7 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    8 [-]: SETTABLE  R2 K4 R1     ; R2["enable_ht160"] := R1
+    9 [-]: RETURN    R2 2         ; return R2
+   10 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_16
+; Defined at line: 1119
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["enable_ht160"]
+    1 [-]: EQ        1 R2 K1      ; if R2 ~= nil then goto 3 else goto 25
+    2 [-]: JMP       22           ; PC += 22 (goto 25)
+    3 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["enable_ht160"]
+    4 [-]: EQ        0 R2 K2      ; if R2 == true then goto 6 else goto 8
+    5 [-]: JMP       2            ; PC += 2 (goto 8)
+    6 [-]: LOADK     R1 K3        ; R1 := "1"
+    7 [-]: JMP       8            ; PC += 8 (goto 16)
+    8 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["enable_ht160"]
+    9 [-]: EQ        0 R2 K4      ; if R2 == false then goto 11 else goto 13
+   10 [-]: JMP       2            ; PC += 2 (goto 13)
+   11 [-]: LOADK     R1 K5        ; R1 := "0"
+   12 [-]: JMP       3            ; PC += 3 (goto 16)
+   13 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   14 [-]: TAILCALL  R2 1 0       ; R2 to top := R2()
+   15 [-]: RETURN    R2 0         ; return R2 to top
+   16 [-]: GETGLOBAL R2 K6        ; R2 := require
+   17 [-]: LOADK     R3 K7        ; R3 := "luci.model.app_wifi"
+   18 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   19 [-]: GETTABLE  R2 R2 K8     ; R2 := R2["Wifi"]
+   20 [-]: CALL      R2 1 2       ; R2 := R2()
+   21 [-]: SELF      R3 R2 K9     ; R4 := R2; R3 := R2["set_bandwidth"]
+   22 [-]: MOVE      R5 R1        ; R5 := R1
+   23 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+   24 [-]: JMP       3            ; PC += 3 (goto 28)
+   25 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   26 [-]: TAILCALL  R2 1 0       ; R2 to top := R2()
+   27 [-]: RETURN    R2 0         ; return R2 to top
+   28 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   29 [-]: RETURN    R2 2         ; return R2
+   30 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_17
+; Defined at line: 1138
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.app_wifi"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETTABLE  R0 R0 K2     ; R0 := R0["Wifi"]
+    4 [-]: CALL      R0 1 2       ; R0 := R0()
+    5 [-]: GETGLOBAL R1 K0        ; R1 := require
+    6 [-]: LOADK     R2 K3        ; R2 := "luci.model.mode"
+    7 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    8 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    9 [-]: GETTABLE  R3 R1 K5     ; R3 := R1["is_txpower_support"]
+   10 [-]: CALL      R3 1 2       ; R3 := R3()
+   11 [-]: SETTABLE  R2 K4 R3     ; R2["support_dfs"] := R3
+   12 [-]: GETTABLE  R3 R2 K4     ; R3 := R2["support_dfs"]
+   13 [-]: TEST      R3 0         ; if R3 then goto 15 else goto 26
+   14 [-]: JMP       11           ; PC += 11 (goto 26)
+   15 [-]: SELF      R3 R0 K6     ; R4 := R0; R3 := R0["get_power"]
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETTABLE  R4 R3 K7     ; R4 := R3["band2_4"]
+   18 [-]: SETTABLE  R2 K7 R4     ; R2["band2_4"] := R4
+   19 [-]: GETTABLE  R4 R3 K8     ; R4 := R3["band5_1"]
+   20 [-]: SETTABLE  R2 K8 R4     ; R2["band5_1"] := R4
+   21 [-]: GETTABLE  R4 R3 K9     ; R4 := R3["band5_2"]
+   22 [-]: TEST      R4 0         ; if R4 then goto 24 else goto 26
+   23 [-]: JMP       2            ; PC += 2 (goto 26)
+   24 [-]: GETTABLE  R4 R3 K9     ; R4 := R3["band5_2"]
+   25 [-]: SETTABLE  R2 K9 R4     ; R2["band5_2"] := R4
+   26 [-]: RETURN    R2 2         ; return R2
+   27 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_18
+; Defined at line: 1159
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    3 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    6 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    7 [-]: SETTABLE  R1 K0 R2     ; R1["params"] := R2
+    8 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["params"]
+    9 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["band2_4"]
+   10 [-]: SETTABLE  R2 K1 R3     ; R2["band2_4"] := R3
+   11 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["params"]
+   12 [-]: GETTABLE  R3 R0 K2     ; R3 := R0["band5_1"]
+   13 [-]: SETTABLE  R2 K2 R3     ; R2["band5_1"] := R3
+   14 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["params"]
+   15 [-]: GETTABLE  R3 R0 K3     ; R3 := R0["band5_2"]
+   16 [-]: SETTABLE  R2 K3 R3     ; R2["band5_2"] := R3
+   17 [-]: LOADNIL   R2 R2        ; R2 := nil
+   18 [-]: LOADK     R3 K4        ; R3 := "/tmp/power_settings"
+   19 [-]: GETGLOBAL R4 K5        ; R4 := io
+   20 [-]: GETTABLE  R4 R4 K6     ; R4 := R4["open"]
+   21 [-]: MOVE      R5 R3        ; R5 := R3
+   22 [-]: LOADK     R6 K7        ; R6 := "w"
+   23 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   24 [-]: MOVE      R2 R4        ; R2 := R4
+   25 [-]: TEST      R2 0         ; if R2 then goto 27 else goto 36
+   26 [-]: JMP       9            ; PC += 9 (goto 36)
+   27 [-]: SELF      R4 R2 K8     ; R5 := R2; R4 := R2["write"]
+   28 [-]: GETUPVAL  R6 U1        ; R6 := U1
+   29 [-]: GETTABLE  R6 R6 K9     ; R6 := R6["encode"]
+   30 [-]: MOVE      R7 R1        ; R7 := R1
+   31 [-]: CALL      R6 2 0       ; R6 to top := R6(R7)
+   32 [-]: CALL      R4 0 1       ;  := R4(R5 to top)
+   33 [-]: SELF      R4 R2 K10    ; R5 := R2; R4 := R2["close"]
+   34 [-]: CALL      R4 2 1       ;  := R4(R5)
+   35 [-]: JMP       3            ; PC += 3 (goto 39)
+   36 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   37 [-]: LOADK     R5 K11       ; R5 := "write power_info error!"
+   38 [-]: RETURN    R4 3         ; return R4 to R5
+   39 [-]: LOADK     R4 K12       ; R4 := "tmpcli -o 0xc41b -I "
+   40 [-]: MOVE      R5 R3        ; R5 := R3
+   41 [-]: CONCAT    R4 R4 R5     ; R4 := concat(R4 to R5)
+   42 [-]: GETGLOBAL R5 K13       ; R5 := os
+   43 [-]: GETTABLE  R5 R5 K14    ; R5 := R5["execute"]
+   44 [-]: MOVE      R6 R4        ; R6 := R4
+   45 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   46 [-]: TEST      R5 0         ; if R5 then goto 48 else goto 53
+   47 [-]: JMP       5            ; PC += 5 (goto 53)
+   48 [-]: GETGLOBAL R6 K13       ; R6 := os
+   49 [-]: GETTABLE  R6 R6 K14    ; R6 := R6["execute"]
+   50 [-]: LOADK     R7 K15       ; R7 := "rm "
+   51 [-]: MOVE      R8 R3        ; R8 := R3
+   52 [-]: CALL      R6 3 1       ;  := R6(R7 to R8)
+   53 [-]: LOADBOOL  R6 1 0       ; R6 := true
+   54 [-]: RETURN    R6 2         ; return R6
+   55 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_19
+; Defined at line: 1227
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_20
+; Defined at line: 1231
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["_index"]
+    2 [-]: GETGLOBAL R1 K1        ; R1 := dispatch
+    3 [-]: TAILCALL  R0 2 0       ; R0 to top := R0(R1)
+    4 [-]: RETURN    R0 0         ; return R0 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_21
+; Defined at line: 1235
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := entry
+    1 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+    2 [-]: LOADK     R2 K1        ; R2 := "admin"
+    3 [-]: LOADK     R3 K2        ; R3 := "wireless"
+    4 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+    5 [-]: GETGLOBAL R2 K3        ; R2 := call
+    6 [-]: LOADK     R3 K4        ; R3 := "_index"
+    7 [-]: CALL      R2 2 0       ; R2 to top := R2(R3)
+    8 [-]: CALL      R0 0 2       ; R0 := R0(R1 to top)
+    9 [-]: SETTABLE  R0 K5 K6     ; R0["leaf"] := true
+   10 [-]: RETURN    R0 1         ; return 
+
+

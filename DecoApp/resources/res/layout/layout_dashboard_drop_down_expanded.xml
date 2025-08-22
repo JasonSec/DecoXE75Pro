@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/expanded_list" android:background="@drawable/shape_network_select_item_bg" android:paddingBottom="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" app:fastScrollEnabled="true" app:fastScrollHorizontalThumbDrawable="@drawable/selector_scrollbar_thumb" app:fastScrollHorizontalTrackDrawable="@drawable/selector_scrollbar_tracker" app:fastScrollVerticalThumbDrawable="@drawable/selector_scrollbar_thumb" app:fastScrollVerticalTrackDrawable="@drawable/selector_scrollbar_tracker"/>
+</FrameLayout>

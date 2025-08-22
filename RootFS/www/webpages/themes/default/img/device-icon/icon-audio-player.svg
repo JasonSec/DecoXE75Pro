@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>SPF/ICON40*40/Audio Player</title>
+    <g id="SPF/ICON40*40/Audio-Player" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <circle id="椭圆形" stroke="#4ACBD6" stroke-width="2" cx="20" cy="20" r="14"></circle>
+        <path d="M22.0526333,16.5519101 L26.951315,24.5 L17.2837793,24.5 L22.0526333,16.5519101 Z" id="三角形" stroke="#4ACBD6" stroke-width="2" transform="translate(22.117589, 20.000000) rotate(-270.000000) translate(-22.117589, -20.000000) "></path>
+    </g>
+</svg>

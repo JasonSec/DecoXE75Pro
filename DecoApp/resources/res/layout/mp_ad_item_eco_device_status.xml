@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/tpds_all_dp_10" android:layout_marginStart="0dp" android:layout_marginEnd="0dp" app:cardBackgroundColor="@color/tpds_color_bottom_sheet_background" style="?attr/materialCardViewStyle">
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/device_status" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemContentTextAppearance="?attr/textAppearanceBody1" app:itemContentTextColor="@color/tpds_text_color_primary" app:itemDivider="false" app:itemTitleTextAppearance="?attr/textAppearanceBody1" app:itemTitleTextColor="@color/tpds_text_color_secondary"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</LinearLayout>

@@ -1,0 +1,259 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./cloud_req/cloud_https.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  9
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "cloud_req.cloud_https"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.json"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.sys"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.tools.debug"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "ubus"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETTABLE  R4 R3 K9     ; R4 := R3["connect"]
+   18 [-]: CALL      R4 1 2       ; R4 := R4()
+   19 [-]: LOADK     R5 K10       ; R5 := "cloud_https"
+   20 [-]: LOADK     R6 K11       ; R6 := "/tmp/cloud/downloaded_file"
+   21 [-]: LOADK     R7 K12       ; R7 := "/etc/certificate/2048_newroot.cer"
+   22 [-]: CLOSURE   R8 0         ; R8 := closure(Function #0_0)
+   23 [-]: MOVE      R0 R2        ; R0 := R2
+   24 [-]: MOVE      R0 R0        ; R0 := R0
+   25 [-]: MOVE      R0 R4        ; R0 := R4
+   26 [-]: MOVE      R0 R5        ; R0 := R5
+   27 [-]: SETGLOBAL R8 K13       ; cloud_https_post := R8
+   28 [-]: CLOSURE   R8 1         ; R8 := closure(Function #0_1)
+   29 [-]: MOVE      R0 R2        ; R0 := R2
+   30 [-]: MOVE      R0 R0        ; R0 := R0
+   31 [-]: MOVE      R0 R4        ; R0 := R4
+   32 [-]: MOVE      R0 R5        ; R0 := R5
+   33 [-]: SETGLOBAL R8 K14       ; cloud_https_get := R8
+   34 [-]: CLOSURE   R8 2         ; R8 := closure(Function #0_2)
+   35 [-]: MOVE      R0 R2        ; R0 := R2
+   36 [-]: MOVE      R0 R1        ; R0 := R1
+   37 [-]: MOVE      R0 R7        ; R0 := R7
+   38 [-]: MOVE      R0 R6        ; R0 := R6
+   39 [-]: SETGLOBAL R8 K15       ; cloud_https_download := R8
+   40 [-]: CLOSURE   R8 3         ; R8 := closure(Function #0_3)
+   41 [-]: SETGLOBAL R8 K16       ; downloadurl_escape := R8
+   42 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 14
+; #Upvalues:       4
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    2 [-]: GETTABLE  R3 R3 K0     ; R3 := R3["print"]
+    3 [-]: LOADK     R4 K1        ; R4 := "https req:"
+    4 [-]: GETUPVAL  R5 U1        ; R5 := U1
+    5 [-]: GETTABLE  R5 R5 K2     ; R5 := R5["encode"]
+    6 [-]: MOVE      R6 R0        ; R6 := R0
+    7 [-]: CALL      R5 2 0       ; R5 to top := R5(R6)
+    8 [-]: CALL      R3 0 1       ;  := R3(R4 to top)
+    9 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   10 [-]: GETTABLE  R3 R3 K0     ; R3 := R3["print"]
+   11 [-]: LOADK     R4 K3        ; R4 := "https url:"
+   12 [-]: MOVE      R5 R1        ; R5 := R1
+   13 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+   14 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   15 [-]: GETTABLE  R3 R3 K2     ; R3 := R3["encode"]
+   16 [-]: MOVE      R4 R0        ; R4 := R0
+   17 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   18 [-]: SETTABLE  R2 K4 R3     ; R2["cloud_request_data"] := R3
+   19 [-]: SETTABLE  R2 K5 R1     ; R2["cloud_request_url"] := R1
+   20 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   21 [-]: SELF      R3 R3 K6     ; R4 := R3; R3 := R3["call"]
+   22 [-]: GETUPVAL  R5 U3        ; R5 := U3
+   23 [-]: LOADK     R6 K7        ; R6 := "cloud_https_post"
+   24 [-]: MOVE      R7 R2        ; R7 := R2
+   25 [-]: CALL      R3 5 2       ; R3 := R3(R4 to R7)
+   26 [-]: EQ        0 R3 K8      ; if R3 == nil then goto 28 else goto 30
+   27 [-]: JMP       2            ; PC += 2 (goto 30)
+   28 [-]: LOADK     R4 K9        ; R4 := Unknown_Type_Error
+   29 [-]: RETURN    R4 2         ; return R4
+   30 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   31 [-]: GETTABLE  R4 R4 K0     ; R4 := R4["print"]
+   32 [-]: LOADK     R5 K10       ; R5 := "re:"
+   33 [-]: GETTABLE  R6 R3 K11    ; R6 := R3["re"]
+   34 [-]: CALL      R4 3 1       ;  := R4(R5 to R6)
+   35 [-]: GETTABLE  R4 R3 K11    ; R4 := R3["re"]
+   36 [-]: EQ        0 R4 K12     ; if R4 == Unknown_Type_Error then goto 38 else goto 42
+   37 [-]: JMP       4            ; PC += 4 (goto 42)
+   38 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   39 [-]: GETTABLE  R4 R4 K0     ; R4 := R4["print"]
+   40 [-]: GETTABLE  R5 R3 K13    ; R5 := R3["response"]
+   41 [-]: CALL      R4 2 1       ;  := R4(R5)
+   42 [-]: GETTABLE  R4 R3 K11    ; R4 := R3["re"]
+   43 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   44 [-]: GETTABLE  R5 R5 K14    ; R5 := R5["decode"]
+   45 [-]: GETTABLE  R6 R3 K13    ; R6 := R3["response"]
+   46 [-]: CALL      R5 2 0       ; R5 to top := R5(R6)
+   47 [-]: RETURN    R4 0         ; return R4 to top
+   48 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 37
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  12
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: LOADNIL   R2 R2        ; R2 := nil
+    2 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    3 [-]: GETTABLE  R3 R3 K0     ; R3 := R3["print"]
+    4 [-]: LOADK     R4 K1        ; R4 := "https get url:"
+    5 [-]: MOVE      R5 R0        ; R5 := R0
+    6 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+    7 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    8 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["encode"]
+    9 [-]: NEWTABLE  R4 0 0       ; R4 := {} (size = 0,0)
+   10 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   11 [-]: SETTABLE  R1 K2 R3     ; R1["cloud_request_data"] := R3
+   12 [-]: SETTABLE  R1 K4 R0     ; R1["cloud_request_url"] := R0
+   13 [-]: LOADK     R3 K5        ; R3 := Unknown_Type_Error
+   14 [-]: LOADK     R4 K6        ; R4 := Unknown_Type_Error
+   15 [-]: LOADK     R5 K5        ; R5 := Unknown_Type_Error
+   16 [-]: FORPREP   R3 13        ; R3 -= R5; pc += 13 (goto 30)
+   17 [-]: GETUPVAL  R7 U2        ; R7 := U2
+   18 [-]: SELF      R7 R7 K7     ; R8 := R7; R7 := R7["call"]
+   19 [-]: GETUPVAL  R9 U3        ; R9 := U3
+   20 [-]: LOADK     R10 K8       ; R10 := "cloud_https_get"
+   21 [-]: MOVE      R11 R1       ; R11 := R1
+   22 [-]: CALL      R7 5 2       ; R7 := R7(R8 to R11)
+   23 [-]: MOVE      R2 R7        ; R2 := R7
+   24 [-]: TEST      R2 0         ; if R2 then goto 26 else goto 30
+   25 [-]: JMP       4            ; PC += 4 (goto 30)
+   26 [-]: GETTABLE  R7 R2 K9     ; R7 := R2["re"]
+   27 [-]: EQ        0 R7 K10     ; if R7 == Unknown_Type_Error then goto 29 else goto 30
+   28 [-]: JMP       1            ; PC += 1 (goto 30)
+   29 [-]: JMP       1            ; PC += 1 (goto 31)
+   30 [-]: FORLOOP   R3 -14       ; R3 += R5; if R3 <= R4 then R6 := R3; PC += -14 , goto 17 end
+   31 [-]: EQ        0 R2 K11     ; if R2 == nil then goto 33 else goto 35
+   32 [-]: JMP       2            ; PC += 2 (goto 35)
+   33 [-]: LOADK     R3 K12       ; R3 := Unknown_Type_Error
+   34 [-]: RETURN    R3 2         ; return R3
+   35 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   36 [-]: GETTABLE  R3 R3 K0     ; R3 := R3["print"]
+   37 [-]: LOADK     R4 K13       ; R4 := "re:"
+   38 [-]: GETTABLE  R5 R2 K9     ; R5 := R2["re"]
+   39 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+   40 [-]: GETTABLE  R3 R2 K9     ; R3 := R2["re"]
+   41 [-]: EQ        0 R3 K10     ; if R3 == Unknown_Type_Error then goto 43 else goto 47
+   42 [-]: JMP       4            ; PC += 4 (goto 47)
+   43 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   44 [-]: GETTABLE  R3 R3 K0     ; R3 := R3["print"]
+   45 [-]: GETTABLE  R4 R2 K14    ; R4 := R2["response"]
+   46 [-]: CALL      R3 2 1       ;  := R3(R4)
+   47 [-]: GETTABLE  R3 R2 K9     ; R3 := R2["re"]
+   48 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   49 [-]: GETTABLE  R4 R4 K15    ; R4 := R4["decode"]
+   50 [-]: GETTABLE  R5 R2 K14    ; R5 := R2["response"]
+   51 [-]: CALL      R4 2 0       ; R4 to top := R4(R5)
+   52 [-]: RETURN    R3 0         ; return R3 to top
+   53 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 66
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    1 [-]: GETTABLE  R2 R2 K0     ; R2 := R2["print"]
+    2 [-]: LOADK     R3 K1        ; R3 := "https download url:"
+    3 [-]: MOVE      R4 R0        ; R4 := R0
+    4 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+    5 [-]: LOADK     R2 K2        ; R2 := Unknown_Type_Error
+    6 [-]: LOADK     R3 K3        ; R3 := Unknown_Type_Error
+    7 [-]: LOADK     R4 K2        ; R4 := Unknown_Type_Error
+    8 [-]: FORPREP   R2 13        ; R2 -= R4; pc += 13 (goto 22)
+    9 [-]: GETUPVAL  R6 U1        ; R6 := U1
+   10 [-]: GETTABLE  R6 R6 K4     ; R6 := R6["fork_call"]
+   11 [-]: NEWTABLE  R7 3 0       ; R7 := {} (size = 3,0)
+   12 [-]: GETUPVAL  R8 U2        ; R8 := U2
+   13 [-]: GETUPVAL  R9 U3        ; R9 := U3
+   14 [-]: MOVE      R10 R0       ; R10 := R0
+   15 [-]: SETLIST   R7 3 1       ; R7[0] to R7[2] := R8 to R10 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=7, b=3, c=1, FPF=50
+   16 [-]: MOD       R7 K5 R7     ; R7 := "curl --connect-timeout 20 -m 1000 -Y 1 -y 100 --cacert %s -o %s \"%s\"" % R7
+   17 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   18 [-]: MOVE      R1 R6        ; R1 := R6
+   19 [-]: EQ        0 R1 K6      ; if R1 == Unknown_Type_Error then goto 21 else goto 22
+   20 [-]: JMP       1            ; PC += 1 (goto 22)
+   21 [-]: JMP       1            ; PC += 1 (goto 23)
+   22 [-]: FORLOOP   R2 -14       ; R2 += R4; if R2 <= R3 then R5 := R2; PC += -14 , goto 9 end
+   23 [-]: EQ        0 R1 K7      ; if R1 == nil then goto 25 else goto 27
+   24 [-]: JMP       2            ; PC += 2 (goto 27)
+   25 [-]: LOADK     R2 K8        ; R2 := Unknown_Type_Error
+   26 [-]: RETURN    R2 2         ; return R2
+   27 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   28 [-]: GETTABLE  R2 R2 K0     ; R2 := R2["print"]
+   29 [-]: LOADK     R3 K9        ; R3 := "re:"
+   30 [-]: MOVE      R4 R1        ; R4 := R1
+   31 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   32 [-]: RETURN    R1 2         ; return R1
+   33 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 89
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: LOADK     R1 K1        ; R1 := "[%`%#%$%;]"
+    1 [-]: SETGLOBAL R1 K0        ; pattern := R1
+    2 [-]: GETGLOBAL R1 K3        ; R1 := string
+    3 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["gsub"]
+    4 [-]: MOVE      R2 R0        ; R2 := R0
+    5 [-]: GETGLOBAL R3 K0        ; R3 := pattern
+    6 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_3_0)
+    7 [-]: CALL      R1 4 2       ; R1 := R1(R2 to R4)
+    8 [-]: SETGLOBAL R1 K2        ; s := R1
+    9 [-]: GETGLOBAL R1 K2        ; R1 := s
+   10 [-]: RETURN    R1 2         ; return R1
+   11 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3_0
+; Defined at line: 91
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := string
+    1 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["format"]
+    2 [-]: LOADK     R2 K2        ; R2 := "%%%02X"
+    3 [-]: GETGLOBAL R3 K0        ; R3 := string
+    4 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["byte"]
+    5 [-]: MOVE      R4 R0        ; R4 := R0
+    6 [-]: CALL      R3 2 0       ; R3 to top := R3(R4)
+    7 [-]: CALL      R1 0 2       ; R1 := R1(R2 to top)
+    8 [-]: RETURN    R1 2         ; return R1
+    9 [-]: RETURN    R0 1         ; return 
+
+

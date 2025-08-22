@@ -1,0 +1,27 @@
+package com.tplink.tpresourceupdate.enums;
+
+public enum Qualifier {
+    MCC,
+    MNC,
+    LANGUAGE,
+    REGION,
+    LAYOUT_DIRECTION,
+    SMALLEST_WIDTH,
+    AVAILABLE_WIDTH,
+    AVAILABLE_HEIGHT,
+    SCREEN_SIZE,
+    SCREEN_ASPECT,
+    ROUND_SCREEN,
+    WIDE_COLOR_GAMUT,
+    HDR,
+    SCREEN_ORIENTATION,
+    UI_MODE,
+    NIGHT_MODE,
+    DPI,
+    TOUCHSCREEN_TYPE,
+    KEYBOARD_AVAILABILITY,
+    TEXT_INPUT_METHOD,
+    NAVIGATION_KEY,
+    NONTOUCH_NAVIGATION,
+    PLATFORM_VERSION
+}

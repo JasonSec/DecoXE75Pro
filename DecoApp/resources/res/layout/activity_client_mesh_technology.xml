@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/mesh_ccv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" app:layout_constraintTop_toBottomOf="@+id/toolbar" style="?attr/materialCardViewStyle">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/mesh_lv" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="3" app:itemDivider="false" app:itemTitle="@string/client_mesh_item_title" app:layout_constraintTop_toTopOf="0"/>
+    </com.tplink.design.card.TPConstraintCardView>
+    <TextView android:id="@+id/mesh_tips_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing" android:layout_marginRight="@dimen/tpds_card_view_tip_margin_horizontal" android:text="@string/client_mesh_item_disable_message" android:layout_marginHorizontal="@dimen/tpds_card_view_tip_margin_horizontal" app:layout_constraintTop_toBottomOf="@+id/mesh_ccv" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

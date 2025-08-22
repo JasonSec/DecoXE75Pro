@@ -1,0 +1,2170 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/vpn.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  33
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.vpn"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.ip"
+    7 [-]: CALL      R0 2 1       ;  := R0(R1)
+    8 [-]: GETGLOBAL R0 K4        ; R0 := require
+    9 [-]: LOADK     R1 K6        ; R1 := "luci.sys"
+   10 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+   11 [-]: GETGLOBAL R1 K4        ; R1 := require
+   12 [-]: LOADK     R2 K7        ; R2 := "luci.tools.debug"
+   13 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   14 [-]: GETGLOBAL R2 K4        ; R2 := require
+   15 [-]: LOADK     R3 K8        ; R3 := "luci.model.uci"
+   16 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   17 [-]: GETGLOBAL R3 K4        ; R3 := require
+   18 [-]: LOADK     R4 K9        ; R4 := "nixio"
+   19 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   20 [-]: GETGLOBAL R4 K4        ; R4 := require
+   21 [-]: LOADK     R5 K5        ; R5 := "luci.ip"
+   22 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   23 [-]: GETGLOBAL R5 K4        ; R5 := require
+   24 [-]: LOADK     R6 K10       ; R6 := "luci.util"
+   25 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   26 [-]: GETGLOBAL R6 K4        ; R6 := require
+   27 [-]: LOADK     R7 K11       ; R7 := "luci.fs"
+   28 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   29 [-]: GETTABLE  R7 R2 K12    ; R7 := R2["cursor"]
+   30 [-]: CALL      R7 1 2       ; R7 := R7()
+   31 [-]: LOADK     R8 K14       ; R8 := "/var/run/xl2tpd/xl2tpd.pid"
+   32 [-]: SETGLOBAL R8 K13       ; XL2TPD_PID_FILE := R8
+   33 [-]: LOADK     R8 K16       ; R8 := "/var/run/l2tp_status-"
+   34 [-]: SETGLOBAL R8 K15       ; XL2TPD_STATUS_PREFIX := R8
+   35 [-]: LOADK     R8 K17       ; R8 := Unknown_Type_Error
+   36 [-]: LOADK     R9 K18       ; R9 := Unknown_Type_Error
+   37 [-]: LOADK     R10 K19      ; R10 := Unknown_Type_Error
+   38 [-]: LOADK     R11 K20      ; R11 := Unknown_Type_Error
+   39 [-]: LOADK     R12 K21      ; R12 := Unknown_Type_Error
+   40 [-]: LOADK     R13 K22      ; R13 := Unknown_Type_Error
+   41 [-]: LOADK     R14 K23      ; R14 := Unknown_Type_Error
+   42 [-]: LOADK     R15 K24      ; R15 := Unknown_Type_Error
+   43 [-]: LOADK     R16 K25      ; R16 := Unknown_Type_Error
+   44 [-]: LOADK     R17 K26      ; R17 := Unknown_Type_Error
+   45 [-]: LOADK     R18 K27      ; R18 := Unknown_Type_Error
+   46 [-]: CLOSURE   R19 0        ; R19 := closure(Function #0_0)
+   47 [-]: CLOSURE   R20 1        ; R20 := closure(Function #0_1)
+   48 [-]: MOVE      R0 R19       ; R0 := R19
+   49 [-]: MOVE      R0 R0        ; R0 := R0
+   50 [-]: MOVE      R0 R3        ; R0 := R3
+   51 [-]: CLOSURE   R21 2        ; R21 := closure(Function #0_2)
+   52 [-]: CLOSURE   R22 3        ; R22 := closure(Function #0_3)
+   53 [-]: MOVE      R0 R21       ; R0 := R21
+   54 [-]: MOVE      R0 R0        ; R0 := R0
+   55 [-]: MOVE      R0 R3        ; R0 := R3
+   56 [-]: CLOSURE   R23 4        ; R23 := closure(Function #0_4)
+   57 [-]: MOVE      R0 R0        ; R0 := R0
+   58 [-]: MOVE      R0 R3        ; R0 := R3
+   59 [-]: CLOSURE   R24 5        ; R24 := closure(Function #0_5)
+   60 [-]: MOVE      R0 R23       ; R0 := R23
+   61 [-]: MOVE      R0 R0        ; R0 := R0
+   62 [-]: CLOSURE   R25 6        ; R25 := closure(Function #0_6)
+   63 [-]: MOVE      R0 R19       ; R0 := R19
+   64 [-]: MOVE      R0 R21       ; R0 := R21
+   65 [-]: MOVE      R0 R23       ; R0 := R23
+   66 [-]: SETGLOBAL R25 K28      ; vpn_clients := R25
+   67 [-]: CLOSURE   R25 7        ; R25 := closure(Function #0_7)
+   68 [-]: MOVE      R0 R21       ; R0 := R21
+   69 [-]: SETGLOBAL R25 K29      ; check_ip_is_pptp_client := R25
+   70 [-]: CLOSURE   R25 8        ; R25 := closure(Function #0_8)
+   71 [-]: MOVE      R0 R21       ; R0 := R21
+   72 [-]: MOVE      R0 R19       ; R0 := R19
+   73 [-]: SETGLOBAL R25 K30      ; check_ip_is_vpn_client := R25
+   74 [-]: CLOSURE   R25 9        ; R25 := closure(Function #0_9)
+   75 [-]: MOVE      R0 R20       ; R0 := R20
+   76 [-]: MOVE      R0 R22       ; R0 := R22
+   77 [-]: MOVE      R0 R24       ; R0 := R24
+   78 [-]: SETGLOBAL R25 K31      ; vpn_disconn := R25
+   79 [-]: CLOSURE   R25 10       ; R25 := closure(Function #0_10)
+   80 [-]: MOVE      R0 R20       ; R0 := R20
+   81 [-]: MOVE      R0 R22       ; R0 := R22
+   82 [-]: MOVE      R0 R24       ; R0 := R24
+   83 [-]: SETGLOBAL R25 K32      ; vpn_disconn_all := R25
+   84 [-]: CLOSURE   R25 11       ; R25 := closure(Function #0_11)
+   85 [-]: SETGLOBAL R25 K33      ; file_exists := R25
+   86 [-]: CLOSURE   R25 12       ; R25 := closure(Function #0_12)
+   87 [-]: MOVE      R0 R7        ; R0 := R7
+   88 [-]: MOVE      R0 R0        ; R0 := R0
+   89 [-]: SETGLOBAL R25 K34      ; vpn_client_update := R25
+   90 [-]: CLOSURE   R25 13       ; R25 := closure(Function #0_13)
+   91 [-]: MOVE      R0 R7        ; R0 := R7
+   92 [-]: MOVE      R0 R1        ; R0 := R1
+   93 [-]: MOVE      R0 R0        ; R0 := R0
+   94 [-]: SETGLOBAL R25 K35      ; check_vpnserver_conf := R25
+   95 [-]: CLOSURE   R25 14       ; R25 := closure(Function #0_14)
+   96 [-]: CLOSURE   R26 15       ; R26 := closure(Function #0_15)
+   97 [-]: MOVE      R0 R7        ; R0 := R7
+   98 [-]: SETGLOBAL R26 K36      ; get_vpnserver_used_port := R26
+   99 [-]: CLOSURE   R26 16       ; R26 := closure(Function #0_16)
+  100 [-]: MOVE      R0 R25       ; R0 := R25
+  101 [-]: SETGLOBAL R26 K37      ; check_port_used_by_vpnserver := R26
+  102 [-]: CLOSURE   R26 17       ; R26 := closure(Function #0_17)
+  103 [-]: MOVE      R0 R25       ; R0 := R25
+  104 [-]: SETGLOBAL R26 K38      ; check_vpn_port_is_valid := R26
+  105 [-]: CLOSURE   R26 18       ; R26 := closure(Function #0_18)
+  106 [-]: MOVE      R0 R7        ; R0 := R7
+  107 [-]: CLOSURE   R27 19       ; R27 := closure(Function #0_19)
+  108 [-]: MOVE      R0 R7        ; R0 := R7
+  109 [-]: CLOSURE   R28 20       ; R28 := closure(Function #0_20)
+  110 [-]: MOVE      R0 R7        ; R0 := R7
+  111 [-]: MOVE      R0 R5        ; R0 := R5
+  112 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  113 [-]: NEWTABLE  R30 0 2      ; R30 := {} (size = 0,2)
+  114 [-]: SETTABLE  R30 K39 K40  ; R30["vpntype"] := "pptpvpn"
+  115 [-]: SETTABLE  R30 K41 R26  ; R30["cb"] := R26
+  116 [-]: NEWTABLE  R31 0 2      ; R31 := {} (size = 0,2)
+  117 [-]: SETTABLE  R31 K39 K42  ; R31["vpntype"] := "l2tpvpn"
+  118 [-]: SETTABLE  R31 K41 R27  ; R31["cb"] := R27
+  119 [-]: NEWTABLE  R32 0 2      ; R32 := {} (size = 0,2)
+  120 [-]: SETTABLE  R32 K39 K43  ; R32["vpntype"] := "openvpn"
+  121 [-]: SETTABLE  R32 K41 R28  ; R32["cb"] := R28
+  122 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  123 [-]: CLOSURE   R30 21       ; R30 := closure(Function #0_21)
+  124 [-]: MOVE      R0 R13       ; R0 := R13
+  125 [-]: MOVE      R0 R7        ; R0 := R7
+  126 [-]: MOVE      R0 R9        ; R0 := R9
+  127 [-]: MOVE      R0 R29       ; R0 := R29
+  128 [-]: MOVE      R0 R15       ; R0 := R15
+  129 [-]: MOVE      R0 R14       ; R0 := R14
+  130 [-]: MOVE      R0 R16       ; R0 := R16
+  131 [-]: SETGLOBAL R30 K44      ; check_vpnserver_pool_valid := R30
+  132 [-]: CLOSURE   R30 22       ; R30 := closure(Function #0_22)
+  133 [-]: MOVE      R0 R29       ; R0 := R29
+  134 [-]: SETGLOBAL R30 K45      ; check_conflict_with_vpnserver_pool := R30
+  135 [-]: CLOSURE   R30 23       ; R30 := closure(Function #0_23)
+  136 [-]: MOVE      R0 R29       ; R0 := R29
+  137 [-]: SETGLOBAL R30 K46      ; check_wan_conflict_with_vpnserver_pool := R30
+  138 [-]: NEWTABLE  R30 0 3      ; R30 := {} (size = 0,3)
+  139 [-]: SETTABLE  R30 K40 R21  ; R30["pptpvpn"] := R21
+  140 [-]: SETTABLE  R30 K42 R23  ; R30["l2tpvpn"] := R23
+  141 [-]: SETTABLE  R30 K43 R19  ; R30["openvpn"] := R19
+  142 [-]: CLOSURE   R31 24       ; R31 := closure(Function #0_24)
+  143 [-]: MOVE      R0 R30       ; R0 := R30
+  144 [-]: SETGLOBAL R31 K47      ; get_vpn_clients := R31
+  145 [-]: CLOSURE   R31 25       ; R31 := closure(Function #0_25)
+  146 [-]: SETGLOBAL R31 K48      ; is_this_vpn_server_support := R31
+  147 [-]: CLOSURE   R31 26       ; R31 := closure(Function #0_26)
+  148 [-]: SETGLOBAL R31 K49      ; is_this_vpn_client_support := R31
+  149 [-]: CLOSURE   R31 27       ; R31 := closure(Function #0_27)
+  150 [-]: MOVE      R0 R1        ; R0 := R1
+  151 [-]: SETGLOBAL R31 K50      ; get_cert_md5_value := R31
+  152 [-]: CLOSURE   R31 28       ; R31 := closure(Function #0_28)
+  153 [-]: MOVE      R0 R1        ; R0 := R1
+  154 [-]: SETGLOBAL R31 K51      ; get_certs_md5_value := R31
+  155 [-]: CLOSURE   R31 29       ; R31 := closure(Function #0_29)
+  156 [-]: MOVE      R0 R1        ; R0 := R1
+  157 [-]: MOVE      R0 R3        ; R0 := R3
+  158 [-]: SETGLOBAL R31 K52      ; openvpn_certs_to_b64 := R31
+  159 [-]: CLOSURE   R31 30       ; R31 := closure(Function #0_30)
+  160 [-]: MOVE      R0 R3        ; R0 := R3
+  161 [-]: MOVE      R0 R6        ; R0 := R6
+  162 [-]: MOVE      R0 R1        ; R0 := R1
+  163 [-]: SETGLOBAL R31 K53      ; b64_to_openvpn_certs := R31
+  164 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 46
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: LOADK     R1 K0        ; R1 := "vpn_mgmt openvpn \"status 2\""
+    2 [-]: GETGLOBAL R2 K1        ; R2 := io
+    3 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["popen"]
+    4 [-]: MOVE      R3 R1        ; R3 := R1
+    5 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    6 [-]: LOADNIL   R3 R6        ; R3 to R6 := nil
+    7 [-]: TEST      R2 0         ; if R2 then goto 9 else goto 46
+    8 [-]: JMP       37           ; PC += 37 (goto 46)
+    9 [-]: SELF      R7 R2 K3     ; R8 := R2; R7 := R2["read"]
+   10 [-]: LOADK     R9 K4        ; R9 := "*l"
+   11 [-]: CALL      R7 3 2       ; R7 := R7(R8 to R9)
+   12 [-]: MOVE      R3 R7        ; R3 := R7
+   13 [-]: TEST      R3 0         ; if R3 then goto 15 else goto 44
+   14 [-]: JMP       29           ; PC += 29 (goto 44)
+   15 [-]: SELF      R7 R3 K5     ; R8 := R3; R7 := R3["match"]
+   16 [-]: LOADK     R9 K6        ; R9 := "^CLIENT_LIST,client,(%d+%.%d+%.%d+%.%d+:%d+),(%d+%.%d+%.%d+%.%d+)"
+   17 [-]: CALL      R7 3 3       ; R7 to R8 := R7(R8 to R9)
+   18 [-]: MOVE      R5 R8        ; R5 := R8
+   19 [-]: MOVE      R6 R7        ; R6 := R7
+   20 [-]: TEST      R6 0         ; if R6 then goto 22 else goto 26
+   21 [-]: JMP       4            ; PC += 4 (goto 26)
+   22 [-]: SELF      R7 R6 K5     ; R8 := R6; R7 := R6["match"]
+   23 [-]: LOADK     R9 K7        ; R9 := "(%d+%.%d+%.%d+%.%d+):%d+"
+   24 [-]: CALL      R7 3 2       ; R7 := R7(R8 to R9)
+   25 [-]: MOVE      R4 R7        ; R4 := R7
+   26 [-]: TEST      R4 0         ; if R4 then goto 28 else goto 9
+   27 [-]: JMP       -19          ; PC += -19 (goto 9)
+   28 [-]: TEST      R5 0         ; if R5 then goto 30 else goto 9
+   29 [-]: JMP       -21          ; PC += -21 (goto 9)
+   30 [-]: TEST      R6 0         ; if R6 then goto 32 else goto 9
+   31 [-]: JMP       -23          ; PC += -23 (goto 9)
+   32 [-]: GETGLOBAL R7 K8        ; R7 := table
+   33 [-]: GETTABLE  R7 R7 K9     ; R7 := R7["insert"]
+   34 [-]: MOVE      R8 R0        ; R8 := R0
+   35 [-]: NEWTABLE  R9 0 4       ; R9 := {} (size = 0,4)
+   36 [-]: SETTABLE  R9 K10 K11   ; R9["vpntype"] := "openvpn"
+   37 [-]: SETTABLE  R9 K12 R4    ; R9["remote_ip"] := R4
+   38 [-]: SETTABLE  R9 K13 R5    ; R9["ipaddr"] := R5
+   39 [-]: SETTABLE  R9 K14 R6    ; R9["connid"] := R6
+   40 [-]: CALL      R7 3 1       ;  := R7(R8 to R9)
+   41 [-]: JMP       -33          ; PC += -33 (goto 9)
+   42 [-]: JMP       1            ; PC += 1 (goto 44)
+   43 [-]: JMP       -35          ; PC += -35 (goto 9)
+   44 [-]: SELF      R7 R2 K15    ; R8 := R2; R7 := R2["close"]
+   45 [-]: CALL      R7 2 1       ;  := R7(R8)
+   46 [-]: RETURN    R0 2         ; return R0
+   47 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 80
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: CALL      R1 1 2       ; R1 := R1()
+    2 [-]: GETGLOBAL R2 K0        ; R2 := type
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    5 [-]: EQ        0 R2 K1      ; if R2 == "table" then goto 7 else goto 32
+    6 [-]: JMP       25           ; PC += 25 (goto 32)
+    7 [-]: GETGLOBAL R2 K2        ; R2 := pairs
+    8 [-]: MOVE      R3 R1        ; R3 := R1
+    9 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+   10 [-]: JMP       18           ; PC += 18 (goto 29)
+   11 [-]: GETTABLE  R7 R6 K3     ; R7 := R6["connid"]
+   12 [-]: GETTABLE  R8 R0 K3     ; R8 := R0["connid"]
+   13 [-]: EQ        0 R7 R8      ; if R7 == R8 then goto 15 else goto 29
+   14 [-]: JMP       14           ; PC += 14 (goto 29)
+   15 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   16 [-]: GETTABLE  R7 R7 K4     ; R7 := R7["fork_exec"]
+   17 [-]: LOADK     R8 K5        ; R8 := "vpn_mgmt openvpn \"kill "
+   18 [-]: GETTABLE  R9 R6 K3     ; R9 := R6["connid"]
+   19 [-]: LOADK     R10 K6       ; R10 := "\""
+   20 [-]: CONCAT    R8 R8 R10    ; R8 := concat(R8 to R10)
+   21 [-]: CALL      R7 2 1       ;  := R7(R8)
+   22 [-]: GETUPVAL  R7 U2        ; R7 := U2
+   23 [-]: GETTABLE  R7 R7 K7     ; R7 := R7["nanosleep"]
+   24 [-]: LOADK     R8 K8        ; R8 := Unknown_Type_Error
+   25 [-]: LOADK     R9 K9        ; R9 := Unknown_Type_Error
+   26 [-]: CALL      R7 3 1       ;  := R7(R8 to R9)
+   27 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   28 [-]: RETURN    R7 2         ; return R7
+   29 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 31
+   30 [-]: JMP       -20          ; PC += -20 (goto 11)
+   31 [-]: JMP       22           ; PC += 22 (goto 54)
+   32 [-]: GETGLOBAL R2 K0        ; R2 := type
+   33 [-]: MOVE      R3 R0        ; R3 := R0
+   34 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   35 [-]: EQ        0 R2 K10     ; if R2 == "string" then goto 37 else goto 54
+   36 [-]: JMP       17           ; PC += 17 (goto 54)
+   37 [-]: EQ        0 R0 K11     ; if R0 == "all" then goto 39 else goto 54
+   38 [-]: JMP       15           ; PC += 15 (goto 54)
+   39 [-]: GETGLOBAL R2 K2        ; R2 := pairs
+   40 [-]: MOVE      R3 R1        ; R3 := R1
+   41 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+   42 [-]: JMP       7            ; PC += 7 (goto 50)
+   43 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   44 [-]: GETTABLE  R7 R7 K4     ; R7 := R7["fork_exec"]
+   45 [-]: LOADK     R8 K5        ; R8 := "vpn_mgmt openvpn \"kill "
+   46 [-]: GETTABLE  R9 R6 K3     ; R9 := R6["connid"]
+   47 [-]: LOADK     R10 K6       ; R10 := "\""
+   48 [-]: CONCAT    R8 R8 R10    ; R8 := concat(R8 to R10)
+   49 [-]: CALL      R7 2 1       ;  := R7(R8)
+   50 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 52
+   51 [-]: JMP       -9           ; PC += -9 (goto 43)
+   52 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   53 [-]: RETURN    R2 2         ; return R2
+   54 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   55 [-]: RETURN    R2 2         ; return R2
+   56 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 106
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  18
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: LOADK     R1 K0        ; R1 := "        for pid in `pidof pppd`; do \n            cat /proc/$pid/cmdline | xargs -0 echo \"pid=$pid \"\n        done\n    "
+    2 [-]: GETGLOBAL R2 K1        ; R2 := io
+    3 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["popen"]
+    4 [-]: MOVE      R3 R1        ; R3 := R1
+    5 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    6 [-]: LOADNIL   R3 R8        ; R3 to R8 := nil
+    7 [-]: SELF      R9 R2 K3     ; R10 := R2; R9 := R2["lines"]
+    8 [-]: CALL      R9 2 4       ; R9 to R11 := R9(R10)
+    9 [-]: JMP       47           ; PC += 47 (goto 57)
+   10 [-]: SELF      R13 R12 K5   ; R14 := R12; R13 := R12["match"]
+   11 [-]: LOADK     R15 K6       ; R15 := "^pid=(%d+)%s+.+%s+(%d+)%s+(%d+%.%d+%.%d+%.%d+):(%d+%.%d+%.%d+%.%d+)%s+ipparam%s+(%d+%.%d+%.%d+%.%d+)"
+   12 [-]: CALL      R13 3 6      ; R13 to R17 := R13(R14 to R15)
+   13 [-]: MOVE      R5 R17       ; R5 := R17
+   14 [-]: MOVE      R4 R16       ; R4 := R16
+   15 [-]: SETGLOBAL R15 K4       ; _ := R15
+   16 [-]: SETGLOBAL R14 K4       ; _ := R14
+   17 [-]: MOVE      R3 R13       ; R3 := R13
+   18 [-]: TEST      R3 0         ; if R3 then goto 20 else goto 39
+   19 [-]: JMP       19           ; PC += 19 (goto 39)
+   20 [-]: LOADK     R13 K7       ; R13 := "/tmp/ppp"
+   21 [-]: MOVE      R14 R3       ; R14 := R3
+   22 [-]: CONCAT    R7 R13 R14   ; R7 := concat(R13 to R14)
+   23 [-]: GETGLOBAL R13 K1       ; R13 := io
+   24 [-]: GETTABLE  R13 R13 K8   ; R13 := R13["open"]
+   25 [-]: MOVE      R14 R7       ; R14 := R7
+   26 [-]: LOADK     R15 K9       ; R15 := "r"
+   27 [-]: CALL      R13 3 2      ; R13 := R13(R14 to R15)
+   28 [-]: MOVE      R8 R13       ; R8 := R13
+   29 [-]: TEST      R8 0         ; if R8 then goto 31 else goto 38
+   30 [-]: JMP       7            ; PC += 7 (goto 38)
+   31 [-]: SELF      R13 R8 K10   ; R14 := R8; R13 := R8["read"]
+   32 [-]: LOADK     R15 K11      ; R15 := "*line"
+   33 [-]: CALL      R13 3 2      ; R13 := R13(R14 to R15)
+   34 [-]: MOVE      R6 R13       ; R6 := R13
+   35 [-]: SELF      R13 R8 K12   ; R14 := R8; R13 := R8["close"]
+   36 [-]: CALL      R13 2 1      ;  := R13(R14)
+   37 [-]: JMP       1            ; PC += 1 (goto 39)
+   38 [-]: LOADNIL   R6 R6        ; R6 := nil
+   39 [-]: TEST      R3 0         ; if R3 then goto 41 else goto 57
+   40 [-]: JMP       16           ; PC += 16 (goto 57)
+   41 [-]: TEST      R4 0         ; if R4 then goto 43 else goto 57
+   42 [-]: JMP       14           ; PC += 14 (goto 57)
+   43 [-]: TEST      R5 0         ; if R5 then goto 45 else goto 57
+   44 [-]: JMP       12           ; PC += 12 (goto 57)
+   45 [-]: TEST      R6 0         ; if R6 then goto 47 else goto 57
+   46 [-]: JMP       10           ; PC += 10 (goto 57)
+   47 [-]: GETGLOBAL R13 K13      ; R13 := table
+   48 [-]: GETTABLE  R13 R13 K14  ; R13 := R13["insert"]
+   49 [-]: MOVE      R14 R0       ; R14 := R0
+   50 [-]: NEWTABLE  R15 0 5      ; R15 := {} (size = 0,5)
+   51 [-]: SETTABLE  R15 K15 K16  ; R15["vpntype"] := "pptpvpn"
+   52 [-]: SETTABLE  R15 K17 R4   ; R15["ipaddr"] := R4
+   53 [-]: SETTABLE  R15 K18 R5   ; R15["remote_ip"] := R5
+   54 [-]: SETTABLE  R15 K19 R6   ; R15["username"] := R6
+   55 [-]: SETTABLE  R15 K20 R3   ; R15["connid"] := R3
+   56 [-]: CALL      R13 3 1      ;  := R13(R14 to R15)
+   57 [-]: TFORLOOP  R9 1         ; R12 := R9(R10,R11); if R12 ~= nil then R11 := R12 else goto 59
+   58 [-]: JMP       -49          ; PC += -49 (goto 10)
+   59 [-]: SELF      R9 R2 K12    ; R10 := R2; R9 := R2["close"]
+   60 [-]: CALL      R9 2 1       ;  := R9(R10)
+   61 [-]: RETURN    R0 2         ; return R0
+   62 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 147
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: CALL      R1 1 2       ; R1 := R1()
+    2 [-]: LOADNIL   R2 R2        ; R2 := nil
+    3 [-]: GETGLOBAL R3 K0        ; R3 := type
+    4 [-]: MOVE      R4 R0        ; R4 := R0
+    5 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    6 [-]: EQ        0 R3 K1      ; if R3 == "table" then goto 8 else goto 32
+    7 [-]: JMP       24           ; PC += 24 (goto 32)
+    8 [-]: GETGLOBAL R3 K2        ; R3 := pairs
+    9 [-]: MOVE      R4 R1        ; R4 := R1
+   10 [-]: CALL      R3 2 4       ; R3 to R5 := R3(R4)
+   11 [-]: JMP       17           ; PC += 17 (goto 29)
+   12 [-]: GETTABLE  R8 R7 K3     ; R8 := R7["connid"]
+   13 [-]: GETTABLE  R9 R0 K3     ; R9 := R0["connid"]
+   14 [-]: EQ        0 R8 R9      ; if R8 == R9 then goto 16 else goto 29
+   15 [-]: JMP       13           ; PC += 13 (goto 29)
+   16 [-]: GETUPVAL  R8 U1        ; R8 := U1
+   17 [-]: GETTABLE  R8 R8 K4     ; R8 := R8["fork_exec"]
+   18 [-]: LOADK     R9 K5        ; R9 := "kill "
+   19 [-]: GETTABLE  R10 R0 K3    ; R10 := R0["connid"]
+   20 [-]: CONCAT    R9 R9 R10    ; R9 := concat(R9 to R10)
+   21 [-]: CALL      R8 2 1       ;  := R8(R9)
+   22 [-]: GETUPVAL  R8 U2        ; R8 := U2
+   23 [-]: GETTABLE  R8 R8 K6     ; R8 := R8["nanosleep"]
+   24 [-]: LOADK     R9 K7        ; R9 := Unknown_Type_Error
+   25 [-]: LOADK     R10 K8       ; R10 := Unknown_Type_Error
+   26 [-]: CALL      R8 3 1       ;  := R8(R9 to R10)
+   27 [-]: LOADBOOL  R8 1 0       ; R8 := true
+   28 [-]: RETURN    R8 2         ; return R8
+   29 [-]: TFORLOOP  R3 2         ; R6 to R7 := R3(R4,R5); if R6 ~= nil then R5 := R6 else goto 31
+   30 [-]: JMP       -19          ; PC += -19 (goto 12)
+   31 [-]: JMP       21           ; PC += 21 (goto 53)
+   32 [-]: GETGLOBAL R3 K0        ; R3 := type
+   33 [-]: MOVE      R4 R0        ; R4 := R0
+   34 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   35 [-]: EQ        0 R3 K9      ; if R3 == "string" then goto 37 else goto 53
+   36 [-]: JMP       16           ; PC += 16 (goto 53)
+   37 [-]: EQ        0 R0 K10     ; if R0 == "all" then goto 39 else goto 53
+   38 [-]: JMP       14           ; PC += 14 (goto 53)
+   39 [-]: GETGLOBAL R3 K2        ; R3 := pairs
+   40 [-]: MOVE      R4 R1        ; R4 := R1
+   41 [-]: CALL      R3 2 4       ; R3 to R5 := R3(R4)
+   42 [-]: JMP       6            ; PC += 6 (goto 49)
+   43 [-]: GETUPVAL  R8 U1        ; R8 := U1
+   44 [-]: GETTABLE  R8 R8 K4     ; R8 := R8["fork_exec"]
+   45 [-]: LOADK     R9 K5        ; R9 := "kill "
+   46 [-]: GETTABLE  R10 R7 K3    ; R10 := R7["connid"]
+   47 [-]: CONCAT    R9 R9 R10    ; R9 := concat(R9 to R10)
+   48 [-]: CALL      R8 2 1       ;  := R8(R9)
+   49 [-]: TFORLOOP  R3 2         ; R6 to R7 := R3(R4,R5); if R6 ~= nil then R5 := R6 else goto 51
+   50 [-]: JMP       -8           ; PC += -8 (goto 43)
+   51 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   52 [-]: RETURN    R3 2         ; return R3
+   53 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   54 [-]: RETURN    R3 2         ; return R3
+   55 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 173
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  21
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: LOADNIL   R1 R9        ; R1 to R9 := nil
+    2 [-]: GETGLOBAL R10 K0       ; R10 := io
+    3 [-]: GETTABLE  R10 R10 K1   ; R10 := R10["open"]
+    4 [-]: GETGLOBAL R11 K2       ; R11 := XL2TPD_PID_FILE
+    5 [-]: LOADK     R12 K3       ; R12 := "r"
+    6 [-]: CALL      R10 3 2      ; R10 := R10(R11 to R12)
+    7 [-]: TEST      R10 1        ; if not R10 then goto 9 else goto 10
+    8 [-]: JMP       1            ; PC += 1 (goto 10)
+    9 [-]: RETURN    R0 2         ; return R0
+   10 [-]: SELF      R11 R10 K4   ; R12 := R10; R11 := R10["read"]
+   11 [-]: CALL      R11 2 2      ; R11 := R11(R12)
+   12 [-]: MOVE      R2 R11       ; R2 := R11
+   13 [-]: SELF      R11 R10 K5   ; R12 := R10; R11 := R10["close"]
+   14 [-]: CALL      R11 2 1      ;  := R11(R12)
+   15 [-]: GETGLOBAL R11 K6       ; R11 := XL2TPD_STATUS_PREFIX
+   16 [-]: MOVE      R12 R2       ; R12 := R2
+   17 [-]: CONCAT    R11 R11 R12  ; R11 := concat(R11 to R12)
+   18 [-]: GETGLOBAL R12 K6       ; R12 := XL2TPD_STATUS_PREFIX
+   19 [-]: MOVE      R13 R2       ; R13 := R2
+   20 [-]: LOADK     R14 K7       ; R14 := ".lock"
+   21 [-]: CONCAT    R12 R12 R14  ; R12 := concat(R12 to R14)
+   22 [-]: LOADK     R13 K8       ; R13 := ": > "
+   23 [-]: MOVE      R14 R11      ; R14 := R11
+   24 [-]: CONCAT    R13 R13 R14  ; R13 := concat(R13 to R14)
+   25 [-]: GETUPVAL  R14 U0       ; R14 := U0
+   26 [-]: GETTABLE  R14 R14 K9   ; R14 := R14["call"]
+   27 [-]: MOVE      R15 R13      ; R15 := R13
+   28 [-]: CALL      R14 2 1      ;  := R14(R15)
+   29 [-]: GETUPVAL  R14 U0       ; R14 := U0
+   30 [-]: GETTABLE  R14 R14 K9   ; R14 := R14["call"]
+   31 [-]: LOADK     R15 K10      ; R15 := "xl2tpd-control status 1"
+   32 [-]: CALL      R14 2 1      ;  := R14(R15)
+   33 [-]: GETGLOBAL R14 K11      ; R14 := file_exists
+   34 [-]: MOVE      R15 R12      ; R15 := R12
+   35 [-]: CALL      R14 2 2      ; R14 := R14(R15)
+   36 [-]: TEST      R14 0        ; if R14 then goto 38 else goto 44
+   37 [-]: JMP       6            ; PC += 6 (goto 44)
+   38 [-]: GETUPVAL  R14 U1       ; R14 := U1
+   39 [-]: GETTABLE  R14 R14 K12  ; R14 := R14["nanosleep"]
+   40 [-]: LOADK     R15 K13      ; R15 := Unknown_Type_Error
+   41 [-]: LOADK     R16 K14      ; R16 := Unknown_Type_Error
+   42 [-]: CALL      R14 3 1      ;  := R14(R15 to R16)
+   43 [-]: JMP       -11          ; PC += -11 (goto 33)
+   44 [-]: GETGLOBAL R14 K0       ; R14 := io
+   45 [-]: GETTABLE  R14 R14 K1   ; R14 := R14["open"]
+   46 [-]: MOVE      R15 R11      ; R15 := R11
+   47 [-]: LOADK     R16 K3       ; R16 := "r"
+   48 [-]: CALL      R14 3 2      ; R14 := R14(R15 to R16)
+   49 [-]: MOVE      R8 R14       ; R8 := R14
+   50 [-]: TEST      R8 0         ; if R8 then goto 52 else goto 133
+   51 [-]: JMP       81           ; PC += 81 (goto 133)
+   52 [-]: SELF      R14 R8 K15   ; R15 := R8; R14 := R8["lines"]
+   53 [-]: CALL      R14 2 4      ; R14 to R16 := R14(R15)
+   54 [-]: JMP       74           ; PC += 74 (goto 129)
+   55 [-]: LOADNIL   R9 R9        ; R9 := nil
+   56 [-]: LOADNIL   R4 R4        ; R4 := nil
+   57 [-]: LOADNIL   R2 R3        ; R2 to R3 := nil
+   58 [-]: LOADNIL   R5 R5        ; R5 := nil
+   59 [-]: SELF      R18 R17 K16  ; R19 := R17; R18 := R17["match"]
+   60 [-]: LOADK     R20 K17      ; R20 := ".ID%s+=%s+(%d+)%s+.local.,%s+%d+%s+.remote.%s+to%s+(%d+%.%d+%.%d+%.%d+):"
+   61 [-]: CALL      R18 3 3      ; R18 to R19 := R18(R19 to R20)
+   62 [-]: MOVE      R4 R19       ; R4 := R19
+   63 [-]: MOVE      R9 R18       ; R9 := R18
+   64 [-]: TEST      R9 0         ; if R9 then goto 66 else goto 109
+   65 [-]: JMP       43           ; PC += 43 (goto 109)
+   66 [-]: LOADK     R18 K18      ; R18 := "/tmp/tunnelid"
+   67 [-]: MOVE      R19 R9       ; R19 := R9
+   68 [-]: CONCAT    R6 R18 R19   ; R6 := concat(R18 to R19)
+   69 [-]: GETGLOBAL R18 K0       ; R18 := io
+   70 [-]: GETTABLE  R18 R18 K1   ; R18 := R18["open"]
+   71 [-]: MOVE      R19 R6       ; R19 := R6
+   72 [-]: LOADK     R20 K3       ; R20 := "r"
+   73 [-]: CALL      R18 3 2      ; R18 := R18(R19 to R20)
+   74 [-]: MOVE      R7 R18       ; R7 := R18
+   75 [-]: TEST      R7 0         ; if R7 then goto 77 else goto 90
+   76 [-]: JMP       13           ; PC += 13 (goto 90)
+   77 [-]: SELF      R18 R7 K4    ; R19 := R7; R18 := R7["read"]
+   78 [-]: LOADK     R20 K19      ; R20 := "*line"
+   79 [-]: CALL      R18 3 2      ; R18 := R18(R19 to R20)
+   80 [-]: MOVE      R1 R18       ; R1 := R18
+   81 [-]: TEST      R1 0         ; if R1 then goto 83 else goto 88
+   82 [-]: JMP       5            ; PC += 5 (goto 88)
+   83 [-]: SELF      R18 R1 K16   ; R19 := R1; R18 := R1["match"]
+   84 [-]: LOADK     R20 K20      ; R20 := "(%d+)%s+(%d+%.%d+%.%d+%.%d+)"
+   85 [-]: CALL      R18 3 3      ; R18 to R19 := R18(R19 to R20)
+   86 [-]: MOVE      R3 R19       ; R3 := R19
+   87 [-]: MOVE      R2 R18       ; R2 := R18
+   88 [-]: SELF      R18 R7 K5    ; R19 := R7; R18 := R7["close"]
+   89 [-]: CALL      R18 2 1      ;  := R18(R19)
+   90 [-]: TEST      R2 0         ; if R2 then goto 92 else goto 109
+   91 [-]: JMP       17           ; PC += 17 (goto 109)
+   92 [-]: LOADK     R18 K21      ; R18 := "/tmp/ppp"
+   93 [-]: MOVE      R19 R2       ; R19 := R2
+   94 [-]: CONCAT    R6 R18 R19   ; R6 := concat(R18 to R19)
+   95 [-]: GETGLOBAL R18 K0       ; R18 := io
+   96 [-]: GETTABLE  R18 R18 K1   ; R18 := R18["open"]
+   97 [-]: MOVE      R19 R6       ; R19 := R6
+   98 [-]: LOADK     R20 K3       ; R20 := "r"
+   99 [-]: CALL      R18 3 2      ; R18 := R18(R19 to R20)
+  100 [-]: MOVE      R7 R18       ; R7 := R18
+  101 [-]: TEST      R7 0         ; if R7 then goto 103 else goto 109
+  102 [-]: JMP       6            ; PC += 6 (goto 109)
+  103 [-]: SELF      R18 R7 K4    ; R19 := R7; R18 := R7["read"]
+  104 [-]: LOADK     R20 K19      ; R20 := "*line"
+  105 [-]: CALL      R18 3 2      ; R18 := R18(R19 to R20)
+  106 [-]: MOVE      R5 R18       ; R5 := R18
+  107 [-]: SELF      R18 R7 K5    ; R19 := R7; R18 := R7["close"]
+  108 [-]: CALL      R18 2 1      ;  := R18(R19)
+  109 [-]: TEST      R2 0         ; if R2 then goto 111 else goto 129
+  110 [-]: JMP       18           ; PC += 18 (goto 129)
+  111 [-]: TEST      R3 0         ; if R3 then goto 113 else goto 129
+  112 [-]: JMP       16           ; PC += 16 (goto 129)
+  113 [-]: TEST      R4 0         ; if R4 then goto 115 else goto 129
+  114 [-]: JMP       14           ; PC += 14 (goto 129)
+  115 [-]: TEST      R5 0         ; if R5 then goto 117 else goto 129
+  116 [-]: JMP       12           ; PC += 12 (goto 129)
+  117 [-]: TEST      R9 0         ; if R9 then goto 119 else goto 129
+  118 [-]: JMP       10           ; PC += 10 (goto 129)
+  119 [-]: GETGLOBAL R18 K22      ; R18 := table
+  120 [-]: GETTABLE  R18 R18 K23  ; R18 := R18["insert"]
+  121 [-]: MOVE      R19 R0       ; R19 := R0
+  122 [-]: NEWTABLE  R20 0 5      ; R20 := {} (size = 0,5)
+  123 [-]: SETTABLE  R20 K24 K25  ; R20["vpntype"] := "l2tpvpn"
+  124 [-]: SETTABLE  R20 K26 R3   ; R20["ipaddr"] := R3
+  125 [-]: SETTABLE  R20 K27 R4   ; R20["remote_ip"] := R4
+  126 [-]: SETTABLE  R20 K28 R5   ; R20["username"] := R5
+  127 [-]: SETTABLE  R20 K29 R9   ; R20["connid"] := R9
+  128 [-]: CALL      R18 3 1      ;  := R18(R19 to R20)
+  129 [-]: TFORLOOP  R14 1        ; R17 := R14(R15,R16); if R17 ~= nil then R16 := R17 else goto 131
+  130 [-]: JMP       -76          ; PC += -76 (goto 55)
+  131 [-]: SELF      R14 R8 K5    ; R15 := R8; R14 := R8["close"]
+  132 [-]: CALL      R14 2 1      ;  := R14(R15)
+  133 [-]: RETURN    R0 2         ; return R0
+  134 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 248
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: CALL      R1 1 2       ; R1 := R1()
+    2 [-]: GETGLOBAL R2 K0        ; R2 := type
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    5 [-]: EQ        0 R2 K1      ; if R2 == "table" then goto 7 else goto 32
+    6 [-]: JMP       25           ; PC += 25 (goto 32)
+    7 [-]: GETGLOBAL R2 K2        ; R2 := pairs
+    8 [-]: MOVE      R3 R1        ; R3 := R1
+    9 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+   10 [-]: JMP       18           ; PC += 18 (goto 29)
+   11 [-]: GETTABLE  R7 R6 K3     ; R7 := R6["connid"]
+   12 [-]: GETTABLE  R8 R0 K3     ; R8 := R0["connid"]
+   13 [-]: EQ        0 R7 R8      ; if R7 == R8 then goto 15 else goto 29
+   14 [-]: JMP       14           ; PC += 14 (goto 29)
+   15 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   16 [-]: GETTABLE  R7 R7 K4     ; R7 := R7["fork_exec"]
+   17 [-]: LOADK     R8 K5        ; R8 := "xl2tpd-control disconnect-lac "
+   18 [-]: GETTABLE  R9 R0 K3     ; R9 := R0["connid"]
+   19 [-]: CONCAT    R8 R8 R9     ; R8 := concat(R8 to R9)
+   20 [-]: CALL      R7 2 1       ;  := R7(R8)
+   21 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   22 [-]: GETTABLE  R7 R7 K4     ; R7 := R7["fork_exec"]
+   23 [-]: LOADK     R8 K6        ; R8 := "rm /tmp/tunnelid"
+   24 [-]: GETTABLE  R9 R0 K3     ; R9 := R0["connid"]
+   25 [-]: CONCAT    R8 R8 R9     ; R8 := concat(R8 to R9)
+   26 [-]: CALL      R7 2 1       ;  := R7(R8)
+   27 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   28 [-]: RETURN    R7 2         ; return R7
+   29 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 31
+   30 [-]: JMP       -20          ; PC += -20 (goto 11)
+   31 [-]: JMP       27           ; PC += 27 (goto 59)
+   32 [-]: GETGLOBAL R2 K0        ; R2 := type
+   33 [-]: MOVE      R3 R0        ; R3 := R0
+   34 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   35 [-]: EQ        0 R2 K7      ; if R2 == "string" then goto 37 else goto 59
+   36 [-]: JMP       22           ; PC += 22 (goto 59)
+   37 [-]: EQ        0 R0 K8      ; if R0 == "all" then goto 39 else goto 59
+   38 [-]: JMP       20           ; PC += 20 (goto 59)
+   39 [-]: GETGLOBAL R2 K2        ; R2 := pairs
+   40 [-]: MOVE      R3 R1        ; R3 := R1
+   41 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+   42 [-]: JMP       12           ; PC += 12 (goto 55)
+   43 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   44 [-]: GETTABLE  R7 R7 K4     ; R7 := R7["fork_exec"]
+   45 [-]: LOADK     R8 K5        ; R8 := "xl2tpd-control disconnect-lac "
+   46 [-]: GETTABLE  R9 R6 K3     ; R9 := R6["connid"]
+   47 [-]: CONCAT    R8 R8 R9     ; R8 := concat(R8 to R9)
+   48 [-]: CALL      R7 2 1       ;  := R7(R8)
+   49 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   50 [-]: GETTABLE  R7 R7 K4     ; R7 := R7["fork_exec"]
+   51 [-]: LOADK     R8 K6        ; R8 := "rm /tmp/tunnelid"
+   52 [-]: GETTABLE  R9 R6 K3     ; R9 := R6["connid"]
+   53 [-]: CONCAT    R8 R8 R9     ; R8 := concat(R8 to R9)
+   54 [-]: CALL      R7 2 1       ;  := R7(R8)
+   55 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 57
+   56 [-]: JMP       -14          ; PC += -14 (goto 43)
+   57 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   58 [-]: RETURN    R2 2         ; return R2
+   59 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   60 [-]: RETURN    R2 2         ; return R2
+   61 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 276
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: EQ        0 R0 K0      ; if R0 == "openvpn" then goto 2 else goto 6
+    1 [-]: JMP       4            ; PC += 4 (goto 6)
+    2 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    3 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: JMP       14           ; PC += 14 (goto 20)
+    6 [-]: EQ        0 R0 K1      ; if R0 == "pptpvpn" then goto 8 else goto 12
+    7 [-]: JMP       4            ; PC += 4 (goto 12)
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+   10 [-]: RETURN    R1 0         ; return R1 to top
+   11 [-]: JMP       8            ; PC += 8 (goto 20)
+   12 [-]: EQ        0 R0 K2      ; if R0 == "l2tpvpn" then goto 14 else goto 18
+   13 [-]: JMP       4            ; PC += 4 (goto 18)
+   14 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   15 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+   16 [-]: RETURN    R1 0         ; return R1 to top
+   17 [-]: JMP       2            ; PC += 2 (goto 20)
+   18 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   19 [-]: RETURN    R1 2         ; return R1
+   20 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 288
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: CALL      R1 1 2       ; R1 := R1()
+    2 [-]: GETGLOBAL R2 K0        ; R2 := pairs
+    3 [-]: MOVE      R3 R1        ; R3 := R1
+    4 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+    5 [-]: JMP       14           ; PC += 14 (goto 20)
+    6 [-]: GETGLOBAL R7 K1        ; R7 := luci
+    7 [-]: GETTABLE  R7 R7 K2     ; R7 := R7["ip"]
+    8 [-]: GETTABLE  R7 R7 K3     ; R7 := R7["IPv4"]
+    9 [-]: MOVE      R8 R0        ; R8 := R0
+   10 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   11 [-]: GETGLOBAL R8 K1        ; R8 := luci
+   12 [-]: GETTABLE  R8 R8 K2     ; R8 := R8["ip"]
+   13 [-]: GETTABLE  R8 R8 K3     ; R8 := R8["IPv4"]
+   14 [-]: GETTABLE  R9 R6 K4     ; R9 := R6["ipaddr"]
+   15 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   16 [-]: EQ        0 R7 R8      ; if R7 == R8 then goto 18 else goto 20
+   17 [-]: JMP       2            ; PC += 2 (goto 20)
+   18 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   19 [-]: RETURN    R7 2         ; return R7
+   20 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 22
+   21 [-]: JMP       -16          ; PC += -16 (goto 6)
+   22 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   23 [-]: RETURN    R2 2         ; return R2
+   24 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_8
+; Defined at line: 298
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: CALL      R1 1 2       ; R1 := R1()
+    2 [-]: GETGLOBAL R2 K0        ; R2 := pairs
+    3 [-]: MOVE      R3 R1        ; R3 := R1
+    4 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+    5 [-]: JMP       14           ; PC += 14 (goto 20)
+    6 [-]: GETGLOBAL R7 K1        ; R7 := luci
+    7 [-]: GETTABLE  R7 R7 K2     ; R7 := R7["ip"]
+    8 [-]: GETTABLE  R7 R7 K3     ; R7 := R7["IPv4"]
+    9 [-]: MOVE      R8 R0        ; R8 := R0
+   10 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   11 [-]: GETGLOBAL R8 K1        ; R8 := luci
+   12 [-]: GETTABLE  R8 R8 K2     ; R8 := R8["ip"]
+   13 [-]: GETTABLE  R8 R8 K3     ; R8 := R8["IPv4"]
+   14 [-]: GETTABLE  R9 R6 K4     ; R9 := R6["ipaddr"]
+   15 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   16 [-]: EQ        0 R7 R8      ; if R7 == R8 then goto 18 else goto 20
+   17 [-]: JMP       2            ; PC += 2 (goto 20)
+   18 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   19 [-]: RETURN    R7 2         ; return R7
+   20 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 22
+   21 [-]: JMP       -16          ; PC += -16 (goto 6)
+   22 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   23 [-]: CALL      R2 1 2       ; R2 := R2()
+   24 [-]: MOVE      R1 R2        ; R1 := R2
+   25 [-]: GETGLOBAL R2 K0        ; R2 := pairs
+   26 [-]: MOVE      R3 R1        ; R3 := R1
+   27 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+   28 [-]: JMP       14           ; PC += 14 (goto 43)
+   29 [-]: GETGLOBAL R7 K1        ; R7 := luci
+   30 [-]: GETTABLE  R7 R7 K2     ; R7 := R7["ip"]
+   31 [-]: GETTABLE  R7 R7 K3     ; R7 := R7["IPv4"]
+   32 [-]: MOVE      R8 R0        ; R8 := R0
+   33 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   34 [-]: GETGLOBAL R8 K1        ; R8 := luci
+   35 [-]: GETTABLE  R8 R8 K2     ; R8 := R8["ip"]
+   36 [-]: GETTABLE  R8 R8 K3     ; R8 := R8["IPv4"]
+   37 [-]: GETTABLE  R9 R6 K4     ; R9 := R6["ipaddr"]
+   38 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   39 [-]: EQ        0 R7 R8      ; if R7 == R8 then goto 41 else goto 43
+   40 [-]: JMP       2            ; PC += 2 (goto 43)
+   41 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   42 [-]: RETURN    R7 2         ; return R7
+   43 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 45
+   44 [-]: JMP       -16          ; PC += -16 (goto 29)
+   45 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   46 [-]: RETURN    R2 2         ; return R2
+   47 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_9
+; Defined at line: 317
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["vpntype"]
+    1 [-]: EQ        0 R1 K1      ; if R1 == "openvpn" then goto 3 else goto 8
+    2 [-]: JMP       5            ; PC += 5 (goto 8)
+    3 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    4 [-]: MOVE      R2 R0        ; R2 := R0
+    5 [-]: TAILCALL  R1 2 0       ; R1 to top := R1(R2)
+    6 [-]: RETURN    R1 0         ; return R1 to top
+    7 [-]: JMP       18           ; PC += 18 (goto 26)
+    8 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["vpntype"]
+    9 [-]: EQ        0 R1 K2      ; if R1 == "pptpvpn" then goto 11 else goto 16
+   10 [-]: JMP       5            ; PC += 5 (goto 16)
+   11 [-]: GETUPVAL  R1 U1        ; R1 := U1
+   12 [-]: MOVE      R2 R0        ; R2 := R0
+   13 [-]: TAILCALL  R1 2 0       ; R1 to top := R1(R2)
+   14 [-]: RETURN    R1 0         ; return R1 to top
+   15 [-]: JMP       10           ; PC += 10 (goto 26)
+   16 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["vpntype"]
+   17 [-]: EQ        0 R1 K3      ; if R1 == "l2tpvpn" then goto 19 else goto 24
+   18 [-]: JMP       5            ; PC += 5 (goto 24)
+   19 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   20 [-]: MOVE      R2 R0        ; R2 := R0
+   21 [-]: TAILCALL  R1 2 0       ; R1 to top := R1(R2)
+   22 [-]: RETURN    R1 0         ; return R1 to top
+   23 [-]: JMP       2            ; PC += 2 (goto 26)
+   24 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   25 [-]: RETURN    R1 2         ; return R1
+   26 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_10
+; Defined at line: 332
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: EQ        0 R0 K0      ; if R0 == "openvpn" then goto 2 else goto 7
+    1 [-]: JMP       5            ; PC += 5 (goto 7)
+    2 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    3 [-]: LOADK     R2 K1        ; R2 := "all"
+    4 [-]: TAILCALL  R1 2 0       ; R1 to top := R1(R2)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: JMP       16           ; PC += 16 (goto 23)
+    7 [-]: EQ        0 R0 K2      ; if R0 == "pptpvpn" then goto 9 else goto 14
+    8 [-]: JMP       5            ; PC += 5 (goto 14)
+    9 [-]: GETUPVAL  R1 U1        ; R1 := U1
+   10 [-]: LOADK     R2 K1        ; R2 := "all"
+   11 [-]: TAILCALL  R1 2 0       ; R1 to top := R1(R2)
+   12 [-]: RETURN    R1 0         ; return R1 to top
+   13 [-]: JMP       9            ; PC += 9 (goto 23)
+   14 [-]: EQ        0 R0 K3      ; if R0 == "l2tpvpn" then goto 16 else goto 21
+   15 [-]: JMP       5            ; PC += 5 (goto 21)
+   16 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   17 [-]: LOADK     R2 K1        ; R2 := "all"
+   18 [-]: TAILCALL  R1 2 0       ; R1 to top := R1(R2)
+   19 [-]: RETURN    R1 0         ; return R1 to top
+   20 [-]: JMP       2            ; PC += 2 (goto 23)
+   21 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   22 [-]: RETURN    R1 2         ; return R1
+   23 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_11
+; Defined at line: 344
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 4
+    1 [-]: JMP       2            ; PC += 2 (goto 4)
+    2 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    3 [-]: RETURN    R1 2         ; return R1
+    4 [-]: GETGLOBAL R1 K0        ; R1 := io
+    5 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["open"]
+    6 [-]: MOVE      R2 R0        ; R2 := R0
+    7 [-]: LOADK     R3 K2        ; R3 := "rb"
+    8 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+    9 [-]: TEST      R1 0         ; if R1 then goto 11 else goto 13
+   10 [-]: JMP       2            ; PC += 2 (goto 13)
+   11 [-]: SELF      R2 R1 K3     ; R3 := R1; R2 := R1["close"]
+   12 [-]: CALL      R2 2 1       ;  := R2(R3)
+   13 [-]: EQ        0 R1 K4      ; if R1 == nil then goto 15 else goto 16
+   14 [-]: JMP       1            ; PC += 1 (goto 16)
+   15 [-]: LOADBOOL  R2 0 1       ; R2 := false; goto 17
+   16 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   17 [-]: RETURN    R2 2         ; return R2
+   18 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_12
+; Defined at line: 359
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  16
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["get"]
+    2 [-]: LOADK     R3 K1        ; R3 := "vpn"
+    3 [-]: LOADK     R4 K2        ; R4 := "client"
+    4 [-]: LOADK     R5 K3        ; R5 := "enabled"
+    5 [-]: CALL      R1 5 2       ; R1 := R1(R2 to R5)
+    6 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    7 [-]: SELF      R2 R2 K0     ; R3 := R2; R2 := R2["get"]
+    8 [-]: LOADK     R4 K1        ; R4 := "vpn"
+    9 [-]: LOADK     R5 K2        ; R5 := "client"
+   10 [-]: LOADK     R6 K4        ; R6 := "vpntype"
+   11 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   12 [-]: NEWTABLE  R3 5 0       ; R3 := {} (size = 5,0)
+   13 [-]: LOADK     R4 K5        ; R4 := "staticv6"
+   14 [-]: LOADK     R5 K6        ; R5 := "dhcpv6"
+   15 [-]: LOADK     R6 K7        ; R6 := "pppoev6"
+   16 [-]: LOADK     R7 K8        ; R7 := "6to4"
+   17 [-]: LOADK     R8 K9        ; R8 := "passthrough"
+   18 [-]: SETLIST   R3 5 1       ; R3[0] to R3[4] := R4 to R8 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=3, b=5, c=1, FPF=50
+   19 [-]: LOADNIL   R4 R6        ; R4 to R6 := nil
+   20 [-]: GETGLOBAL R7 K10       ; R7 := require
+   21 [-]: LOADK     R8 K11       ; R8 := "ubus"
+   22 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   23 [-]: TEST      R1 0         ; if R1 then goto 25 else goto 27
+   24 [-]: JMP       2            ; PC += 2 (goto 27)
+   25 [-]: EQ        0 R1 K12     ; if R1 == "off" then goto 27 else goto 28
+   26 [-]: JMP       1            ; PC += 1 (goto 28)
+   27 [-]: RETURN    R0 1         ; return 
+   28 [-]: GETGLOBAL R8 K13       ; R8 := pairs
+   29 [-]: MOVE      R9 R3        ; R9 := R3
+   30 [-]: CALL      R8 2 4       ; R8 to R10 := R8(R9)
+   31 [-]: JMP       3            ; PC += 3 (goto 35)
+   32 [-]: EQ        0 R12 R0     ; if R12 == R0 then goto 34 else goto 35
+   33 [-]: JMP       1            ; PC += 1 (goto 35)
+   34 [-]: RETURN    R0 1         ; return 
+   35 [-]: TFORLOOP  R8 2         ; R11 to R12 := R8(R9,R10); if R11 ~= nil then R10 := R11 else goto 37
+   36 [-]: JMP       -5           ; PC += -5 (goto 32)
+   37 [-]: GETTABLE  R8 R7 K14    ; R8 := R7["connect"]
+   38 [-]: CALL      R8 1 2       ; R8 := R8()
+   39 [-]: SELF      R9 R8 K15    ; R10 := R8; R9 := R8["call"]
+   40 [-]: LOADK     R11 K16      ; R11 := "network"
+   41 [-]: LOADK     R12 K17      ; R12 := "get_current_network"
+   42 [-]: NEWTABLE  R13 0 0      ; R13 := {} (size = 0,0)
+   43 [-]: CALL      R9 5 2       ; R9 := R9(R10 to R13)
+   44 [-]: TEST      R9 0         ; if R9 then goto 46 else goto 60
+   45 [-]: JMP       14           ; PC += 14 (goto 60)
+   46 [-]: GETTABLE  R10 R9 K18   ; R10 := R9["current_network"]
+   47 [-]: EQ        0 R10 K19    ; if R10 == "MOBILE" then goto 49 else goto 60
+   48 [-]: JMP       11           ; PC += 11 (goto 60)
+   49 [-]: LOADK     R5 K20       ; R5 := "mobile"
+   50 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   51 [-]: SELF      R10 R10 K0   ; R11 := R10; R10 := R10["get"]
+   52 [-]: LOADK     R12 K16      ; R12 := "network"
+   53 [-]: LOADK     R13 K20      ; R13 := "mobile"
+   54 [-]: LOADK     R14 K21      ; R14 := "mtu"
+   55 [-]: CALL      R10 5 2      ; R10 := R10(R11 to R14)
+   56 [-]: TESTSET   R4 R10 1     ; if R10 then R4 := R10 ; goto 59 else goto 58
+   57 [-]: JMP       1            ; PC += 1 (goto 59)
+   58 [-]: LOADK     R4 K22       ; R4 := "1500"
+   59 [-]: JMP       25           ; PC += 25 (goto 85)
+   60 [-]: EQ        1 R0 K23     ; if R0 ~= "static" then goto 62 else goto 64
+   61 [-]: JMP       2            ; PC += 2 (goto 64)
+   62 [-]: EQ        0 R0 K24     ; if R0 == "dhcp" then goto 64 else goto 75
+   63 [-]: JMP       11           ; PC += 11 (goto 75)
+   64 [-]: LOADK     R5 K25       ; R5 := "wan"
+   65 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   66 [-]: SELF      R10 R10 K0   ; R11 := R10; R10 := R10["get"]
+   67 [-]: LOADK     R12 K16      ; R12 := "network"
+   68 [-]: LOADK     R13 K25      ; R13 := "wan"
+   69 [-]: LOADK     R14 K21      ; R14 := "mtu"
+   70 [-]: CALL      R10 5 2      ; R10 := R10(R11 to R14)
+   71 [-]: TESTSET   R4 R10 1     ; if R10 then R4 := R10 ; goto 74 else goto 73
+   72 [-]: JMP       1            ; PC += 1 (goto 74)
+   73 [-]: LOADK     R4 K22       ; R4 := "1500"
+   74 [-]: JMP       10           ; PC += 10 (goto 85)
+   75 [-]: LOADK     R5 K26       ; R5 := "internet"
+   76 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   77 [-]: SELF      R10 R10 K0   ; R11 := R10; R10 := R10["get"]
+   78 [-]: LOADK     R12 K16      ; R12 := "network"
+   79 [-]: LOADK     R13 K26      ; R13 := "internet"
+   80 [-]: LOADK     R14 K27      ; R14 := "mru"
+   81 [-]: CALL      R10 5 2      ; R10 := R10(R11 to R14)
+   82 [-]: TESTSET   R4 R10 1     ; if R10 then R4 := R10 ; goto 85 else goto 84
+   83 [-]: JMP       1            ; PC += 1 (goto 85)
+   84 [-]: LOADK     R4 K28       ; R4 := "1460"
+   85 [-]: EQ        0 R2 K29     ; if R2 == "pptpvpn" then goto 87 else goto 99
+   86 [-]: JMP       12           ; PC += 12 (goto 99)
+   87 [-]: GETGLOBAL R10 K30      ; R10 := tonumber
+   88 [-]: MOVE      R11 R4       ; R11 := R4
+   89 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   90 [-]: SUB       R6 R10 K31   ; R6 := R10 - Unknown_Type_Error
+   91 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   92 [-]: SELF      R10 R10 K32  ; R11 := R10; R10 := R10["set"]
+   93 [-]: LOADK     R12 K16      ; R12 := "network"
+   94 [-]: LOADK     R13 K1       ; R13 := "vpn"
+   95 [-]: LOADK     R14 K27      ; R14 := "mru"
+   96 [-]: MOVE      R15 R6       ; R15 := R6
+   97 [-]: CALL      R10 6 1      ;  := R10(R11 to R15)
+   98 [-]: JMP       23           ; PC += 23 (goto 122)
+   99 [-]: EQ        0 R2 K33     ; if R2 == "l2tpvpn" then goto 101 else goto 113
+  100 [-]: JMP       12           ; PC += 12 (goto 113)
+  101 [-]: GETGLOBAL R10 K30      ; R10 := tonumber
+  102 [-]: MOVE      R11 R4       ; R11 := R4
+  103 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+  104 [-]: SUB       R6 R10 K34   ; R6 := R10 - Unknown_Type_Error
+  105 [-]: GETUPVAL  R10 U0       ; R10 := U0
+  106 [-]: SELF      R10 R10 K32  ; R11 := R10; R10 := R10["set"]
+  107 [-]: LOADK     R12 K16      ; R12 := "network"
+  108 [-]: LOADK     R13 K1       ; R13 := "vpn"
+  109 [-]: LOADK     R14 K27      ; R14 := "mru"
+  110 [-]: MOVE      R15 R6       ; R15 := R6
+  111 [-]: CALL      R10 6 1      ;  := R10(R11 to R15)
+  112 [-]: JMP       9            ; PC += 9 (goto 122)
+  113 [-]: EQ        0 R2 K35     ; if R2 == "openvpn" then goto 115 else goto 122
+  114 [-]: JMP       7            ; PC += 7 (goto 122)
+  115 [-]: GETUPVAL  R10 U0       ; R10 := U0
+  116 [-]: SELF      R10 R10 K32  ; R11 := R10; R10 := R10["set"]
+  117 [-]: LOADK     R12 K16      ; R12 := "network"
+  118 [-]: LOADK     R13 K1       ; R13 := "vpn"
+  119 [-]: LOADK     R14 K21      ; R14 := "mtu"
+  120 [-]: MOVE      R15 R4       ; R15 := R4
+  121 [-]: CALL      R10 6 1      ;  := R10(R11 to R15)
+  122 [-]: GETUPVAL  R10 U0       ; R10 := U0
+  123 [-]: SELF      R10 R10 K32  ; R11 := R10; R10 := R10["set"]
+  124 [-]: LOADK     R12 K16      ; R12 := "network"
+  125 [-]: LOADK     R13 K1       ; R13 := "vpn"
+  126 [-]: LOADK     R14 K36      ; R14 := "parent"
+  127 [-]: MOVE      R15 R5       ; R15 := R5
+  128 [-]: CALL      R10 6 1      ;  := R10(R11 to R15)
+  129 [-]: GETUPVAL  R10 U0       ; R10 := U0
+  130 [-]: SELF      R10 R10 K37  ; R11 := R10; R10 := R10["commit"]
+  131 [-]: LOADK     R12 K16      ; R12 := "network"
+  132 [-]: CALL      R10 3 1      ;  := R10(R11 to R12)
+  133 [-]: GETUPVAL  R10 U1       ; R10 := U1
+  134 [-]: GETTABLE  R10 R10 K38  ; R10 := R10["fork_call"]
+  135 [-]: LOADK     R11 K39      ; R11 := "/etc/init.d/vpnc restart"
+  136 [-]: CALL      R10 2 1      ;  := R10(R11)
+  137 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_13
+; Defined at line: 411
+; #Upvalues:       3
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["get"]
+    2 [-]: LOADK     R3 K1        ; R3 := "nat"
+    3 [-]: LOADK     R4 K1        ; R4 := "nat"
+    4 [-]: LOADK     R5 K2        ; R5 := "norder"
+    5 [-]: CALL      R1 5 2       ; R1 := R1(R2 to R5)
+    6 [-]: GETGLOBAL R2 K3        ; R2 := string
+    7 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["find"]
+    8 [-]: MOVE      R3 R1        ; R3 := R1
+    9 [-]: LOADK     R4 K5        ; R4 := "vpn"
+   10 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+   11 [-]: EQ        0 R2 K6      ; if R2 == nil then goto 13 else goto 43
+   12 [-]: JMP       30           ; PC += 30 (goto 43)
+   13 [-]: MOVE      R2 R1        ; R2 := R1
+   14 [-]: LOADK     R3 K7        ; R3 := " vpn"
+   15 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+   16 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   17 [-]: LOADK     R4 K8        ; R4 := "update nat chain to "
+   18 [-]: MOVE      R5 R2        ; R5 := R2
+   19 [-]: CONCAT    R4 R4 R5     ; R4 := concat(R4 to R5)
+   20 [-]: CALL      R3 2 1       ;  := R3(R4)
+   21 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   22 [-]: SELF      R3 R3 K9     ; R4 := R3; R3 := R3["set"]
+   23 [-]: LOADK     R5 K1        ; R5 := "nat"
+   24 [-]: LOADK     R6 K1        ; R6 := "nat"
+   25 [-]: LOADK     R7 K2        ; R7 := "norder"
+   26 [-]: MOVE      R8 R2        ; R8 := R2
+   27 [-]: CALL      R3 6 1       ;  := R3(R4 to R8)
+   28 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   29 [-]: SELF      R3 R3 K10    ; R4 := R3; R3 := R3["commit"]
+   30 [-]: LOADK     R5 K1        ; R5 := "nat"
+   31 [-]: CALL      R3 3 2       ; R3 := R3(R4 to R5)
+   32 [-]: MOVE      R0 R3        ; R0 := R3
+   33 [-]: TEST      R0 1         ; if not R0 then goto 35 else goto 38
+   34 [-]: JMP       3            ; PC += 3 (goto 38)
+   35 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   36 [-]: LOADK     R4 K11       ; R4 := "commit nat failed"
+   37 [-]: RETURN    R3 3         ; return R3 to R4
+   38 [-]: LOADK     R3 K12       ; R3 := "/etc/init.d/nat restart &"
+   39 [-]: GETUPVAL  R4 U2        ; R4 := U2
+   40 [-]: GETTABLE  R4 R4 K13    ; R4 := R4["fork_call"]
+   41 [-]: MOVE      R5 R3        ; R5 := R3
+   42 [-]: CALL      R4 2 1       ;  := R4(R5)
+   43 [-]: LOADNIL   R2 R3        ; R2 to R3 := nil
+   44 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   45 [-]: SELF      R4 R4 K14    ; R5 := R4; R4 := R4["foreach"]
+   46 [-]: LOADK     R6 K15       ; R6 := "firewall"
+   47 [-]: LOADK     R7 K16       ; R7 := "zone"
+   48 [-]: CLOSURE   R8 0         ; R8 := closure(Function #0_13_0)
+   49 [-]: MOVE      R0 R3        ; R0 := R3
+   50 [-]: GETUPVAL  R0 U1        ; R0 := U1
+   51 [-]: MOVE      R0 R2        ; R0 := R2
+   52 [-]: CALL      R4 5 1       ;  := R4(R5 to R8)
+   53 [-]: TEST      R2 0         ; if R2 then goto 55 else goto 79
+   54 [-]: JMP       24           ; PC += 24 (goto 79)
+   55 [-]: TEST      R3 0         ; if R3 then goto 57 else goto 79
+   56 [-]: JMP       22           ; PC += 22 (goto 79)
+   57 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   58 [-]: SELF      R4 R4 K9     ; R5 := R4; R4 := R4["set"]
+   59 [-]: LOADK     R6 K15       ; R6 := "firewall"
+   60 [-]: MOVE      R7 R2        ; R7 := R2
+   61 [-]: LOADK     R8 K17       ; R8 := "network"
+   62 [-]: MOVE      R9 R3        ; R9 := R3
+   63 [-]: CALL      R4 6 1       ;  := R4(R5 to R9)
+   64 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   65 [-]: SELF      R4 R4 K10    ; R5 := R4; R4 := R4["commit"]
+   66 [-]: LOADK     R6 K15       ; R6 := "firewall"
+   67 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   68 [-]: MOVE      R0 R4        ; R0 := R4
+   69 [-]: TEST      R0 1         ; if not R0 then goto 71 else goto 74
+   70 [-]: JMP       3            ; PC += 3 (goto 74)
+   71 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   72 [-]: LOADK     R5 K18       ; R5 := "commit firewall failed"
+   73 [-]: RETURN    R4 3         ; return R4 to R5
+   74 [-]: LOADK     R4 K19       ; R4 := "/etc/init.d/firewall restart &"
+   75 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   76 [-]: GETTABLE  R5 R5 K13    ; R5 := R5["fork_call"]
+   77 [-]: MOVE      R6 R4        ; R6 := R4
+   78 [-]: CALL      R5 2 1       ;  := R5(R6)
+   79 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_13_0
+; Defined at line: 432
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["name"]
+    1 [-]: EQ        0 R1 K1      ; if R1 == "wan" then goto 3 else goto 22
+    2 [-]: JMP       19           ; PC += 19 (goto 22)
+    3 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["network"]
+    4 [-]: GETGLOBAL R2 K3        ; R2 := string
+    5 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["find"]
+    6 [-]: MOVE      R3 R1        ; R3 := R1
+    7 [-]: LOADK     R4 K5        ; R4 := "vpn"
+    8 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+    9 [-]: EQ        0 R2 K6      ; if R2 == nil then goto 11 else goto 22
+   10 [-]: JMP       11           ; PC += 11 (goto 22)
+   11 [-]: MOVE      R2 R1        ; R2 := R1
+   12 [-]: LOADK     R3 K7        ; R3 := " vpn"
+   13 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+   14 [-]: SETUPVAL  R2 U0        ; U0 := R2
+   15 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   16 [-]: LOADK     R3 K8        ; R3 := "update firewall network to "
+   17 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   18 [-]: CONCAT    R3 R3 R4     ; R3 := concat(R3 to R4)
+   19 [-]: CALL      R2 2 1       ;  := R2(R3)
+   20 [-]: GETTABLE  R2 R0 K9     ; R2 := R0[".name"]
+   21 [-]: SETUPVAL  R2 U2        ; U2 := R2
+   22 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_14
+; Defined at line: 458
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 4
+    1 [-]: JMP       2            ; PC += 2 (goto 4)
+    2 [-]: TEST      R1 1         ; if not R1 then goto 4 else goto 6
+    3 [-]: JMP       2            ; PC += 2 (goto 6)
+    4 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    5 [-]: RETURN    R2 2         ; return R2
+    6 [-]: LOADBOOL  R2 1 0       ; R2 := true
+    7 [-]: GETGLOBAL R3 K0        ; R3 := tonumber
+    8 [-]: MOVE      R4 R0        ; R4 := R0
+    9 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   10 [-]: MOVE      R0 R3        ; R0 := R3
+   11 [-]: GETGLOBAL R3 K1        ; R3 := tostring
+   12 [-]: MOVE      R4 R1        ; R4 := R1
+   13 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   14 [-]: SELF      R3 R3 K2     ; R4 := R3; R3 := R3["match"]
+   15 [-]: LOADK     R5 K3        ; R5 := "^(%d+)%-(%d+)$"
+   16 [-]: CALL      R3 3 3       ; R3 to R4 := R3(R4 to R5)
+   17 [-]: TEST      R3 0         ; if R3 then goto 19 else goto 31
+   18 [-]: JMP       12           ; PC += 12 (goto 31)
+   19 [-]: TEST      R4 0         ; if R4 then goto 21 else goto 31
+   20 [-]: JMP       10           ; PC += 10 (goto 31)
+   21 [-]: GETGLOBAL R5 K0        ; R5 := tonumber
+   22 [-]: MOVE      R6 R3        ; R6 := R3
+   23 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   24 [-]: MOVE      R3 R5        ; R3 := R5
+   25 [-]: GETGLOBAL R5 K0        ; R5 := tonumber
+   26 [-]: MOVE      R6 R4        ; R6 := R4
+   27 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   28 [-]: MOVE      R4 R5        ; R4 := R5
+   29 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   30 [-]: JMP       4            ; PC += 4 (goto 35)
+   31 [-]: GETGLOBAL R5 K0        ; R5 := tonumber
+   32 [-]: MOVE      R6 R1        ; R6 := R1
+   33 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   34 [-]: MOVE      R3 R5        ; R3 := R5
+   35 [-]: TEST      R2 0         ; if R2 then goto 37 else goto 42
+   36 [-]: JMP       5            ; PC += 5 (goto 42)
+   37 [-]: EQ        0 R0 R3      ; if R0 == R3 then goto 39 else goto 48
+   38 [-]: JMP       9            ; PC += 9 (goto 48)
+   39 [-]: LOADBOOL  R5 1 0       ; R5 := true
+   40 [-]: RETURN    R5 2         ; return R5
+   41 [-]: JMP       6            ; PC += 6 (goto 48)
+   42 [-]: LE        0 R3 R0      ; if R3 <= R0 then goto 44 else goto 48
+   43 [-]: JMP       4            ; PC += 4 (goto 48)
+   44 [-]: LE        0 R0 R4      ; if R0 <= R4 then goto 46 else goto 48
+   45 [-]: JMP       2            ; PC += 2 (goto 48)
+   46 [-]: LOADBOOL  R5 1 0       ; R5 := true
+   47 [-]: RETURN    R5 2         ; return R5
+   48 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   49 [-]: RETURN    R5 2         ; return R5
+   50 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_15
+; Defined at line: 487
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  12
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    2 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    3 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    4 [-]: SELF      R3 R3 K0     ; R4 := R3; R3 := R3["get"]
+    5 [-]: LOADK     R5 K1        ; R5 := "l2tpoveripsec"
+    6 [-]: LOADK     R6 K1        ; R6 := "l2tpoveripsec"
+    7 [-]: LOADK     R7 K2        ; R7 := "enabled"
+    8 [-]: CALL      R3 5 2       ; R3 := R3(R4 to R7)
+    9 [-]: TEST      R3 0         ; if R3 then goto 11 else goto 38
+   10 [-]: JMP       27           ; PC += 27 (goto 38)
+   11 [-]: EQ        0 R3 K3      ; if R3 == "on" then goto 13 else goto 38
+   12 [-]: JMP       25           ; PC += 25 (goto 38)
+   13 [-]: GETGLOBAL R4 K4        ; R4 := table
+   14 [-]: GETTABLE  R4 R4 K5     ; R4 := R4["insert"]
+   15 [-]: MOVE      R5 R2        ; R5 := R2
+   16 [-]: LOADK     R6 K6        ; R6 := "1701"
+   17 [-]: CALL      R4 3 1       ;  := R4(R5 to R6)
+   18 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   19 [-]: SELF      R4 R4 K0     ; R5 := R4; R4 := R4["get"]
+   20 [-]: LOADK     R6 K1        ; R6 := "l2tpoveripsec"
+   21 [-]: LOADK     R7 K1        ; R7 := "l2tpoveripsec"
+   22 [-]: LOADK     R8 K7        ; R8 := "encryption"
+   23 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+   24 [-]: TEST      R4 0         ; if R4 then goto 26 else goto 38
+   25 [-]: JMP       12           ; PC += 12 (goto 38)
+   26 [-]: EQ        0 R4 K8      ; if R4 == "true" then goto 28 else goto 38
+   27 [-]: JMP       10           ; PC += 10 (goto 38)
+   28 [-]: GETGLOBAL R5 K4        ; R5 := table
+   29 [-]: GETTABLE  R5 R5 K5     ; R5 := R5["insert"]
+   30 [-]: MOVE      R6 R2        ; R6 := R2
+   31 [-]: LOADK     R7 K9        ; R7 := "500"
+   32 [-]: CALL      R5 3 1       ;  := R5(R6 to R7)
+   33 [-]: GETGLOBAL R5 K4        ; R5 := table
+   34 [-]: GETTABLE  R5 R5 K5     ; R5 := R5["insert"]
+   35 [-]: MOVE      R6 R2        ; R6 := R2
+   36 [-]: LOADK     R7 K10       ; R7 := "4500"
+   37 [-]: CALL      R5 3 1       ;  := R5(R6 to R7)
+   38 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   39 [-]: SELF      R4 R4 K0     ; R5 := R4; R4 := R4["get"]
+   40 [-]: LOADK     R6 K11       ; R6 := "pptpd"
+   41 [-]: LOADK     R7 K11       ; R7 := "pptpd"
+   42 [-]: LOADK     R8 K2        ; R8 := "enabled"
+   43 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+   44 [-]: TEST      R4 0         ; if R4 then goto 46 else goto 53
+   45 [-]: JMP       7            ; PC += 7 (goto 53)
+   46 [-]: EQ        0 R4 K3      ; if R4 == "on" then goto 48 else goto 53
+   47 [-]: JMP       5            ; PC += 5 (goto 53)
+   48 [-]: GETGLOBAL R5 K4        ; R5 := table
+   49 [-]: GETTABLE  R5 R5 K5     ; R5 := R5["insert"]
+   50 [-]: MOVE      R6 R1        ; R6 := R1
+   51 [-]: LOADK     R7 K12       ; R7 := "1723"
+   52 [-]: CALL      R5 3 1       ;  := R5(R6 to R7)
+   53 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   54 [-]: SELF      R5 R5 K0     ; R6 := R5; R5 := R5["get"]
+   55 [-]: LOADK     R7 K13       ; R7 := "openvpn"
+   56 [-]: LOADK     R8 K14       ; R8 := "server"
+   57 [-]: LOADK     R9 K2        ; R9 := "enabled"
+   58 [-]: CALL      R5 5 2       ; R5 := R5(R6 to R9)
+   59 [-]: TEST      R5 0         ; if R5 then goto 61 else goto 94
+   60 [-]: JMP       33           ; PC += 33 (goto 94)
+   61 [-]: EQ        0 R5 K3      ; if R5 == "on" then goto 63 else goto 94
+   62 [-]: JMP       31           ; PC += 31 (goto 94)
+   63 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   64 [-]: SELF      R6 R6 K0     ; R7 := R6; R6 := R6["get"]
+   65 [-]: LOADK     R8 K13       ; R8 := "openvpn"
+   66 [-]: LOADK     R9 K14       ; R9 := "server"
+   67 [-]: LOADK     R10 K15      ; R10 := "proto"
+   68 [-]: CALL      R6 5 2       ; R6 := R6(R7 to R10)
+   69 [-]: GETUPVAL  R7 U0        ; R7 := U0
+   70 [-]: SELF      R7 R7 K0     ; R8 := R7; R7 := R7["get"]
+   71 [-]: LOADK     R9 K13       ; R9 := "openvpn"
+   72 [-]: LOADK     R10 K14      ; R10 := "server"
+   73 [-]: LOADK     R11 K16      ; R11 := "port"
+   74 [-]: CALL      R7 5 2       ; R7 := R7(R8 to R11)
+   75 [-]: TEST      R7 0         ; if R7 then goto 77 else goto 94
+   76 [-]: JMP       17           ; PC += 17 (goto 94)
+   77 [-]: TEST      R6 0         ; if R6 then goto 79 else goto 94
+   78 [-]: JMP       15           ; PC += 15 (goto 94)
+   79 [-]: EQ        0 R6 K17     ; if R6 == "udp" then goto 81 else goto 87
+   80 [-]: JMP       6            ; PC += 6 (goto 87)
+   81 [-]: GETGLOBAL R8 K4        ; R8 := table
+   82 [-]: GETTABLE  R8 R8 K5     ; R8 := R8["insert"]
+   83 [-]: MOVE      R9 R2        ; R9 := R2
+   84 [-]: MOVE      R10 R7       ; R10 := R7
+   85 [-]: CALL      R8 3 1       ;  := R8(R9 to R10)
+   86 [-]: JMP       7            ; PC += 7 (goto 94)
+   87 [-]: EQ        0 R6 K18     ; if R6 == "tcp" then goto 89 else goto 94
+   88 [-]: JMP       5            ; PC += 5 (goto 94)
+   89 [-]: GETGLOBAL R8 K4        ; R8 := table
+   90 [-]: GETTABLE  R8 R8 K5     ; R8 := R8["insert"]
+   91 [-]: MOVE      R9 R1        ; R9 := R1
+   92 [-]: MOVE      R10 R7       ; R10 := R7
+   93 [-]: CALL      R8 3 1       ;  := R8(R9 to R10)
+   94 [-]: SETTABLE  R0 K17 R2    ; R0["udp"] := R2
+   95 [-]: SETTABLE  R0 K18 R1    ; R0["tcp"] := R1
+   96 [-]: RETURN    R0 2         ; return R0
+   97 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_16
+; Defined at line: 533
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  13
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 4
+    1 [-]: JMP       2            ; PC += 2 (goto 4)
+    2 [-]: EQ        0 R1 K0      ; if R1 == nil then goto 4 else goto 6
+    3 [-]: JMP       2            ; PC += 2 (goto 6)
+    4 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    5 [-]: RETURN    R2 2         ; return R2
+    6 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    7 [-]: GETGLOBAL R3 K1        ; R3 := get_vpnserver_used_port
+    8 [-]: CALL      R3 1 2       ; R3 := R3()
+    9 [-]: LOADNIL   R4 R4        ; R4 := nil
+   10 [-]: EQ        0 R0 K2      ; if R0 == "tcp" then goto 12 else goto 14
+   11 [-]: JMP       2            ; PC += 2 (goto 14)
+   12 [-]: GETTABLE  R4 R3 K2     ; R4 := R3["tcp"]
+   13 [-]: JMP       16           ; PC += 16 (goto 30)
+   14 [-]: EQ        0 R0 K3      ; if R0 == "udp" then goto 16 else goto 18
+   15 [-]: JMP       2            ; PC += 2 (goto 18)
+   16 [-]: GETTABLE  R4 R3 K3     ; R4 := R3["udp"]
+   17 [-]: JMP       12           ; PC += 12 (goto 30)
+   18 [-]: GETTABLE  R4 R3 K2     ; R4 := R3["tcp"]
+   19 [-]: GETGLOBAL R5 K4        ; R5 := pairs
+   20 [-]: GETTABLE  R6 R3 K3     ; R6 := R3["udp"]
+   21 [-]: CALL      R5 2 4       ; R5 to R7 := R5(R6)
+   22 [-]: JMP       5            ; PC += 5 (goto 28)
+   23 [-]: GETGLOBAL R10 K5       ; R10 := table
+   24 [-]: GETTABLE  R10 R10 K6   ; R10 := R10["insert"]
+   25 [-]: MOVE      R11 R4       ; R11 := R4
+   26 [-]: MOVE      R12 R9       ; R12 := R9
+   27 [-]: CALL      R10 3 1      ;  := R10(R11 to R12)
+   28 [-]: TFORLOOP  R5 2         ; R8 to R9 := R5(R6,R7); if R8 ~= nil then R7 := R8 else goto 30
+   29 [-]: JMP       -7           ; PC += -7 (goto 23)
+   30 [-]: LEN       R5 R4        ; R5 := #R4
+   31 [-]: EQ        1 R5 K7      ; if R5 ~= Unknown_Type_Error then goto 33 else goto 49
+   32 [-]: JMP       16           ; PC += 16 (goto 49)
+   33 [-]: GETGLOBAL R5 K4        ; R5 := pairs
+   34 [-]: MOVE      R6 R4        ; R6 := R4
+   35 [-]: CALL      R5 2 4       ; R5 to R7 := R5(R6)
+   36 [-]: JMP       10           ; PC += 10 (goto 47)
+   37 [-]: TEST      R9 0         ; if R9 then goto 39 else goto 47
+   38 [-]: JMP       8            ; PC += 8 (goto 47)
+   39 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   40 [-]: MOVE      R11 R9       ; R11 := R9
+   41 [-]: MOVE      R12 R1       ; R12 := R1
+   42 [-]: CALL      R10 3 2      ; R10 := R10(R11 to R12)
+   43 [-]: EQ        0 R10 K8     ; if R10 == true then goto 45 else goto 47
+   44 [-]: JMP       2            ; PC += 2 (goto 47)
+   45 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   46 [-]: JMP       2            ; PC += 2 (goto 49)
+   47 [-]: TFORLOOP  R5 2         ; R8 to R9 := R5(R6,R7); if R8 ~= nil then R7 := R8 else goto 49
+   48 [-]: JMP       -12          ; PC += -12 (goto 37)
+   49 [-]: RETURN    R2 2         ; return R2
+   50 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_17
+; Defined at line: 565
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  19
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 6
+    1 [-]: JMP       4            ; PC += 4 (goto 6)
+    2 [-]: TEST      R1 1         ; if not R1 then goto 4 else goto 6
+    3 [-]: JMP       2            ; PC += 2 (goto 6)
+    4 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    5 [-]: RETURN    R2 2         ; return R2
+    6 [-]: GETGLOBAL R2 K0        ; R2 := require
+    7 [-]: LOADK     R3 K1        ; R3 := "luci.model.nat"
+    8 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    9 [-]: GETTABLE  R3 R2 K2     ; R3 := R2["NAT_INST"]
+   10 [-]: CALL      R3 1 2       ; R3 := R3()
+   11 [-]: SELF      R4 R3 K3     ; R5 := R3; R4 := R3["fwd_vs_rule_get_used_external_ports"]
+   12 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   13 [-]: LOADNIL   R5 R5        ; R5 := nil
+   14 [-]: EQ        0 R0 K4      ; if R0 == "tcp" then goto 16 else goto 18
+   15 [-]: JMP       2            ; PC += 2 (goto 18)
+   16 [-]: GETTABLE  R5 R4 K4     ; R5 := R4["tcp"]
+   17 [-]: JMP       3            ; PC += 3 (goto 21)
+   18 [-]: EQ        0 R0 K5      ; if R0 == "udp" then goto 20 else goto 21
+   19 [-]: JMP       1            ; PC += 1 (goto 21)
+   20 [-]: GETTABLE  R5 R4 K5     ; R5 := R4["udp"]
+   21 [-]: LEN       R6 R5        ; R6 := #R5
+   22 [-]: EQ        1 R6 K6      ; if R6 ~= Unknown_Type_Error then goto 24 else goto 47
+   23 [-]: JMP       23           ; PC += 23 (goto 47)
+   24 [-]: LEN       R6 R1        ; R6 := #R1
+   25 [-]: EQ        1 R6 K6      ; if R6 ~= Unknown_Type_Error then goto 27 else goto 47
+   26 [-]: JMP       20           ; PC += 20 (goto 47)
+   27 [-]: GETGLOBAL R6 K7        ; R6 := pairs
+   28 [-]: MOVE      R7 R1        ; R7 := R1
+   29 [-]: CALL      R6 2 4       ; R6 to R8 := R6(R7)
+   30 [-]: JMP       14           ; PC += 14 (goto 45)
+   31 [-]: GETGLOBAL R11 K7       ; R11 := pairs
+   32 [-]: MOVE      R12 R5       ; R12 := R5
+   33 [-]: CALL      R11 2 4      ; R11 to R13 := R11(R12)
+   34 [-]: JMP       8            ; PC += 8 (goto 43)
+   35 [-]: GETUPVAL  R16 U0       ; R16 := U0
+   36 [-]: MOVE      R17 R10      ; R17 := R10
+   37 [-]: MOVE      R18 R15      ; R18 := R15
+   38 [-]: CALL      R16 3 2      ; R16 := R16(R17 to R18)
+   39 [-]: TEST      R16 0        ; if R16 then goto 41 else goto 43
+   40 [-]: JMP       2            ; PC += 2 (goto 43)
+   41 [-]: LOADBOOL  R16 0 0      ; R16 := false
+   42 [-]: RETURN    R16 2        ; return R16
+   43 [-]: TFORLOOP  R11 2        ; R14 to R15 := R11(R12,R13); if R14 ~= nil then R13 := R14 else goto 45
+   44 [-]: JMP       -10          ; PC += -10 (goto 35)
+   45 [-]: TFORLOOP  R6 2         ; R9 to R10 := R6(R7,R8); if R9 ~= nil then R8 := R9 else goto 47
+   46 [-]: JMP       -16          ; PC += -16 (goto 31)
+   47 [-]: LOADBOOL  R6 1 0       ; R6 := true
+   48 [-]: RETURN    R6 2         ; return R6
+   49 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_18
+; Defined at line: 595
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["get"]
+    3 [-]: LOADK     R3 K1        ; R3 := "pptpd"
+    4 [-]: LOADK     R4 K1        ; R4 := "pptpd"
+    5 [-]: LOADK     R5 K2        ; R5 := "enabled"
+    6 [-]: CALL      R1 5 2       ; R1 := R1(R2 to R5)
+    7 [-]: EQ        1 R1 K3      ; if R1 ~= "on" then goto 9 else goto 10
+    8 [-]: JMP       1            ; PC += 1 (goto 10)
+    9 [-]: RETURN    R0 2         ; return R0
+   10 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   11 [-]: SELF      R2 R2 K0     ; R3 := R2; R2 := R2["get"]
+   12 [-]: LOADK     R4 K1        ; R4 := "pptpd"
+   13 [-]: LOADK     R5 K1        ; R5 := "pptpd"
+   14 [-]: LOADK     R6 K4        ; R6 := "localip"
+   15 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   16 [-]: SETTABLE  R0 K5 R2     ; R0["ip"] := R2
+   17 [-]: SETTABLE  R0 K6 K7     ; R0["mask"] := "255.255.255.240"
+   18 [-]: RETURN    R0 2         ; return R0
+   19 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_19
+; Defined at line: 610
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["get"]
+    3 [-]: LOADK     R3 K1        ; R3 := "l2tpoveripsec"
+    4 [-]: LOADK     R4 K1        ; R4 := "l2tpoveripsec"
+    5 [-]: LOADK     R5 K2        ; R5 := "enabled"
+    6 [-]: CALL      R1 5 2       ; R1 := R1(R2 to R5)
+    7 [-]: EQ        1 R1 K3      ; if R1 ~= "on" then goto 9 else goto 10
+    8 [-]: JMP       1            ; PC += 1 (goto 10)
+    9 [-]: RETURN    R0 2         ; return R0
+   10 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   11 [-]: SELF      R2 R2 K0     ; R3 := R2; R2 := R2["get"]
+   12 [-]: LOADK     R4 K1        ; R4 := "l2tpoveripsec"
+   13 [-]: LOADK     R5 K1        ; R5 := "l2tpoveripsec"
+   14 [-]: LOADK     R6 K4        ; R6 := "localip"
+   15 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   16 [-]: SETTABLE  R0 K5 R2     ; R0["ip"] := R2
+   17 [-]: SETTABLE  R0 K6 K7     ; R0["mask"] := "255.255.255.240"
+   18 [-]: RETURN    R0 2         ; return R0
+   19 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_20
+; Defined at line: 625
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["get"]
+    3 [-]: LOADK     R3 K1        ; R3 := "openvpn"
+    4 [-]: LOADK     R4 K2        ; R4 := "server"
+    5 [-]: LOADK     R5 K3        ; R5 := "enabled"
+    6 [-]: CALL      R1 5 2       ; R1 := R1(R2 to R5)
+    7 [-]: EQ        1 R1 K4      ; if R1 ~= "on" then goto 9 else goto 10
+    8 [-]: JMP       1            ; PC += 1 (goto 10)
+    9 [-]: RETURN    R0 2         ; return R0
+   10 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   11 [-]: SELF      R2 R2 K0     ; R3 := R2; R2 := R2["get"]
+   12 [-]: LOADK     R4 K1        ; R4 := "openvpn"
+   13 [-]: LOADK     R5 K2        ; R5 := "server"
+   14 [-]: LOADK     R6 K2        ; R6 := "server"
+   15 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   16 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   17 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["split"]
+   18 [-]: MOVE      R4 R2        ; R4 := R2
+   19 [-]: LOADK     R5 K6        ; R5 := " "
+   20 [-]: CALL      R3 3 2       ; R3 := R3(R4 to R5)
+   21 [-]: GETTABLE  R4 R3 K8     ; R4 := R3[Unknown_Type_Error]
+   22 [-]: SETTABLE  R0 K7 R4     ; R0["ip"] := R4
+   23 [-]: GETTABLE  R4 R3 K10    ; R4 := R3[Unknown_Type_Error]
+   24 [-]: SETTABLE  R0 K9 R4     ; R0["mask"] := R4
+   25 [-]: RETURN    R0 2         ; return R0
+   26 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_21
+; Defined at line: 656
+; #Upvalues:       7
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  16
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := require
+    1 [-]: LOADK     R2 K1        ; R2 := "luci.model.checktypes"
+    2 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    3 [-]: GETGLOBAL R2 K0        ; R2 := require
+    4 [-]: LOADK     R3 K2        ; R3 := "luci.model.app_network"
+    5 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    6 [-]: EQ        1 R0 K3      ; if R0 ~= nil then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: GETTABLE  R3 R0 K4     ; R3 := R0["ip"]
+    9 [-]: EQ        0 R3 K3      ; if R3 == nil then goto 11 else goto 15
+   10 [-]: JMP       4            ; PC += 4 (goto 15)
+   11 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   12 [-]: LOADK     R4 K5        ; R4 := Unknown_Type_Error
+   13 [-]: LOADK     R5 K6        ; R5 := "invalid params"
+   14 [-]: RETURN    R3 4         ; return R3 to R5
+   15 [-]: GETTABLE  R3 R2 K7     ; R3 := R2["get_wan_ipaddrs"]
+   16 [-]: CALL      R3 1 2       ; R3 := R3()
+   17 [-]: GETGLOBAL R4 K8        ; R4 := ipairs
+   18 [-]: MOVE      R5 R3        ; R5 := R3
+   19 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+   20 [-]: JMP       27           ; PC += 27 (goto 48)
+   21 [-]: GETTABLE  R9 R8 K9     ; R9 := R8["ipaddr"]
+   22 [-]: TEST      R9 0         ; if R9 then goto 24 else goto 48
+   23 [-]: JMP       24           ; PC += 24 (goto 48)
+   24 [-]: GETTABLE  R9 R8 K10    ; R9 := R8["netmask"]
+   25 [-]: TEST      R9 0         ; if R9 then goto 27 else goto 48
+   26 [-]: JMP       21           ; PC += 21 (goto 48)
+   27 [-]: GETTABLE  R9 R1 K11    ; R9 := R1["check_same_network"]
+   28 [-]: GETTABLE  R10 R8 K9    ; R10 := R8["ipaddr"]
+   29 [-]: GETTABLE  R11 R0 K4    ; R11 := R0["ip"]
+   30 [-]: GETTABLE  R12 R8 K10   ; R12 := R8["netmask"]
+   31 [-]: CALL      R9 4 2       ; R9 := R9(R10 to R12)
+   32 [-]: TEST      R9 1         ; if not R9 then goto 34 else goto 44
+   33 [-]: JMP       10           ; PC += 10 (goto 44)
+   34 [-]: GETTABLE  R9 R0 K12    ; R9 := R0["mask"]
+   35 [-]: TEST      R9 0         ; if R9 then goto 37 else goto 48
+   36 [-]: JMP       11           ; PC += 11 (goto 48)
+   37 [-]: GETTABLE  R9 R1 K11    ; R9 := R1["check_same_network"]
+   38 [-]: GETTABLE  R10 R8 K9    ; R10 := R8["ipaddr"]
+   39 [-]: GETTABLE  R11 R0 K4    ; R11 := R0["ip"]
+   40 [-]: GETTABLE  R12 R0 K12   ; R12 := R0["mask"]
+   41 [-]: CALL      R9 4 2       ; R9 := R9(R10 to R12)
+   42 [-]: TEST      R9 0         ; if R9 then goto 44 else goto 48
+   43 [-]: JMP       4            ; PC += 4 (goto 48)
+   44 [-]: LOADBOOL  R9 0 0       ; R9 := false
+   45 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   46 [-]: LOADK     R11 K13      ; R11 := "remoteip conflicts with wan network"
+   47 [-]: RETURN    R9 4         ; return R9 to R11
+   48 [-]: TFORLOOP  R4 2         ; R7 to R8 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 50
+   49 [-]: JMP       -29          ; PC += -29 (goto 21)
+   50 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   51 [-]: SELF      R4 R4 K14    ; R5 := R4; R4 := R4["get"]
+   52 [-]: LOADK     R6 K15       ; R6 := "smartip_sync"
+   53 [-]: LOADK     R7 K16       ; R7 := "settings"
+   54 [-]: LOADK     R8 K17       ; R8 := "lanip"
+   55 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+   56 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   57 [-]: SELF      R5 R5 K14    ; R6 := R5; R5 := R5["get"]
+   58 [-]: LOADK     R7 K15       ; R7 := "smartip_sync"
+   59 [-]: LOADK     R8 K16       ; R8 := "settings"
+   60 [-]: LOADK     R9 K12       ; R9 := "mask"
+   61 [-]: CALL      R5 5 2       ; R5 := R5(R6 to R9)
+   62 [-]: GETTABLE  R6 R1 K11    ; R6 := R1["check_same_network"]
+   63 [-]: MOVE      R7 R4        ; R7 := R4
+   64 [-]: GETTABLE  R8 R0 K4     ; R8 := R0["ip"]
+   65 [-]: MOVE      R9 R5        ; R9 := R5
+   66 [-]: CALL      R6 4 2       ; R6 := R6(R7 to R9)
+   67 [-]: TEST      R6 1         ; if not R6 then goto 69 else goto 79
+   68 [-]: JMP       10           ; PC += 10 (goto 79)
+   69 [-]: GETTABLE  R6 R0 K12    ; R6 := R0["mask"]
+   70 [-]: TEST      R6 0         ; if R6 then goto 72 else goto 83
+   71 [-]: JMP       11           ; PC += 11 (goto 83)
+   72 [-]: GETTABLE  R6 R1 K11    ; R6 := R1["check_same_network"]
+   73 [-]: MOVE      R7 R4        ; R7 := R4
+   74 [-]: GETTABLE  R8 R0 K4     ; R8 := R0["ip"]
+   75 [-]: GETTABLE  R9 R0 K12    ; R9 := R0["mask"]
+   76 [-]: CALL      R6 4 2       ; R6 := R6(R7 to R9)
+   77 [-]: TEST      R6 0         ; if R6 then goto 79 else goto 83
+   78 [-]: JMP       4            ; PC += 4 (goto 83)
+   79 [-]: LOADBOOL  R6 0 0       ; R6 := false
+   80 [-]: GETUPVAL  R7 U2        ; R7 := U2
+   81 [-]: LOADK     R8 K18       ; R8 := "remoteip conflicts with lan network"
+   82 [-]: RETURN    R6 4         ; return R6 to R8
+   83 [-]: LOADNIL   R6 R6        ; R6 := nil
+   84 [-]: GETGLOBAL R7 K19       ; R7 := pairs
+   85 [-]: GETUPVAL  R8 U3        ; R8 := U3
+   86 [-]: CALL      R7 2 4       ; R7 to R9 := R7(R8)
+   87 [-]: JMP       54           ; PC += 54 (goto 142)
+   88 [-]: GETTABLE  R12 R0 K20   ; R12 := R0["vpntype"]
+   89 [-]: GETTABLE  R13 R11 K20  ; R13 := R11["vpntype"]
+   90 [-]: EQ        1 R12 R13    ; if R12 ~= R13 then goto 92 else goto 142
+   91 [-]: JMP       50           ; PC += 50 (goto 142)
+   92 [-]: GETTABLE  R12 R11 K21  ; R12 := R11["cb"]
+   93 [-]: CALL      R12 1 2      ; R12 := R12()
+   94 [-]: MOVE      R6 R12       ; R6 := R12
+   95 [-]: TEST      R6 0         ; if R6 then goto 97 else goto 142
+   96 [-]: JMP       45           ; PC += 45 (goto 142)
+   97 [-]: GETTABLE  R12 R1 K11   ; R12 := R1["check_same_network"]
+   98 [-]: GETTABLE  R13 R6 K4    ; R13 := R6["ip"]
+   99 [-]: GETTABLE  R14 R0 K4    ; R14 := R0["ip"]
+  100 [-]: GETTABLE  R15 R6 K12   ; R15 := R6["mask"]
+  101 [-]: CALL      R12 4 2      ; R12 := R12(R13 to R15)
+  102 [-]: TEST      R12 1        ; if not R12 then goto 104 else goto 114
+  103 [-]: JMP       10           ; PC += 10 (goto 114)
+  104 [-]: GETTABLE  R12 R0 K12   ; R12 := R0["mask"]
+  105 [-]: TEST      R12 0        ; if R12 then goto 107 else goto 142
+  106 [-]: JMP       35           ; PC += 35 (goto 142)
+  107 [-]: GETTABLE  R12 R1 K11   ; R12 := R1["check_same_network"]
+  108 [-]: GETTABLE  R13 R6 K4    ; R13 := R6["ip"]
+  109 [-]: GETTABLE  R14 R0 K4    ; R14 := R0["ip"]
+  110 [-]: GETTABLE  R15 R0 K12   ; R15 := R0["mask"]
+  111 [-]: CALL      R12 4 2      ; R12 := R12(R13 to R15)
+  112 [-]: TEST      R12 0        ; if R12 then goto 114 else goto 142
+  113 [-]: JMP       28           ; PC += 28 (goto 142)
+  114 [-]: GETTABLE  R12 R11 K20  ; R12 := R11["vpntype"]
+  115 [-]: EQ        0 R12 K22    ; if R12 == "pptpvpn" then goto 117 else goto 122
+  116 [-]: JMP       5            ; PC += 5 (goto 122)
+  117 [-]: LOADBOOL  R12 0 0      ; R12 := false
+  118 [-]: GETUPVAL  R13 U4       ; R13 := U4
+  119 [-]: LOADK     R14 K23      ; R14 := "remoteip conflicts with PPTP VPN."
+  120 [-]: RETURN    R12 4        ; return R12 to R14
+  121 [-]: JMP       20           ; PC += 20 (goto 142)
+  122 [-]: GETTABLE  R12 R11 K20  ; R12 := R11["vpntype"]
+  123 [-]: EQ        0 R12 K24    ; if R12 == "openvpn" then goto 125 else goto 130
+  124 [-]: JMP       5            ; PC += 5 (goto 130)
+  125 [-]: LOADBOOL  R12 0 0      ; R12 := false
+  126 [-]: GETUPVAL  R13 U5       ; R13 := U5
+  127 [-]: LOADK     R14 K25      ; R14 := "remoteip conflicts with openVPN."
+  128 [-]: RETURN    R12 4        ; return R12 to R14
+  129 [-]: JMP       12           ; PC += 12 (goto 142)
+  130 [-]: GETTABLE  R12 R11 K20  ; R12 := R11["vpntype"]
+  131 [-]: EQ        0 R12 K26    ; if R12 == "l2tpvpn" then goto 133 else goto 138
+  132 [-]: JMP       5            ; PC += 5 (goto 138)
+  133 [-]: LOADBOOL  R12 0 0      ; R12 := false
+  134 [-]: GETUPVAL  R13 U6       ; R13 := U6
+  135 [-]: LOADK     R14 K27      ; R14 := "remoteip conflicts with L2TP VPN."
+  136 [-]: RETURN    R12 4        ; return R12 to R14
+  137 [-]: JMP       4            ; PC += 4 (goto 142)
+  138 [-]: LOADBOOL  R12 0 0      ; R12 := false
+  139 [-]: LOADK     R13 K5       ; R13 := Unknown_Type_Error
+  140 [-]: LOADK     R14 K28      ; R14 := "remoteip conflicts with unknown VPN."
+  141 [-]: RETURN    R12 4        ; return R12 to R14
+  142 [-]: TFORLOOP  R7 2         ; R10 to R11 := R7(R8,R9); if R10 ~= nil then R9 := R10 else goto 144
+  143 [-]: JMP       -56          ; PC += -56 (goto 88)
+  144 [-]: LOADBOOL  R7 1 0       ; R7 := true
+  145 [-]: RETURN    R7 2         ; return R7
+  146 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_22
+; Defined at line: 709
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  13
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := require
+    1 [-]: LOADK     R3 K1        ; R3 := "luci.model.checktypes"
+    2 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    3 [-]: EQ        1 R0 K2      ; if R0 ~= nil then goto 5 else goto 7
+    4 [-]: JMP       2            ; PC += 2 (goto 7)
+    5 [-]: EQ        0 R1 K2      ; if R1 == nil then goto 7 else goto 9
+    6 [-]: JMP       2            ; PC += 2 (goto 9)
+    7 [-]: LOADBOOL  R3 0 0       ; R3 := false
+    8 [-]: RETURN    R3 2         ; return R3
+    9 [-]: LOADNIL   R3 R3        ; R3 := nil
+   10 [-]: GETGLOBAL R4 K3        ; R4 := pairs
+   11 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   12 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+   13 [-]: JMP       22           ; PC += 22 (goto 36)
+   14 [-]: GETTABLE  R9 R8 K4     ; R9 := R8["cb"]
+   15 [-]: CALL      R9 1 2       ; R9 := R9()
+   16 [-]: MOVE      R3 R9        ; R3 := R9
+   17 [-]: TEST      R3 0         ; if R3 then goto 19 else goto 36
+   18 [-]: JMP       17           ; PC += 17 (goto 36)
+   19 [-]: GETTABLE  R9 R2 K5     ; R9 := R2["check_same_network"]
+   20 [-]: GETTABLE  R10 R3 K6    ; R10 := R3["ip"]
+   21 [-]: MOVE      R11 R0       ; R11 := R0
+   22 [-]: GETTABLE  R12 R3 K7    ; R12 := R3["mask"]
+   23 [-]: CALL      R9 4 2       ; R9 := R9(R10 to R12)
+   24 [-]: TEST      R9 1         ; if not R9 then goto 26 else goto 33
+   25 [-]: JMP       7            ; PC += 7 (goto 33)
+   26 [-]: GETTABLE  R9 R2 K5     ; R9 := R2["check_same_network"]
+   27 [-]: GETTABLE  R10 R3 K6    ; R10 := R3["ip"]
+   28 [-]: MOVE      R11 R0       ; R11 := R0
+   29 [-]: MOVE      R12 R1       ; R12 := R1
+   30 [-]: CALL      R9 4 2       ; R9 := R9(R10 to R12)
+   31 [-]: TEST      R9 0         ; if R9 then goto 33 else goto 36
+   32 [-]: JMP       3            ; PC += 3 (goto 36)
+   33 [-]: LOADBOOL  R9 1 0       ; R9 := true
+   34 [-]: GETTABLE  R10 R8 K8    ; R10 := R8["vpntype"]
+   35 [-]: RETURN    R9 3         ; return R9 to R10
+   36 [-]: TFORLOOP  R4 2         ; R7 to R8 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 38
+   37 [-]: JMP       -24          ; PC += -24 (goto 14)
+   38 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   39 [-]: RETURN    R4 2         ; return R4
+   40 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_23
+; Defined at line: 731
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  13
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := require
+    1 [-]: LOADK     R3 K1        ; R3 := "luci.model.checktypes"
+    2 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    3 [-]: EQ        1 R1 K2      ; if R1 ~= nil then goto 5 else goto 7
+    4 [-]: JMP       2            ; PC += 2 (goto 7)
+    5 [-]: EQ        0 R0 K2      ; if R0 == nil then goto 7 else goto 9
+    6 [-]: JMP       2            ; PC += 2 (goto 9)
+    7 [-]: LOADBOOL  R3 0 0       ; R3 := false
+    8 [-]: RETURN    R3 2         ; return R3
+    9 [-]: LOADNIL   R3 R3        ; R3 := nil
+   10 [-]: GETGLOBAL R4 K3        ; R4 := pairs
+   11 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   12 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+   13 [-]: JMP       7            ; PC += 7 (goto 21)
+   14 [-]: GETTABLE  R9 R8 K4     ; R9 := R8["vpntype"]
+   15 [-]: EQ        0 R0 R9      ; if R0 == R9 then goto 17 else goto 21
+   16 [-]: JMP       4            ; PC += 4 (goto 21)
+   17 [-]: GETTABLE  R9 R8 K5     ; R9 := R8["cb"]
+   18 [-]: CALL      R9 1 2       ; R9 := R9()
+   19 [-]: MOVE      R3 R9        ; R3 := R9
+   20 [-]: JMP       2            ; PC += 2 (goto 23)
+   21 [-]: TFORLOOP  R4 2         ; R7 to R8 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 23
+   22 [-]: JMP       -9           ; PC += -9 (goto 14)
+   23 [-]: TEST      R3 0         ; if R3 then goto 25 else goto 40
+   24 [-]: JMP       15           ; PC += 15 (goto 40)
+   25 [-]: GETGLOBAL R4 K3        ; R4 := pairs
+   26 [-]: MOVE      R5 R1        ; R5 := R1
+   27 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+   28 [-]: JMP       9            ; PC += 9 (goto 38)
+   29 [-]: GETTABLE  R9 R2 K6     ; R9 := R2["check_same_network"]
+   30 [-]: GETTABLE  R10 R3 K7    ; R10 := R3["ip"]
+   31 [-]: MOVE      R11 R8       ; R11 := R8
+   32 [-]: GETTABLE  R12 R3 K8    ; R12 := R3["mask"]
+   33 [-]: CALL      R9 4 2       ; R9 := R9(R10 to R12)
+   34 [-]: TEST      R9 0         ; if R9 then goto 36 else goto 38
+   35 [-]: JMP       2            ; PC += 2 (goto 38)
+   36 [-]: LOADBOOL  R9 1 0       ; R9 := true
+   37 [-]: RETURN    R9 2         ; return R9
+   38 [-]: TFORLOOP  R4 2         ; R7 to R8 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 40
+   39 [-]: JMP       -11          ; PC += -11 (goto 29)
+   40 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   41 [-]: RETURN    R4 2         ; return R4
+   42 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_24
+; Defined at line: 765
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  12
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 4
+    1 [-]: JMP       2            ; PC += 2 (goto 4)
+    2 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    3 [-]: RETURN    R1 2         ; return R1
+    4 [-]: GETGLOBAL R1 K0        ; R1 := require
+    5 [-]: LOADK     R2 K1        ; R2 := "luci.model.mode"
+    6 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    7 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    8 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+    9 [-]: GETTABLE  R4 R1 K2     ; R4 := R1["vpn_server_support_list"]
+   10 [-]: CALL      R4 1 2       ; R4 := R4()
+   11 [-]: GETGLOBAL R5 K3        ; R5 := ipairs
+   12 [-]: MOVE      R6 R4        ; R6 := R4
+   13 [-]: CALL      R5 2 4       ; R5 to R7 := R5(R6)
+   14 [-]: JMP       8            ; PC += 8 (goto 23)
+   15 [-]: GETGLOBAL R10 K4       ; R10 := type
+   16 [-]: MOVE      R11 R9       ; R11 := R9
+   17 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   18 [-]: EQ        0 R10 K5     ; if R10 == "string" then goto 20 else goto 23
+   19 [-]: JMP       3            ; PC += 3 (goto 23)
+   20 [-]: LEN       R10 R3       ; R10 := #R3
+   21 [-]: ADD       R10 R10 K6   ; R10 := R10 + Unknown_Type_Error
+   22 [-]: SETTABLE  R3 R10 R9    ; R3[R10] := R9
+   23 [-]: TFORLOOP  R5 2         ; R8 to R9 := R5(R6,R7); if R8 ~= nil then R7 := R8 else goto 25
+   24 [-]: JMP       -10          ; PC += -10 (goto 15)
+   25 [-]: TEST      R3 0         ; if R3 then goto 27 else goto 41
+   26 [-]: JMP       14           ; PC += 14 (goto 41)
+   27 [-]: GETGLOBAL R5 K7        ; R5 := next
+   28 [-]: MOVE      R6 R3        ; R6 := R3
+   29 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   30 [-]: TEST      R5 0         ; if R5 then goto 32 else goto 41
+   31 [-]: JMP       9            ; PC += 9 (goto 41)
+   32 [-]: GETGLOBAL R5 K3        ; R5 := ipairs
+   33 [-]: MOVE      R6 R3        ; R6 := R3
+   34 [-]: CALL      R5 2 4       ; R5 to R7 := R5(R6)
+   35 [-]: JMP       3            ; PC += 3 (goto 39)
+   36 [-]: EQ        0 R0 R9      ; if R0 == R9 then goto 38 else goto 39
+   37 [-]: JMP       1            ; PC += 1 (goto 39)
+   38 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   39 [-]: TFORLOOP  R5 2         ; R8 to R9 := R5(R6,R7); if R8 ~= nil then R7 := R8 else goto 41
+   40 [-]: JMP       -5           ; PC += -5 (goto 36)
+   41 [-]: TEST      R2 0         ; if R2 then goto 43 else goto 50
+   42 [-]: JMP       7            ; PC += 7 (goto 50)
+   43 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   44 [-]: GETTABLE  R5 R5 R0     ; R5 := R5[R0]
+   45 [-]: TEST      R5 0         ; if R5 then goto 47 else goto 50
+   46 [-]: JMP       3            ; PC += 3 (goto 50)
+   47 [-]: MOVE      R6 R5        ; R6 := R5
+   48 [-]: TAILCALL  R6 1 0       ; R6 to top := R6()
+   49 [-]: RETURN    R6 0         ; return R6 to top
+   50 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   51 [-]: RETURN    R5 2         ; return R5
+   52 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_25
+; Defined at line: 797
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 4
+    1 [-]: JMP       2            ; PC += 2 (goto 4)
+    2 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    3 [-]: RETURN    R1 2         ; return R1
+    4 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    5 [-]: GETGLOBAL R2 K0        ; R2 := require
+    6 [-]: LOADK     R3 K1        ; R3 := "luci.model.mode"
+    7 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    8 [-]: GETTABLE  R3 R2 K2     ; R3 := R2["vpn_server_support_list"]
+    9 [-]: CALL      R3 1 2       ; R3 := R3()
+   10 [-]: GETGLOBAL R4 K3        ; R4 := ipairs
+   11 [-]: MOVE      R5 R3        ; R5 := R3
+   12 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+   13 [-]: JMP       4            ; PC += 4 (goto 18)
+   14 [-]: EQ        0 R8 R0      ; if R8 == R0 then goto 16 else goto 18
+   15 [-]: JMP       2            ; PC += 2 (goto 18)
+   16 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   17 [-]: JMP       2            ; PC += 2 (goto 20)
+   18 [-]: TFORLOOP  R4 2         ; R7 to R8 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 20
+   19 [-]: JMP       -6           ; PC += -6 (goto 14)
+   20 [-]: RETURN    R1 2         ; return R1
+   21 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_26
+; Defined at line: 815
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 4
+    1 [-]: JMP       2            ; PC += 2 (goto 4)
+    2 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    3 [-]: RETURN    R1 2         ; return R1
+    4 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    5 [-]: GETGLOBAL R2 K0        ; R2 := require
+    6 [-]: LOADK     R3 K1        ; R3 := "luci.model.mode"
+    7 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    8 [-]: GETTABLE  R3 R2 K2     ; R3 := R2["vpn_client_support_list"]
+    9 [-]: CALL      R3 1 2       ; R3 := R3()
+   10 [-]: GETGLOBAL R4 K3        ; R4 := ipairs
+   11 [-]: MOVE      R5 R3        ; R5 := R3
+   12 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+   13 [-]: JMP       4            ; PC += 4 (goto 18)
+   14 [-]: EQ        0 R8 R0      ; if R8 == R0 then goto 16 else goto 18
+   15 [-]: JMP       2            ; PC += 2 (goto 18)
+   16 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   17 [-]: JMP       2            ; PC += 2 (goto 20)
+   18 [-]: TFORLOOP  R4 2         ; R7 to R8 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 20
+   19 [-]: JMP       -6           ; PC += -6 (goto 14)
+   20 [-]: RETURN    R1 2         ; return R1
+   21 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_27
+; Defined at line: 833
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 7
+    1 [-]: JMP       5            ; PC += 5 (goto 7)
+    2 [-]: GETGLOBAL R1 K0        ; R1 := file_exists
+    3 [-]: MOVE      R2 R0        ; R2 := R0
+    4 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    5 [-]: TEST      R1 1         ; if not R1 then goto 7 else goto 9
+    6 [-]: JMP       2            ; PC += 2 (goto 9)
+    7 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    8 [-]: RETURN    R1 2         ; return R1
+    9 [-]: GETGLOBAL R1 K1        ; R1 := os
+   10 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["time"]
+   11 [-]: CALL      R1 1 2       ; R1 := R1()
+   12 [-]: LOADK     R2 K3        ; R2 := "/tmp/certmd5_"
+   13 [-]: MOVE      R3 R1        ; R3 := R1
+   14 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+   15 [-]: LOADK     R3 K4        ; R3 := "md5sum "
+   16 [-]: MOVE      R4 R0        ; R4 := R0
+   17 [-]: LOADK     R5 K5        ; R5 := " > "
+   18 [-]: MOVE      R6 R2        ; R6 := R2
+   19 [-]: CONCAT    R3 R3 R6     ; R3 := concat(R3 to R6)
+   20 [-]: GETGLOBAL R4 K1        ; R4 := os
+   21 [-]: GETTABLE  R4 R4 K6     ; R4 := R4["execute"]
+   22 [-]: MOVE      R5 R3        ; R5 := R3
+   23 [-]: CALL      R4 2 1       ;  := R4(R5)
+   24 [-]: LOADNIL   R4 R5        ; R4 to R5 := nil
+   25 [-]: GETGLOBAL R6 K0        ; R6 := file_exists
+   26 [-]: MOVE      R7 R2        ; R7 := R2
+   27 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   28 [-]: TEST      R6 1         ; if not R6 then goto 30 else goto 40
+   29 [-]: JMP       10           ; PC += 10 (goto 40)
+   30 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   31 [-]: GETTABLE  R6 R6 K7     ; R6 := R6["print"]
+   32 [-]: LOADK     R7 K8        ; R7 := "error! file "
+   33 [-]: MOVE      R8 R2        ; R8 := R2
+   34 [-]: LOADK     R9 K9        ; R9 := " not find"
+   35 [-]: CONCAT    R7 R7 R9     ; R7 := concat(R7 to R9)
+   36 [-]: CALL      R6 2 1       ;  := R6(R7)
+   37 [-]: LOADBOOL  R6 0 0       ; R6 := false
+   38 [-]: RETURN    R6 2         ; return R6
+   39 [-]: JMP       23           ; PC += 23 (goto 63)
+   40 [-]: LOADNIL   R6 R6        ; R6 := nil
+   41 [-]: GETGLOBAL R7 K10       ; R7 := io
+   42 [-]: GETTABLE  R7 R7 K11    ; R7 := R7["open"]
+   43 [-]: MOVE      R8 R2        ; R8 := R2
+   44 [-]: LOADK     R9 K12       ; R9 := "r"
+   45 [-]: CALL      R7 3 2       ; R7 := R7(R8 to R9)
+   46 [-]: MOVE      R4 R7        ; R4 := R7
+   47 [-]: TEST      R4 0         ; if R4 then goto 49 else goto 59
+   48 [-]: JMP       10           ; PC += 10 (goto 59)
+   49 [-]: SELF      R7 R4 K13    ; R8 := R4; R7 := R4["read"]
+   50 [-]: LOADK     R9 K14       ; R9 := "*all"
+   51 [-]: CALL      R7 3 2       ; R7 := R7(R8 to R9)
+   52 [-]: MOVE      R6 R7        ; R6 := R7
+   53 [-]: SELF      R7 R4 K15    ; R8 := R4; R7 := R4["close"]
+   54 [-]: CALL      R7 2 1       ;  := R7(R8)
+   55 [-]: SELF      R7 R6 K16    ; R8 := R6; R7 := R6["match"]
+   56 [-]: LOADK     R9 K17       ; R9 := "%x+"
+   57 [-]: CALL      R7 3 2       ; R7 := R7(R8 to R9)
+   58 [-]: MOVE      R5 R7        ; R5 := R7
+   59 [-]: GETGLOBAL R7 K1        ; R7 := os
+   60 [-]: GETTABLE  R7 R7 K18    ; R7 := R7["remove"]
+   61 [-]: MOVE      R8 R2        ; R8 := R2
+   62 [-]: CALL      R7 2 1       ;  := R7(R8)
+   63 [-]: RETURN    R5 2         ; return R5
+   64 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_28
+; Defined at line: 862
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 7
+    1 [-]: JMP       5            ; PC += 5 (goto 7)
+    2 [-]: GETGLOBAL R1 K0        ; R1 := file_exists
+    3 [-]: MOVE      R2 R0        ; R2 := R0
+    4 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    5 [-]: TEST      R1 1         ; if not R1 then goto 7 else goto 9
+    6 [-]: JMP       2            ; PC += 2 (goto 9)
+    7 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    8 [-]: RETURN    R1 2         ; return R1
+    9 [-]: LOADK     R1 K1        ; R1 := "/tmp/ovpn-certs.md5"
+   10 [-]: LOADK     R2 K2        ; R2 := "find "
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: LOADK     R4 K3        ; R4 := " -type f -print0 | xargs -0 md5sum | sort > "
+   13 [-]: MOVE      R5 R1        ; R5 := R1
+   14 [-]: CONCAT    R2 R2 R5     ; R2 := concat(R2 to R5)
+   15 [-]: GETGLOBAL R3 K4        ; R3 := os
+   16 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["execute"]
+   17 [-]: MOVE      R4 R2        ; R4 := R2
+   18 [-]: CALL      R3 2 1       ;  := R3(R4)
+   19 [-]: LOADNIL   R3 R3        ; R3 := nil
+   20 [-]: GETGLOBAL R4 K0        ; R4 := file_exists
+   21 [-]: MOVE      R5 R1        ; R5 := R1
+   22 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   23 [-]: TEST      R4 1         ; if not R4 then goto 25 else goto 35
+   24 [-]: JMP       10           ; PC += 10 (goto 35)
+   25 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   26 [-]: GETTABLE  R4 R4 K6     ; R4 := R4["print"]
+   27 [-]: LOADK     R5 K7        ; R5 := "error! file "
+   28 [-]: MOVE      R6 R1        ; R6 := R1
+   29 [-]: LOADK     R7 K8        ; R7 := " not find"
+   30 [-]: CONCAT    R5 R5 R7     ; R5 := concat(R5 to R7)
+   31 [-]: CALL      R4 2 1       ;  := R4(R5)
+   32 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   33 [-]: RETURN    R4 2         ; return R4
+   34 [-]: JMP       8            ; PC += 8 (goto 43)
+   35 [-]: GETGLOBAL R4 K9        ; R4 := get_cert_md5_value
+   36 [-]: MOVE      R5 R1        ; R5 := R1
+   37 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   38 [-]: MOVE      R3 R4        ; R3 := R4
+   39 [-]: GETGLOBAL R4 K4        ; R4 := os
+   40 [-]: GETTABLE  R4 R4 K10    ; R4 := R4["remove"]
+   41 [-]: MOVE      R5 R1        ; R5 := R1
+   42 [-]: CALL      R4 2 1       ;  := R4(R5)
+   43 [-]: RETURN    R3 2         ; return R3
+   44 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_29
+; Defined at line: 883
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: LOADK     R0 K0        ; R0 := "/tmp/openvpn-cert.tar"
+    1 [-]: LOADK     R1 K1        ; R1 := "cd /etc/openvpn/;tar -czf "
+    2 [-]: MOVE      R2 R0        ; R2 := R0
+    3 [-]: LOADK     R3 K2        ; R3 := " *  -X \'crt.sed\' >/dev/null 2>&1"
+    4 [-]: CONCAT    R1 R1 R3     ; R1 := concat(R1 to R3)
+    5 [-]: GETGLOBAL R2 K3        ; R2 := os
+    6 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["execute"]
+    7 [-]: MOVE      R3 R1        ; R3 := R1
+    8 [-]: CALL      R2 2 1       ;  := R2(R3)
+    9 [-]: LOADNIL   R2 R3        ; R2 to R3 := nil
+   10 [-]: GETGLOBAL R4 K5        ; R4 := file_exists
+   11 [-]: MOVE      R5 R0        ; R5 := R0
+   12 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   13 [-]: TEST      R4 1         ; if not R4 then goto 15 else goto 25
+   14 [-]: JMP       10           ; PC += 10 (goto 25)
+   15 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   16 [-]: GETTABLE  R4 R4 K6     ; R4 := R4["print"]
+   17 [-]: LOADK     R5 K7        ; R5 := "error! file "
+   18 [-]: MOVE      R6 R0        ; R6 := R0
+   19 [-]: LOADK     R7 K8        ; R7 := " not find"
+   20 [-]: CONCAT    R5 R5 R7     ; R5 := concat(R5 to R7)
+   21 [-]: CALL      R4 2 1       ;  := R4(R5)
+   22 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   23 [-]: RETURN    R4 2         ; return R4
+   24 [-]: JMP       14           ; PC += 14 (goto 39)
+   25 [-]: GETGLOBAL R4 K9        ; R4 := io
+   26 [-]: GETTABLE  R4 R4 K10    ; R4 := R4["open"]
+   27 [-]: MOVE      R5 R0        ; R5 := R0
+   28 [-]: LOADK     R6 K11       ; R6 := "r"
+   29 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   30 [-]: MOVE      R2 R4        ; R2 := R4
+   31 [-]: TEST      R2 0         ; if R2 then goto 33 else goto 39
+   32 [-]: JMP       6            ; PC += 6 (goto 39)
+   33 [-]: SELF      R4 R2 K12    ; R5 := R2; R4 := R2["read"]
+   34 [-]: LOADK     R6 K13       ; R6 := "*all"
+   35 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   36 [-]: MOVE      R3 R4        ; R3 := R4
+   37 [-]: SELF      R4 R2 K14    ; R5 := R2; R4 := R2["close"]
+   38 [-]: CALL      R4 2 1       ;  := R4(R5)
+   39 [-]: GETGLOBAL R4 K3        ; R4 := os
+   40 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["execute"]
+   41 [-]: LOADK     R5 K15       ; R5 := "rm -f /tmp/openvpn-cert.tar >/dev/null 2>&1"
+   42 [-]: CALL      R4 2 1       ;  := R4(R5)
+   43 [-]: TEST      R3 0         ; if R3 then goto 45 else goto 52
+   44 [-]: JMP       7            ; PC += 7 (goto 52)
+   45 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   46 [-]: GETTABLE  R4 R4 K16    ; R4 := R4["bin"]
+   47 [-]: GETTABLE  R4 R4 K17    ; R4 := R4["b64encode"]
+   48 [-]: MOVE      R5 R3        ; R5 := R3
+   49 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   50 [-]: TEST      R4 1         ; if not R4 then goto 52 else goto 53
+   51 [-]: JMP       1            ; PC += 1 (goto 53)
+   52 [-]: LOADK     R4 K18       ; R4 := ""
+   53 [-]: RETURN    R4 2         ; return R4
+   54 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_30
+; Defined at line: 907
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 4
+    1 [-]: JMP       2            ; PC += 2 (goto 4)
+    2 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    3 [-]: RETURN    R1 2         ; return R1
+    4 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    5 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["bin"]
+    6 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["b64decode"]
+    7 [-]: MOVE      R2 R0        ; R2 := R0
+    8 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    9 [-]: LOADK     R2 K2        ; R2 := "/tmp/openvpn-cert.tar"
+   10 [-]: LOADNIL   R3 R3        ; R3 := nil
+   11 [-]: GETGLOBAL R4 K3        ; R4 := io
+   12 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["open"]
+   13 [-]: MOVE      R5 R2        ; R5 := R2
+   14 [-]: LOADK     R6 K5        ; R6 := "w"
+   15 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   16 [-]: MOVE      R3 R4        ; R3 := R4
+   17 [-]: TEST      R3 0         ; if R3 then goto 19 else goto 24
+   18 [-]: JMP       5            ; PC += 5 (goto 24)
+   19 [-]: SELF      R4 R3 K6     ; R5 := R3; R4 := R3["write"]
+   20 [-]: MOVE      R6 R1        ; R6 := R1
+   21 [-]: CALL      R4 3 1       ;  := R4(R5 to R6)
+   22 [-]: SELF      R4 R3 K7     ; R5 := R3; R4 := R3["close"]
+   23 [-]: CALL      R4 2 1       ;  := R4(R5)
+   24 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   25 [-]: GETTABLE  R4 R4 K8     ; R4 := R4["stat"]
+   26 [-]: MOVE      R5 R2        ; R5 := R2
+   27 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   28 [-]: GETTABLE  R4 R4 K9     ; R4 := R4["size"]
+   29 [-]: EQ        0 R4 K10     ; if R4 == Unknown_Type_Error then goto 31 else goto 47
+   30 [-]: JMP       16           ; PC += 16 (goto 47)
+   31 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   32 [-]: GETTABLE  R5 R5 K11    ; R5 := R5["print"]
+   33 [-]: LOADK     R6 K12       ; R6 := "file "
+   34 [-]: MOVE      R7 R2        ; R7 := R2
+   35 [-]: LOADK     R8 K13       ; R8 := " size error! "
+   36 [-]: CONCAT    R6 R6 R8     ; R6 := concat(R6 to R8)
+   37 [-]: CALL      R5 2 1       ;  := R5(R6)
+   38 [-]: GETGLOBAL R5 K14       ; R5 := os
+   39 [-]: GETTABLE  R5 R5 K15    ; R5 := R5["execute"]
+   40 [-]: LOADK     R6 K16       ; R6 := "rm -f "
+   41 [-]: MOVE      R7 R2        ; R7 := R2
+   42 [-]: LOADK     R8 K17       ; R8 := " >/dev/null 2>&1"
+   43 [-]: CONCAT    R6 R6 R8     ; R6 := concat(R6 to R8)
+   44 [-]: CALL      R5 2 1       ;  := R5(R6)
+   45 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   46 [-]: RETURN    R5 2         ; return R5
+   47 [-]: GETGLOBAL R5 K14       ; R5 := os
+   48 [-]: GETTABLE  R5 R5 K15    ; R5 := R5["execute"]
+   49 [-]: LOADK     R6 K18       ; R6 := "rm -f /etc/openvpn/* >/dev/null 2>&1"
+   50 [-]: CALL      R5 2 1       ;  := R5(R6)
+   51 [-]: LOADK     R5 K19       ; R5 := "tar -xzf "
+   52 [-]: MOVE      R6 R2        ; R6 := R2
+   53 [-]: LOADK     R7 K20       ; R7 := " -C /etc/openvpn >/dev/null 2>&1"
+   54 [-]: CONCAT    R5 R5 R7     ; R5 := concat(R5 to R7)
+   55 [-]: GETGLOBAL R6 K14       ; R6 := os
+   56 [-]: GETTABLE  R6 R6 K15    ; R6 := R6["execute"]
+   57 [-]: MOVE      R7 R5        ; R7 := R5
+   58 [-]: CALL      R6 2 1       ;  := R6(R7)
+   59 [-]: GETGLOBAL R6 K14       ; R6 := os
+   60 [-]: GETTABLE  R6 R6 K15    ; R6 := R6["execute"]
+   61 [-]: LOADK     R7 K16       ; R7 := "rm -f "
+   62 [-]: MOVE      R8 R2        ; R8 := R2
+   63 [-]: LOADK     R9 K17       ; R9 := " >/dev/null 2>&1"
+   64 [-]: CONCAT    R7 R7 R9     ; R7 := concat(R7 to R9)
+   65 [-]: CALL      R6 2 1       ;  := R6(R7)
+   66 [-]: LOADBOOL  R6 1 0       ; R6 := true
+   67 [-]: RETURN    R6 2         ; return R6
+   68 [-]: RETURN    R0 1         ; return 
+
+

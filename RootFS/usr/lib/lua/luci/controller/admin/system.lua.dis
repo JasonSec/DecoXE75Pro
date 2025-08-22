@@ -1,0 +1,316 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/system.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  12
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.system"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.uci"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.model.controller"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETTABLE  R2 R0 K7     ; R2 := R0["cursor"]
+   12 [-]: CALL      R2 1 2       ; R2 := R2()
+   13 [-]: NEWTABLE  R3 0 20      ; R3 := {} (size = 0,20)
+   14 [-]: SETTABLE  R3 K8 K9     ; R3["BG_BG"] := "Bulgarian"
+   15 [-]: SETTABLE  R3 K10 K11   ; R3["CS_CZ"] := "Czech"
+   16 [-]: SETTABLE  R3 K12 K13   ; R3["DA_DK"] := "Danish"
+   17 [-]: SETTABLE  R3 K14 K15   ; R3["DE_DE"] := "German"
+   18 [-]: SETTABLE  R3 K16 K17   ; R3["EN_US"] := "American"
+   19 [-]: SETTABLE  R3 K18 K19   ; R3["ES_ES"] := "Spanish"
+   20 [-]: SETTABLE  R3 K20 K21   ; R3["FI_FI"] := "Finnish"
+   21 [-]: SETTABLE  R3 K22 K23   ; R3["FR_FR"] := "French"
+   22 [-]: SETTABLE  R3 K24 K25   ; R3["IT_IT"] := "Italian"
+   23 [-]: SETTABLE  R3 K26 K27   ; R3["JP_JP"] := "Japanese"
+   24 [-]: SETTABLE  R3 K28 K29   ; R3["KO_KR"] := "Korean"
+   25 [-]: SETTABLE  R3 K30 K31   ; R3["NL_NL"] := "Dutch"
+   26 [-]: SETTABLE  R3 K32 K33   ; R3["NO_NO"] := "Norwegian"
+   27 [-]: SETTABLE  R3 K34 K35   ; R3["PL_PL"] := "Polish"
+   28 [-]: SETTABLE  R3 K36 K37   ; R3["PT_PT"] := "Portuguese"
+   29 [-]: SETTABLE  R3 K38 K39   ; R3["RO_RO"] := "Romanian"
+   30 [-]: SETTABLE  R3 K40 K41   ; R3["RU_RU"] := "Russian"
+   31 [-]: SETTABLE  R3 K42 K43   ; R3["SK_SK"] := "Slovak"
+   32 [-]: SETTABLE  R3 K44 K45   ; R3["SV_SE"] := "Swedish"
+   33 [-]: SETTABLE  R3 K46 K47   ; R3["TH_TH"] := "Thai"
+   34 [-]: SETTABLE  R3 K48 K49   ; R3["TR_TR"] := "Turkish"
+   35 [-]: SETTABLE  R3 K50 K51   ; R3["UK_UA"] := "Ukrainian"
+   36 [-]: SETTABLE  R3 K52 K53   ; R3["VI_VN"] := "Vietnamese"
+   37 [-]: SETTABLE  R3 K54 K55   ; R3["ZH_TW"] := "Traditional Chinese"
+   38 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_0)
+   39 [-]: CLOSURE   R5 1         ; R5 := closure(Function #0_1)
+   40 [-]: MOVE      R0 R4        ; R0 := R4
+   41 [-]: MOVE      R0 R3        ; R0 := R3
+   42 [-]: MOVE      R0 R2        ; R0 := R2
+   43 [-]: CLOSURE   R6 2         ; R6 := closure(Function #0_2)
+   44 [-]: MOVE      R0 R2        ; R0 := R2
+   45 [-]: CLOSURE   R7 3         ; R7 := closure(Function #0_3)
+   46 [-]: MOVE      R0 R4        ; R0 := R4
+   47 [-]: MOVE      R0 R5        ; R0 := R5
+   48 [-]: CLOSURE   R8 4         ; R8 := closure(Function #0_4)
+   49 [-]: NEWTABLE  R9 0 2       ; R9 := {} (size = 0,2)
+   50 [-]: NEWTABLE  R10 0 1      ; R10 := {} (size = 0,1)
+   51 [-]: NEWTABLE  R11 0 1      ; R11 := {} (size = 0,1)
+   52 [-]: SETTABLE  R11 K57 R8   ; R11["cb"] := R8
+   53 [-]: SETTABLE  R10 K56 R11  ; R10["logout"] := R11
+   54 [-]: SETTABLE  R9 K56 R10   ; R9["logout"] := R10
+   55 [-]: NEWTABLE  R10 0 2      ; R10 := {} (size = 0,2)
+   56 [-]: NEWTABLE  R11 0 1      ; R11 := {} (size = 0,1)
+   57 [-]: SETTABLE  R11 K57 R6   ; R11["cb"] := R6
+   58 [-]: SETTABLE  R10 K59 R11  ; R10["read"] := R11
+   59 [-]: NEWTABLE  R11 0 1      ; R11 := {} (size = 0,1)
+   60 [-]: SETTABLE  R11 K57 R7   ; R11["cb"] := R7
+   61 [-]: SETTABLE  R10 K60 R11  ; R10["write"] := R11
+   62 [-]: SETTABLE  R9 K58 R10   ; R9["envar"] := R10
+   63 [-]: CLOSURE   R10 5        ; R10 := closure(Function #0_5)
+   64 [-]: MOVE      R0 R1        ; R0 := R1
+   65 [-]: MOVE      R0 R9        ; R0 := R9
+   66 [-]: SETGLOBAL R10 K61      ; dispatch := R10
+   67 [-]: CLOSURE   R10 6        ; R10 := closure(Function #0_6)
+   68 [-]: MOVE      R0 R1        ; R0 := R1
+   69 [-]: SETGLOBAL R10 K62      ; _index := R10
+   70 [-]: CLOSURE   R10 7        ; R10 := closure(Function #0_7)
+   71 [-]: SETGLOBAL R10 K63      ; index := R10
+   72 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 44
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R0 K0        ; R0 := "invalid args"
+    3 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    4 [-]: MOVE      R2 R0        ; R2 := R0
+    5 [-]: RETURN    R1 3         ; return R1 to R2
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 50
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 7
+    1 [-]: JMP       5            ; PC += 5 (goto 7)
+    2 [-]: GETGLOBAL R1 K0        ; R1 := type
+    3 [-]: MOVE      R2 R0        ; R2 := R0
+    4 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    5 [-]: EQ        1 R1 K1      ; if R1 ~= "string" then goto 7 else goto 10
+    6 [-]: JMP       3            ; PC += 3 (goto 10)
+    7 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    8 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    9 [-]: RETURN    R1 0         ; return R1 to top
+   10 [-]: GETUPVAL  R1 U1        ; R1 := U1
+   11 [-]: GETTABLE  R1 R1 R0     ; R1 := R1[R0]
+   12 [-]: TEST      R1 1         ; if not R1 then goto 14 else goto 17
+   13 [-]: JMP       3            ; PC += 3 (goto 17)
+   14 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   15 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+   16 [-]: RETURN    R1 0         ; return R1 to top
+   17 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   18 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   19 [-]: SELF      R2 R2 K2     ; R3 := R2; R2 := R2["foreach"]
+   20 [-]: LOADK     R4 K3        ; R4 := "system"
+   21 [-]: LOADK     R5 K3        ; R5 := "system"
+   22 [-]: CLOSURE   R6 0         ; R6 := closure(Function #0_1_0)
+   23 [-]: GETUPVAL  R0 U2        ; R0 := U2
+   24 [-]: MOVE      R0 R0        ; R0 := R0
+   25 [-]: MOVE      R0 R1        ; R0 := R1
+   26 [-]: CALL      R2 5 1       ;  := R2(R3 to R6)
+   27 [-]: TEST      R1 0         ; if R1 then goto 29 else goto 33
+   28 [-]: JMP       4            ; PC += 4 (goto 33)
+   29 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   30 [-]: SELF      R2 R2 K4     ; R3 := R2; R2 := R2["commit"]
+   31 [-]: LOADK     R4 K3        ; R4 := "system"
+   32 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   33 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   34 [-]: RETURN    R2 2         ; return R2
+   35 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1_0
+; Defined at line: 62
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["get"]
+    2 [-]: LOADK     R2 K1        ; R2 := "system"
+    3 [-]: GETTABLE  R3 R0 K2     ; R3 := R0[".name"]
+    4 [-]: LOADK     R4 K3        ; R4 := "ui_language"
+    5 [-]: CALL      R1 4 2       ; R1 := R1(R2 to R4)
+    6 [-]: TEST      R1 0         ; if R1 then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    9 [-]: EQ        1 R1 R2      ; if R1 ~= R2 then goto 11 else goto 20
+   10 [-]: JMP       9            ; PC += 9 (goto 20)
+   11 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   12 [-]: SELF      R2 R2 K4     ; R3 := R2; R2 := R2["set"]
+   13 [-]: LOADK     R4 K1        ; R4 := "system"
+   14 [-]: GETTABLE  R5 R0 K2     ; R5 := R0[".name"]
+   15 [-]: LOADK     R6 K3        ; R6 := "ui_language"
+   16 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   17 [-]: CALL      R2 6 1       ;  := R2(R3 to R7)
+   18 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   19 [-]: SETUPVAL  R2 U2        ; U2 := R2
+   20 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 78
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    2 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    3 [-]: SELF      R2 R2 K0     ; R3 := R2; R2 := R2["foreach"]
+    4 [-]: LOADK     R4 K1        ; R4 := "system"
+    5 [-]: LOADK     R5 K1        ; R5 := "system"
+    6 [-]: CLOSURE   R6 0         ; R6 := closure(Function #0_2_0)
+    7 [-]: MOVE      R0 R1        ; R0 := R1
+    8 [-]: CALL      R2 5 1       ;  := R2(R3 to R6)
+    9 [-]: GETTABLE  R2 R1 K2     ; R2 := R1["ui_language"]
+   10 [-]: TEST      R2 0         ; if R2 then goto 12 else goto 15
+   11 [-]: JMP       3            ; PC += 3 (goto 15)
+   12 [-]: GETTABLE  R2 R1 K2     ; R2 := R1["ui_language"]
+   13 [-]: SETTABLE  R0 K3 R2     ; R0["locale"] := R2
+   14 [-]: JMP       1            ; PC += 1 (goto 16)
+   15 [-]: SETTABLE  R0 K3 K4     ; R0["locale"] := "EN_US"
+   16 [-]: RETURN    R0 2         ; return R0
+   17 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2_0
+; Defined at line: 82
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["ui_language"]
+    2 [-]: SETTABLE  R1 K0 R2     ; R1["ui_language"] := R2
+    3 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 94
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    3 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["lang"]
+    6 [-]: TEST      R1 0         ; if R1 then goto 8 else goto 12
+    7 [-]: JMP       4            ; PC += 4 (goto 12)
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["lang"]
+   10 [-]: TAILCALL  R1 2 0       ; R1 to top := R1(R2)
+   11 [-]: RETURN    R1 0         ; return R1 to top
+   12 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   13 [-]: RETURN    R1 2         ; return R1
+   14 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 106
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.dispatcher"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETTABLE  R0 R0 K2     ; R0 := R0["context"]
+    4 [-]: GETTABLE  R0 R0 K3     ; R0 := R0["authsession"]
+    5 [-]: TEST      R0 0         ; if R0 then goto 7 else goto 13
+    6 [-]: JMP       6            ; PC += 6 (goto 13)
+    7 [-]: GETGLOBAL R1 K0        ; R1 := require
+    8 [-]: LOADK     R2 K4        ; R2 := "luci.sauth"
+    9 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   10 [-]: GETTABLE  R2 R1 K5     ; R2 := R1["kill"]
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: CALL      R2 2 1       ;  := R2(R3)
+   13 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   14 [-]: RETURN    R1 2         ; return R1
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 125
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 129
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["_index"]
+    2 [-]: GETGLOBAL R1 K1        ; R1 := dispatch
+    3 [-]: TAILCALL  R0 2 0       ; R0 to top := R0(R1)
+    4 [-]: RETURN    R0 0         ; return R0 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 133
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := entry
+    1 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+    2 [-]: LOADK     R2 K1        ; R2 := "admin"
+    3 [-]: LOADK     R3 K2        ; R3 := "system"
+    4 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+    5 [-]: GETGLOBAL R2 K3        ; R2 := call
+    6 [-]: LOADK     R3 K4        ; R3 := "_index"
+    7 [-]: CALL      R2 2 0       ; R2 to top := R2(R3)
+    8 [-]: CALL      R0 0 2       ; R0 := R0(R1 to top)
+    9 [-]: SETTABLE  R0 K5 K6     ; R0["leaf"] := true
+   10 [-]: RETURN    R0 1         ; return 
+
+

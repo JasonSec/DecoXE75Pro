@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="@dimen/tpds_all_dp_60" android:layout_marginBottom="10dp">
+    <ImageView android:id="@+id/icon" android:layout_width="44dp" android:layout_height="44dp" android:layout_centerInParent="true" android:importantForAccessibility="no" app:srcCompat="@drawable/mp_iot_svg_smart_shortcut_common"/>
+    <ImageView android:id="@+id/select" android:visibility="gone" android:layout_width="44dp" android:layout_height="44dp" android:layout_centerInParent="true" android:importantForAccessibility="no" app:srcCompat="@drawable/mp_iot_shape_circle_highlight_stroke_selected"/>
+</RelativeLayout>

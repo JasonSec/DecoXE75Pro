@@ -1,0 +1,138 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/mobile_app/iot_client_mesh.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.mobile_app.iot_client_mesh"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.tools.debug"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.model.controller"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.model.app_clientmgmt"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: CLOSURE   R3 0         ; R3 := closure(Function #0_0)
+   15 [-]: CLOSURE   R4 1         ; R4 := closure(Function #0_1)
+   16 [-]: MOVE      R0 R3        ; R0 := R3
+   17 [-]: MOVE      R0 R2        ; R0 := R2
+   18 [-]: MOVE      R0 R0        ; R0 := R0
+   19 [-]: NEWTABLE  R5 0 1       ; R5 := {} (size = 0,1)
+   20 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   21 [-]: NEWTABLE  R7 0 1       ; R7 := {} (size = 0,1)
+   22 [-]: SETTABLE  R7 K10 R4    ; R7["cb"] := R4
+   23 [-]: SETTABLE  R6 K9 R7     ; R6["set"] := R7
+   24 [-]: SETTABLE  R5 K8 R6     ; R5["client_mesh"] := R6
+   25 [-]: CLOSURE   R6 2         ; R6 := closure(Function #0_2)
+   26 [-]: MOVE      R0 R1        ; R0 := R1
+   27 [-]: MOVE      R0 R5        ; R0 := R5
+   28 [-]: SETGLOBAL R6 K11       ; dispatch := R6
+   29 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 17
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R0 K0        ; R0 := "invalid args"
+    3 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    4 [-]: MOVE      R2 R0        ; R2 := R0
+    5 [-]: RETURN    R1 3         ; return R1 to R2
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 22
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  13
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["iot_client_list"]
+    3 [-]: EQ        0 R2 K0      ; if R2 == nil then goto 5 else goto 8
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    6 [-]: TAILCALL  R2 1 0       ; R2 to top := R2()
+    7 [-]: RETURN    R2 0         ; return R2 to top
+    8 [-]: GETGLOBAL R2 K2        ; R2 := ipairs
+    9 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["iot_client_list"]
+   10 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+   11 [-]: JMP       38           ; PC += 38 (goto 50)
+   12 [-]: GETGLOBAL R7 K3        ; R7 := string
+   13 [-]: GETTABLE  R7 R7 K4     ; R7 := R7["gsub"]
+   14 [-]: GETTABLE  R8 R6 K5     ; R8 := R6["iot_client_id"]
+   15 [-]: LOADK     R9 K6        ; R9 := "tpra_"
+   16 [-]: LOADK     R10 K7       ; R10 := ""
+   17 [-]: CALL      R7 4 2       ; R7 := R7(R8 to R10)
+   18 [-]: GETGLOBAL R8 K3        ; R8 := string
+   19 [-]: GETTABLE  R8 R8 K4     ; R8 := R8["gsub"]
+   20 [-]: MOVE      R9 R7        ; R9 := R7
+   21 [-]: LOADK     R10 K8       ; R10 := "tapo_"
+   22 [-]: LOADK     R11 K7       ; R11 := ""
+   23 [-]: CALL      R8 4 2       ; R8 := R8(R9 to R11)
+   24 [-]: GETTABLE  R9 R6 K9     ; R9 := R6["client_mesh"]
+   25 [-]: EQ        0 R9 K10     ; if R9 == true then goto 27 else goto 38
+   26 [-]: JMP       11           ; PC += 11 (goto 38)
+   27 [-]: GETUPVAL  R10 U1       ; R10 := U1
+   28 [-]: GETTABLE  R10 R10 K11  ; R10 := R10["unblock_nrd"]
+   29 [-]: MOVE      R11 R8       ; R11 := R8
+   30 [-]: CALL      R10 2 1      ;  := R10(R11)
+   31 [-]: GETUPVAL  R10 U2       ; R10 := U2
+   32 [-]: GETTABLE  R10 R10 K12  ; R10 := R10["print"]
+   33 [-]: LOADK     R11 K13      ; R11 := "unblock"
+   34 [-]: MOVE      R12 R8       ; R12 := R8
+   35 [-]: CONCAT    R11 R11 R12  ; R11 := concat(R11 to R12)
+   36 [-]: CALL      R10 2 1      ;  := R10(R11)
+   37 [-]: JMP       12           ; PC += 12 (goto 50)
+   38 [-]: EQ        0 R9 K14     ; if R9 == false then goto 40 else goto 50
+   39 [-]: JMP       10           ; PC += 10 (goto 50)
+   40 [-]: GETUPVAL  R10 U1       ; R10 := U1
+   41 [-]: GETTABLE  R10 R10 K15  ; R10 := R10["block_nrd"]
+   42 [-]: MOVE      R11 R8       ; R11 := R8
+   43 [-]: CALL      R10 2 1      ;  := R10(R11)
+   44 [-]: GETUPVAL  R10 U2       ; R10 := U2
+   45 [-]: GETTABLE  R10 R10 K12  ; R10 := R10["print"]
+   46 [-]: LOADK     R11 K16      ; R11 := "block"
+   47 [-]: MOVE      R12 R8       ; R12 := R8
+   48 [-]: CONCAT    R11 R11 R12  ; R11 := concat(R11 to R12)
+   49 [-]: CALL      R10 2 1      ;  := R10(R11)
+   50 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 52
+   51 [-]: JMP       -40          ; PC += -40 (goto 12)
+   52 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   53 [-]: RETURN    R2 2         ; return R2
+   54 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 54
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+

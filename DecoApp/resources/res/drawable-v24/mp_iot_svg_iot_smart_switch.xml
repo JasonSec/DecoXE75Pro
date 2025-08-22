@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="40dp" android:width="40dp" android:viewportWidth="40" android:viewportHeight="40">
+    <path android:fillColor="#ffffff" android:pathData="M0,0h40v40h-40z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillAlpha="0" android:fillType="1"/>
+    <path android:fillColor="@drawable/$mp_iot_svg_iot_smart_switch__0" android:pathData="M11.5,4.25L28.5,4.25C29.6046,4.25 30.5,5.1454 30.5,6.25L30.5,33.75C30.5,34.8546 29.6046,35.75 28.5,35.75L11.5,35.75C10.3954,35.75 9.5,34.8546 9.5,33.75L9.5,6.25C9.5,5.1454 10.3954,4.25 11.5,4.25Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="#3269dd" android:pathData="M15.5789,29l0.4327,0.5625l8.0066,0l0.4028,-0.5625z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="@drawable/$mp_iot_svg_iot_smart_switch__1" android:pathData="M15.5789,11h8.8421v18h-8.8421z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="#4492ee" android:pathData="M18.8947,25.625a1.1053,1.125 0,1 0,2.2105 0a1.1053,1.125 0,1 0,-2.2105 0z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+</vector>

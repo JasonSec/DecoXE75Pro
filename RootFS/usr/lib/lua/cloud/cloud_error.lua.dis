@@ -1,0 +1,174 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./cloud/cloud_error.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "cloud.cloud_error"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: NEWTABLE  R0 0 23      ; R0 := {} (size = 0,23)
+    6 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+    7 [-]: LOADK     R2 K6        ; R2 := Unknown_Type_Error
+    8 [-]: LOADK     R3 K7        ; R3 := "Everything is OK"
+    9 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   10 [-]: SETTABLE  R0 K5 R1     ; R0["ERROR_NONE"] := R1
+   11 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   12 [-]: LOADK     R2 K9        ; R2 := Unknown_Type_Error
+   13 [-]: LOADK     R3 K10       ; R3 := "Generic error"
+   14 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   15 [-]: SETTABLE  R0 K8 R1     ; R0["ERROR_GENERIC"] := R1
+   16 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   17 [-]: LOADK     R2 K12       ; R2 := Unknown_Type_Error
+   18 [-]: LOADK     R3 K13       ; R3 := "JSON format error"
+   19 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   20 [-]: SETTABLE  R0 K11 R1    ; R0["ERROR_PARSE_JSON"] := R1
+   21 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   22 [-]: LOADK     R2 K15       ; R2 := Unknown_Type_Error
+   23 [-]: LOADK     R3 K16       ; R3 := "JSON body is NULL"
+   24 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   25 [-]: SETTABLE  R0 K14 R1    ; R0["ERROR_PARSE_JSON_NULL"] := R1
+   26 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   27 [-]: LOADK     R2 K18       ; R2 := Unknown_Type_Error
+   28 [-]: LOADK     R3 K19       ; R3 := "Email format error"
+   29 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   30 [-]: SETTABLE  R0 K17 R1    ; R0["ERROR_EMAIL_FORMAT_ERROR"] := R1
+   31 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   32 [-]: LOADK     R2 K21       ; R2 := Unknown_Type_Error
+   33 [-]: LOADK     R3 K22       ; R3 := "Email length error"
+   34 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   35 [-]: SETTABLE  R0 K20 R1    ; R0["ERROR_EMAIL_LENGTH_ERROR"] := R1
+   36 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   37 [-]: LOADK     R2 K24       ; R2 := Unknown_Type_Error
+   38 [-]: LOADK     R3 K25       ; R3 := "Email password length error"
+   39 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   40 [-]: SETTABLE  R0 K23 R1    ; R0["ERROR_EMAIL_PASSWORD_LENGTH_ERROR"] := R1
+   41 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   42 [-]: LOADK     R2 K27       ; R2 := Unknown_Type_Error
+   43 [-]: LOADK     R3 K28       ; R3 := "Cloud client internal error"
+   44 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   45 [-]: SETTABLE  R0 K26 R1    ; R0["ERROR_CLIENT_INTERNAL_ERROR"] := R1
+   46 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   47 [-]: LOADK     R2 K30       ; R2 := Unknown_Type_Error
+   48 [-]: LOADK     R3 K31       ; R3 := "Request id not found"
+   49 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   50 [-]: SETTABLE  R0 K29 R1    ; R0["ERROR_REQUEST_ID_NOT_FOUND"] := R1
+   51 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   52 [-]: LOADK     R2 K33       ; R2 := Unknown_Type_Error
+   53 [-]: LOADK     R3 K34       ; R3 := "The method does not exist / is not available"
+   54 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   55 [-]: SETTABLE  R0 K32 R1    ; R0["ERROR_METHOD_NOT_FOUND"] := R1
+   56 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   57 [-]: LOADK     R2 K36       ; R2 := Unknown_Type_Error
+   58 [-]: LOADK     R3 K37       ; R3 := "Method parameter invalid"
+   59 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   60 [-]: SETTABLE  R0 K35 R1    ; R0["ERROR_PARAMETER_INVALID"] := R1
+   61 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   62 [-]: LOADK     R2 K39       ; R2 := Unknown_Type_Error
+   63 [-]: LOADK     R3 K40       ; R3 := "Get data failed"
+   64 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   65 [-]: SETTABLE  R0 K38 R1    ; R0["ERROR_GET_DATA_FAILED"] := R1
+   66 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   67 [-]: LOADK     R2 K42       ; R2 := Unknown_Type_Error
+   68 [-]: LOADK     R3 K43       ; R3 := "URL invalid"
+   69 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   70 [-]: SETTABLE  R0 K41 R1    ; R0["ERROR_URL_INVALID"] := R1
+   71 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   72 [-]: LOADK     R2 K45       ; R2 := Unknown_Type_Error
+   73 [-]: LOADK     R3 K46       ; R3 := "Password invalid"
+   74 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   75 [-]: SETTABLE  R0 K44 R1    ; R0["ERROR_PASSWORD_INVALID"] := R1
+   76 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   77 [-]: LOADK     R2 K48       ; R2 := Unknown_Type_Error
+   78 [-]: LOADK     R3 K49       ; R3 := "Download firmware failed"
+   79 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   80 [-]: SETTABLE  R0 K47 R1    ; R0["ERROR_DOWNLOAD_FW_FAILED"] := R1
+   81 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   82 [-]: LOADK     R2 K51       ; R2 := Unknown_Type_Error
+   83 [-]: LOADK     R3 K52       ; R3 := "Upgrade firmware failed"
+   84 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   85 [-]: SETTABLE  R0 K50 R1    ; R0["ERROR_UPGRADE_FW_FAILED"] := R1
+   86 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   87 [-]: LOADK     R2 K54       ; R2 := Unknown_Type_Error
+   88 [-]: LOADK     R3 K55       ; R3 := "Configurate failed"
+   89 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   90 [-]: SETTABLE  R0 K53 R1    ; R0["ERROR_CONFIGURATE_FAILED"] := R1
+   91 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   92 [-]: LOADK     R2 K57       ; R2 := Unknown_Type_Error
+   93 [-]: LOADK     R3 K58       ; R3 := "Permission denied"
+   94 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   95 [-]: SETTABLE  R0 K56 R1    ; R0["ERROR_PERMISSION_DENIED"] := R1
+   96 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   97 [-]: LOADK     R2 K60       ; R2 := Unknown_Type_Error
+   98 [-]: LOADK     R3 K61       ; R3 := "Timeout"
+   99 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  100 [-]: SETTABLE  R0 K59 R1    ; R0["ERROR_REQUEST_TIMEOUT"] := R1
+  101 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  102 [-]: LOADK     R2 K63       ; R2 := Unknown_Type_Error
+  103 [-]: LOADK     R3 K64       ; R3 := "Memory out"
+  104 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  105 [-]: SETTABLE  R0 K62 R1    ; R0["ERROR_MEMORY_OUT"] := R1
+  106 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  107 [-]: LOADK     R2 K66       ; R2 := Unknown_Type_Error
+  108 [-]: LOADK     R3 K67       ; R3 := "Send request message to cloud failed"
+  109 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  110 [-]: SETTABLE  R0 K65 R1    ; R0["ERROR_SEND_REQ_MSG_FAILED"] := R1
+  111 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  112 [-]: LOADK     R2 K69       ; R2 := Unknown_Type_Error
+  113 [-]: LOADK     R3 K70       ; R3 := "Connecting to cloud server"
+  114 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  115 [-]: SETTABLE  R0 K68 R1    ; R0["ERROR_CONNECTING_TO_CLOUD_SERVER"] := R1
+  116 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  117 [-]: LOADK     R2 K72       ; R2 := Unknown_Type_Error
+  118 [-]: LOADK     R3 K73       ; R3 := "Waiting last request"
+  119 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  120 [-]: SETTABLE  R0 K71 R1    ; R0["ERROR_WAITTING_LAST_REQUEST"] := R1
+  121 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  122 [-]: LOADK     R2 K75       ; R2 := Unknown_Type_Error
+  123 [-]: LOADK     R3 K76       ; R3 := "Account format error"
+  124 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  125 [-]: SETTABLE  R0 K74 R1    ; R0["ERROR_ACCOUNT_FORMAT_ERROR"] := R1
+  126 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  127 [-]: LOADK     R2 K78       ; R2 := Unknown_Type_Error
+  128 [-]: LOADK     R3 K79       ; R3 := "Verify code format error"
+  129 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  130 [-]: SETTABLE  R0 K77 R1    ; R0["ERROR_VERIFY_CODE_FORMAT_ERROR"] := R1
+  131 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  132 [-]: LOADK     R2 K81       ; R2 := Unknown_Type_Error
+  133 [-]: LOADK     R3 K82       ; R3 := "New password invalid"
+  134 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  135 [-]: SETTABLE  R0 K80 R1    ; R0["ERROR_NEW_PASSWORD_INVALID"] := R1
+  136 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  137 [-]: LOADK     R2 K84       ; R2 := Unknown_Type_Error
+  138 [-]: LOADK     R3 K85       ; R3 := "Account name error"
+  139 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  140 [-]: SETTABLE  R0 K83 R1    ; R0["ERROR_ACCOUNT_NAME_ERROR"] := R1
+  141 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  142 [-]: LOADK     R2 K87       ; R2 := Unknown_Type_Error
+  143 [-]: LOADK     R3 K88       ; R3 := "Device id error"
+  144 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  145 [-]: SETTABLE  R0 K86 R1    ; R0["ERROR_DEVICE_ID_ERROR"] := R1
+  146 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  147 [-]: LOADK     R2 K90       ; R2 := Unknown_Type_Error
+  148 [-]: LOADK     R3 K91       ; R3 := "File opration error"
+  149 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  150 [-]: SETTABLE  R0 K89 R1    ; R0["ERROR_FILE_OP"] := R1
+  151 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+  152 [-]: LOADK     R2 K93       ; R2 := Unknown_Type_Error
+  153 [-]: GETGLOBAL R3 K94       ; R3 := NULL
+  154 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+  155 [-]: SETTABLE  R0 K92 R1    ; R0["ERROR_MSG_ID_MAX"] := R1
+  156 [-]: SETGLOBAL R0 K4        ; ERROR_MSG := R0
+  157 [-]: LOADK     R0 K96       ; R0 := "error_code"
+  158 [-]: SETGLOBAL R0 K95       ; ERR_CODE := R0
+  159 [-]: LOADK     R0 K98       ; R0 := "msg"
+  160 [-]: SETGLOBAL R0 K97       ; ERR_MSG := R0
+  161 [-]: RETURN    R0 1         ; return 
+
+

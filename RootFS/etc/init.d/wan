@@ -1,0 +1,178 @@
+#!/bin/sh /etc/rc.common
+# Copyright (c) 2016 Shenzhen TP-LINK Technologies Co.Ltd.
+# Author		Wang Hao<wanghao@tp-link.com.cn>
+
+SERVICE_DAEMONIZE=1
+USE_PROCD=1
+
+START=45
+STOP=45
+
+. /usr/lib/eth-encap/eth_encap.sh
+[ -f "/lib/switch/core.sh" ] && . /lib/switch/core.sh
+
+BR_NAME=br-wan
+SWITCH_CPU_PORT=$(get_cpu_port_id)
+
+SWITCH_DEV=$(uci -c /etc/vlan.d get vlan.@switch[0].name)
+
+switch_rtl8367s=$(lsmod|grep -o "rtl8367s_gsw")
+switch_mtk=$(lsmod|grep -o "raeth")
+
+eth_num=$(get_eth_port_num)
+
+start_service() {
+
+	brctl setfd br-lan 0
+	brctl stp br-lan off
+
+	local eth0
+	local eth1
+	local eth2
+	local vlan_0
+	local vlan_1
+	local vlan_2
+	local plc_support
+	plc_support=$(uci -c /etc/profile.d get profile.switch.plc_support)
+	
+	vlan_mode=$(uci get wanDetect.settings.mode)
+	# FIXME: what a mess
+	if [ "$vlan_mode" == "test1" ]; then
+		if [ -n "$switch_rtl8367s" ]; then
+			local eth_vid
+			local phy_ports=$(get_all_eth_port)
+			local all_vids=$(get_sgmac_eth_vids)
+
+			for eth_vid in $all_vids
+			do
+				break
+			done
+			echo "we get $eth_vid $phy_ports!" > /dev/console
+
+			uci -c /etc/vlan.d set vlan.@switch_vlan[0].ports="${SWITCH_CPU_PORT}t $phy_ports"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[0].vlan="$eth_vid"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[0].vid="$eth_vid"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[0].device="$SWITCH_DEV"
+
+			uci -c /etc/vlan.d set vlan.@switch[0].reset="1"
+
+		elif [ -n "$switch_mtk" ]; then
+			local eth_1 eth_2 eth_3
+			local eth_vid_1 eth_vid_2 eth_vid_3
+			local phy_port_1 phy_port_2 phy_port_3
+
+			local eth_id=-1
+			while true
+			do
+				eth_id=$((eth_id + 1))
+				eth_type=$(uci -c /etc/profile.d get interfaces.@interface[$eth_id].type)
+
+				if [ $eth_id -eq $eth_num ]; then
+					break
+				elif [ "$eth_type" == "eth" ]; then
+					if [ $eth_id -eq 0 ]; then
+						eth_1=$(uci -c /etc/profile.d get interfaces.@interface[$eth_id].name)
+					elif [ $eth_id -eq 1 ]; then
+						eth_2=$(uci -c /etc/profile.d get interfaces.@interface[$eth_id].name)
+					elif [ $eth_id -eq 2 ]; then
+						eth_3=$(uci -c /etc/profile.d get interfaces.@interface[$eth_id].name)
+					fi
+				else
+					continue
+				fi
+			done
+
+			eth_vid_1="${eth_1:5}"
+			eth_vid_2="${eth_2:5}"
+			eth_vid_3="${eth_3:5}"
+
+			phy_port_1=$(uci get profile.switch.phy_port_1 -c /etc/profile.d)
+			phy_port_2=$(uci get profile.switch.phy_port_2 -c /etc/profile.d)
+			phy_port_3=$(uci get profile.switch.phy_port_3 -c /etc/profile.d)
+
+			echo "we get $eth_vid_1 $eth_vid_2 $eth_vid_3 $phy_port_1 $phy_port_2 $phy_port_3!!!!" > /dev/console
+
+			uci -c /etc/vlan.d set vlan.@switch_vlan[0].ports="${SWITCH_CPU_PORT}t $phy_port_1 $phy_port_2 $phy_port_3"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[0].vlan="$eth_vid_1"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[0].vid="$eth_vid_1"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[0].device="$SWITCH_DEV"
+
+			# 适配工厂模式下2个eth口都放在一个同一个vlan下，让报文直接在switch内转发，防止T20丢包
+			# 如switch_vlan[0]中已经将所有eth口都添加到vlan1, 而设置vlan时，驱动中对"${SWITCH_CPU_PORT}t 4"处理又把port 1加到vlan2上，
+			# port 1同时添加到2个vlan上，影响转发; 工厂模式下，这里switch_vlan[1].ports设置为空
+			if [ $eth_num -eq 2 ]; then
+				uci -c /etc/vlan.d set vlan.@switch_vlan[1].ports=""
+			else
+				uci -c /etc/vlan.d set vlan.@switch_vlan[1].ports="${SWITCH_CPU_PORT}t 4"
+			fi
+			uci -c /etc/vlan.d set vlan.@switch_vlan[1].vlan="$eth_vid_2"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[1].vid="$eth_vid_2"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[1].device="$SWITCH_DEV"
+
+			uci -c /etc/vlan.d set vlan.@switch_vlan[2].ports="${SWITCH_CPU_PORT}t"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[2].vlan="$eth_vid_3"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[2].vid="$eth_vid_3"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[2].device="$SWITCH_DEV"
+		else
+			eth0=$(uci -c /etc/profile.d get interfaces.@interface[0].name)
+			eth1=$(uci -c /etc/profile.d get interfaces.@interface[1].name)
+			vlan_0=${eth0#*.}
+			vlan_1=${eth1#*.}
+	
+			uci -c /etc/vlan.d set vlan.@switch_vlan[0].ports="0t 2 3 5"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[0].vlan="1"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[0].vid="$vlan_0"
+
+			uci -c /etc/vlan.d set vlan.@switch_vlan[1].ports="0t 1 4"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[1].vlan="2"
+			uci -c /etc/vlan.d set vlan.@switch_vlan[1].vid="$vlan_1"
+		fi
+
+		uci commit -c /etc/vlan.d
+		
+		if [ -n "$switch_mtk" ]; then
+			swconfig_mtk load
+		else
+			sh /usr/lib/wanDetect/phyLinkUp.sh
+			swconfig dev $SWITCH_DEV load /etc/vlan.d/vlan
+		fi
+
+		if [ -n "$plc_support" ] && [ "yes" == "$plc_support" ]; then
+			sleep 5
+
+			/usr/bin/plcManager set rand_net
+		fi
+
+	else
+		brctl setfd ${BR_NAME} 0
+		brctl stp ${BR_NAME} off
+		echo 0 > /sys/devices/virtual/net/${BR_NAME}/bridge/multicast_snooping
+		
+		if [ -z "$plc_support" ] || [ "false" == "$plc_support" ]; then
+			swconfig dev eth0 load network
+		fi
+
+		[ -n "$switch_rtl8367s" ] || {
+			mkdir -p /tmp/qca_switch
+			echo 1 > /tmp/qca_switch/nf_athrs17_hnat
+		}
+
+		procd_open_instance
+		procd_set_param command /usr/bin/wanDetection
+		procd_set_param respawn 3600 5 5
+		procd_close_instance
+	
+	fi
+	
+	return 0
+}
+
+stop_service() {
+	return 0
+}
+
+reload_service() {
+	stop
+	start
+}
+

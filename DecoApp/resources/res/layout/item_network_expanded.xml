@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.design.card.TPConstraintCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" style="@style/Widget.TPDesign.CardView.Modal">
+    <com.tplink.design.list.TPTwoLineItemView android:id="@+id/network_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemContent="@string/common_mac" app:itemDivider="false" app:itemEndIcon="@drawable/svg_hook" app:itemStartIcon="@mipmap/ic_device" app:itemTitle="@string/homecare_network_scanner_type_network"/>
+</com.tplink.design.card.TPConstraintCardView>

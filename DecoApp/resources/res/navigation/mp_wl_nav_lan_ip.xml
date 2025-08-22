@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/nav_lan_ip" app:startDestination="@+id/lanIpFragment">
+    <fragment android:label="@string/mp_wl_lanip_lan_ip" android:name="com.tplink.apps.feature.lan.ip.lanip.view.LanIpFragment" android:id="@+id/lanIpFragment">
+        <action android:id="@+id/action_lanIpFragment_to_subnetMaskFragment" app:destination="@+id/subnetMaskFragment"/>
+        <action android:id="@+id/action_lanIpFragment_to_addressTypeFragment" app:destination="@+id/addressTypeFragment"/>
+        <action android:id="@+id/action_lanIpFragment_to_ULAPrefixTypeFragment" app:destination="@+id/ULAPrefixTypeFragment"/>
+        <action android:id="@+id/action_lanIpFragment_to_sitePrefixTypeFragment" app:destination="@+id/sitePrefixTypeFragment"/>
+    </fragment>
+    <fragment android:label="@string/mp_wl_lanip_subnet_mask" android:name="com.tplink.apps.feature.lan.ip.lanip.view.SubnetMaskFragment" android:id="@+id/subnetMaskFragment"/>
+    <fragment android:label="@string/mp_wl_lanip_address_type" android:name="com.tplink.apps.feature.lan.ip.lanip.view.AddressTypeFragment" android:id="@+id/addressTypeFragment"/>
+    <fragment android:label="@string/mp_wl_lanip_ula_prefix_type" android:name="com.tplink.apps.feature.lan.ip.lanip.view.ULAPrefixTypeFragment" android:id="@+id/ULAPrefixTypeFragment"/>
+    <fragment android:label="@string/mp_wl_lanip_site_prefix_type" android:name="com.tplink.apps.feature.lan.ip.lanip.view.SitePrefixTypeFragment" android:id="@+id/sitePrefixTypeFragment"/>
+</navigation>

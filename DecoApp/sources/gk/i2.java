@@ -1,0 +1,68 @@
+package gk;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import com.tplink.design.indicator.TPWaveBallProgressIndicator;
+import com.tplink.tpm5.R;
+import t1.c;
+import t1.d;
+
+public final class i2 implements c {
+    @NonNull
+
+    /* renamed from: a  reason: collision with root package name */
+    private final ConstraintLayout f82548a;
+    @NonNull
+
+    /* renamed from: b  reason: collision with root package name */
+    public final TextView f82549b;
+    @NonNull
+
+    /* renamed from: c  reason: collision with root package name */
+    public final TPWaveBallProgressIndicator f82550c;
+
+    private i2(@NonNull ConstraintLayout constraintLayout, @NonNull TextView textView, @NonNull TPWaveBallProgressIndicator tPWaveBallProgressIndicator) {
+        this.f82548a = constraintLayout;
+        this.f82549b = textView;
+        this.f82550c = tPWaveBallProgressIndicator;
+    }
+
+    @NonNull
+    public static i2 a(@NonNull View view) {
+        int i10 = R.id.reboot_note_tv;
+        TextView textView = (TextView) d.a(view, R.id.reboot_note_tv);
+        if (textView != null) {
+            i10 = R.id.reboot_progress;
+            TPWaveBallProgressIndicator tPWaveBallProgressIndicator = (TPWaveBallProgressIndicator) d.a(view, R.id.reboot_progress);
+            if (tPWaveBallProgressIndicator != null) {
+                return new i2((ConstraintLayout) view, textView, tPWaveBallProgressIndicator);
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i10)));
+    }
+
+    @NonNull
+    public static i2 c(@NonNull LayoutInflater layoutInflater) {
+        return d(layoutInflater, (ViewGroup) null, false);
+    }
+
+    @NonNull
+    public static i2 d(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, boolean z10) {
+        View inflate = layoutInflater.inflate(R.layout.activity_device_reboot, viewGroup, false);
+        if (z10) {
+            viewGroup.addView(inflate);
+        }
+        return a(inflate);
+    }
+
+    @NonNull
+    /* renamed from: b */
+    public ConstraintLayout getRoot() {
+        return this.f82548a;
+    }
+}

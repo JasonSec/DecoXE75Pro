@@ -1,0 +1,145 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/debug.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  7
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "debug"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K2        ; R2 := "io"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: GETGLOBAL R2 K3        ; R2 := collectgarbage
+    7 [-]: GETGLOBAL R3 K4        ; R3 := math
+    8 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["floor"]
+    9 [-]: GETGLOBAL R4 K6        ; R4 := module
+   10 [-]: LOADK     R5 K7        ; R5 := "luci.debug"
+   11 [-]: CALL      R4 2 1       ;  := R4(R5)
+   12 [-]: GETTABLE  R4 R0 K9     ; R4 := R0["getinfo"]
+   13 [-]: LOADK     R5 K10       ; R5 := Unknown_Type_Error
+   14 [-]: LOADK     R6 K11       ; R6 := "S"
+   15 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   16 [-]: GETTABLE  R4 R4 K12    ; R4 := R4["source"]
+   17 [-]: SELF      R4 R4 K13    ; R5 := R4; R4 := R4["sub"]
+   18 [-]: LOADK     R6 K14       ; R6 := Unknown_Type_Error
+   19 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   20 [-]: SETGLOBAL R4 K8        ; __file__ := R4
+   21 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_0)
+   22 [-]: MOVE      R0 R1        ; R0 := R1
+   23 [-]: MOVE      R0 R0        ; R0 := R0
+   24 [-]: MOVE      R0 R3        ; R0 := R3
+   25 [-]: MOVE      R0 R2        ; R0 := R2
+   26 [-]: SETGLOBAL R4 K15       ; trap_memtrace := R4
+   27 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 9
+; #Upvalues:       4
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R0 K0        ; R0 := "clr"
+    3 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    4 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["open"]
+    5 [-]: TESTSET   R3 R1 1      ; if R1 then R3 := R1 ; goto 8 else goto 7
+    6 [-]: JMP       1            ; PC += 1 (goto 8)
+    7 [-]: LOADK     R3 K2        ; R3 := "/tmp/memtrace"
+    8 [-]: LOADK     R4 K3        ; R4 := "w"
+    9 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+   10 [-]: LOADK     R3 K4        ; R3 := Unknown_Type_Error
+   11 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_0_0)
+   12 [-]: GETUPVAL  R0 U1        ; R0 := U1
+   13 [-]: GETUPVAL  R0 U2        ; R0 := U2
+   14 [-]: GETUPVAL  R0 U3        ; R0 := U3
+   15 [-]: MOVE      R0 R3        ; R0 := R3
+   16 [-]: MOVE      R0 R2        ; R0 := R2
+   17 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   18 [-]: GETTABLE  R5 R5 K5     ; R5 := R5["sethook"]
+   19 [-]: MOVE      R6 R4        ; R6 := R4
+   20 [-]: MOVE      R7 R0        ; R7 := R0
+   21 [-]: CALL      R5 3 1       ;  := R5(R6 to R7)
+   22 [-]: CLOSURE   R5 1         ; R5 := closure(Function #0_0_1)
+   23 [-]: GETUPVAL  R0 U1        ; R0 := U1
+   24 [-]: MOVE      R0 R2        ; R0 := R2
+   25 [-]: RETURN    R5 2         ; return R5
+   26 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0_0
+; Defined at line: 14
+; #Upvalues:       5
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  21
+
+    0 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    1 [-]: GETTABLE  R2 R2 K0     ; R2 := R2["getinfo"]
+    2 [-]: LOADK     R3 K1        ; R3 := Unknown_Type_Error
+    3 [-]: LOADK     R4 K2        ; R4 := "Sn"
+    4 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+    5 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    6 [-]: GETUPVAL  R4 U2        ; R4 := U2
+    7 [-]: LOADK     R5 K3        ; R5 := "count"
+    8 [-]: CALL      R4 2 0       ; R4 to top := R4(R5)
+    9 [-]: CALL      R3 0 2       ; R3 := R3(R4 to top)
+   10 [-]: GETUPVAL  R4 U3        ; R4 := U3
+   11 [-]: LT        0 R4 R3      ; if R4 < R3 then goto 13 else goto 14
+   12 [-]: JMP       1            ; PC += 1 (goto 14)
+   13 [-]: SETUPVAL  R3 U3        ; U3 := R3
+   14 [-]: GETUPVAL  R4 U4        ; R4 := U4
+   15 [-]: TEST      R4 0         ; if R4 then goto 17 else goto 43
+   16 [-]: JMP       26           ; PC += 26 (goto 43)
+   17 [-]: GETUPVAL  R4 U4        ; R4 := U4
+   18 [-]: SELF      R4 R4 K4     ; R5 := R4; R4 := R4["write"]
+   19 [-]: LOADK     R6 K5        ; R6 := "["
+   20 [-]: MOVE      R7 R0        ; R7 := R0
+   21 [-]: LOADK     R8 K6        ; R8 := "] "
+   22 [-]: GETTABLE  R9 R2 K7     ; R9 := R2["source"]
+   23 [-]: LOADK     R10 K8       ; R10 := ":"
+   24 [-]: TESTSET   R11 R1 1     ; if R1 then R11 := R1 ; goto 27 else goto 26
+   25 [-]: JMP       1            ; PC += 1 (goto 27)
+   26 [-]: LOADK     R11 K9       ; R11 := "?"
+   27 [-]: LOADK     R12 K10      ; R12 := "\t"
+   28 [-]: GETTABLE  R13 R2 K11   ; R13 := R2["namewhat"]
+   29 [-]: TEST      R13 1        ; if not R13 then goto 31 else goto 32
+   30 [-]: JMP       1            ; PC += 1 (goto 32)
+   31 [-]: LOADK     R13 K12      ; R13 := ""
+   32 [-]: LOADK     R14 K10      ; R14 := "\t"
+   33 [-]: GETTABLE  R15 R2 K13   ; R15 := R2["name"]
+   34 [-]: TEST      R15 1        ; if not R15 then goto 36 else goto 37
+   35 [-]: JMP       1            ; PC += 1 (goto 37)
+   36 [-]: LOADK     R15 K12      ; R15 := ""
+   37 [-]: LOADK     R16 K10      ; R16 := "\t"
+   38 [-]: MOVE      R17 R3       ; R17 := R3
+   39 [-]: LOADK     R18 K14      ; R18 := " ("
+   40 [-]: GETUPVAL  R19 U3       ; R19 := U3
+   41 [-]: LOADK     R20 K15      ; R20 := ")\n"
+   42 [-]: CALL      R4 17 1      ;  := R4(R5 to R20)
+   43 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0_1
+; Defined at line: 32
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["sethook"]
+    2 [-]: CALL      R0 1 1       ;  := R0()
+    3 [-]: GETUPVAL  R0 U1        ; R0 := U1
+    4 [-]: SELF      R0 R0 K1     ; R1 := R0; R0 := R0["close"]
+    5 [-]: CALL      R0 2 1       ;  := R0(R1)
+    6 [-]: RETURN    R0 1         ; return 
+
+

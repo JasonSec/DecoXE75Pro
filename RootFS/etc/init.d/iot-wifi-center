@@ -1,0 +1,73 @@
+#!/bin/sh /etc/rc.common
+
+START=90
+
+USE_PROCD=1
+
+EXTRA_COMMANDS="mgmt"
+
+local TEMP_UCI_PATH=/tmp/tmp-device-config
+local STATS_UCI_FILE=/tmp/tmp-device-config/iot_device_stats
+
+start_service() {
+	if [ ! -f $STATS_UCI_FILE ]; then
+		if [ ! -d $TEMP_UCI_PATH ]; then
+			mkdir -p $TEMP_UCI_PATH
+		fi
+
+		cp /etc/config/iot_device_stats $TEMP_UCI_PATH
+	fi
+
+	mkdir -p /tmp/iot
+	mkdir -p /tmp/tmp
+
+	procd_open_instance
+	procd_set_param command /usr/bin/iot-wifi-center
+	procd_set_param respawn 3600 5 5
+	procd_set_param stderr 0
+	procd_set_param stdout 0
+	procd_close_instance
+	
+	return 0
+}
+
+stop_service() {
+	return 0
+}
+
+reload_service() {
+	ubus send "reload iot automation config"
+}
+
+service_triggers() {
+	# after acomplished onboarding, enable will be set off
+	procd_add_reload_trigger "iot_automation"
+}
+
+mgmt() {
+	local WIFI_IOT_PROGS="iot-wifi-center iot-netdev iot-tpra iot-tapo philips-hue"
+
+	local on=$1
+	echo "=== /etc/init.d/iot-wifi-center === mgmt $on" > /dev/console
+
+	local ps_result
+	if [ $on == "true" ]; then # restart
+		for prog in $WIFI_IOT_PROGS; do
+			# ps check
+			ps_result=$(ps|grep -e /usr/bin/$prog | grep -v grep 2>/dev/null)
+			if [ -z "$ps_result" ]; then
+				echo "restart $prog" > /dev/console
+				/etc/init.d/$prog restart
+			fi
+		done
+	else # stop
+		for prog in $WIFI_IOT_PROGS; do
+			# ps check
+			ps_result=$(ps|grep -e /usr/bin/$prog | grep -v grep 2>/dev/null)
+			if [ -n "$ps_result" ]; then
+				echo "stop $prog" > /dev/console
+				/etc/init.d/$prog stop
+			fi
+		done
+	fi
+}

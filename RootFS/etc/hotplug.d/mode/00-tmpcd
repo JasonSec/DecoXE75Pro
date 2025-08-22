@@ -1,0 +1,12 @@
+#!/bin/sh
+
+[ "$POINT" == "END" ] || exit 0;
+
+if [ "$SRCMODE" = "NONE" -o "$SRCMODE" = "RE" ] && [ "$DSTMODE" = "FAP" -o "$DSTMODE" = "HAP" ]; then
+    echo "=== change FAP, start tmpcd ===" > /dev/console
+    /etc/init.d/tmpcd reload
+elif [ "$SRCMODE" = "NONE" -o "$SRCMODE" = "FAP" -o "$SRCMODE" = "HAP" ] && [ "$DSTMODE" = "RE" ]; then
+    echo "=== change FAP, stop tmpcd ===" > /dev/console
+    /etc/init.d/tmpcd reload
+fi
+

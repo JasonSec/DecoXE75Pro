@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/toolbar">
+    <LinearLayout android:orientation="vertical" android:paddingBottom="@dimen/tpds_all_dp_16" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.tplink.design.card.TPConstraintCardView android:id="@+id/advanced_ipv6_enable_card" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" style="?attr/materialCardViewStyle">
+            <com.tplink.design.list.TPTwoLineItemView android:id="@+id/advanced_ipv6_enable_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="3" app:itemDivider="false" app:itemTitle="@string/advanced_ipv6"/>
+        </com.tplink.design.card.TPConstraintCardView>
+        <LinearLayout android:orientation="vertical" android:id="@+id/advanced_ipv6_detail" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/internet_connection_type_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" style="?attr/materialCardViewStyle">
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/internet_connection_type_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/advanced_internet_connection_type"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <include android:id="@+id/dynamic_ip_layout" android:visibility="gone" layout="@layout/layout_wan_setting_ipv6_dynamic_ip"/>
+            <include android:id="@+id/pppoe_layout" android:visibility="gone" layout="@layout/layout_wan_setting_ipv6_pppoe"/>
+            <include android:id="@+id/ipv6_6rd_layout" android:visibility="gone" layout="@layout/layout_wan_setting_ipv6_6rd"/>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/ipv6_dns_address_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" style="?attr/materialCardViewStyle">
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/ipv6_dns_address_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/internet_connection_dns_address"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/ipv6_assigned_type_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" style="?attr/materialCardViewStyle">
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/ipv6_assigned_type_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/advanced_ipv6_assigned_type_title"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/vlan_cv" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" style="?attr/materialCardViewStyle">
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/vlan_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionChecked="true" app:itemDivider="false" app:itemTitle="@string/advanced_vlan_id_title" app:layout_constraintTop_toTopOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

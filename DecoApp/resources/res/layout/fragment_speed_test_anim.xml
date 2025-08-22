@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.tpm5.component.more.speedtest.view.SpeedTestView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/speed_test_anim_page" android:background="@drawable/mp_shape_rect_enable_bg" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent"/>

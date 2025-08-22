@@ -1,0 +1,66 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/index.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.index"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: CLOSURE   R0 0         ; R0 := closure(Function #0_0)
+    6 [-]: CLOSURE   R1 1         ; R1 := closure(Function #0_1)
+    7 [-]: MOVE      R0 R0        ; R0 := R0
+    8 [-]: SETGLOBAL R1 K4        ; index := R1
+    9 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 13
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.http"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["status"]
+    4 [-]: LOADK     R2 K3        ; R2 := Unknown_Type_Error
+    5 [-]: LOADK     R3 K4        ; R3 := "Forbidden"
+    6 [-]: CALL      R1 3 1       ;  := R1(R2 to R3)
+    7 [-]: GETTABLE  R1 R0 K5     ; R1 := R0["prepare_content"]
+    8 [-]: LOADK     R2 K6        ; R2 := "text/plain"
+    9 [-]: CALL      R1 2 1       ;  := R1(R2)
+   10 [-]: GETTABLE  R1 R0 K7     ; R1 := R0["write"]
+   11 [-]: LOADK     R2 K4        ; R2 := "Forbidden"
+   12 [-]: CALL      R1 2 1       ;  := R1(R2)
+   13 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 20
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := node
+    1 [-]: CALL      R0 1 2       ; R0 := R0()
+    2 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    3 [-]: SETTABLE  R0 K1 R1     ; R0["target"] := R1
+    4 [-]: GETGLOBAL R1 K0        ; R1 := node
+    5 [-]: LOADK     R2 K2        ; R2 := "admin"
+    6 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    7 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    8 [-]: SETTABLE  R1 K1 R2     ; R1["target"] := R2
+    9 [-]: SETTABLE  R1 K3 K4     ; R1["sysauth"] := true
+   10 [-]: SETTABLE  R1 K5 K4     ; R1["ucidata"] := true
+   11 [-]: RETURN    R0 1         ; return 
+
+

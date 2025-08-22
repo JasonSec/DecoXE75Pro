@@ -1,0 +1,614 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/cloudfirm_upload.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  27
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.cloudfirm_upload"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.fs"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.json"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.tools.debug"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.model.app_cloudfirm"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "cloud_req.device_manage"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: GETGLOBAL R5 K4        ; R5 := require
+   21 [-]: LOADK     R6 K10       ; R6 := "nixio"
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: GETGLOBAL R6 K11       ; R6 := io
+   24 [-]: GETGLOBAL R7 K4        ; R7 := require
+   25 [-]: LOADK     R8 K12       ; R8 := Unknown_Type_Error
+   26 [-]: LOADK     R9 K13       ; R9 := "cloud_client"
+   27 [-]: LOADK     R10 K14      ; R10 := "/var/run/cloudfirm_upload_"
+   28 [-]: MOVE      R11 R10      ; R11 := R10
+   29 [-]: LOADK     R12 K15      ; R12 := "uploading.lock"
+   30 [-]: CONCAT    R11 R11 R12  ; R11 := concat(R11 to R12)
+   31 [-]: MOVE      R12 R10      ; R12 := R10
+   32 [-]: LOADK     R13 K16      ; R13 := "running.lock"
+   33 [-]: CONCAT    R12 R12 R13  ; R12 := concat(R12 to R13)
+   34 [-]: LOADK     R13 K17      ; R13 := "/tmp/cloudfirm_uploading/"
+   35 [-]: NEWTABLE  R14 0 1      ; R14 := {} (size = 0,1)
+   36 [-]: NEWTABLE  R15 0 3      ; R15 := {} (size = 0,3)
+   37 [-]: GETTABLE  R16 R4 K20   ; R16 := R4["save_deviceFeatureInfo"]
+   38 [-]: SETTABLE  R15 K19 R16  ; R15["action"] := R16
+   39 [-]: MOVE      R16 R13      ; R16 := R13
+   40 [-]: LOADK     R17 K22      ; R17 := "feature.info"
+   41 [-]: CONCAT    R16 R16 R17  ; R16 := concat(R16 to R17)
+   42 [-]: SETTABLE  R15 K21 R16  ; R15["uploading_file"] := R16
+   43 [-]: GETTABLE  R16 R3 K24   ; R16 := R3["save_feature_info_to_config"]
+   44 [-]: SETTABLE  R15 K23 R16  ; R15["callback"] := R16
+   45 [-]: SETTABLE  R14 K18 R15  ; R14["feature"] := R15
+   46 [-]: MOVE      R15 R7       ; R15 := R7
+   47 [-]: LOADK     R16 K25      ; R16 := "luci.model.locker"
+   48 [-]: CALL      R15 2 2      ; R15 := R15(R16)
+   49 [-]: GETTABLE  R15 R15 K26  ; R15 := R15["RWLocker"]
+   50 [-]: MOVE      R16 R15      ; R16 := R15
+   51 [-]: MOVE      R17 R11      ; R17 := R11
+   52 [-]: CALL      R16 2 2      ; R16 := R16(R17)
+   53 [-]: MOVE      R17 R15      ; R17 := R15
+   54 [-]: MOVE      R18 R12      ; R18 := R12
+   55 [-]: CALL      R17 2 2      ; R17 := R17(R18)
+   56 [-]: CLOSURE   R18 0        ; R18 := closure(Function #0_0)
+   57 [-]: MOVE      R0 R2        ; R0 := R2
+   58 [-]: CLOSURE   R19 1        ; R19 := closure(Function #0_1)
+   59 [-]: MOVE      R0 R5        ; R0 := R5
+   60 [-]: CLOSURE   R20 2        ; R20 := closure(Function #0_2)
+   61 [-]: MOVE      R0 R0        ; R0 := R0
+   62 [-]: MOVE      R0 R13       ; R0 := R13
+   63 [-]: MOVE      R0 R14       ; R0 := R14
+   64 [-]: MOVE      R0 R6        ; R0 := R6
+   65 [-]: MOVE      R0 R18       ; R0 := R18
+   66 [-]: MOVE      R0 R1        ; R0 := R1
+   67 [-]: CLOSURE   R21 3        ; R21 := closure(Function #0_3)
+   68 [-]: MOVE      R0 R14       ; R0 := R14
+   69 [-]: MOVE      R0 R6        ; R0 := R6
+   70 [-]: MOVE      R0 R18       ; R0 := R18
+   71 [-]: MOVE      R0 R1        ; R0 := R1
+   72 [-]: CLOSURE   R22 4        ; R22 := closure(Function #0_4)
+   73 [-]: MOVE      R0 R21       ; R0 := R21
+   74 [-]: MOVE      R0 R18       ; R0 := R18
+   75 [-]: MOVE      R0 R1        ; R0 := R1
+   76 [-]: MOVE      R0 R14       ; R0 := R14
+   77 [-]: CLOSURE   R23 5        ; R23 := closure(Function #0_5)
+   78 [-]: MOVE      R0 R7        ; R0 := R7
+   79 [-]: MOVE      R0 R2        ; R0 := R2
+   80 [-]: CLOSURE   R24 6        ; R24 := closure(Function #0_6)
+   81 [-]: MOVE      R0 R7        ; R0 := R7
+   82 [-]: MOVE      R0 R5        ; R0 := R5
+   83 [-]: MOVE      R0 R18       ; R0 := R18
+   84 [-]: MOVE      R0 R19       ; R0 := R19
+   85 [-]: MOVE      R0 R8        ; R0 := R8
+   86 [-]: MOVE      R0 R23       ; R0 := R23
+   87 [-]: MOVE      R0 R16       ; R0 := R16
+   88 [-]: MOVE      R0 R22       ; R0 := R22
+   89 [-]: MOVE      R0 R17       ; R0 := R17
+   90 [-]: MOVE      R0 R14       ; R0 := R14
+   91 [-]: MOVE      R0 R20       ; R0 := R20
+   92 [-]: CLOSURE   R25 7        ; R25 := closure(Function #0_7)
+   93 [-]: MOVE      R0 R16       ; R0 := R16
+   94 [-]: MOVE      R0 R22       ; R0 := R22
+   95 [-]: MOVE      R0 R20       ; R0 := R20
+   96 [-]: MOVE      R0 R25       ; R0 := R25
+   97 [-]: MOVE      R0 R18       ; R0 := R18
+   98 [-]: MOVE      R0 R17       ; R0 := R17
+   99 [-]: MOVE      R0 R24       ; R0 := R24
+  100 [-]: CLOSURE   R26 8        ; R26 := closure(Function #0_8)
+  101 [-]: MOVE      R0 R25       ; R0 := R25
+  102 [-]: SETGLOBAL R26 K27      ; upload_feature_info := R26
+  103 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 38
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["print"]
+    2 [-]: LOADK     R2 K1        ; R2 := "[cloudfirm_upload.lua] "
+    3 [-]: GETGLOBAL R3 K2        ; R3 := tostring
+    4 [-]: MOVE      R4 R0        ; R4 := R0
+    5 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    6 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+    7 [-]: CALL      R1 2 1       ;  := R1(R2)
+    8 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 47
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["exec"]
+    2 [-]: LOADK     R1 K1        ; R1 := "/bin/sh"
+    3 [-]: LOADK     R2 K2        ; R2 := "-c"
+    4 [-]: LOADK     R3 K3        ; R3 := "echo DoNotReturn > /dev/null"
+    5 [-]: CALL      R0 4 1       ;  := R0(R1 to R3)
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 57
+; #Upvalues:       6
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    1 [-]: GETTABLE  R2 R2 K0     ; R2 := R2["isdirectory"]
+    2 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    3 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    4 [-]: TEST      R2 1         ; if not R2 then goto 6 else goto 11
+    5 [-]: JMP       5            ; PC += 5 (goto 11)
+    6 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    7 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["mkdir"]
+    8 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    9 [-]: LOADBOOL  R4 1 0       ; R4 := true
+   10 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   11 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   12 [-]: GETTABLE  R2 R2 R0     ; R2 := R2[R0]
+   13 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["uploading_file"]
+   14 [-]: GETUPVAL  R3 U3        ; R3 := U3
+   15 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["open"]
+   16 [-]: MOVE      R4 R2        ; R4 := R2
+   17 [-]: LOADK     R5 K4        ; R5 := "w"
+   18 [-]: CALL      R3 3 3       ; R3 to R4 := R3(R4 to R5)
+   19 [-]: TEST      R3 1         ; if not R3 then goto 21 else goto 34
+   20 [-]: JMP       13           ; PC += 13 (goto 34)
+   21 [-]: LOADK     R5 K5        ; R5 := "failed to open "
+   22 [-]: MOVE      R6 R2        ; R6 := R2
+   23 [-]: LOADK     R7 K6        ; R7 := ": "
+   24 [-]: GETGLOBAL R8 K7        ; R8 := tostring
+   25 [-]: MOVE      R9 R4        ; R9 := R4
+   26 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   27 [-]: CONCAT    R4 R5 R8     ; R4 := concat(R5 to R8)
+   28 [-]: GETUPVAL  R5 U4        ; R5 := U4
+   29 [-]: MOVE      R6 R4        ; R6 := R4
+   30 [-]: CALL      R5 2 1       ;  := R5(R6)
+   31 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   32 [-]: MOVE      R6 R4        ; R6 := R4
+   33 [-]: RETURN    R5 3         ; return R5 to R6
+   34 [-]: SELF      R5 R3 K8     ; R6 := R3; R5 := R3["write"]
+   35 [-]: GETUPVAL  R7 U5        ; R7 := U5
+   36 [-]: GETTABLE  R7 R7 K9     ; R7 := R7["encode"]
+   37 [-]: MOVE      R8 R1        ; R8 := R1
+   38 [-]: CALL      R7 2 0       ; R7 to top := R7(R8)
+   39 [-]: CALL      R5 0 1       ;  := R5(R6 to top)
+   40 [-]: SELF      R5 R3 K10    ; R6 := R3; R5 := R3["close"]
+   41 [-]: CALL      R5 2 1       ;  := R5(R6)
+   42 [-]: LOADBOOL  R5 1 0       ; R5 := true
+   43 [-]: RETURN    R5 2         ; return R5
+   44 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 80
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 R0     ; R1 := R1[R0]
+    2 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["uploading_file"]
+    3 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    4 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["open"]
+    5 [-]: MOVE      R3 R1        ; R3 := R1
+    6 [-]: LOADK     R4 K2        ; R4 := "r"
+    7 [-]: CALL      R2 3 3       ; R2 to R3 := R2(R3 to R4)
+    8 [-]: TEST      R2 1         ; if not R2 then goto 10 else goto 23
+    9 [-]: JMP       13           ; PC += 13 (goto 23)
+   10 [-]: LOADK     R4 K3        ; R4 := "failed to open "
+   11 [-]: MOVE      R5 R1        ; R5 := R1
+   12 [-]: LOADK     R6 K4        ; R6 := "for reading: "
+   13 [-]: GETGLOBAL R7 K5        ; R7 := tostring
+   14 [-]: MOVE      R8 R3        ; R8 := R3
+   15 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   16 [-]: CONCAT    R3 R4 R7     ; R3 := concat(R4 to R7)
+   17 [-]: GETUPVAL  R4 U2        ; R4 := U2
+   18 [-]: MOVE      R5 R3        ; R5 := R3
+   19 [-]: CALL      R4 2 1       ;  := R4(R5)
+   20 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   21 [-]: MOVE      R5 R3        ; R5 := R3
+   22 [-]: RETURN    R4 3         ; return R4 to R5
+   23 [-]: GETUPVAL  R4 U3        ; R4 := U3
+   24 [-]: GETTABLE  R4 R4 K7     ; R4 := R4["decode"]
+   25 [-]: SELF      R5 R2 K8     ; R6 := R2; R5 := R2["read"]
+   26 [-]: LOADK     R7 K9        ; R7 := "*all"
+   27 [-]: CALL      R5 3 0       ; R5 to top := R5(R6 to R7)
+   28 [-]: CALL      R4 0 2       ; R4 := R4(R5 to top)
+   29 [-]: SETGLOBAL R4 K6        ; info := R4
+   30 [-]: SELF      R4 R2 K10    ; R5 := R2; R4 := R2["close"]
+   31 [-]: CALL      R4 2 1       ;  := R4(R5)
+   32 [-]: GETGLOBAL R4 K6        ; R4 := info
+   33 [-]: GETGLOBAL R5 K6        ; R5 := info
+   34 [-]: EQ        0 R5 K11     ; if R5 == nil then goto 36 else goto 39
+   35 [-]: JMP       3            ; PC += 3 (goto 39)
+   36 [-]: LOADK     R5 K12       ; R5 := "empty info"
+   37 [-]: TEST      R5 1         ; if not R5 then goto 39 else goto 40
+   38 [-]: JMP       1            ; PC += 1 (goto 40)
+   39 [-]: LOADNIL   R5 R5        ; R5 := nil
+   40 [-]: RETURN    R4 3         ; return R4 to R5
+   41 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 101
+; #Upvalues:       4
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: TEST      R1 1         ; if not R1 then goto 2 else goto 20
+    1 [-]: JMP       18           ; PC += 18 (goto 20)
+    2 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    3 [-]: MOVE      R4 R0        ; R4 := R0
+    4 [-]: CALL      R3 2 3       ; R3 to R4 := R3(R4)
+    5 [-]: MOVE      R2 R4        ; R2 := R4
+    6 [-]: MOVE      R1 R3        ; R1 := R3
+    7 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    8 [-]: LOADK     R4 K0        ; R4 := "read info from uploading file: "
+    9 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   10 [-]: GETTABLE  R5 R5 K1     ; R5 := R5["encode"]
+   11 [-]: MOVE      R6 R1        ; R6 := R1
+   12 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   13 [-]: CONCAT    R4 R4 R5     ; R4 := concat(R4 to R5)
+   14 [-]: CALL      R3 2 1       ;  := R3(R4)
+   15 [-]: TEST      R1 1         ; if not R1 then goto 17 else goto 20
+   16 [-]: JMP       3            ; PC += 3 (goto 20)
+   17 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   18 [-]: MOVE      R4 R2        ; R4 := R2
+   19 [-]: RETURN    R3 3         ; return R3 to R4
+   20 [-]: GETUPVAL  R3 U3        ; R3 := U3
+   21 [-]: GETTABLE  R3 R3 R0     ; R3 := R3[R0]
+   22 [-]: GETTABLE  R3 R3 K2     ; R3 := R3["action"]
+   23 [-]: MOVE      R4 R1        ; R4 := R1
+   24 [-]: CALL      R3 2 3       ; R3 to R4 := R3(R4)
+   25 [-]: TEST      R3 0         ; if R3 then goto 27 else goto 32
+   26 [-]: JMP       5            ; PC += 5 (goto 32)
+   27 [-]: GETGLOBAL R5 K3        ; R5 := tonumber
+   28 [-]: MOVE      R6 R3        ; R6 := R3
+   29 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   30 [-]: EQ        1 R5 K4      ; if R5 ~= Unknown_Type_Error then goto 32 else goto 36
+   31 [-]: JMP       4            ; PC += 4 (goto 36)
+   32 [-]: GETGLOBAL R5 K5        ; R5 := os
+   33 [-]: GETTABLE  R5 R5 K6     ; R5 := R5["execute"]
+   34 [-]: LOADK     R6 K7        ; R6 := "rm -f /tmp/cloud/cloud_feature_upload >/dev/null 2>&1"
+   35 [-]: CALL      R5 2 1       ;  := R5(R6)
+   36 [-]: MOVE      R5 R3        ; R5 := R3
+   37 [-]: MOVE      R6 R4        ; R6 := R4
+   38 [-]: RETURN    R5 3         ; return R5 to R6
+   39 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 132
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: LOADK     R1 K0        ; R1 := "luci.model.cloud_test_connection"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: LOADNIL   R1 R2        ; R1 to R2 := nil
+    4 [-]: LOADK     R3 K1        ; R3 := Unknown_Type_Error
+    5 [-]: LOADK     R4 K2        ; R4 := Unknown_Type_Error
+    6 [-]: LOADK     R5 K1        ; R5 := Unknown_Type_Error
+    7 [-]: FORPREP   R3 7         ; R3 -= R5; pc += 7 (goto 15)
+    8 [-]: GETTABLE  R7 R0 K3     ; R7 := R0["test_cloud_connection"]
+    9 [-]: CALL      R7 1 3       ; R7 to R8 := R7()
+   10 [-]: MOVE      R2 R8        ; R2 := R8
+   11 [-]: MOVE      R1 R7        ; R1 := R7
+   12 [-]: TEST      R1 0         ; if R1 then goto 14 else goto 15
+   13 [-]: JMP       1            ; PC += 1 (goto 15)
+   14 [-]: JMP       1            ; PC += 1 (goto 16)
+   15 [-]: FORLOOP   R3 -8        ; R3 += R5; if R3 <= R4 then R6 := R3; PC += -8 , goto 8 end
+   16 [-]: EQ        1 R1 K4      ; if R1 ~= true then goto 18 else goto 35
+   17 [-]: JMP       17           ; PC += 17 (goto 35)
+   18 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   19 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["print"]
+   20 [-]: LOADK     R4 K6        ; R4 := "cloud connection break:"
+   21 [-]: MOVE      R5 R2        ; R5 := R2
+   22 [-]: CALL      R3 3 1       ;  := R3(R4 to R5)
+   23 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   24 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["print"]
+   25 [-]: LOADK     R4 K7        ; R4 := "send_request_sync timeout for 5 times, to restart cloud_client"
+   26 [-]: CALL      R3 2 1       ;  := R3(R4)
+   27 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   28 [-]: LOADK     R4 K8        ; R4 := "luci.sys"
+   29 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   30 [-]: GETTABLE  R4 R3 K9     ; R4 := R3["exec"]
+   31 [-]: LOADK     R5 K10       ; R5 := "/etc/init.d/cloud_client restart"
+   32 [-]: CALL      R4 2 1       ;  := R4(R5)
+   33 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   34 [-]: RETURN    R4 2         ; return R4
+   35 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   36 [-]: RETURN    R3 2         ; return R3
+   37 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 162
+; #Upvalues:       11
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  13
+
+    0 [-]: LOADK     R1 K0        ; R1 := "feature"
+    1 [-]: TESTSET   R2 R0 1      ; if R0 then R2 := R0 ; goto 4 else goto 3
+    2 [-]: JMP       1            ; PC += 1 (goto 4)
+    3 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    4 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    5 [-]: LOADK     R4 K1        ; R4 := "luci.sys"
+    6 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    7 [-]: GETUPVAL  R4 U1        ; R4 := U1
+    8 [-]: GETTABLE  R4 R4 K2     ; R4 := R4["fork"]
+    9 [-]: CALL      R4 1 2       ; R4 := R4()
+   10 [-]: LT        0 R4 K3      ; if R4 < Unknown_Type_Error then goto 12 else goto 20
+   11 [-]: JMP       8            ; PC += 8 (goto 20)
+   12 [-]: LOADK     R5 K4        ; R5 := "RUNTIME ERROR: fork failed"
+   13 [-]: GETUPVAL  R6 U2        ; R6 := U2
+   14 [-]: MOVE      R7 R5        ; R7 := R5
+   15 [-]: CALL      R6 2 1       ;  := R6(R7)
+   16 [-]: LOADBOOL  R6 0 0       ; R6 := false
+   17 [-]: MOVE      R7 R5        ; R7 := R5
+   18 [-]: RETURN    R6 3         ; return R6 to R7
+   19 [-]: JMP       108          ; PC += 108 (goto 128)
+   20 [-]: EQ        0 R4 K3      ; if R4 == Unknown_Type_Error then goto 22 else goto 111
+   21 [-]: JMP       89           ; PC += 89 (goto 111)
+   22 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   23 [-]: GETTABLE  R5 R5 K2     ; R5 := R5["fork"]
+   24 [-]: CALL      R5 1 2       ; R5 := R5()
+   25 [-]: EQ        1 R5 K3      ; if R5 ~= Unknown_Type_Error then goto 27 else goto 31
+   26 [-]: JMP       4            ; PC += 4 (goto 31)
+   27 [-]: GETUPVAL  R6 U3        ; R6 := U3
+   28 [-]: CALL      R6 1 1       ;  := R6()
+   29 [-]: LOADK     R6 K3        ; R6 := Unknown_Type_Error
+   30 [-]: RETURN    R6 2         ; return R6
+   31 [-]: GETTABLE  R6 R3 K5     ; R6 := R3["fork_call"]
+   32 [-]: LOADK     R7 K6        ; R7 := "sleep "
+   33 [-]: GETUPVAL  R8 U4        ; R8 := U4
+   34 [-]: CONCAT    R7 R7 R8     ; R7 := concat(R7 to R8)
+   35 [-]: CALL      R6 2 1       ;  := R6(R7)
+   36 [-]: TEST      R2 1         ; if not R2 then goto 38 else goto 41
+   37 [-]: JMP       3            ; PC += 3 (goto 41)
+   38 [-]: GETUPVAL  R6 U2        ; R6 := U2
+   39 [-]: LOADK     R7 K7        ; R7 := "testing connection..."
+   40 [-]: CALL      R6 2 1       ;  := R6(R7)
+   41 [-]: TEST      R2 1         ; if not R2 then goto 43 else goto 47
+   42 [-]: JMP       4            ; PC += 4 (goto 47)
+   43 [-]: GETUPVAL  R6 U5        ; R6 := U5
+   44 [-]: CALL      R6 1 2       ; R6 := R6()
+   45 [-]: TEST      R6 0         ; if R6 then goto 47 else goto 31
+   46 [-]: JMP       -16          ; PC += -16 (goto 31)
+   47 [-]: GETUPVAL  R6 U6        ; R6 := U6
+   48 [-]: SELF      R6 R6 K8     ; R7 := R6; R6 := R6["wlock"]
+   49 [-]: CALL      R6 2 1       ;  := R6(R7)
+   50 [-]: GETUPVAL  R6 U2        ; R6 := U2
+   51 [-]: LOADK     R7 K9        ; R7 := "try to upload"
+   52 [-]: CALL      R6 2 1       ;  := R6(R7)
+   53 [-]: GETUPVAL  R6 U7        ; R6 := U7
+   54 [-]: MOVE      R7 R1        ; R7 := R1
+   55 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   56 [-]: GETUPVAL  R7 U6        ; R7 := U6
+   57 [-]: SELF      R7 R7 K10    ; R8 := R7; R7 := R7["ulock"]
+   58 [-]: CALL      R7 2 1       ;  := R7(R8)
+   59 [-]: EQ        0 R6 K11     ; if R6 == false then goto 61 else goto 74
+   60 [-]: JMP       13           ; PC += 13 (goto 74)
+   61 [-]: GETUPVAL  R7 U8        ; R7 := U8
+   62 [-]: SELF      R7 R7 K10    ; R8 := R7; R7 := R7["ulock"]
+   63 [-]: CALL      R7 2 1       ;  := R7(R8)
+   64 [-]: GETUPVAL  R7 U2        ; R7 := U2
+   65 [-]: LOADK     R8 K12       ; R8 := "LOCK_RUNNING unlocked   <<<"
+   66 [-]: CALL      R7 2 1       ;  := R7(R8)
+   67 [-]: GETUPVAL  R7 U2        ; R7 := U2
+   68 [-]: LOADK     R8 K13       ; R8 := "=== wrong params ==="
+   69 [-]: CALL      R7 2 1       ;  := R7(R8)
+   70 [-]: GETUPVAL  R7 U3        ; R7 := U3
+   71 [-]: CALL      R7 1 1       ;  := R7()
+   72 [-]: LOADK     R7 K3        ; R7 := Unknown_Type_Error
+   73 [-]: RETURN    R7 2         ; return R7
+   74 [-]: GETGLOBAL R7 K14       ; R7 := tonumber
+   75 [-]: MOVE      R8 R6        ; R8 := R6
+   76 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   77 [-]: EQ        1 R7 K3      ; if R7 ~= Unknown_Type_Error then goto 79 else goto 82
+   78 [-]: JMP       3            ; PC += 3 (goto 82)
+   79 [-]: EQ        1 R6 K15     ; if R6 ~= true then goto 81 else goto 82
+   80 [-]: JMP       1            ; PC += 1 (goto 82)
+   81 [-]: LOADBOOL  R7 0 1       ; R7 := false; goto 83
+   82 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   83 [-]: TEST      R7 0         ; if R7 then goto 85 else goto 31
+   84 [-]: JMP       -54          ; PC += -54 (goto 31)
+   85 [-]: GETUPVAL  R6 U9        ; R6 := U9
+   86 [-]: GETTABLE  R6 R6 R1     ; R6 := R6[R1]
+   87 [-]: GETTABLE  R6 R6 K16    ; R6 := R6["callback"]
+   88 [-]: TEST      R6 0         ; if R6 then goto 90 else goto 93
+   89 [-]: JMP       3            ; PC += 3 (goto 93)
+   90 [-]: MOVE      R7 R6        ; R7 := R6
+   91 [-]: GETGLOBAL R8 K17       ; R8 := info
+   92 [-]: CALL      R7 2 1       ;  := R7(R8)
+   93 [-]: GETUPVAL  R7 U8        ; R7 := U8
+   94 [-]: SELF      R7 R7 K10    ; R8 := R7; R7 := R7["ulock"]
+   95 [-]: CALL      R7 2 1       ;  := R7(R8)
+   96 [-]: GETUPVAL  R7 U2        ; R7 := U2
+   97 [-]: LOADK     R8 K12       ; R8 := "LOCK_RUNNING unlocked   <<<"
+   98 [-]: CALL      R7 2 1       ;  := R7(R8)
+   99 [-]: GETUPVAL  R7 U2        ; R7 := U2
+  100 [-]: LOADK     R8 K18       ; R8 := "=== feature info upload finished ==="
+  101 [-]: CALL      R7 2 1       ;  := R7(R8)
+  102 [-]: GETUPVAL  R7 U10       ; R7 := U10
+  103 [-]: MOVE      R8 R1        ; R8 := R1
+  104 [-]: LOADNIL   R9 R9        ; R9 := nil
+  105 [-]: CALL      R7 3 1       ;  := R7(R8 to R9)
+  106 [-]: GETUPVAL  R7 U3        ; R7 := U3
+  107 [-]: CALL      R7 1 1       ;  := R7()
+  108 [-]: LOADK     R7 K3        ; R7 := Unknown_Type_Error
+  109 [-]: RETURN    R7 2         ; return R7
+  110 [-]: JMP       17           ; PC += 17 (goto 128)
+  111 [-]: GETUPVAL  R5 U1        ; R5 := U1
+  112 [-]: GETTABLE  R5 R5 K19    ; R5 := R5["waitpid"]
+  113 [-]: MOVE      R6 R4        ; R6 := R4
+  114 [-]: CALL      R5 2 4       ; R5 to R7 := R5(R6)
+  115 [-]: EQ        0 R6 K20     ; if R6 == "exited" then goto 117 else goto 119
+  116 [-]: JMP       2            ; PC += 2 (goto 119)
+  117 [-]: EQ        1 R7 K3      ; if R7 ~= Unknown_Type_Error then goto 119 else goto 126
+  118 [-]: JMP       7            ; PC += 7 (goto 126)
+  119 [-]: GETUPVAL  R8 U2        ; R8 := U2
+  120 [-]: LOADK     R9 K21       ; R9 := "Failed to exit from child\'s process, stat is "
+  121 [-]: MOVE      R10 R6       ; R10 := R6
+  122 [-]: LOADK     R11 K22      ; R11 := ", code is "
+  123 [-]: MOVE      R12 R7       ; R12 := R7
+  124 [-]: CONCAT    R9 R9 R12    ; R9 := concat(R9 to R12)
+  125 [-]: CALL      R8 2 1       ;  := R8(R9)
+  126 [-]: LOADBOOL  R8 1 0       ; R8 := true
+  127 [-]: RETURN    R8 2         ; return R8
+  128 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 248
+; #Upvalues:       7
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  15
+
+    0 [-]: GETGLOBAL R4 K0        ; R4 := tonumber
+    1 [-]: MOVE      R5 R2        ; R5 := R2
+    2 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+    3 [-]: TEST      R4 1         ; if not R4 then goto 5 else goto 6
+    4 [-]: JMP       1            ; PC += 1 (goto 6)
+    5 [-]: LOADK     R4 K1        ; R4 := Unknown_Type_Error
+    6 [-]: GETGLOBAL R5 K0        ; R5 := tonumber
+    7 [-]: MOVE      R6 R3        ; R6 := R3
+    8 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+    9 [-]: TEST      R5 1         ; if not R5 then goto 11 else goto 12
+   10 [-]: JMP       1            ; PC += 1 (goto 12)
+   11 [-]: LOADK     R5 K2        ; R5 := Unknown_Type_Error
+   12 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   13 [-]: SELF      R6 R6 K3     ; R7 := R6; R6 := R6["wlock"]
+   14 [-]: LOADBOOL  R8 0 0       ; R8 := false
+   15 [-]: CALL      R6 3 1       ;  := R6(R7 to R8)
+   16 [-]: GETUPVAL  R6 U1        ; R6 := U1
+   17 [-]: MOVE      R7 R0        ; R7 := R0
+   18 [-]: MOVE      R8 R1        ; R8 := R1
+   19 [-]: CALL      R6 3 3       ; R6 to R7 := R6(R7 to R8)
+   20 [-]: GETGLOBAL R8 K0        ; R8 := tonumber
+   21 [-]: MOVE      R9 R6        ; R9 := R6
+   22 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   23 [-]: EQ        0 R8 K1      ; if R8 == Unknown_Type_Error then goto 25 else goto 35
+   24 [-]: JMP       10           ; PC += 10 (goto 35)
+   25 [-]: GETUPVAL  R8 U2        ; R8 := U2
+   26 [-]: MOVE      R9 R0        ; R9 := R0
+   27 [-]: LOADNIL   R10 R10      ; R10 := nil
+   28 [-]: CALL      R8 3 1       ;  := R8(R9 to R10)
+   29 [-]: GETUPVAL  R8 U0        ; R8 := U0
+   30 [-]: SELF      R8 R8 K4     ; R9 := R8; R8 := R8["ulock"]
+   31 [-]: CALL      R8 2 1       ;  := R8(R9)
+   32 [-]: LOADBOOL  R8 1 0       ; R8 := true
+   33 [-]: RETURN    R8 2         ; return R8
+   34 [-]: JMP       8            ; PC += 8 (goto 43)
+   35 [-]: EQ        0 R6 K5      ; if R6 == false then goto 37 else goto 43
+   36 [-]: JMP       6            ; PC += 6 (goto 43)
+   37 [-]: GETUPVAL  R8 U0        ; R8 := U0
+   38 [-]: SELF      R8 R8 K4     ; R9 := R8; R8 := R8["ulock"]
+   39 [-]: CALL      R8 2 1       ;  := R8(R9)
+   40 [-]: LOADBOOL  R8 0 0       ; R8 := false
+   41 [-]: MOVE      R9 R7        ; R9 := R7
+   42 [-]: RETURN    R8 3         ; return R8 to R9
+   43 [-]: LT        0 K1 R4      ; if Unknown_Type_Error < R4 then goto 45 else goto 55
+   44 [-]: JMP       10           ; PC += 10 (goto 55)
+   45 [-]: GETUPVAL  R8 U0        ; R8 := U0
+   46 [-]: SELF      R8 R8 K4     ; R9 := R8; R8 := R8["ulock"]
+   47 [-]: CALL      R8 2 1       ;  := R8(R9)
+   48 [-]: GETUPVAL  R8 U3        ; R8 := U3
+   49 [-]: MOVE      R9 R0        ; R9 := R0
+   50 [-]: MOVE      R10 R1       ; R10 := R1
+   51 [-]: SUB       R11 R4 K6    ; R11 := R4 - Unknown_Type_Error
+   52 [-]: MOVE      R12 R5       ; R12 := R5
+   53 [-]: TAILCALL  R8 5 0       ; R8 to top := R8(R9 to R12)
+   54 [-]: RETURN    R8 0         ; return R8 to top
+   55 [-]: GETUPVAL  R8 U2        ; R8 := U2
+   56 [-]: MOVE      R9 R0        ; R9 := R0
+   57 [-]: MOVE      R10 R1       ; R10 := R1
+   58 [-]: CALL      R8 3 3       ; R8 to R9 := R8(R9 to R10)
+   59 [-]: TEST      R8 1         ; if not R8 then goto 61 else goto 67
+   60 [-]: JMP       6            ; PC += 6 (goto 67)
+   61 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   62 [-]: SELF      R10 R10 K4   ; R11 := R10; R10 := R10["ulock"]
+   63 [-]: CALL      R10 2 1      ;  := R10(R11)
+   64 [-]: LOADBOOL  R10 0 0      ; R10 := false
+   65 [-]: MOVE      R11 R9       ; R11 := R9
+   66 [-]: RETURN    R10 3        ; return R10 to R11
+   67 [-]: GETUPVAL  R10 U4       ; R10 := U4
+   68 [-]: LOADK     R11 K7       ; R11 := "LOCK_RUNNING try locking ..."
+   69 [-]: CALL      R10 2 1      ;  := R10(R11)
+   70 [-]: GETUPVAL  R10 U5       ; R10 := U5
+   71 [-]: SELF      R10 R10 K3   ; R11 := R10; R10 := R10["wlock"]
+   72 [-]: LOADBOOL  R12 1 0      ; R12 := true
+   73 [-]: CALL      R10 3 2      ; R10 := R10(R11 to R12)
+   74 [-]: TEST      R10 1        ; if not R10 then goto 76 else goto 86
+   75 [-]: JMP       10           ; PC += 10 (goto 86)
+   76 [-]: GETUPVAL  R11 U0       ; R11 := U0
+   77 [-]: SELF      R11 R11 K4   ; R12 := R11; R11 := R11["ulock"]
+   78 [-]: CALL      R11 2 1      ;  := R11(R12)
+   79 [-]: LOADBOOL  R11 0 0      ; R11 := false
+   80 [-]: LOADK     R12 K8       ; R12 := "upload failed and there is an uploading precess already: "
+   81 [-]: GETGLOBAL R13 K9       ; R13 := tostring
+   82 [-]: MOVE      R14 R7       ; R14 := R7
+   83 [-]: CALL      R13 2 2      ; R13 := R13(R14)
+   84 [-]: CONCAT    R12 R12 R13  ; R12 := concat(R12 to R13)
+   85 [-]: RETURN    R11 3        ; return R11 to R12
+   86 [-]: GETUPVAL  R11 U4       ; R11 := U4
+   87 [-]: LOADK     R12 K10      ; R12 := "LOCK_RUNNING locked   >>>"
+   88 [-]: CALL      R11 2 1      ;  := R11(R12)
+   89 [-]: GETUPVAL  R11 U0       ; R11 := U0
+   90 [-]: SELF      R11 R11 K4   ; R12 := R11; R11 := R11["ulock"]
+   91 [-]: CALL      R11 2 1      ;  := R11(R12)
+   92 [-]: GETUPVAL  R11 U6       ; R11 := U6
+   93 [-]: LOADBOOL  R12 0 0      ; R12 := false
+   94 [-]: CALL      R11 2 1      ;  := R11(R12)
+   95 [-]: MOVE      R11 R6       ; R11 := R6
+   96 [-]: MOVE      R12 R7       ; R12 := R7
+   97 [-]: RETURN    R11 3        ; return R11 to R12
+   98 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_8
+; Defined at line: 304
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    1 [-]: LOADK     R4 K0        ; R4 := "feature"
+    2 [-]: MOVE      R5 R0        ; R5 := R0
+    3 [-]: MOVE      R6 R1        ; R6 := R1
+    4 [-]: MOVE      R7 R2        ; R7 := R2
+    5 [-]: TAILCALL  R3 5 0       ; R3 to top := R3(R4 to R7)
+    6 [-]: RETURN    R3 0         ; return R3 to top
+    7 [-]: RETURN    R0 1         ; return 
+
+

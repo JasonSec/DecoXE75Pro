@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <View android:id="@+id/fakeShadow" android:background="@drawable/tpds_bottom_sheet_shadow" android:layout_width="match_parent" android:layout_height="2dp"/>
+    <include android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_bottomsheet_title_vertical_margin" layout="@layout/tpds_bottomsheetbuilder_list_header"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:paddingTop="@dimen/tpds_bottomsheet_vertical_margin" android:paddingBottom="@dimen/tpds_bottomsheet_vertical_margin" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>

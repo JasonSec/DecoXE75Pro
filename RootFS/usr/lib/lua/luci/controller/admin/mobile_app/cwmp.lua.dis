@@ -1,0 +1,161 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/mobile_app/cwmp.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  7
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.mobile_app.cwmp"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.uci"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.model.controller"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETTABLE  R2 R0 K7     ; R2 := R0["cursor"]
+   12 [-]: CALL      R2 1 2       ; R2 := R2()
+   13 [-]: CLOSURE   R3 0         ; R3 := closure(Function #0_0)
+   14 [-]: MOVE      R0 R2        ; R0 := R2
+   15 [-]: SETGLOBAL R3 K8        ; cwmp_get := R3
+   16 [-]: CLOSURE   R3 1         ; R3 := closure(Function #0_1)
+   17 [-]: MOVE      R0 R2        ; R0 := R2
+   18 [-]: SETGLOBAL R3 K9        ; cwmp_set := R3
+   19 [-]: NEWTABLE  R3 0 1       ; R3 := {} (size = 0,1)
+   20 [-]: NEWTABLE  R4 0 2       ; R4 := {} (size = 0,2)
+   21 [-]: NEWTABLE  R5 0 1       ; R5 := {} (size = 0,1)
+   22 [-]: GETGLOBAL R6 K8        ; R6 := cwmp_get
+   23 [-]: SETTABLE  R5 K12 R6    ; R5["cb"] := R6
+   24 [-]: SETTABLE  R4 K11 R5    ; R4["get"] := R5
+   25 [-]: NEWTABLE  R5 0 1       ; R5 := {} (size = 0,1)
+   26 [-]: GETGLOBAL R6 K9        ; R6 := cwmp_set
+   27 [-]: SETTABLE  R5 K12 R6    ; R5["cb"] := R6
+   28 [-]: SETTABLE  R4 K13 R5    ; R4["set"] := R5
+   29 [-]: SETTABLE  R3 K10 R4    ; R3["cwmp"] := R4
+   30 [-]: CLOSURE   R4 2         ; R4 := closure(Function #0_2)
+   31 [-]: MOVE      R0 R1        ; R0 := R1
+   32 [-]: MOVE      R0 R3        ; R0 := R3
+   33 [-]: SETGLOBAL R4 K14       ; dispatch := R4
+   34 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 18
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: LOADNIL   R2 R2        ; R2 := nil
+    2 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    3 [-]: SELF      R3 R3 K0     ; R4 := R3; R3 := R3["get"]
+    4 [-]: LOADK     R5 K1        ; R5 := "cwmp"
+    5 [-]: LOADK     R6 K2        ; R6 := "info"
+    6 [-]: LOADK     R7 K3        ; R7 := "enable"
+    7 [-]: CALL      R3 5 2       ; R3 := R3(R4 to R7)
+    8 [-]: TESTSET   R2 R3 1      ; if R3 then R2 := R3 ; goto 11 else goto 10
+    9 [-]: JMP       1            ; PC += 1 (goto 11)
+   10 [-]: LOADK     R2 K4        ; R2 := Unknown_Type_Error
+   11 [-]: GETGLOBAL R3 K5        ; R3 := tonumber
+   12 [-]: MOVE      R4 R2        ; R4 := R2
+   13 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   14 [-]: EQ        0 R3 K6      ; if R3 == Unknown_Type_Error then goto 16 else goto 18
+   15 [-]: JMP       2            ; PC += 2 (goto 18)
+   16 [-]: SETTABLE  R1 K3 K7     ; R1["enable"] := true
+   17 [-]: JMP       1            ; PC += 1 (goto 19)
+   18 [-]: SETTABLE  R1 K3 K8     ; R1["enable"] := false
+   19 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   20 [-]: SELF      R3 R3 K0     ; R4 := R3; R3 := R3["get"]
+   21 [-]: LOADK     R5 K1        ; R5 := "cwmp"
+   22 [-]: LOADK     R6 K2        ; R6 := "info"
+   23 [-]: LOADK     R7 K9        ; R7 := "server_url"
+   24 [-]: CALL      R3 5 2       ; R3 := R3(R4 to R7)
+   25 [-]: SETTABLE  R1 K9 R3     ; R1["server_url"] := R3
+   26 [-]: RETURN    R1 2         ; return R1
+   27 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 33
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["enable"]
+    3 [-]: EQ        0 R1 K0      ; if R1 == nil then goto 5 else goto 8
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    6 [-]: LOADK     R2 K2        ; R2 := "invalid args"
+    7 [-]: RETURN    R1 3         ; return R1 to R2
+    8 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["enable"]
+    9 [-]: EQ        0 R1 K3      ; if R1 == true then goto 11 else goto 36
+   10 [-]: JMP       25           ; PC += 25 (goto 36)
+   11 [-]: GETTABLE  R2 R0 K4     ; R2 := R0["server_url"]
+   12 [-]: TEST      R2 1         ; if not R2 then goto 14 else goto 17
+   13 [-]: JMP       3            ; PC += 3 (goto 17)
+   14 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   15 [-]: LOADK     R3 K2        ; R3 := "invalid args"
+   16 [-]: RETURN    R2 3         ; return R2 to R3
+   17 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   18 [-]: SELF      R2 R2 K5     ; R3 := R2; R2 := R2["set"]
+   19 [-]: LOADK     R4 K6        ; R4 := "cwmp"
+   20 [-]: LOADK     R5 K7        ; R5 := "info"
+   21 [-]: LOADK     R6 K1        ; R6 := "enable"
+   22 [-]: LOADK     R7 K8        ; R7 := Unknown_Type_Error
+   23 [-]: CALL      R2 6 1       ;  := R2(R3 to R7)
+   24 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   25 [-]: SELF      R2 R2 K5     ; R3 := R2; R2 := R2["set"]
+   26 [-]: LOADK     R4 K6        ; R4 := "cwmp"
+   27 [-]: LOADK     R5 K7        ; R5 := "info"
+   28 [-]: LOADK     R6 K4        ; R6 := "server_url"
+   29 [-]: GETTABLE  R7 R0 K4     ; R7 := R0["server_url"]
+   30 [-]: CALL      R2 6 1       ;  := R2(R3 to R7)
+   31 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   32 [-]: SELF      R2 R2 K9     ; R3 := R2; R2 := R2["commit"]
+   33 [-]: LOADK     R4 K6        ; R4 := "cwmp"
+   34 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   35 [-]: JMP       13           ; PC += 13 (goto 49)
+   36 [-]: EQ        0 R1 K10     ; if R1 == false then goto 38 else goto 49
+   37 [-]: JMP       11           ; PC += 11 (goto 49)
+   38 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   39 [-]: SELF      R2 R2 K5     ; R3 := R2; R2 := R2["set"]
+   40 [-]: LOADK     R4 K6        ; R4 := "cwmp"
+   41 [-]: LOADK     R5 K7        ; R5 := "info"
+   42 [-]: LOADK     R6 K1        ; R6 := "enable"
+   43 [-]: LOADK     R7 K11       ; R7 := Unknown_Type_Error
+   44 [-]: CALL      R2 6 1       ;  := R2(R3 to R7)
+   45 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   46 [-]: SELF      R2 R2 K9     ; R3 := R2; R2 := R2["commit"]
+   47 [-]: LOADK     R4 K6        ; R4 := "cwmp"
+   48 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   49 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   50 [-]: RETURN    R2 2         ; return R2
+   51 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 68
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+

@@ -1,0 +1,32 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./cloud/update.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  2
+
+    0 [-]: CLOSURE   R0 0         ; R0 := closure(Function #0_0)
+    1 [-]: SETGLOBAL R0 K0        ; run := R0
+    2 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 1
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["method"]
+    1 [-]: EQ        1 R1 K1      ; if R1 ~= "update" then goto 3 else goto 5
+    2 [-]: JMP       2            ; PC += 2 (goto 5)
+    3 [-]: LOADNIL   R1 R1        ; R1 := nil
+    4 [-]: RETURN    R1 2         ; return R1
+    5 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    6 [-]: RETURN    R1 2         ; return R1
+    7 [-]: RETURN    R0 1         ; return 
+
+

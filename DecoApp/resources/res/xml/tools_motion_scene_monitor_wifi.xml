@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotionScene xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <Transition app:constraintSetEnd="@+id/end" app:constraintSetStart="@layout/tools_activity_monitor" app:duration="500">
+        <KeyFrameSet>
+            <KeyAttribute android:alpha="0.4" app:framePosition="40" app:motionTarget="@+id/toolbarTitle"/>
+        </KeyFrameSet>
+        <OnSwipe app:dragDirection="0" app:touchAnchorId="@+id/fragment_ly" app:touchAnchorSide="0"/>
+    </Transition>
+    <ConstraintSet android:id="@+id/end">
+        <Constraint android:textSize="19sp" android:textStyle="bold" android:textColor="@color/tools_black_deep" android:gravity="center" android:id="@+id/toolbarTitle" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/tools_wifi_info" android:textAllCaps="true" android:layout_marginStart="20dp" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+            <CustomAttribute app:attributeName="textColor" app:customColorValue="@color/tools_black_deep"/>
+        </Constraint>
+        <Constraint android:id="@+id/wifi_info_grid" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:layout_marginStart="20dp" app:layoutManager="androidx.recyclerview.widget.GridLayoutManager" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/toolbarTitle"/>
+        <FrameLayout android:id="@+id/fragment_ly" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/wifi_info_grid" app:layout_constraintVertical_weight="1"/>
+    </ConstraintSet>
+</MotionScene>

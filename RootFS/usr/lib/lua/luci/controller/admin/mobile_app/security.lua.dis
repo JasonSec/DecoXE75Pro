@@ -1,0 +1,309 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/mobile_app/security.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  20
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.mobile_app.security"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "nixio"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.model.uci"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.util"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.sys"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "luci.tools.debug"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: GETGLOBAL R5 K4        ; R5 := require
+   21 [-]: LOADK     R6 K10       ; R6 := "luci.model.controller"
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: GETGLOBAL R6 K4        ; R6 := require
+   24 [-]: LOADK     R7 K11       ; R7 := "luci.model.security"
+   25 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   26 [-]: GETTABLE  R7 R1 K12    ; R7 := R1["cursor"]
+   27 [-]: CALL      R7 1 2       ; R7 := R7()
+   28 [-]: CLOSURE   R8 0         ; R8 := closure(Function #0_0)
+   29 [-]: CLOSURE   R9 1         ; R9 := closure(Function #0_1)
+   30 [-]: MOVE      R0 R6        ; R0 := R6
+   31 [-]: CLOSURE   R10 2        ; R10 := closure(Function #0_2)
+   32 [-]: MOVE      R0 R8        ; R0 := R8
+   33 [-]: MOVE      R0 R6        ; R0 := R6
+   34 [-]: CLOSURE   R11 3        ; R11 := closure(Function #0_3)
+   35 [-]: MOVE      R0 R6        ; R0 := R6
+   36 [-]: CLOSURE   R12 4        ; R12 := closure(Function #0_4)
+   37 [-]: MOVE      R0 R6        ; R0 := R6
+   38 [-]: CLOSURE   R13 5        ; R13 := closure(Function #0_5)
+   39 [-]: MOVE      R0 R8        ; R0 := R8
+   40 [-]: MOVE      R0 R6        ; R0 := R6
+   41 [-]: CLOSURE   R14 6        ; R14 := closure(Function #0_6)
+   42 [-]: MOVE      R0 R8        ; R0 := R8
+   43 [-]: MOVE      R0 R6        ; R0 := R6
+   44 [-]: CLOSURE   R15 7        ; R15 := closure(Function #0_7)
+   45 [-]: MOVE      R0 R8        ; R0 := R8
+   46 [-]: MOVE      R0 R6        ; R0 := R6
+   47 [-]: CLOSURE   R16 8        ; R16 := closure(Function #0_8)
+   48 [-]: MOVE      R0 R0        ; R0 := R0
+   49 [-]: MOVE      R0 R6        ; R0 := R6
+   50 [-]: NEWTABLE  R17 0 4      ; R17 := {} (size = 0,4)
+   51 [-]: NEWTABLE  R18 0 2      ; R18 := {} (size = 0,2)
+   52 [-]: NEWTABLE  R19 0 1      ; R19 := {} (size = 0,1)
+   53 [-]: SETTABLE  R19 K15 R9   ; R19["cb"] := R9
+   54 [-]: SETTABLE  R18 K14 R19  ; R18["read"] := R19
+   55 [-]: NEWTABLE  R19 0 1      ; R19 := {} (size = 0,1)
+   56 [-]: SETTABLE  R19 K15 R10  ; R19["cb"] := R10
+   57 [-]: SETTABLE  R18 K16 R19  ; R18["write"] := R19
+   58 [-]: SETTABLE  R17 K13 R18  ; R17["info"] := R18
+   59 [-]: NEWTABLE  R18 0 1      ; R18 := {} (size = 0,1)
+   60 [-]: NEWTABLE  R19 0 1      ; R19 := {} (size = 0,1)
+   61 [-]: SETTABLE  R19 K15 R14  ; R19["cb"] := R14
+   62 [-]: SETTABLE  R18 K14 R19  ; R18["read"] := R19
+   63 [-]: SETTABLE  R17 K17 R18  ; R17["category"] := R18
+   64 [-]: NEWTABLE  R18 0 2      ; R18 := {} (size = 0,2)
+   65 [-]: NEWTABLE  R19 0 1      ; R19 := {} (size = 0,1)
+   66 [-]: SETTABLE  R19 K15 R15  ; R19["cb"] := R15
+   67 [-]: SETTABLE  R18 K14 R19  ; R18["read"] := R19
+   68 [-]: NEWTABLE  R19 0 1      ; R19 := {} (size = 0,1)
+   69 [-]: SETTABLE  R19 K15 R16  ; R19["cb"] := R16
+   70 [-]: SETTABLE  R18 K19 R19  ; R18["update"] := R19
+   71 [-]: SETTABLE  R17 K18 R18  ; R17["rule"] := R18
+   72 [-]: NEWTABLE  R18 0 3      ; R18 := {} (size = 0,3)
+   73 [-]: NEWTABLE  R19 0 1      ; R19 := {} (size = 0,1)
+   74 [-]: SETTABLE  R19 K15 R11  ; R19["cb"] := R11
+   75 [-]: SETTABLE  R18 K21 R19  ; R18["get"] := R19
+   76 [-]: NEWTABLE  R19 0 1      ; R19 := {} (size = 0,1)
+   77 [-]: SETTABLE  R19 K15 R12  ; R19["cb"] := R12
+   78 [-]: SETTABLE  R18 K22 R19  ; R18["clear"] := R19
+   79 [-]: NEWTABLE  R19 0 1      ; R19 := {} (size = 0,1)
+   80 [-]: SETTABLE  R19 K15 R13  ; R19["cb"] := R13
+   81 [-]: SETTABLE  R18 K23 R19  ; R18["remove"] := R19
+   82 [-]: SETTABLE  R17 K20 R18  ; R17["history"] := R18
+   83 [-]: CLOSURE   R18 9        ; R18 := closure(Function #0_9)
+   84 [-]: MOVE      R0 R5        ; R0 := R5
+   85 [-]: MOVE      R0 R17       ; R0 := R17
+   86 [-]: SETGLOBAL R18 K24      ; dispatch := R18
+   87 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 23
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R0 K0        ; R0 := "invalid args"
+    3 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    4 [-]: MOVE      R2 R0        ; R2 := R0
+    5 [-]: RETURN    R1 3         ; return R1 to R2
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 29
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["SECURITY_INST"]
+    2 [-]: CALL      R1 1 2       ; R1 := R1()
+    3 [-]: SELF      R2 R1 K1     ; R3 := R1; R2 := R1["get_info"]
+    4 [-]: TAILCALL  R2 2 0       ; R2 to top := R2(R3)
+    5 [-]: RETURN    R2 0         ; return R2 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 35
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["modules_status"]
+    3 [-]: TEST      R1 1         ; if not R1 then goto 5 else goto 8
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    6 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    7 [-]: RETURN    R1 0         ; return R1 to top
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["SECURITY_INST"]
+   10 [-]: CALL      R1 1 2       ; R1 := R1()
+   11 [-]: SELF      R2 R1 K2     ; R3 := R1; R2 := R1["set_info"]
+   12 [-]: GETTABLE  R4 R0 K0     ; R4 := R0["modules_status"]
+   13 [-]: TAILCALL  R2 3 0       ; R2 to top := R2(R3 to R4)
+   14 [-]: RETURN    R2 0         ; return R2 to top
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 45
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["SECURITY_INST"]
+    2 [-]: CALL      R1 1 2       ; R1 := R1()
+    3 [-]: SELF      R2 R1 K1     ; R3 := R1; R2 := R1["get_history"]
+    4 [-]: TAILCALL  R2 2 0       ; R2 to top := R2(R3)
+    5 [-]: RETURN    R2 0         ; return R2 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 51
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["SECURITY_INST"]
+    2 [-]: CALL      R1 1 2       ; R1 := R1()
+    3 [-]: SELF      R2 R1 K1     ; R3 := R1; R2 := R1["clear_history"]
+    4 [-]: TAILCALL  R2 2 0       ; R2 to top := R2(R3)
+    5 [-]: RETURN    R2 0         ; return R2 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 57
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 10
+    1 [-]: JMP       8            ; PC += 8 (goto 10)
+    2 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["history_list"]
+    3 [-]: TEST      R1 0         ; if R1 then goto 5 else goto 10
+    4 [-]: JMP       5            ; PC += 5 (goto 10)
+    5 [-]: GETGLOBAL R1 K1        ; R1 := type
+    6 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["history_list"]
+    7 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    8 [-]: EQ        1 R1 K2      ; if R1 ~= "table" then goto 10 else goto 13
+    9 [-]: JMP       3            ; PC += 3 (goto 13)
+   10 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   11 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+   12 [-]: RETURN    R1 0         ; return R1 to top
+   13 [-]: GETUPVAL  R1 U1        ; R1 := U1
+   14 [-]: GETTABLE  R1 R1 K3     ; R1 := R1["SECURITY_INST"]
+   15 [-]: CALL      R1 1 2       ; R1 := R1()
+   16 [-]: SELF      R2 R1 K4     ; R3 := R1; R2 := R1["remove_history"]
+   17 [-]: GETTABLE  R4 R0 K0     ; R4 := R0["history_list"]
+   18 [-]: TAILCALL  R2 3 0       ; R2 to top := R2(R3 to R4)
+   19 [-]: RETURN    R2 0         ; return R2 to top
+   20 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 67
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["version"]
+    3 [-]: TEST      R1 1         ; if not R1 then goto 5 else goto 8
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    6 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    7 [-]: RETURN    R1 0         ; return R1 to top
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["SECURITY_INST"]
+   10 [-]: CALL      R1 1 2       ; R1 := R1()
+   11 [-]: SELF      R2 R1 K2     ; R3 := R1; R2 := R1["get_default_cat_list"]
+   12 [-]: MOVE      R4 R0        ; R4 := R0
+   13 [-]: TAILCALL  R2 3 0       ; R2 to top := R2(R3 to R4)
+   14 [-]: RETURN    R2 0         ; return R2 to top
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 77
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["version"]
+    3 [-]: TEST      R1 1         ; if not R1 then goto 5 else goto 8
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    6 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    7 [-]: RETURN    R1 0         ; return R1 to top
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["SECURITY_INST"]
+   10 [-]: CALL      R1 1 2       ; R1 := R1()
+   11 [-]: SELF      R2 R1 K2     ; R3 := R1; R2 := R1["get_default_rule_list"]
+   12 [-]: MOVE      R4 R0        ; R4 := R0
+   13 [-]: TAILCALL  R2 3 0       ; R2 to top := R2(R3 to R4)
+   14 [-]: RETURN    R2 0         ; return R2 to top
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_8
+; Defined at line: 87
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["fork"]
+    2 [-]: CALL      R0 1 2       ; R0 := R0()
+    3 [-]: EQ        0 R0 K1      ; if R0 == Unknown_Type_Error then goto 5 else goto 12
+    4 [-]: JMP       7            ; PC += 7 (goto 12)
+    5 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    6 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["security_update_tm_signature"]
+    7 [-]: CALL      R1 1 1       ;  := R1()
+    8 [-]: GETGLOBAL R1 K3        ; R1 := os
+    9 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["exit"]
+   10 [-]: LOADK     R2 K5        ; R2 := Unknown_Type_Error
+   11 [-]: CALL      R1 2 1       ;  := R1(R2)
+   12 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   13 [-]: RETURN    R1 2         ; return R1
+   14 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_9
+; Defined at line: 120
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+

@@ -1,0 +1,1368 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/iot_hue.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  41
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.iot_hue"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "nixio"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.model.uci"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.util"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.sys"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "luci.tools.debug"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: GETGLOBAL R5 K4        ; R5 := require
+   21 [-]: LOADK     R6 K10       ; R6 := "luci.json"
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: GETGLOBAL R6 K4        ; R6 := require
+   24 [-]: LOADK     R7 K11       ; R7 := "bit"
+   25 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   26 [-]: GETGLOBAL R7 K4        ; R7 := require
+   27 [-]: LOADK     R8 K12       ; R8 := "luci.controller.admin.mobile_app.iot_automation"
+   28 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   29 [-]: GETTABLE  R8 R1 K13    ; R8 := R1["cursor"]
+   30 [-]: CALL      R8 1 2       ; R8 := R8()
+   31 [-]: CLOSURE   R9 0         ; R9 := closure(Function #0_0)
+   32 [-]: MOVE      R0 R4        ; R0 := R4
+   33 [-]: SETGLOBAL R9 K14       ; _print_tbl := R9
+   34 [-]: CLOSURE   R9 1         ; R9 := closure(Function #0_1)
+   35 [-]: MOVE      R0 R4        ; R0 := R4
+   36 [-]: MOVE      R0 R8        ; R0 := R8
+   37 [-]: CLOSURE   R10 2        ; R10 := closure(Function #0_2)
+   38 [-]: MOVE      R0 R4        ; R0 := R4
+   39 [-]: MOVE      R0 R8        ; R0 := R8
+   40 [-]: CLOSURE   R11 3        ; R11 := closure(Function #0_3)
+   41 [-]: MOVE      R0 R4        ; R0 := R4
+   42 [-]: MOVE      R0 R8        ; R0 := R8
+   43 [-]: CLOSURE   R12 4        ; R12 := closure(Function #0_4)
+   44 [-]: MOVE      R0 R4        ; R0 := R4
+   45 [-]: MOVE      R0 R9        ; R0 := R9
+   46 [-]: MOVE      R0 R10       ; R0 := R10
+   47 [-]: CLOSURE   R13 5        ; R13 := closure(Function #0_5)
+   48 [-]: MOVE      R0 R4        ; R0 := R4
+   49 [-]: MOVE      R0 R11       ; R0 := R11
+   50 [-]: CLOSURE   R14 6        ; R14 := closure(Function #0_6)
+   51 [-]: MOVE      R0 R8        ; R0 := R8
+   52 [-]: MOVE      R0 R4        ; R0 := R4
+   53 [-]: MOVE      R0 R5        ; R0 := R5
+   54 [-]: MOVE      R0 R7        ; R0 := R7
+   55 [-]: CLOSURE   R15 7        ; R15 := closure(Function #0_7)
+   56 [-]: MOVE      R0 R8        ; R0 := R8
+   57 [-]: MOVE      R0 R4        ; R0 := R4
+   58 [-]: CLOSURE   R16 8        ; R16 := closure(Function #0_8)
+   59 [-]: MOVE      R0 R4        ; R0 := R4
+   60 [-]: MOVE      R0 R14       ; R0 := R14
+   61 [-]: MOVE      R0 R15       ; R0 := R15
+   62 [-]: CLOSURE   R17 9        ; R17 := closure(Function #0_9)
+   63 [-]: MOVE      R0 R4        ; R0 := R4
+   64 [-]: MOVE      R0 R8        ; R0 := R8
+   65 [-]: CLOSURE   R18 10       ; R18 := closure(Function #0_10)
+   66 [-]: MOVE      R0 R8        ; R0 := R8
+   67 [-]: CLOSURE   R19 11       ; R19 := closure(Function #0_11)
+   68 [-]: MOVE      R0 R4        ; R0 := R4
+   69 [-]: MOVE      R0 R11       ; R0 := R11
+   70 [-]: CLOSURE   R20 12       ; R20 := closure(Function #0_12)
+   71 [-]: MOVE      R0 R8        ; R0 := R8
+   72 [-]: MOVE      R0 R4        ; R0 := R4
+   73 [-]: CLOSURE   R21 13       ; R21 := closure(Function #0_13)
+   74 [-]: MOVE      R0 R8        ; R0 := R8
+   75 [-]: MOVE      R0 R4        ; R0 := R4
+   76 [-]: CLOSURE   R22 14       ; R22 := closure(Function #0_14)
+   77 [-]: SETGLOBAL R22 K15      ; hue_getTotalCount := R22
+   78 [-]: NEWTABLE  R22 0 4      ; R22 := {} (size = 0,4)
+   79 [-]: SETTABLE  R22 K16 K17  ; R22["INT"] := Unknown_Type_Error
+   80 [-]: SETTABLE  R22 K18 K19  ; R22["DOUBLE"] := Unknown_Type_Error
+   81 [-]: SETTABLE  R22 K20 K21  ; R22["STRING"] := Unknown_Type_Error
+   82 [-]: SETTABLE  R22 K22 K23  ; R22["BOOL"] := Unknown_Type_Error
+   83 [-]: NEWTABLE  R23 0 2      ; R23 := {} (size = 0,2)
+   84 [-]: SETTABLE  R23 K24 K17  ; R23["FIXED"] := Unknown_Type_Error
+   85 [-]: SETTABLE  R23 K25 K19  ; R23["DETAIL"] := Unknown_Type_Error
+   86 [-]: NEWTABLE  R24 0 4      ; R24 := {} (size = 0,4)
+   87 [-]: NEWTABLE  R25 0 6      ; R25 := {} (size = 0,6)
+   88 [-]: SETTABLE  R25 K28 K29  ; R25["scan"] := nil
+   89 [-]: SETTABLE  R25 K30 R12  ; R25["add"] := R12
+   90 [-]: SETTABLE  R25 K31 R13  ; R25["update"] := R13
+   91 [-]: SETTABLE  R25 K32 R16  ; R25["delete"] := R16
+   92 [-]: SETTABLE  R25 K33 R17  ; R25["get"] := R17
+   93 [-]: SETTABLE  R25 K34 R18  ; R25["getlist"] := R18
+   94 [-]: SETTABLE  R24 K27 R25  ; R24["iotdevice"] := R25
+   95 [-]: NEWTABLE  R25 0 0      ; R25 := {} (size = 0,0)
+   96 [-]: SETTABLE  R24 K35 R25  ; R24["iotprofile"] := R25
+   97 [-]: NEWTABLE  R25 0 1      ; R25 := {} (size = 0,1)
+   98 [-]: SETTABLE  R25 K37 R19  ; R25["set"] := R19
+   99 [-]: SETTABLE  R24 K36 R25  ; R24["iotspace"] := R25
+  100 [-]: NEWTABLE  R25 0 0      ; R25 := {} (size = 0,0)
+  101 [-]: SETTABLE  R24 K38 R25  ; R24["iotowner"] := R25
+  102 [-]: SETGLOBAL R24 K26      ; iot_hue_updateFlashCfg := R24
+  103 [-]: NEWTABLE  R24 0 2      ; R24 := {} (size = 0,2)
+  104 [-]: SETTABLE  R24 K40 R20  ; R24["light"] := R20
+  105 [-]: SETTABLE  R24 K41 R21  ; R24["huebridge"] := R21
+  106 [-]: SETGLOBAL R24 K39      ; iot_hue_getCategoryCount := R24
+  107 [-]: NEWTABLE  R24 0 2      ; R24 := {} (size = 0,2)
+  108 [-]: NEWTABLE  R25 11 0     ; R25 := {} (size = 11,0)
+  109 [-]: NEWTABLE  R26 0 3      ; R26 := {} (size = 0,3)
+  110 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  111 [-]: LOADK     R28 K44      ; R28 := "is_on"
+  112 [-]: GETTABLE  R29 R22 K22  ; R29 := R22["BOOL"]
+  113 [-]: GETTABLE  R30 R23 K25  ; R30 := R23["DETAIL"]
+  114 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  115 [-]: SETTABLE  R26 K43 R27  ; R26["tmpKeyAttr"] := R27
+  116 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  117 [-]: LOADK     R28 K46      ; R28 := "on"
+  118 [-]: GETTABLE  R29 R22 K22  ; R29 := R22["BOOL"]
+  119 [-]: GETTABLE  R30 R23 K25  ; R30 := R23["DETAIL"]
+  120 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  121 [-]: SETTABLE  R26 K45 R27  ; R26["iotKeyAttr"] := R27
+  122 [-]: NEWTABLE  R27 0 0      ; R27 := {} (size = 0,0)
+  123 [-]: SETTABLE  R26 K47 R27  ; R26["valMap"] := R27
+  124 [-]: NEWTABLE  R27 0 3      ; R27 := {} (size = 0,3)
+  125 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  126 [-]: LOADK     R29 K48      ; R29 := "diming_degree"
+  127 [-]: GETTABLE  R30 R22 K16  ; R30 := R22["INT"]
+  128 [-]: GETTABLE  R31 R23 K25  ; R31 := R23["DETAIL"]
+  129 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  130 [-]: SETTABLE  R27 K43 R28  ; R27["tmpKeyAttr"] := R28
+  131 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  132 [-]: LOADK     R29 K49      ; R29 := "bri"
+  133 [-]: GETTABLE  R30 R22 K16  ; R30 := R22["INT"]
+  134 [-]: GETTABLE  R31 R23 K25  ; R31 := R23["DETAIL"]
+  135 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  136 [-]: SETTABLE  R27 K45 R28  ; R27["iotKeyAttr"] := R28
+  137 [-]: NEWTABLE  R28 0 0      ; R28 := {} (size = 0,0)
+  138 [-]: SETTABLE  R27 K47 R28  ; R27["valMap"] := R28
+  139 [-]: NEWTABLE  R28 0 3      ; R28 := {} (size = 0,3)
+  140 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  141 [-]: LOADK     R30 K50      ; R30 := "color_temperature"
+  142 [-]: GETTABLE  R31 R22 K16  ; R31 := R22["INT"]
+  143 [-]: GETTABLE  R32 R23 K25  ; R32 := R23["DETAIL"]
+  144 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  145 [-]: SETTABLE  R28 K43 R29  ; R28["tmpKeyAttr"] := R29
+  146 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  147 [-]: LOADK     R30 K51      ; R30 := "ct"
+  148 [-]: GETTABLE  R31 R22 K16  ; R31 := R22["INT"]
+  149 [-]: GETTABLE  R32 R23 K25  ; R32 := R23["DETAIL"]
+  150 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  151 [-]: SETTABLE  R28 K45 R29  ; R28["iotKeyAttr"] := R29
+  152 [-]: NEWTABLE  R29 0 0      ; R29 := {} (size = 0,0)
+  153 [-]: SETTABLE  R28 K47 R29  ; R28["valMap"] := R29
+  154 [-]: NEWTABLE  R29 0 3      ; R29 := {} (size = 0,3)
+  155 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  156 [-]: LOADK     R31 K52      ; R31 := "color_temp_min"
+  157 [-]: GETTABLE  R32 R22 K16  ; R32 := R22["INT"]
+  158 [-]: GETTABLE  R33 R23 K25  ; R33 := R23["DETAIL"]
+  159 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  160 [-]: SETTABLE  R29 K43 R30  ; R29["tmpKeyAttr"] := R30
+  161 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  162 [-]: LOADK     R31 K53      ; R31 := "ctMin"
+  163 [-]: GETTABLE  R32 R22 K16  ; R32 := R22["INT"]
+  164 [-]: GETTABLE  R33 R23 K25  ; R33 := R23["DETAIL"]
+  165 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  166 [-]: SETTABLE  R29 K45 R30  ; R29["iotKeyAttr"] := R30
+  167 [-]: NEWTABLE  R30 0 0      ; R30 := {} (size = 0,0)
+  168 [-]: SETTABLE  R29 K47 R30  ; R29["valMap"] := R30
+  169 [-]: NEWTABLE  R30 0 3      ; R30 := {} (size = 0,3)
+  170 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  171 [-]: LOADK     R32 K54      ; R32 := "color_temp_max"
+  172 [-]: GETTABLE  R33 R22 K16  ; R33 := R22["INT"]
+  173 [-]: GETTABLE  R34 R23 K25  ; R34 := R23["DETAIL"]
+  174 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  175 [-]: SETTABLE  R30 K43 R31  ; R30["tmpKeyAttr"] := R31
+  176 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  177 [-]: LOADK     R32 K55      ; R32 := "ctMax"
+  178 [-]: GETTABLE  R33 R22 K16  ; R33 := R22["INT"]
+  179 [-]: GETTABLE  R34 R23 K25  ; R34 := R23["DETAIL"]
+  180 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  181 [-]: SETTABLE  R30 K45 R31  ; R30["iotKeyAttr"] := R31
+  182 [-]: NEWTABLE  R31 0 0      ; R31 := {} (size = 0,0)
+  183 [-]: SETTABLE  R30 K47 R31  ; R30["valMap"] := R31
+  184 [-]: NEWTABLE  R31 0 3      ; R31 := {} (size = 0,3)
+  185 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  186 [-]: LOADK     R33 K56      ; R33 := "color"
+  187 [-]: GETTABLE  R34 R22 K16  ; R34 := R22["INT"]
+  188 [-]: GETTABLE  R35 R23 K25  ; R35 := R23["DETAIL"]
+  189 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  190 [-]: SETTABLE  R31 K43 R32  ; R31["tmpKeyAttr"] := R32
+  191 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  192 [-]: LOADK     R33 K57      ; R33 := "rgb"
+  193 [-]: GETTABLE  R34 R22 K16  ; R34 := R22["INT"]
+  194 [-]: GETTABLE  R35 R23 K25  ; R35 := R23["DETAIL"]
+  195 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  196 [-]: SETTABLE  R31 K45 R32  ; R31["iotKeyAttr"] := R32
+  197 [-]: NEWTABLE  R32 0 0      ; R32 := {} (size = 0,0)
+  198 [-]: SETTABLE  R31 K47 R32  ; R31["valMap"] := R32
+  199 [-]: NEWTABLE  R32 0 3      ; R32 := {} (size = 0,3)
+  200 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  201 [-]: LOADK     R34 K58      ; R34 := "color_mode"
+  202 [-]: GETTABLE  R35 R22 K20  ; R35 := R22["STRING"]
+  203 [-]: GETTABLE  R36 R23 K25  ; R36 := R23["DETAIL"]
+  204 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  205 [-]: SETTABLE  R32 K43 R33  ; R32["tmpKeyAttr"] := R33
+  206 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  207 [-]: LOADK     R34 K59      ; R34 := "colorMode"
+  208 [-]: GETTABLE  R35 R22 K20  ; R35 := R22["STRING"]
+  209 [-]: GETTABLE  R36 R23 K25  ; R36 := R23["DETAIL"]
+  210 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  211 [-]: SETTABLE  R32 K45 R33  ; R32["iotKeyAttr"] := R33
+  212 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  213 [-]: SETTABLE  R32 K47 R33  ; R32["valMap"] := R33
+  214 [-]: NEWTABLE  R33 0 3      ; R33 := {} (size = 0,3)
+  215 [-]: NEWTABLE  R34 3 0      ; R34 := {} (size = 3,0)
+  216 [-]: LOADK     R35 K60      ; R35 := "unique_id"
+  217 [-]: GETTABLE  R36 R22 K20  ; R36 := R22["STRING"]
+  218 [-]: GETTABLE  R37 R23 K25  ; R37 := R23["DETAIL"]
+  219 [-]: SETLIST   R34 3 1      ; R34[0] to R34[2] := R35 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=3, c=1, FPF=50
+  220 [-]: SETTABLE  R33 K43 R34  ; R33["tmpKeyAttr"] := R34
+  221 [-]: NEWTABLE  R34 3 0      ; R34 := {} (size = 3,0)
+  222 [-]: LOADK     R35 K61      ; R35 := "uniqueid"
+  223 [-]: GETTABLE  R36 R22 K20  ; R36 := R22["STRING"]
+  224 [-]: GETTABLE  R37 R23 K25  ; R37 := R23["DETAIL"]
+  225 [-]: SETLIST   R34 3 1      ; R34[0] to R34[2] := R35 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=3, c=1, FPF=50
+  226 [-]: SETTABLE  R33 K45 R34  ; R33["iotKeyAttr"] := R34
+  227 [-]: NEWTABLE  R34 0 0      ; R34 := {} (size = 0,0)
+  228 [-]: SETTABLE  R33 K47 R34  ; R33["valMap"] := R34
+  229 [-]: NEWTABLE  R34 0 3      ; R34 := {} (size = 0,3)
+  230 [-]: NEWTABLE  R35 3 0      ; R35 := {} (size = 3,0)
+  231 [-]: LOADK     R36 K62      ; R36 := "bridge_id"
+  232 [-]: GETTABLE  R37 R22 K20  ; R37 := R22["STRING"]
+  233 [-]: GETTABLE  R38 R23 K25  ; R38 := R23["DETAIL"]
+  234 [-]: SETLIST   R35 3 1      ; R35[0] to R35[2] := R36 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=3, c=1, FPF=50
+  235 [-]: SETTABLE  R34 K43 R35  ; R34["tmpKeyAttr"] := R35
+  236 [-]: NEWTABLE  R35 3 0      ; R35 := {} (size = 3,0)
+  237 [-]: LOADK     R36 K63      ; R36 := "bridgeId"
+  238 [-]: GETTABLE  R37 R22 K20  ; R37 := R22["STRING"]
+  239 [-]: GETTABLE  R38 R23 K25  ; R38 := R23["DETAIL"]
+  240 [-]: SETLIST   R35 3 1      ; R35[0] to R35[2] := R36 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=3, c=1, FPF=50
+  241 [-]: SETTABLE  R34 K45 R35  ; R34["iotKeyAttr"] := R35
+  242 [-]: NEWTABLE  R35 0 0      ; R35 := {} (size = 0,0)
+  243 [-]: SETTABLE  R34 K47 R35  ; R34["valMap"] := R35
+  244 [-]: NEWTABLE  R35 0 3      ; R35 := {} (size = 0,3)
+  245 [-]: NEWTABLE  R36 3 0      ; R36 := {} (size = 3,0)
+  246 [-]: LOADK     R37 K64      ; R37 := "url"
+  247 [-]: GETTABLE  R38 R22 K20  ; R38 := R22["STRING"]
+  248 [-]: GETTABLE  R39 R23 K25  ; R39 := R23["DETAIL"]
+  249 [-]: SETLIST   R36 3 1      ; R36[0] to R36[2] := R37 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=3, c=1, FPF=50
+  250 [-]: SETTABLE  R35 K43 R36  ; R35["tmpKeyAttr"] := R36
+  251 [-]: NEWTABLE  R36 3 0      ; R36 := {} (size = 3,0)
+  252 [-]: LOADK     R37 K64      ; R37 := "url"
+  253 [-]: GETTABLE  R38 R22 K20  ; R38 := R22["STRING"]
+  254 [-]: GETTABLE  R39 R23 K25  ; R39 := R23["DETAIL"]
+  255 [-]: SETLIST   R36 3 1      ; R36[0] to R36[2] := R37 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=3, c=1, FPF=50
+  256 [-]: SETTABLE  R35 K45 R36  ; R35["iotKeyAttr"] := R36
+  257 [-]: NEWTABLE  R36 0 0      ; R36 := {} (size = 0,0)
+  258 [-]: SETTABLE  R35 K47 R36  ; R35["valMap"] := R36
+  259 [-]: NEWTABLE  R36 0 3      ; R36 := {} (size = 0,3)
+  260 [-]: NEWTABLE  R37 3 0      ; R37 := {} (size = 3,0)
+  261 [-]: LOADK     R38 K65      ; R38 := "hue_bridge_id"
+  262 [-]: GETTABLE  R39 R22 K20  ; R39 := R22["STRING"]
+  263 [-]: GETTABLE  R40 R23 K25  ; R40 := R23["DETAIL"]
+  264 [-]: SETLIST   R37 3 1      ; R37[0] to R37[2] := R38 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=3, c=1, FPF=50
+  265 [-]: SETTABLE  R36 K43 R37  ; R36["tmpKeyAttr"] := R37
+  266 [-]: NEWTABLE  R37 3 0      ; R37 := {} (size = 3,0)
+  267 [-]: LOADK     R38 K65      ; R38 := "hue_bridge_id"
+  268 [-]: GETTABLE  R39 R22 K20  ; R39 := R22["STRING"]
+  269 [-]: GETTABLE  R40 R23 K24  ; R40 := R23["FIXED"]
+  270 [-]: SETLIST   R37 3 1      ; R37[0] to R37[2] := R38 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=3, c=1, FPF=50
+  271 [-]: SETTABLE  R36 K45 R37  ; R36["iotKeyAttr"] := R37
+  272 [-]: NEWTABLE  R37 0 0      ; R37 := {} (size = 0,0)
+  273 [-]: SETTABLE  R36 K47 R37  ; R36["valMap"] := R37
+  274 [-]: SETLIST   R25 11 1     ; R25[0] to R25[10] := R26 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=11, c=1, FPF=50
+  275 [-]: SETTABLE  R24 K40 R25  ; R24["light"] := R25
+  276 [-]: NEWTABLE  R25 3 0      ; R25 := {} (size = 3,0)
+  277 [-]: NEWTABLE  R26 0 3      ; R26 := {} (size = 0,3)
+  278 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  279 [-]: LOADK     R28 K66      ; R28 := "linkKey"
+  280 [-]: GETTABLE  R29 R22 K20  ; R29 := R22["STRING"]
+  281 [-]: GETTABLE  R30 R23 K25  ; R30 := R23["DETAIL"]
+  282 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  283 [-]: SETTABLE  R26 K43 R27  ; R26["tmpKeyAttr"] := R27
+  284 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  285 [-]: LOADK     R28 K66      ; R28 := "linkKey"
+  286 [-]: GETTABLE  R29 R22 K20  ; R29 := R22["STRING"]
+  287 [-]: GETTABLE  R30 R23 K25  ; R30 := R23["DETAIL"]
+  288 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  289 [-]: SETTABLE  R26 K45 R27  ; R26["iotKeyAttr"] := R27
+  290 [-]: NEWTABLE  R27 0 0      ; R27 := {} (size = 0,0)
+  291 [-]: SETTABLE  R26 K47 R27  ; R26["valMap"] := R27
+  292 [-]: NEWTABLE  R27 0 3      ; R27 := {} (size = 0,3)
+  293 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  294 [-]: LOADK     R29 K67      ; R29 := "mac"
+  295 [-]: GETTABLE  R30 R22 K20  ; R30 := R22["STRING"]
+  296 [-]: GETTABLE  R31 R23 K25  ; R31 := R23["DETAIL"]
+  297 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  298 [-]: SETTABLE  R27 K43 R28  ; R27["tmpKeyAttr"] := R28
+  299 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  300 [-]: LOADK     R29 K67      ; R29 := "mac"
+  301 [-]: GETTABLE  R30 R22 K20  ; R30 := R22["STRING"]
+  302 [-]: GETTABLE  R31 R23 K25  ; R31 := R23["DETAIL"]
+  303 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  304 [-]: SETTABLE  R27 K45 R28  ; R27["iotKeyAttr"] := R28
+  305 [-]: NEWTABLE  R28 0 0      ; R28 := {} (size = 0,0)
+  306 [-]: SETTABLE  R27 K47 R28  ; R27["valMap"] := R28
+  307 [-]: NEWTABLE  R28 0 3      ; R28 := {} (size = 0,3)
+  308 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  309 [-]: LOADK     R30 K68      ; R30 := "badge_number"
+  310 [-]: GETTABLE  R31 R22 K16  ; R31 := R22["INT"]
+  311 [-]: GETTABLE  R32 R23 K25  ; R32 := R23["DETAIL"]
+  312 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  313 [-]: SETTABLE  R28 K43 R29  ; R28["tmpKeyAttr"] := R29
+  314 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  315 [-]: LOADK     R30 K69      ; R30 := "newDevNum"
+  316 [-]: GETTABLE  R31 R22 K16  ; R31 := R22["INT"]
+  317 [-]: GETTABLE  R32 R23 K25  ; R32 := R23["DETAIL"]
+  318 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  319 [-]: SETTABLE  R28 K45 R29  ; R28["iotKeyAttr"] := R29
+  320 [-]: NEWTABLE  R29 0 0      ; R29 := {} (size = 0,0)
+  321 [-]: SETTABLE  R28 K47 R29  ; R28["valMap"] := R29
+  322 [-]: SETLIST   R25 3 1      ; R25[0] to R25[2] := R26 to R28 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=3, c=1, FPF=50
+  323 [-]: SETTABLE  R24 K41 R25  ; R24["huebridge"] := R25
+  324 [-]: SETGLOBAL R24 K42      ; iot_hue_devKeyValMap := R24
+  325 [-]: CLOSURE   R24 15       ; R24 := closure(Function #0_15)
+  326 [-]: MOVE      R0 R8        ; R0 := R8
+  327 [-]: SETGLOBAL R24 K70      ; get_iot_client_list := R24
+  328 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 22
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := type
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    3 [-]: EQ        0 R1 K1      ; if R1 == "table" then goto 5 else goto 28
+    4 [-]: JMP       23           ; PC += 23 (goto 28)
+    5 [-]: GETGLOBAL R1 K2        ; R1 := pairs
+    6 [-]: MOVE      R2 R0        ; R2 := R0
+    7 [-]: CALL      R1 2 4       ; R1 to R3 := R1(R2)
+    8 [-]: JMP       17           ; PC += 17 (goto 26)
+    9 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   10 [-]: GETTABLE  R6 R6 K3     ; R6 := R6["print"]
+   11 [-]: MOVE      R7 R4        ; R7 := R4
+   12 [-]: LOADK     R8 K4        ; R8 := " = "
+   13 [-]: GETGLOBAL R9 K5        ; R9 := tostring
+   14 [-]: GETTABLE  R10 R0 R4    ; R10 := R0[R4]
+   15 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   16 [-]: CONCAT    R7 R7 R9     ; R7 := concat(R7 to R9)
+   17 [-]: CALL      R6 2 1       ;  := R6(R7)
+   18 [-]: GETGLOBAL R6 K0        ; R6 := type
+   19 [-]: GETTABLE  R7 R0 R4     ; R7 := R0[R4]
+   20 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   21 [-]: EQ        0 R6 K1      ; if R6 == "table" then goto 23 else goto 26
+   22 [-]: JMP       3            ; PC += 3 (goto 26)
+   23 [-]: GETGLOBAL R6 K6        ; R6 := _print_tbl
+   24 [-]: GETTABLE  R7 R0 R4     ; R7 := R0[R4]
+   25 [-]: CALL      R6 2 1       ;  := R6(R7)
+   26 [-]: TFORLOOP  R1 2         ; R4 to R5 := R1(R2,R3); if R4 ~= nil then R3 := R4 else goto 28
+   27 [-]: JMP       -19          ; PC += -19 (goto 9)
+   28 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 33
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 3 else goto 25
+    2 [-]: JMP       22           ; PC += 22 (goto 25)
+    3 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    4 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 6 else goto 25
+    5 [-]: JMP       19           ; PC += 19 (goto 25)
+    6 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    7 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["id"]
+    8 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 10 else goto 25
+    9 [-]: JMP       15           ; PC += 15 (goto 25)
+   10 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["detail"]
+   11 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 13 else goto 25
+   12 [-]: JMP       12           ; PC += 12 (goto 25)
+   13 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["detail"]
+   14 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["name"]
+   15 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 17 else goto 25
+   16 [-]: JMP       8            ; PC += 8 (goto 25)
+   17 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["detail"]
+   18 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["linkKey"]
+   19 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 21 else goto 25
+   20 [-]: JMP       4            ; PC += 4 (goto 25)
+   21 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["detail"]
+   22 [-]: GETTABLE  R2 R2 K6     ; R2 := R2["mac"]
+   23 [-]: EQ        0 R2 K0      ; if R2 == nil then goto 25 else goto 31
+   24 [-]: JMP       6            ; PC += 6 (goto 31)
+   25 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   26 [-]: GETTABLE  R2 R2 K7     ; R2 := R2["print"]
+   27 [-]: LOADK     R3 K8        ; R3 := "invalid parameter."
+   28 [-]: CALL      R2 2 1       ;  := R2(R3)
+   29 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   30 [-]: RETURN    R2 2         ; return R2
+   31 [-]: GETGLOBAL R2 K9        ; R2 := _print_tbl
+   32 [-]: MOVE      R3 R0        ; R3 := R0
+   33 [-]: CALL      R2 2 1       ;  := R2(R3)
+   34 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+   35 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["id"]
+   36 [-]: SETTABLE  R1 K2 R2     ; R1["id"] := R2
+   37 [-]: GETTABLE  R2 R0 K10    ; R2 := R0["need_check"]
+   38 [-]: EQ        0 R2 K11     ; if R2 == true then goto 40 else goto 54
+   39 [-]: JMP       14           ; PC += 14 (goto 54)
+   40 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   41 [-]: SELF      R2 R2 K12    ; R3 := R2; R2 := R2["get"]
+   42 [-]: LOADK     R4 K13       ; R4 := "philips_hue"
+   43 [-]: GETTABLE  R5 R1 K2     ; R5 := R1["id"]
+   44 [-]: LOADK     R6 K4        ; R6 := "name"
+   45 [-]: CALL      R2 5 2       ; R2 := R2(R3 to R6)
+   46 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 48 else goto 54
+   47 [-]: JMP       6            ; PC += 6 (goto 54)
+   48 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   49 [-]: GETTABLE  R3 R3 K7     ; R3 := R3["print"]
+   50 [-]: LOADK     R4 K14       ; R4 := "No need to add this iot device."
+   51 [-]: CALL      R3 2 1       ;  := R3(R4)
+   52 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   53 [-]: RETURN    R3 2         ; return R3
+   54 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["detail"]
+   55 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["name"]
+   56 [-]: SETTABLE  R1 K4 R2     ; R1["name"] := R2
+   57 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["detail"]
+   58 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["linkKey"]
+   59 [-]: SETTABLE  R1 K5 R2     ; R1["linkKey"] := R2
+   60 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["detail"]
+   61 [-]: GETTABLE  R2 R2 K6     ; R2 := R2["mac"]
+   62 [-]: SETTABLE  R1 K6 R2     ; R1["mac"] := R2
+   63 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   64 [-]: SELF      R2 R2 K15    ; R3 := R2; R2 := R2["section"]
+   65 [-]: LOADK     R4 K13       ; R4 := "philips_hue"
+   66 [-]: LOADK     R5 K16       ; R5 := "huebridge"
+   67 [-]: GETTABLE  R6 R1 K2     ; R6 := R1["id"]
+   68 [-]: MOVE      R7 R1        ; R7 := R1
+   69 [-]: CALL      R2 6 2       ; R2 := R2(R3 to R7)
+   70 [-]: TEST      R2 1         ; if not R2 then goto 72 else goto 78
+   71 [-]: JMP       6            ; PC += 6 (goto 78)
+   72 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   73 [-]: GETTABLE  R3 R3 K7     ; R3 := R3["print"]
+   74 [-]: LOADK     R4 K17       ; R4 := "failed to set philips_hue uci."
+   75 [-]: CALL      R3 2 1       ;  := R3(R4)
+   76 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   77 [-]: RETURN    R3 2         ; return R3
+   78 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   79 [-]: SELF      R3 R3 K18    ; R4 := R3; R3 := R3["commit"]
+   80 [-]: LOADK     R5 K13       ; R5 := "philips_hue"
+   81 [-]: CALL      R3 3 2       ; R3 := R3(R4 to R5)
+   82 [-]: MOVE      R2 R3        ; R2 := R3
+   83 [-]: TEST      R2 1         ; if not R2 then goto 85 else goto 91
+   84 [-]: JMP       6            ; PC += 6 (goto 91)
+   85 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   86 [-]: GETTABLE  R3 R3 K7     ; R3 := R3["print"]
+   87 [-]: LOADK     R4 K19       ; R4 := "failed to commit philips_hue uci."
+   88 [-]: CALL      R3 2 1       ;  := R3(R4)
+   89 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   90 [-]: RETURN    R3 2         ; return R3
+   91 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   92 [-]: RETURN    R3 2         ; return R3
+   93 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 69
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    2 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 4 else goto 23
+    3 [-]: JMP       19           ; PC += 19 (goto 23)
+    4 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+    5 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 7 else goto 23
+    6 [-]: JMP       16           ; PC += 16 (goto 23)
+    7 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+    8 [-]: GETTABLE  R3 R3 K2     ; R3 := R3["id"]
+    9 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 11 else goto 23
+   10 [-]: JMP       12           ; PC += 12 (goto 23)
+   11 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   12 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["module"]
+   13 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 15 else goto 23
+   14 [-]: JMP       8            ; PC += 8 (goto 23)
+   15 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   16 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["category"]
+   17 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 19 else goto 23
+   18 [-]: JMP       4            ; PC += 4 (goto 23)
+   19 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   20 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["subcategory"]
+   21 [-]: EQ        0 R3 K0      ; if R3 == nil then goto 23 else goto 29
+   22 [-]: JMP       6            ; PC += 6 (goto 29)
+   23 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   24 [-]: GETTABLE  R3 R3 K6     ; R3 := R3["print"]
+   25 [-]: LOADK     R4 K7        ; R4 := "invalid fixed parameter."
+   26 [-]: CALL      R3 2 1       ;  := R3(R4)
+   27 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   28 [-]: RETURN    R3 2         ; return R3
+   29 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 31 else goto 54
+   30 [-]: JMP       23           ; PC += 23 (goto 54)
+   31 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   32 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 34 else goto 54
+   33 [-]: JMP       20           ; PC += 20 (goto 54)
+   34 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   35 [-]: GETTABLE  R3 R3 K9     ; R3 := R3["bridgeId"]
+   36 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 38 else goto 54
+   37 [-]: JMP       16           ; PC += 16 (goto 54)
+   38 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   39 [-]: GETTABLE  R3 R3 K10    ; R3 := R3["url"]
+   40 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 42 else goto 54
+   41 [-]: JMP       12           ; PC += 12 (goto 54)
+   42 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   43 [-]: GETTABLE  R3 R3 K11    ; R3 := R3["uniqueid"]
+   44 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 46 else goto 54
+   45 [-]: JMP       8            ; PC += 8 (goto 54)
+   46 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   47 [-]: GETTABLE  R3 R3 K12    ; R3 := R3["model"]
+   48 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 50 else goto 54
+   49 [-]: JMP       4            ; PC += 4 (goto 54)
+   50 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   51 [-]: GETTABLE  R3 R3 K13    ; R3 := R3["name"]
+   52 [-]: EQ        0 R3 K0      ; if R3 == nil then goto 54 else goto 60
+   53 [-]: JMP       6            ; PC += 6 (goto 60)
+   54 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   55 [-]: GETTABLE  R3 R3 K6     ; R3 := R3["print"]
+   56 [-]: LOADK     R4 K14       ; R4 := "invalid detail parameter."
+   57 [-]: CALL      R3 2 1       ;  := R3(R4)
+   58 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   59 [-]: RETURN    R3 2         ; return R3
+   60 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   61 [-]: GETTABLE  R3 R3 K2     ; R3 := R3["id"]
+   62 [-]: SETTABLE  R2 K2 R3     ; R2["id"] := R3
+   63 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   64 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["module"]
+   65 [-]: SETTABLE  R2 K3 R3     ; R2["module"] := R3
+   66 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   67 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["category"]
+   68 [-]: SETTABLE  R2 K4 R3     ; R2["category"] := R3
+   69 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   70 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["subcategory"]
+   71 [-]: SETTABLE  R2 K5 R3     ; R2["subcategory"] := R3
+   72 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   73 [-]: GETTABLE  R3 R3 K9     ; R3 := R3["bridgeId"]
+   74 [-]: SETTABLE  R2 K9 R3     ; R2["bridgeId"] := R3
+   75 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   76 [-]: GETTABLE  R3 R3 K10    ; R3 := R3["url"]
+   77 [-]: SETTABLE  R2 K10 R3    ; R2["url"] := R3
+   78 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   79 [-]: GETTABLE  R3 R3 K11    ; R3 := R3["uniqueid"]
+   80 [-]: SETTABLE  R2 K11 R3    ; R2["uniqueid"] := R3
+   81 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   82 [-]: GETTABLE  R3 R3 K12    ; R3 := R3["model"]
+   83 [-]: SETTABLE  R2 K12 R3    ; R2["model"] := R3
+   84 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   85 [-]: GETTABLE  R3 R3 K13    ; R3 := R3["name"]
+   86 [-]: SETTABLE  R2 K13 R3    ; R2["name"] := R3
+   87 [-]: SETTABLE  R2 K15 K16   ; R2["spaceId"] := Unknown_Type_Error
+   88 [-]: SETTABLE  R2 K17 K18   ; R2["bindStatus"] := "binded"
+   89 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   90 [-]: SELF      R3 R3 K19    ; R4 := R3; R3 := R3["section"]
+   91 [-]: LOADK     R5 K20       ; R5 := "philips_hue"
+   92 [-]: LOADK     R6 K21       ; R6 := "light"
+   93 [-]: GETTABLE  R7 R2 K2     ; R7 := R2["id"]
+   94 [-]: MOVE      R8 R2        ; R8 := R2
+   95 [-]: CALL      R3 6 2       ; R3 := R3(R4 to R8)
+   96 [-]: TEST      R3 1         ; if not R3 then goto 98 else goto 104
+   97 [-]: JMP       6            ; PC += 6 (goto 104)
+   98 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   99 [-]: GETTABLE  R4 R4 K6     ; R4 := R4["print"]
+  100 [-]: LOADK     R5 K22       ; R5 := "failed to set philips_hue uci."
+  101 [-]: CALL      R4 2 1       ;  := R4(R5)
+  102 [-]: LOADBOOL  R4 0 0       ; R4 := false
+  103 [-]: RETURN    R4 2         ; return R4
+  104 [-]: GETUPVAL  R4 U1        ; R4 := U1
+  105 [-]: SELF      R4 R4 K23    ; R5 := R4; R4 := R4["commit"]
+  106 [-]: LOADK     R6 K20       ; R6 := "philips_hue"
+  107 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+  108 [-]: MOVE      R3 R4        ; R3 := R4
+  109 [-]: TEST      R3 1         ; if not R3 then goto 111 else goto 117
+  110 [-]: JMP       6            ; PC += 6 (goto 117)
+  111 [-]: GETUPVAL  R4 U0        ; R4 := U0
+  112 [-]: GETTABLE  R4 R4 K6     ; R4 := R4["print"]
+  113 [-]: LOADK     R5 K24       ; R5 := "failed to commit philips_hue uci."
+  114 [-]: CALL      R4 2 1       ;  := R4(R5)
+  115 [-]: LOADBOOL  R4 0 0       ; R4 := false
+  116 [-]: RETURN    R4 2         ; return R4
+  117 [-]: LOADBOOL  R4 1 0       ; R4 := true
+  118 [-]: RETURN    R4 2         ; return R4
+  119 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 112
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    2 [-]: LOADK     R3 K0        ; R3 := Unknown_Type_Error
+    3 [-]: EQ        1 R0 K1      ; if R0 ~= nil then goto 5 else goto 12
+    4 [-]: JMP       7            ; PC += 7 (goto 12)
+    5 [-]: GETTABLE  R4 R0 K2     ; R4 := R0["fixed"]
+    6 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 8 else goto 12
+    7 [-]: JMP       4            ; PC += 4 (goto 12)
+    8 [-]: GETTABLE  R4 R0 K2     ; R4 := R0["fixed"]
+    9 [-]: GETTABLE  R4 R4 K3     ; R4 := R4["id"]
+   10 [-]: EQ        0 R4 K1      ; if R4 == nil then goto 12 else goto 18
+   11 [-]: JMP       6            ; PC += 6 (goto 18)
+   12 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   13 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["print"]
+   14 [-]: LOADK     R5 K5        ; R5 := "invalid fixed parameter."
+   15 [-]: CALL      R4 2 1       ;  := R4(R5)
+   16 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   17 [-]: RETURN    R4 2         ; return R4
+   18 [-]: GETTABLE  R4 R0 K2     ; R4 := R0["fixed"]
+   19 [-]: GETTABLE  R4 R4 K3     ; R4 := R4["id"]
+   20 [-]: SETTABLE  R2 K3 R4     ; R2["id"] := R4
+   21 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   22 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 24 else goto 40
+   23 [-]: JMP       16           ; PC += 16 (goto 40)
+   24 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   25 [-]: GETTABLE  R4 R4 K7     ; R4 := R4["spaceId"]
+   26 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 28 else goto 40
+   27 [-]: JMP       12           ; PC += 12 (goto 40)
+   28 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   29 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["print"]
+   30 [-]: LOADK     R5 K8        ; R5 := "new spaceid = "
+   31 [-]: GETTABLE  R6 R0 K6     ; R6 := R0["detail"]
+   32 [-]: GETTABLE  R6 R6 K7     ; R6 := R6["spaceId"]
+   33 [-]: CONCAT    R5 R5 R6     ; R5 := concat(R5 to R6)
+   34 [-]: CALL      R4 2 1       ;  := R4(R5)
+   35 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   36 [-]: GETTABLE  R4 R4 K7     ; R4 := R4["spaceId"]
+   37 [-]: SETTABLE  R2 K7 R4     ; R2["spaceId"] := R4
+   38 [-]: SETTABLE  R2 K9 K10    ; R2["bindStatus"] := "binded"
+   39 [-]: LOADK     R3 K11       ; R3 := Unknown_Type_Error
+   40 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   41 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 43 else goto 51
+   42 [-]: JMP       8            ; PC += 8 (goto 51)
+   43 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   44 [-]: GETTABLE  R4 R4 K12    ; R4 := R4["name"]
+   45 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 47 else goto 51
+   46 [-]: JMP       4            ; PC += 4 (goto 51)
+   47 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   48 [-]: GETTABLE  R4 R4 K12    ; R4 := R4["name"]
+   49 [-]: SETTABLE  R2 K12 R4    ; R2["name"] := R4
+   50 [-]: LOADK     R3 K11       ; R3 := Unknown_Type_Error
+   51 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   52 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 54 else goto 62
+   53 [-]: JMP       8            ; PC += 8 (goto 62)
+   54 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   55 [-]: GETTABLE  R4 R4 K13    ; R4 := R4["alexa_enable"]
+   56 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 58 else goto 62
+   57 [-]: JMP       4            ; PC += 4 (goto 62)
+   58 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   59 [-]: GETTABLE  R4 R4 K13    ; R4 := R4["alexa_enable"]
+   60 [-]: SETTABLE  R2 K13 R4    ; R2["alexa_enable"] := R4
+   61 [-]: LOADK     R3 K11       ; R3 := Unknown_Type_Error
+   62 [-]: EQ        0 R3 K11     ; if R3 == Unknown_Type_Error then goto 64 else goto 92
+   63 [-]: JMP       28           ; PC += 28 (goto 92)
+   64 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   65 [-]: SELF      R4 R4 K14    ; R5 := R4; R4 := R4["section"]
+   66 [-]: LOADK     R6 K15       ; R6 := "philips_hue"
+   67 [-]: LOADK     R7 K16       ; R7 := "light"
+   68 [-]: GETTABLE  R8 R2 K3     ; R8 := R2["id"]
+   69 [-]: MOVE      R9 R2        ; R9 := R2
+   70 [-]: CALL      R4 6 2       ; R4 := R4(R5 to R9)
+   71 [-]: TEST      R4 1         ; if not R4 then goto 73 else goto 79
+   72 [-]: JMP       6            ; PC += 6 (goto 79)
+   73 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   74 [-]: GETTABLE  R5 R5 K4     ; R5 := R5["print"]
+   75 [-]: LOADK     R6 K17       ; R6 := "failed to set philips_hue uci."
+   76 [-]: CALL      R5 2 1       ;  := R5(R6)
+   77 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   78 [-]: RETURN    R5 2         ; return R5
+   79 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   80 [-]: SELF      R5 R5 K18    ; R6 := R5; R5 := R5["commit"]
+   81 [-]: LOADK     R7 K15       ; R7 := "philips_hue"
+   82 [-]: CALL      R5 3 2       ; R5 := R5(R6 to R7)
+   83 [-]: MOVE      R4 R5        ; R4 := R5
+   84 [-]: TEST      R4 1         ; if not R4 then goto 86 else goto 92
+   85 [-]: JMP       6            ; PC += 6 (goto 92)
+   86 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   87 [-]: GETTABLE  R5 R5 K4     ; R5 := R5["print"]
+   88 [-]: LOADK     R6 K19       ; R6 := "failed to commit philips_hue uci."
+   89 [-]: CALL      R5 2 1       ;  := R5(R6)
+   90 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   91 [-]: RETURN    R5 2         ; return R5
+   92 [-]: LOADBOOL  R4 1 0       ; R4 := true
+   93 [-]: RETURN    R4 2         ; return R4
+   94 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 157
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 13
+    1 [-]: JMP       11           ; PC += 11 (goto 13)
+    2 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    3 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 5 else goto 13
+    4 [-]: JMP       8            ; PC += 8 (goto 13)
+    5 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    6 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["id"]
+    7 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 9 else goto 13
+    8 [-]: JMP       4            ; PC += 4 (goto 13)
+    9 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+   10 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["category"]
+   11 [-]: EQ        0 R2 K0      ; if R2 == nil then goto 13 else goto 19
+   12 [-]: JMP       6            ; PC += 6 (goto 19)
+   13 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   14 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["print"]
+   15 [-]: LOADK     R3 K5        ; R3 := "invalid parameter."
+   16 [-]: CALL      R2 2 1       ;  := R2(R3)
+   17 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   18 [-]: RETURN    R2 2         ; return R2
+   19 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+   20 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["category"]
+   21 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   22 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["print"]
+   23 [-]: LOADK     R4 K6        ; R4 := "[hue]into addDev, category="
+   24 [-]: MOVE      R5 R2        ; R5 := R2
+   25 [-]: CONCAT    R4 R4 R5     ; R4 := concat(R4 to R5)
+   26 [-]: CALL      R3 2 1       ;  := R3(R4)
+   27 [-]: EQ        0 R2 K7      ; if R2 == "huebridge" then goto 29 else goto 34
+   28 [-]: JMP       5            ; PC += 5 (goto 34)
+   29 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   30 [-]: MOVE      R4 R0        ; R4 := R0
+   31 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   32 [-]: MOVE      R1 R3        ; R1 := R3
+   33 [-]: JMP       13           ; PC += 13 (goto 47)
+   34 [-]: EQ        0 R2 K8      ; if R2 == "light" then goto 36 else goto 41
+   35 [-]: JMP       5            ; PC += 5 (goto 41)
+   36 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   37 [-]: MOVE      R4 R0        ; R4 := R0
+   38 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   39 [-]: MOVE      R1 R3        ; R1 := R3
+   40 [-]: JMP       6            ; PC += 6 (goto 47)
+   41 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   42 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["print"]
+   43 [-]: LOADK     R4 K9        ; R4 := "Unknown category."
+   44 [-]: CALL      R3 2 1       ;  := R3(R4)
+   45 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   46 [-]: RETURN    R3 2         ; return R3
+   47 [-]: RETURN    R1 2         ; return R1
+   48 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 181
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 9
+    1 [-]: JMP       7            ; PC += 7 (goto 9)
+    2 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    3 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 5 else goto 9
+    4 [-]: JMP       4            ; PC += 4 (goto 9)
+    5 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    6 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["id"]
+    7 [-]: EQ        0 R2 K0      ; if R2 == nil then goto 9 else goto 15
+    8 [-]: JMP       6            ; PC += 6 (goto 15)
+    9 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   10 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["print"]
+   11 [-]: LOADK     R3 K4        ; R3 := "invalid parameter."
+   12 [-]: CALL      R2 2 1       ;  := R2(R3)
+   13 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   14 [-]: RETURN    R2 2         ; return R2
+   15 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+   16 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["category"]
+   17 [-]: EQ        0 R2 K6      ; if R2 == "huebridge" then goto 19 else goto 25
+   18 [-]: JMP       6            ; PC += 6 (goto 25)
+   19 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   20 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["print"]
+   21 [-]: LOADK     R4 K7        ; R4 := "nothing to do..."
+   22 [-]: CALL      R3 2 1       ;  := R3(R4)
+   23 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   24 [-]: JMP       8            ; PC += 8 (goto 33)
+   25 [-]: EQ        0 R2 K8      ; if R2 == "light" then goto 27 else goto 32
+   26 [-]: JMP       5            ; PC += 5 (goto 32)
+   27 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   28 [-]: MOVE      R4 R0        ; R4 := R0
+   29 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   30 [-]: MOVE      R1 R3        ; R1 := R3
+   31 [-]: JMP       1            ; PC += 1 (goto 33)
+   32 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   33 [-]: RETURN    R1 2         ; return R1
+   34 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 203
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  14
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    2 [-]: LOADK     R3 K0        ; R3 := Unknown_Type_Error
+    3 [-]: LOADNIL   R4 R4        ; R4 := nil
+    4 [-]: EQ        1 R0 K1      ; if R0 ~= nil then goto 6 else goto 13
+    5 [-]: JMP       7            ; PC += 7 (goto 13)
+    6 [-]: GETTABLE  R5 R0 K2     ; R5 := R0["fixed"]
+    7 [-]: EQ        1 R5 K1      ; if R5 ~= nil then goto 9 else goto 13
+    8 [-]: JMP       4            ; PC += 4 (goto 13)
+    9 [-]: GETTABLE  R5 R0 K2     ; R5 := R0["fixed"]
+   10 [-]: GETTABLE  R5 R5 K3     ; R5 := R5["id"]
+   11 [-]: EQ        0 R5 K1      ; if R5 == nil then goto 13 else goto 15
+   12 [-]: JMP       2            ; PC += 2 (goto 15)
+   13 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   14 [-]: RETURN    R5 2         ; return R5
+   15 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   16 [-]: SELF      R5 R5 K4     ; R6 := R5; R5 := R5["delete"]
+   17 [-]: LOADK     R7 K5        ; R7 := "philips_hue"
+   18 [-]: GETTABLE  R8 R0 K2     ; R8 := R0["fixed"]
+   19 [-]: GETTABLE  R8 R8 K3     ; R8 := R8["id"]
+   20 [-]: CALL      R5 4 1       ;  := R5(R6 to R8)
+   21 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   22 [-]: SELF      R5 R5 K6     ; R6 := R5; R5 := R5["foreach"]
+   23 [-]: LOADK     R7 K5        ; R7 := "philips_hue"
+   24 [-]: LOADK     R8 K7        ; R8 := "light"
+   25 [-]: CLOSURE   R9 0         ; R9 := closure(Function #0_6_0)
+   26 [-]: MOVE      R0 R0        ; R0 := R0
+   27 [-]: GETUPVAL  R0 U1        ; R0 := U1
+   28 [-]: MOVE      R0 R1        ; R0 := R1
+   29 [-]: MOVE      R0 R2        ; R0 := R2
+   30 [-]: MOVE      R0 R3        ; R0 := R3
+   31 [-]: CALL      R5 5 1       ;  := R5(R6 to R9)
+   32 [-]: EQ        1 R3 K0      ; if R3 ~= Unknown_Type_Error then goto 34 else goto 56
+   33 [-]: JMP       22           ; PC += 22 (goto 56)
+   34 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   35 [-]: GETTABLE  R5 R5 K8     ; R5 := R5["print"]
+   36 [-]: LOADK     R6 K9        ; R6 := "delete device list is "
+   37 [-]: GETUPVAL  R7 U2        ; R7 := U2
+   38 [-]: GETTABLE  R7 R7 K10    ; R7 := R7["encode"]
+   39 [-]: MOVE      R8 R2        ; R8 := R2
+   40 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   41 [-]: CONCAT    R6 R6 R7     ; R6 := concat(R6 to R7)
+   42 [-]: CALL      R5 2 1       ;  := R5(R6)
+   43 [-]: GETUPVAL  R5 U3        ; R5 := U3
+   44 [-]: GETTABLE  R5 R5 K11    ; R5 := R5["iot_auto_remove_autoDevList"]
+   45 [-]: MOVE      R6 R2        ; R6 := R2
+   46 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   47 [-]: MOVE      R4 R5        ; R4 := R5
+   48 [-]: EQ        1 R4 K12     ; if R4 ~= true then goto 50 else goto 56
+   49 [-]: JMP       6            ; PC += 6 (goto 56)
+   50 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   51 [-]: GETTABLE  R5 R5 K8     ; R5 := R5["print"]
+   52 [-]: LOADK     R6 K13       ; R6 := "fail to delete automation rule"
+   53 [-]: CALL      R5 2 1       ;  := R5(R6)
+   54 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   55 [-]: RETURN    R5 2         ; return R5
+   56 [-]: GETGLOBAL R5 K14       ; R5 := ipairs
+   57 [-]: MOVE      R6 R1        ; R6 := R1
+   58 [-]: CALL      R5 2 4       ; R5 to R7 := R5(R6)
+   59 [-]: JMP       5            ; PC += 5 (goto 65)
+   60 [-]: GETUPVAL  R10 U0       ; R10 := U0
+   61 [-]: SELF      R10 R10 K4   ; R11 := R10; R10 := R10["delete"]
+   62 [-]: LOADK     R12 K5       ; R12 := "philips_hue"
+   63 [-]: GETTABLE  R13 R9 K3    ; R13 := R9["id"]
+   64 [-]: CALL      R10 4 1      ;  := R10(R11 to R13)
+   65 [-]: TFORLOOP  R5 2         ; R8 to R9 := R5(R6,R7); if R8 ~= nil then R7 := R8 else goto 67
+   66 [-]: JMP       -7           ; PC += -7 (goto 60)
+   67 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   68 [-]: SELF      R5 R5 K15    ; R6 := R5; R5 := R5["commit"]
+   69 [-]: LOADK     R7 K5        ; R7 := "philips_hue"
+   70 [-]: CALL      R5 3 2       ; R5 := R5(R6 to R7)
+   71 [-]: TEST      R5 1         ; if not R5 then goto 73 else goto 79
+   72 [-]: JMP       6            ; PC += 6 (goto 79)
+   73 [-]: GETUPVAL  R6 U1        ; R6 := U1
+   74 [-]: GETTABLE  R6 R6 K8     ; R6 := R6["print"]
+   75 [-]: LOADK     R7 K16       ; R7 := "failed to commit philips_hue uci."
+   76 [-]: CALL      R6 2 1       ;  := R6(R7)
+   77 [-]: LOADBOOL  R6 0 0       ; R6 := false
+   78 [-]: RETURN    R6 2         ; return R6
+   79 [-]: LOADBOOL  R6 1 0       ; R6 := true
+   80 [-]: RETURN    R6 2         ; return R6
+   81 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6_0
+; Defined at line: 215
+; #Upvalues:       5
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: MOVE      R1 R0        ; R1 := R0
+    1 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["bridgeId"]
+    2 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    3 [-]: GETTABLE  R3 R3 K1     ; R3 := R3["fixed"]
+    4 [-]: GETTABLE  R3 R3 K2     ; R3 := R3["id"]
+    5 [-]: EQ        0 R2 R3      ; if R2 == R3 then goto 7 else goto 38
+    6 [-]: JMP       31           ; PC += 31 (goto 38)
+    7 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    8 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    9 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["print"]
+   10 [-]: LOADK     R4 K4        ; R4 := "lightid="
+   11 [-]: GETTABLE  R5 R1 K2     ; R5 := R1["id"]
+   12 [-]: CONCAT    R4 R4 R5     ; R4 := concat(R4 to R5)
+   13 [-]: CALL      R3 2 1       ;  := R3(R4)
+   14 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   15 [-]: SETTABLE  R2 K1 R3     ; R2["fixed"] := R3
+   16 [-]: GETTABLE  R3 R2 K1     ; R3 := R2["fixed"]
+   17 [-]: GETTABLE  R4 R1 K2     ; R4 := R1["id"]
+   18 [-]: SETTABLE  R3 K2 R4     ; R3["id"] := R4
+   19 [-]: GETTABLE  R3 R2 K1     ; R3 := R2["fixed"]
+   20 [-]: GETTABLE  R4 R1 K5     ; R4 := R1["module"]
+   21 [-]: SETTABLE  R3 K5 R4     ; R3["module"] := R4
+   22 [-]: GETTABLE  R3 R2 K1     ; R3 := R2["fixed"]
+   23 [-]: GETTABLE  R4 R1 K6     ; R4 := R1["category"]
+   24 [-]: SETTABLE  R3 K6 R4     ; R3["category"] := R4
+   25 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   26 [-]: GETUPVAL  R4 U2        ; R4 := U2
+   27 [-]: LEN       R4 R4        ; R4 := #R4
+   28 [-]: ADD       R4 R4 K7     ; R4 := R4 + Unknown_Type_Error
+   29 [-]: SETTABLE  R3 R4 R1     ; R3[R4] := R1
+   30 [-]: GETUPVAL  R3 U3        ; R3 := U3
+   31 [-]: GETUPVAL  R4 U3        ; R4 := U3
+   32 [-]: LEN       R4 R4        ; R4 := #R4
+   33 [-]: ADD       R4 R4 K7     ; R4 := R4 + Unknown_Type_Error
+   34 [-]: SETTABLE  R3 R4 R2     ; R3[R4] := R2
+   35 [-]: GETUPVAL  R3 U4        ; R3 := U4
+   36 [-]: ADD       R3 R3 K7     ; R3 := R3 + Unknown_Type_Error
+   37 [-]: SETUPVAL  R3 U4        ; U4 := R3
+   38 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 253
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 9
+    1 [-]: JMP       7            ; PC += 7 (goto 9)
+    2 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+    3 [-]: EQ        1 R1 K0      ; if R1 ~= nil then goto 5 else goto 9
+    4 [-]: JMP       4            ; PC += 4 (goto 9)
+    5 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+    6 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["id"]
+    7 [-]: EQ        0 R1 K0      ; if R1 == nil then goto 9 else goto 11
+    8 [-]: JMP       2            ; PC += 2 (goto 11)
+    9 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   10 [-]: RETURN    R1 2         ; return R1
+   11 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   12 [-]: SELF      R1 R1 K3     ; R2 := R1; R1 := R1["delete"]
+   13 [-]: LOADK     R3 K4        ; R3 := "philips_hue"
+   14 [-]: GETTABLE  R4 R0 K1     ; R4 := R0["fixed"]
+   15 [-]: GETTABLE  R4 R4 K2     ; R4 := R4["id"]
+   16 [-]: CALL      R1 4 1       ;  := R1(R2 to R4)
+   17 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   18 [-]: SELF      R1 R1 K5     ; R2 := R1; R1 := R1["commit"]
+   19 [-]: LOADK     R3 K4        ; R3 := "philips_hue"
+   20 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+   21 [-]: TEST      R1 1         ; if not R1 then goto 23 else goto 29
+   22 [-]: JMP       6            ; PC += 6 (goto 29)
+   23 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   24 [-]: GETTABLE  R2 R2 K6     ; R2 := R2["print"]
+   25 [-]: LOADK     R3 K7        ; R3 := "failed to commit philips_hue uci."
+   26 [-]: CALL      R2 2 1       ;  := R2(R3)
+   27 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   28 [-]: RETURN    R2 2         ; return R2
+   29 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   30 [-]: RETURN    R2 2         ; return R2
+   31 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_8
+; Defined at line: 270
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 13
+    1 [-]: JMP       11           ; PC += 11 (goto 13)
+    2 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+    3 [-]: EQ        1 R1 K0      ; if R1 ~= nil then goto 5 else goto 13
+    4 [-]: JMP       8            ; PC += 8 (goto 13)
+    5 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+    6 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["id"]
+    7 [-]: EQ        1 R1 K0      ; if R1 ~= nil then goto 9 else goto 13
+    8 [-]: JMP       4            ; PC += 4 (goto 13)
+    9 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+   10 [-]: GETTABLE  R1 R1 K3     ; R1 := R1["category"]
+   11 [-]: EQ        0 R1 K0      ; if R1 == nil then goto 13 else goto 19
+   12 [-]: JMP       6            ; PC += 6 (goto 19)
+   13 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   14 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["print"]
+   15 [-]: LOADK     R2 K5        ; R2 := "paramter is missing."
+   16 [-]: CALL      R1 2 1       ;  := R1(R2)
+   17 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   18 [-]: RETURN    R1 2         ; return R1
+   19 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+   20 [-]: GETTABLE  R1 R1 K3     ; R1 := R1["category"]
+   21 [-]: EQ        0 R1 K6      ; if R1 == "huebridge" then goto 23 else goto 28
+   22 [-]: JMP       5            ; PC += 5 (goto 28)
+   23 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   24 [-]: MOVE      R3 R0        ; R3 := R0
+   25 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   26 [-]: SETGLOBAL R2 K7        ; res := R2
+   27 [-]: JMP       9            ; PC += 9 (goto 37)
+   28 [-]: EQ        0 R1 K8      ; if R1 == "light" then goto 30 else goto 35
+   29 [-]: JMP       5            ; PC += 5 (goto 35)
+   30 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   31 [-]: MOVE      R3 R0        ; R3 := R0
+   32 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   33 [-]: SETGLOBAL R2 K7        ; res := R2
+   34 [-]: JMP       2            ; PC += 2 (goto 37)
+   35 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   36 [-]: SETGLOBAL R2 K7        ; res := R2
+   37 [-]: GETGLOBAL R2 K7        ; R2 := res
+   38 [-]: RETURN    R2 2         ; return R2
+   39 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_9
+; Defined at line: 291
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 13
+    1 [-]: JMP       11           ; PC += 11 (goto 13)
+    2 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+    3 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 5 else goto 13
+    4 [-]: JMP       8            ; PC += 8 (goto 13)
+    5 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+    6 [-]: GETTABLE  R3 R3 K2     ; R3 := R3["id"]
+    7 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 9 else goto 13
+    8 [-]: JMP       4            ; PC += 4 (goto 13)
+    9 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   10 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["category"]
+   11 [-]: EQ        0 R3 K0      ; if R3 == nil then goto 13 else goto 19
+   12 [-]: JMP       6            ; PC += 6 (goto 19)
+   13 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   14 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["print"]
+   15 [-]: LOADK     R4 K5        ; R4 := "invalid parameter."
+   16 [-]: CALL      R3 2 1       ;  := R3(R4)
+   17 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   18 [-]: RETURN    R3 2         ; return R3
+   19 [-]: MOVE      R1 R0        ; R1 := R0
+   20 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   21 [-]: SETTABLE  R1 K6 R3     ; R1["detail"] := R3
+   22 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   23 [-]: SELF      R3 R3 K7     ; R4 := R3; R3 := R3["foreach"]
+   24 [-]: LOADK     R5 K8        ; R5 := "philips_hue"
+   25 [-]: LOADK     R6 K9        ; R6 := "light"
+   26 [-]: CLOSURE   R7 0         ; R7 := closure(Function #0_9_0)
+   27 [-]: MOVE      R0 R2        ; R0 := R2
+   28 [-]: MOVE      R0 R0        ; R0 := R0
+   29 [-]: MOVE      R0 R1        ; R0 := R1
+   30 [-]: CALL      R3 5 1       ;  := R3(R4 to R7)
+   31 [-]: RETURN    R1 2         ; return R1
+   32 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_9_0
+; Defined at line: 304
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: TEST      R1 1         ; if not R1 then goto 3 else goto 19
+    2 [-]: JMP       16           ; PC += 16 (goto 19)
+    3 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    4 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["fixed"]
+    5 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["id"]
+    6 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["id"]
+    7 [-]: EQ        0 R1 R2      ; if R1 == R2 then goto 9 else goto 19
+    8 [-]: JMP       10           ; PC += 10 (goto 19)
+    9 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   10 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["detail"]
+   11 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["name"]
+   12 [-]: SETTABLE  R1 K3 R2     ; R1["name"] := R2
+   13 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   14 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["detail"]
+   15 [-]: GETTABLE  R2 R0 K4     ; R2 := R0["spaceId"]
+   16 [-]: SETTABLE  R1 K4 R2     ; R1["spaceId"] := R2
+   17 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   18 [-]: SETUPVAL  R1 U0        ; U0 := R1
+   19 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_10
+; Defined at line: 316
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["foreach"]
+    3 [-]: LOADK     R3 K1        ; R3 := "philips_hue"
+    4 [-]: LOADK     R4 K2        ; R4 := "light"
+    5 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_10_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    8 [-]: RETURN    R0 2         ; return R0
+    9 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_10_0
+; Defined at line: 320
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    2 [-]: SETTABLE  R1 K0 R2     ; R1["fixed"] := R2
+    3 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    4 [-]: SETTABLE  R1 K1 R2     ; R1["detail"] := R2
+    5 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["fixed"]
+    6 [-]: GETTABLE  R3 R0 K2     ; R3 := R0["id"]
+    7 [-]: SETTABLE  R2 K2 R3     ; R2["id"] := R3
+    8 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["fixed"]
+    9 [-]: SETTABLE  R2 K3 K4     ; R2["module"] := "hue"
+   10 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["fixed"]
+   11 [-]: GETTABLE  R3 R0 K5     ; R3 := R0["category"]
+   12 [-]: SETTABLE  R2 K5 R3     ; R2["category"] := R3
+   13 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["fixed"]
+   14 [-]: GETGLOBAL R3 K7        ; R3 := tonumber
+   15 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["subcategory"]
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: SETTABLE  R2 K6 R3     ; R2["subcategory"] := R3
+   18 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["detail"]
+   19 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["name"]
+   20 [-]: SETTABLE  R2 K8 R3     ; R2["name"] := R3
+   21 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["detail"]
+   22 [-]: SETTABLE  R2 K9 K10    ; R2["isOnline"] := "online"
+   23 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["detail"]
+   24 [-]: GETTABLE  R3 R0 K11    ; R3 := R0["model"]
+   25 [-]: SETTABLE  R2 K11 R3    ; R2["model"] := R3
+   26 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["detail"]
+   27 [-]: GETTABLE  R3 R0 K12    ; R3 := R0["spaceId"]
+   28 [-]: SETTABLE  R2 K12 R3    ; R2["spaceId"] := R3
+   29 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["detail"]
+   30 [-]: GETGLOBAL R3 K7        ; R3 := tonumber
+   31 [-]: GETTABLE  R4 R0 K13    ; R4 := R0["alexa_enable"]
+   32 [-]: TEST      R4 1         ; if not R4 then goto 34 else goto 35
+   33 [-]: JMP       1            ; PC += 1 (goto 35)
+   34 [-]: LOADK     R4 K14       ; R4 := "1"
+   35 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   36 [-]: SETTABLE  R2 K13 R3    ; R2["alexa_enable"] := R3
+   37 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   38 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   39 [-]: LEN       R3 R3        ; R3 := #R3
+   40 [-]: ADD       R3 R3 K15    ; R3 := R3 + Unknown_Type_Error
+   41 [-]: SETTABLE  R2 R3 R1     ; R2[R3] := R1
+   42 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_11
+; Defined at line: 341
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 3 else goto 17
+    2 [-]: JMP       14           ; PC += 14 (goto 17)
+    3 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    4 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 6 else goto 17
+    5 [-]: JMP       11           ; PC += 11 (goto 17)
+    6 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    7 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["id"]
+    8 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 10 else goto 17
+    9 [-]: JMP       7            ; PC += 7 (goto 17)
+   10 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["detail"]
+   11 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 13 else goto 17
+   12 [-]: JMP       4            ; PC += 4 (goto 17)
+   13 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["detail"]
+   14 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["spaceId"]
+   15 [-]: EQ        0 R2 K0      ; if R2 == nil then goto 17 else goto 23
+   16 [-]: JMP       6            ; PC += 6 (goto 23)
+   17 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   18 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["print"]
+   19 [-]: LOADK     R3 K6        ; R3 := "paramter is missing."
+   20 [-]: CALL      R2 2 1       ;  := R2(R3)
+   21 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   22 [-]: RETURN    R2 2         ; return R2
+   23 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   24 [-]: MOVE      R3 R0        ; R3 := R0
+   25 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   26 [-]: MOVE      R1 R2        ; R1 := R2
+   27 [-]: RETURN    R1 2         ; return R1
+   28 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_12
+; Defined at line: 352
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: LOADK     R0 K0        ; R0 := Unknown_Type_Error
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K1     ; R2 := R1; R1 := R1["foreach"]
+    3 [-]: LOADK     R3 K2        ; R3 := "philips_hue"
+    4 [-]: LOADK     R4 K3        ; R4 := "light"
+    5 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_12_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["print"]
+   10 [-]: LOADK     R2 K5        ; R2 := "count = "
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+   13 [-]: CALL      R1 2 1       ;  := R1(R2)
+   14 [-]: RETURN    R0 2         ; return R0
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_12_0
+; Defined at line: 356
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["category"]
+    1 [-]: EQ        0 R1 K1      ; if R1 == "light" then goto 3 else goto 6
+    2 [-]: JMP       3            ; PC += 3 (goto 6)
+    3 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    4 [-]: ADD       R1 R1 K2     ; R1 := R1 + Unknown_Type_Error
+    5 [-]: SETUPVAL  R1 U0        ; U0 := R1
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_13
+; Defined at line: 366
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: LOADK     R0 K0        ; R0 := Unknown_Type_Error
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K1     ; R2 := R1; R1 := R1["foreach"]
+    3 [-]: LOADK     R3 K2        ; R3 := "philips_hue"
+    4 [-]: LOADK     R4 K3        ; R4 := "huebridge"
+    5 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_13_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["print"]
+   10 [-]: LOADK     R2 K5        ; R2 := "count = "
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+   13 [-]: CALL      R1 2 1       ;  := R1(R2)
+   14 [-]: RETURN    R0 2         ; return R0
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_13_0
+; Defined at line: 370
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: ADD       R1 R1 K0     ; R1 := R1 + Unknown_Type_Error
+    2 [-]: SETUPVAL  R1 U0        ; U0 := R1
+    3 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_14
+; Defined at line: 378
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: LOADK     R0 K0        ; R0 := Unknown_Type_Error
+    1 [-]: GETGLOBAL R1 K1        ; R1 := pairs
+    2 [-]: GETGLOBAL R2 K2        ; R2 := iot_hue_getCategoryCount
+    3 [-]: CALL      R1 2 4       ; R1 to R3 := R1(R2)
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: MOVE      R6 R5        ; R6 := R5
+    6 [-]: CALL      R6 1 2       ; R6 := R6()
+    7 [-]: ADD       R0 R0 R6     ; R0 := R0 + R6
+    8 [-]: TFORLOOP  R1 2         ; R4 to R5 := R1(R2,R3); if R4 ~= nil then R3 := R4 else goto 10
+    9 [-]: JMP       -5           ; PC += -5 (goto 5)
+   10 [-]: RETURN    R0 2         ; return R0
+   11 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_15
+; Defined at line: 518
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["foreach"]
+    3 [-]: LOADK     R3 K1        ; R3 := "philips_hue"
+    4 [-]: LOADK     R4 K2        ; R4 := "huebridge"
+    5 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_15_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    8 [-]: GETGLOBAL R1 K3        ; R1 := _print_tbl
+    9 [-]: MOVE      R2 R0        ; R2 := R0
+   10 [-]: CALL      R1 2 1       ;  := R1(R2)
+   11 [-]: RETURN    R0 2         ; return R0
+   12 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_15_0
+; Defined at line: 522
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["mac"]
+    2 [-]: SELF      R2 R2 K1     ; R3 := R2; R2 := R2["upper"]
+    3 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    4 [-]: SETTABLE  R1 K0 R2     ; R1["mac"] := R2
+    5 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    6 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    7 [-]: LEN       R3 R3        ; R3 := #R3
+    8 [-]: ADD       R3 R3 K2     ; R3 := R3 + Unknown_Type_Error
+    9 [-]: SETTABLE  R2 R3 R1     ; R2[R3] := R1
+   10 [-]: RETURN    R0 1         ; return 
+
+

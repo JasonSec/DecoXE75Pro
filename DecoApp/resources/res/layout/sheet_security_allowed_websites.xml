@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView android:id="@+id/list_scroll_view" android:paddingBottom="@dimen/tpds_card_view_spacing" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" app:layout_constraintTop_toTopOf="0">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.google.android.material.card.MaterialCardView android:id="@+id/text_file_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" app:layout_constraintTop_toTopOf="0" style="@style/Widget.TPDesign.CardView">
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/add_website_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemStartIcon="@drawable/mp_svg_add" app:itemStartIconTint="?attr/colorPrimary" app:itemStartIconTintMode="9" app:itemTitle="@string/security_whitelist_add" app:itemTitleTextColor="?attr/colorPrimary"/>
+            </com.google.android.material.card.MaterialCardView>
+            <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" app:layout_constraintTop_toBottomOf="@+id/text_file_cv" style="@style/Widget.TPDesign.CardView">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/web_list" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintTop_toTopOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+    <com.tplink.design.blank.TPBlankView android:id="@+id/blank_view" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@mipmap/mp_ill_list_empty" android:text="@string/security_web_approve_blank_tip" app:actionText="@string/security_whitelist_add" app:layout_constraintTop_toTopOf="0"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

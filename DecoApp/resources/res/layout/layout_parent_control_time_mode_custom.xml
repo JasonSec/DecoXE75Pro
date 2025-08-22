@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.CardView">
+    <LinearLayout android:orientation="vertical" android:id="@+id/custom_time_ll" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/sunday_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/parent_control_time_control_sunday"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/monday_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/parent_control_time_control_monday"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/tuesday_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/parent_control_time_control_tuesday"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/wednesday_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/parent_control_time_control_wednesday"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/thursday_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/parent_control_time_control_thursday"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/friday_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/parent_control_time_control_friday"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/saturday_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/parent_control_time_control_saturday"/>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

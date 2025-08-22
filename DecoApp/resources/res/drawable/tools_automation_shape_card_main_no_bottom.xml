@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tools_automation_divider_color_ec"/>
+            <corners android:topLeftRadius="@dimen/tools_automation_main_card_line_radius" android:topRightRadius="@dimen/tools_automation_main_card_line_radius" android:bottomLeftRadius="0dp" android:bottomRightRadius="0dp"/>
+        </shape>
+    </item>
+    <item android:left="@dimen/tools_automation_main_card_line_side_width" android:top="1dp" android:right="@dimen/tools_automation_main_card_line_side_width">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tools_white"/>
+            <corners android:topLeftRadius="@dimen/tools_automation_main_card_line_radius" android:topRightRadius="@dimen/tools_automation_main_card_line_radius" android:bottomLeftRadius="0dp" android:bottomRightRadius="0dp"/>
+        </shape>
+    </item>
+</layer-list>

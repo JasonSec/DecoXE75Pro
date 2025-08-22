@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item android:icon="@drawable/mp_svg_nav_settings" android:id="@+id/settings" android:visible="true" android:title="@string/action_settings" app:contentDescription="@string/action_settings" app:showAsAction="ifRoom"/>
+</menu>

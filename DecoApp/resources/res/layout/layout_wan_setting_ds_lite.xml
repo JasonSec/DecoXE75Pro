@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/tpds_card_view_spacing">
+    <TextView android:id="@+id/ds_lite_tip_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/tpds_card_view_spacing" android:text="@string/advanced_ipv4_wan_ds_lite_note" android:layout_marginStart="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginEnd="@dimen/tpds_card_view_tip_margin_horizontal" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/ds_lite_aftp_type_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/tpds_card_view_spacing" style="?attr/materialCardViewStyle">
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/ds_lite_aftp_type_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionChecked="true" app:itemActionMode="3" app:itemDivider="false" app:itemTitle="@string/advanced_ipv4_ds_lite_aftr_type"/>
+    </com.tplink.design.card.TPConstraintCardView>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/ds_lite_aftp_name_card" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/tpds_card_view_tip_spacing" style="?attr/materialCardViewStyle">
+        <com.tplink.design.text.TPTextField android:id="@+id/ds_lite_aftp_name_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/advanced_ipv4_ds_lite_aftr_name" app:placeholderText="@string/common_required"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</LinearLayout>

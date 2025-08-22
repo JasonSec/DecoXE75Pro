@@ -1,0 +1,27 @@
+#!/bin/sh /etc/rc.common
+
+START=89
+STOP=89
+
+PC_LIBDIR=/lib/parental_control
+. $PC_LIBDIR/core_check.sh
+
+start() {
+	local ret
+	ret=$(is_pctl_necessary)
+	if [ "$ret" == "0" ];then
+		echo "===cloud-report=== no need to start" > /dev/console
+		return
+	fi
+	
+	service_start /usr/sbin/cloud-report
+	
+	return 0
+}
+
+stop() {
+	service_stop /usr/sbin/cloud-report
+	
+	return 0
+}
+

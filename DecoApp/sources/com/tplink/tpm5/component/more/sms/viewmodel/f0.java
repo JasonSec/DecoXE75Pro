@@ -1,0 +1,17 @@
+package com.tplink.tpm5.component.more.sms.viewmodel;
+
+import ol.g;
+
+public final /* synthetic */ class f0 implements g {
+
+    /* renamed from: a  reason: collision with root package name */
+    public final /* synthetic */ s0 f65139a;
+
+    public /* synthetic */ f0(s0 s0Var) {
+        this.f65139a = s0Var;
+    }
+
+    public final void accept(Object obj) {
+        this.f65139a.N((Throwable) obj);
+    }
+}

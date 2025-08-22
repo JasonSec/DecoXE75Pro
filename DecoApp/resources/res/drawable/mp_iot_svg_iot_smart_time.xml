@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="40dp" android:width="40dp" android:viewportWidth="40" android:viewportHeight="40">
+    <path android:fillColor="@drawable/$mp_iot_svg_iot_smart_time__0" android:pathData="M20,20m-13.5,0a13.5,13.5 0,1 1,27 0a13.5,13.5 0,1 1,-27 0" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="#ffffff" android:pathData="M20,11.0018C20.5476,11.0018 20.9981,11.4782 21.0522,12.0116L21.0577,14.0769L21.0577,19.2884L25.7423,23.0792C26.1661,23.4222 26.2555,24.0253 25.9668,24.4733L25.8991,24.5668C25.5561,24.9906 24.9531,25.08 24.505,24.7913L24.4115,24.7236L19.3346,20.6148C19.1175,20.439 18.98,20.1858 18.949,19.9113L18.9423,19.7926L18.9423,12.0116C18.9423,11.4274 19.4159,11.0018 20,11.0018Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="0"/>
+</vector>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_10" style="?attr/materialCardViewStyle">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/operation_setting_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="3" app:itemDivider="false" app:itemTitle="@string/pppoe_advanced_optional_settings"/>
+    </com.google.android.material.card.MaterialCardView>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_16" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing" android:layout_marginRight="@dimen/tpds_all_dp_16" android:text="@string/pppoe_advanced_enable_illusion" android:layout_marginHorizontal="@dimen/tpds_all_dp_16" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/setting_cv" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_20" style="?attr/materialCardViewStyle">
+        <com.tplink.design.text.TPTextField android:id="@+id/service_name_tf" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/port_service_name" android:maxLength="31" app:layout_constraintTop_toTopOf="0"/>
+        <com.tplink.design.text.TPTextField android:id="@+id/server_name_tf" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/pppoe_advanced_server_name" android:maxLength="31" app:layout_constraintTop_toBottomOf="@+id/service_name_tf"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</LinearLayout>

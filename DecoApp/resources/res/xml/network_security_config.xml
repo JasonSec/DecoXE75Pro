@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <base-config cleartextTrafficPermitted="true"/>
+    <domain-config>
+        <domain includeSubdomains="true">api-homecare-cloud.i.tplinknbu.com
+        </domain>
+        <trust-anchors>
+            <certificates src="@raw/tp_cloud"/>
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

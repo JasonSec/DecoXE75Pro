@@ -1,0 +1,419 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/mobile_app/ga_info.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  19
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.mobile_app.ga_info"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.controller"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.model.sync"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.json"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.tools.debug"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "luci.model.link_detect"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: GETGLOBAL R5 K4        ; R5 := require
+   21 [-]: LOADK     R6 K10       ; R6 := "luci.model.app_cloudfirm"
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: GETGLOBAL R6 K4        ; R6 := require
+   24 [-]: LOADK     R7 K11       ; R7 := "luci.model.product"
+   25 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   26 [-]: GETGLOBAL R7 K4        ; R7 := require
+   27 [-]: LOADK     R8 K12       ; R8 := "luci.model.uci"
+   28 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   29 [-]: GETTABLE  R8 R7 K13    ; R8 := R7["cursor"]
+   30 [-]: CALL      R8 1 2       ; R8 := R8()
+   31 [-]: CLOSURE   R9 0         ; R9 := closure(Function #0_0)
+   32 [-]: MOVE      R0 R3        ; R0 := R3
+   33 [-]: CLOSURE   R10 1        ; R10 := closure(Function #0_1)
+   34 [-]: CLOSURE   R11 2        ; R11 := closure(Function #0_2)
+   35 [-]: MOVE      R0 R9        ; R0 := R9
+   36 [-]: MOVE      R0 R2        ; R0 := R2
+   37 [-]: MOVE      R0 R10       ; R0 := R10
+   38 [-]: CLOSURE   R12 3        ; R12 := closure(Function #0_3)
+   39 [-]: MOVE      R0 R1        ; R0 := R1
+   40 [-]: MOVE      R0 R6        ; R0 := R6
+   41 [-]: MOVE      R0 R4        ; R0 := R4
+   42 [-]: MOVE      R0 R11       ; R0 := R11
+   43 [-]: CLOSURE   R13 4        ; R13 := closure(Function #0_4)
+   44 [-]: MOVE      R0 R4        ; R0 := R4
+   45 [-]: MOVE      R0 R5        ; R0 := R5
+   46 [-]: MOVE      R0 R6        ; R0 := R6
+   47 [-]: CLOSURE   R14 5        ; R14 := closure(Function #0_5)
+   48 [-]: MOVE      R0 R8        ; R0 := R8
+   49 [-]: MOVE      R0 R6        ; R0 := R6
+   50 [-]: CLOSURE   R15 6        ; R15 := closure(Function #0_6)
+   51 [-]: MOVE      R0 R8        ; R0 := R8
+   52 [-]: MOVE      R0 R3        ; R0 := R3
+   53 [-]: MOVE      R0 R6        ; R0 := R6
+   54 [-]: NEWTABLE  R16 0 2      ; R16 := {} (size = 0,2)
+   55 [-]: NEWTABLE  R17 0 2      ; R17 := {} (size = 0,2)
+   56 [-]: NEWTABLE  R18 0 1      ; R18 := {} (size = 0,1)
+   57 [-]: SETTABLE  R18 K16 R14  ; R18["cb"] := R14
+   58 [-]: SETTABLE  R17 K15 R18  ; R17["read"] := R18
+   59 [-]: NEWTABLE  R18 0 1      ; R18 := {} (size = 0,1)
+   60 [-]: SETTABLE  R18 K16 R15  ; R18["cb"] := R15
+   61 [-]: SETTABLE  R17 K17 R18  ; R17["write"] := R18
+   62 [-]: SETTABLE  R16 K14 R17  ; R16["hw_ver"] := R17
+   63 [-]: NEWTABLE  R17 0 2      ; R17 := {} (size = 0,2)
+   64 [-]: NEWTABLE  R18 0 1      ; R18 := {} (size = 0,1)
+   65 [-]: SETTABLE  R18 K16 R12  ; R18["cb"] := R12
+   66 [-]: SETTABLE  R17 K19 R18  ; R17["get"] := R18
+   67 [-]: NEWTABLE  R18 0 1      ; R18 := {} (size = 0,1)
+   68 [-]: SETTABLE  R18 K16 R13  ; R18["cb"] := R13
+   69 [-]: SETTABLE  R17 K20 R18  ; R17["get_internal"] := R18
+   70 [-]: SETTABLE  R16 K18 R17  ; R16["status"] := R17
+   71 [-]: CLOSURE   R17 7        ; R17 := closure(Function #0_7)
+   72 [-]: MOVE      R0 R0        ; R0 := R0
+   73 [-]: MOVE      R0 R16       ; R0 := R16
+   74 [-]: SETGLOBAL R17 K21      ; dispatch := R17
+   75 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 13
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["print"]
+    2 [-]: LOADK     R2 K1        ; R2 := "ga_info.lua: "
+    3 [-]: GETGLOBAL R3 K2        ; R3 := tostring
+    4 [-]: MOVE      R4 R0        ; R4 := R0
+    5 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    6 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+    7 [-]: CALL      R1 2 1       ;  := R1(R2)
+    8 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 17
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["device_id"]
+    1 [-]: GETTABLE  R3 R1 K0     ; R3 := R1["device_id"]
+    2 [-]: LT        1 R2 R3      ; if R2 >= R3 then goto 4 else goto 5
+    3 [-]: JMP       1            ; PC += 1 (goto 5)
+    4 [-]: LOADBOOL  R2 0 1       ; R2 := false; goto 6
+    5 [-]: LOADBOOL  R2 1 0       ; R2 := true
+    6 [-]: RETURN    R2 2         ; return R2
+    7 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 21
+; #Upvalues:       3
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  14
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "ubus"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["connect"]
+    4 [-]: CALL      R1 1 2       ; R1 := R1()
+    5 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    6 [-]: GETGLOBAL R3 K4        ; R3 := tonumber
+    7 [-]: LOADK     R4 K5        ; R4 := Unknown_Type_Error
+    8 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    9 [-]: SETTABLE  R2 K3 R3     ; R2["opcode"] := R3
+   10 [-]: SETTABLE  R2 K6 K7     ; R2["target_type"] := "RE"
+   11 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   12 [-]: NEWTABLE  R4 0 0       ; R4 := {} (size = 0,0)
+   13 [-]: SETTABLE  R3 K8 R4     ; R3["params"] := R4
+   14 [-]: SETTABLE  R2 K9 R3     ; R2["data"] := R3
+   15 [-]: NEWTABLE  R4 0 0       ; R4 := {} (size = 0,0)
+   16 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   17 [-]: LOADK     R6 K10       ; R6 := "args: "
+   18 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   19 [-]: GETTABLE  R7 R7 K11    ; R7 := R7["encode"]
+   20 [-]: MOVE      R8 R2        ; R8 := R2
+   21 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   22 [-]: CONCAT    R6 R6 R7     ; R6 := concat(R6 to R7)
+   23 [-]: CALL      R5 2 1       ;  := R5(R6)
+   24 [-]: SELF      R5 R1 K12    ; R6 := R1; R5 := R1["call"]
+   25 [-]: LOADK     R7 K13       ; R7 := "sync"
+   26 [-]: LOADK     R8 K14       ; R8 := "request"
+   27 [-]: MOVE      R9 R2        ; R9 := R2
+   28 [-]: CALL      R5 5 2       ; R5 := R5(R6 to R9)
+   29 [-]: TEST      R5 0         ; if R5 then goto 31 else goto 34
+   30 [-]: JMP       3            ; PC += 3 (goto 34)
+   31 [-]: GETTABLE  R6 R5 K15    ; R6 := R5["success"]
+   32 [-]: TEST      R6 1         ; if not R6 then goto 34 else goto 38
+   33 [-]: JMP       4            ; PC += 4 (goto 38)
+   34 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   35 [-]: LOADK     R7 K16       ; R7 := "sync request error"
+   36 [-]: CALL      R6 2 1       ;  := R6(R7)
+   37 [-]: JMP       33           ; PC += 33 (goto 71)
+   38 [-]: GETTABLE  R6 R5 K15    ; R6 := R5["success"]
+   39 [-]: LT        0 R6 K17     ; if R6 < Unknown_Type_Error then goto 41 else goto 45
+   40 [-]: JMP       4            ; PC += 4 (goto 45)
+   41 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   42 [-]: LOADK     R7 K18       ; R7 := "sync request error."
+   43 [-]: CALL      R6 2 1       ;  := R6(R7)
+   44 [-]: JMP       26           ; PC += 26 (goto 71)
+   45 [-]: GETTABLE  R6 R5 K15    ; R6 := R5["success"]
+   46 [-]: LT        0 K17 R6     ; if Unknown_Type_Error < R6 then goto 48 else goto 71
+   47 [-]: JMP       23           ; PC += 23 (goto 71)
+   48 [-]: NEWTABLE  R6 0 0       ; R6 := {} (size = 0,0)
+   49 [-]: GETTABLE  R7 R5 K15    ; R7 := R5["success"]
+   50 [-]: EQ        0 R7 K19     ; if R7 == Unknown_Type_Error then goto 52 else goto 57
+   51 [-]: JMP       5            ; PC += 5 (goto 57)
+   52 [-]: LEN       R7 R6        ; R7 := #R6
+   53 [-]: ADD       R7 R7 K19    ; R7 := R7 + Unknown_Type_Error
+   54 [-]: GETTABLE  R8 R5 K9     ; R8 := R5["data"]
+   55 [-]: SETTABLE  R6 R7 R8     ; R6[R7] := R8
+   56 [-]: JMP       1            ; PC += 1 (goto 58)
+   57 [-]: GETTABLE  R6 R5 K9     ; R6 := R5["data"]
+   58 [-]: GETGLOBAL R7 K20       ; R7 := ipairs
+   59 [-]: MOVE      R8 R6        ; R8 := R6
+   60 [-]: CALL      R7 2 4       ; R7 to R9 := R7(R8)
+   61 [-]: JMP       7            ; PC += 7 (goto 69)
+   62 [-]: GETTABLE  R12 R11 K21  ; R12 := R11["result"]
+   63 [-]: TEST      R12 0        ; if R12 then goto 65 else goto 69
+   64 [-]: JMP       4            ; PC += 4 (goto 69)
+   65 [-]: LEN       R12 R4       ; R12 := #R4
+   66 [-]: ADD       R12 R12 K19  ; R12 := R12 + Unknown_Type_Error
+   67 [-]: GETTABLE  R13 R11 K21  ; R13 := R11["result"]
+   68 [-]: SETTABLE  R4 R12 R13   ; R4[R12] := R13
+   69 [-]: TFORLOOP  R7 2         ; R10 to R11 := R7(R8,R9); if R10 ~= nil then R9 := R10 else goto 71
+   70 [-]: JMP       -9           ; PC += -9 (goto 62)
+   71 [-]: LEN       R6 R4        ; R6 := #R4
+   72 [-]: LT        0 R6 K19     ; if R6 < Unknown_Type_Error then goto 74 else goto 75
+   73 [-]: JMP       1            ; PC += 1 (goto 75)
+   74 [-]: RETURN    R4 2         ; return R4
+   75 [-]: GETGLOBAL R6 K22       ; R6 := table
+   76 [-]: GETTABLE  R6 R6 K23    ; R6 := R6["sort"]
+   77 [-]: MOVE      R7 R4        ; R7 := R4
+   78 [-]: GETUPVAL  R8 U2        ; R8 := U2
+   79 [-]: CALL      R6 3 1       ;  := R6(R7 to R8)
+   80 [-]: RETURN    R4 2         ; return R4
+   81 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 59
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  19
+
+    0 [-]: NEWTABLE  R1 0 1       ; R1 := {} (size = 0,1)
+    1 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    2 [-]: SETTABLE  R1 K0 R2     ; R1["ga_info_list"] := R2
+    3 [-]: NEWTABLE  R2 0 1       ; R2 := {} (size = 0,1)
+    4 [-]: SETTABLE  R2 K1 K2     ; R2["name"] := "ActionEthernetPortUsage"
+    5 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+    6 [-]: GETUPVAL  R4 U0        ; R4 := U0
+    7 [-]: GETTABLE  R4 R4 K3     ; R4 := R4["read_group_info"]
+    8 [-]: CALL      R4 1 2       ; R4 := R4()
+    9 [-]: TEST      R4 0         ; if R4 then goto 11 else goto 17
+   10 [-]: JMP       6            ; PC += 6 (goto 17)
+   11 [-]: GETTABLE  R5 R4 K4     ; R5 := R4["gid"]
+   12 [-]: TEST      R5 0         ; if R5 then goto 14 else goto 17
+   13 [-]: JMP       3            ; PC += 3 (goto 17)
+   14 [-]: GETTABLE  R5 R4 K5     ; R5 := R4["role"]
+   15 [-]: EQ        1 R5 K6      ; if R5 ~= "AP" then goto 17 else goto 20
+   16 [-]: JMP       3            ; PC += 3 (goto 20)
+   17 [-]: LOADK     R5 K7        ; R5 := Unknown_Type_Error
+   18 [-]: LOADK     R6 K8        ; R6 := "invalid role"
+   19 [-]: RETURN    R5 3         ; return R5 to R6
+   20 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   21 [-]: GETTABLE  R5 R5 K9     ; R5 := R5["get_firm"]
+   22 [-]: LOADK     R6 K10       ; R6 := "MAC"
+   23 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   24 [-]: SELF      R6 R5 K11    ; R7 := R5; R6 := R5["gsub"]
+   25 [-]: LOADK     R8 K12       ; R8 := ":"
+   26 [-]: LOADK     R9 K13       ; R9 := "-"
+   27 [-]: CALL      R6 4 2       ; R6 := R6(R7 to R9)
+   28 [-]: MOVE      R5 R6        ; R5 := R6
+   29 [-]: GETUPVAL  R6 U2        ; R6 := U2
+   30 [-]: GETTABLE  R6 R6 K14    ; R6 := R6["get_eth_link_status"]
+   31 [-]: CALL      R6 1 3       ; R6 to R7 := R6()
+   32 [-]: GETGLOBAL R8 K15       ; R8 := require
+   33 [-]: LOADK     R9 K16       ; R9 := "luci.model.app_sysmode"
+   34 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   35 [-]: GETTABLE  R9 R8 K17    ; R9 := R8["get_sys_mode"]
+   36 [-]: CALL      R9 1 2       ; R9 := R9()
+   37 [-]: GETTABLE  R10 R9 K18   ; R10 := R9["mode"]
+   38 [-]: SETTABLE  R3 K18 R10   ; R3["mode"] := R10
+   39 [-]: SETTABLE  R3 K19 R6    ; R3["all"] := R6
+   40 [-]: GETUPVAL  R10 U2       ; R10 := U2
+   41 [-]: GETTABLE  R10 R10 K21  ; R10 := R10["get_eth_neigh_count"]
+   42 [-]: CALL      R10 1 2      ; R10 := R10()
+   43 [-]: SETTABLE  R3 K20 R10   ; R3["network"] := R10
+   44 [-]: GETUPVAL  R10 U3       ; R10 := U3
+   45 [-]: CALL      R10 1 2      ; R10 := R10()
+   46 [-]: NEWTABLE  R11 0 0      ; R11 := {} (size = 0,0)
+   47 [-]: GETGLOBAL R12 K22      ; R12 := ipairs
+   48 [-]: MOVE      R13 R10      ; R13 := R10
+   49 [-]: CALL      R12 2 4      ; R12 to R14 := R12(R13)
+   50 [-]: JMP       8            ; PC += 8 (goto 59)
+   51 [-]: NEWTABLE  R17 0 0      ; R17 := {} (size = 0,0)
+   52 [-]: GETTABLE  R18 R16 K24  ; R18 := R16["port_usage"]
+   53 [-]: SETTABLE  R17 K23 R18  ; R17["a"] := R18
+   54 [-]: GETTABLE  R18 R16 K26  ; R18 := R16["port_usage_for_deco_network"]
+   55 [-]: SETTABLE  R17 K25 R18  ; R17["n"] := R18
+   56 [-]: LEN       R18 R11      ; R18 := #R11
+   57 [-]: ADD       R18 R18 K27  ; R18 := R18 + Unknown_Type_Error
+   58 [-]: SETTABLE  R11 R18 R17  ; R11[R18] := R17
+   59 [-]: TFORLOOP  R12 2        ; R15 to R16 := R12(R13,R14); if R15 ~= nil then R14 := R15 else goto 61
+   60 [-]: JMP       -10          ; PC += -10 (goto 51)
+   61 [-]: SETTABLE  R3 K28 R11   ; R3["re_list"] := R11
+   62 [-]: SETTABLE  R2 K29 R3    ; R2["data"] := R3
+   63 [-]: GETTABLE  R12 R1 K0    ; R12 := R1["ga_info_list"]
+   64 [-]: GETTABLE  R13 R1 K0    ; R13 := R1["ga_info_list"]
+   65 [-]: LEN       R13 R13      ; R13 := #R13
+   66 [-]: ADD       R13 R13 K27  ; R13 := R13 + Unknown_Type_Error
+   67 [-]: SETTABLE  R12 R13 R2   ; R12[R13] := R2
+   68 [-]: RETURN    R1 2         ; return R1
+   69 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 99
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["get_eth_link_status"]
+    2 [-]: CALL      R1 1 3       ; R1 to R2 := R1()
+    3 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    4 [-]: GETTABLE  R3 R3 K1     ; R3 := R3["get_parent_mac"]
+    5 [-]: CALL      R3 1 2       ; R3 := R3()
+    6 [-]: NEWTABLE  R4 0 0       ; R4 := {} (size = 0,0)
+    7 [-]: SETTABLE  R4 K2 R1     ; R4["port_usage"] := R1
+    8 [-]: SETTABLE  R4 K3 K4     ; R4["port_usage_for_deco_network"] := Unknown_Type_Error
+    9 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   10 [-]: GETTABLE  R5 R5 K6     ; R5 := R5["get_firm"]
+   11 [-]: LOADK     R6 K7        ; R6 := "DEV_ID"
+   12 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   13 [-]: SETTABLE  R4 K5 R5     ; R4["device_id"] := R5
+   14 [-]: SETTABLE  R4 K8 R3     ; R4["parent_mac"] := R3
+   15 [-]: TEST      R2 0         ; if R2 then goto 17 else goto 21
+   16 [-]: JMP       4            ; PC += 4 (goto 21)
+   17 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   18 [-]: GETTABLE  R5 R5 K9     ; R5 := R5["get_eth_neigh_count"]
+   19 [-]: CALL      R5 1 2       ; R5 := R5()
+   20 [-]: SETTABLE  R4 K3 R5     ; R4["port_usage_for_deco_network"] := R5
+   21 [-]: RETURN    R4 2         ; return R4
+   22 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 115
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: SELF      R0 R0 K0     ; R1 := R0; R0 := R0["get"]
+    2 [-]: LOADK     R2 K1        ; R2 := "wifi"
+    3 [-]: LOADK     R3 K2        ; R3 := "ap"
+    4 [-]: LOADK     R4 K3        ; R4 := "factorymode"
+    5 [-]: CALL      R0 5 2       ; R0 := R0(R1 to R4)
+    6 [-]: TEST      R0 1         ; if not R0 then goto 8 else goto 9
+    7 [-]: JMP       1            ; PC += 1 (goto 9)
+    8 [-]: LOADK     R0 K4        ; R0 := Unknown_Type_Error
+    9 [-]: EQ        0 R0 K4      ; if R0 == Unknown_Type_Error then goto 11 else goto 14
+   10 [-]: JMP       3            ; PC += 3 (goto 14)
+   11 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   12 [-]: LOADK     R2 K5        ; R2 := "not factorymode "
+   13 [-]: RETURN    R1 3         ; return R1 to R2
+   14 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+   15 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   16 [-]: GETTABLE  R2 R2 K7     ; R2 := R2["get_firm"]
+   17 [-]: LOADK     R3 K8        ; R3 := "HW_VER"
+   18 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   19 [-]: SETTABLE  R1 K6 R2     ; R1["value"] := R2
+   20 [-]: GETTABLE  R2 R1 K6     ; R2 := R1["value"]
+   21 [-]: TEST      R2 1         ; if not R2 then goto 23 else goto 26
+   22 [-]: JMP       3            ; PC += 3 (goto 26)
+   23 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   24 [-]: LOADK     R3 K9        ; R3 := "falied to get hw_ver info"
+   25 [-]: RETURN    R2 3         ; return R2 to R3
+   26 [-]: RETURN    R1 2         ; return R1
+   27 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 131
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["get"]
+    2 [-]: LOADK     R3 K1        ; R3 := "wifi"
+    3 [-]: LOADK     R4 K2        ; R4 := "ap"
+    4 [-]: LOADK     R5 K3        ; R5 := "factorymode"
+    5 [-]: CALL      R1 5 2       ; R1 := R1(R2 to R5)
+    6 [-]: TEST      R1 1         ; if not R1 then goto 8 else goto 9
+    7 [-]: JMP       1            ; PC += 1 (goto 9)
+    8 [-]: LOADK     R1 K4        ; R1 := Unknown_Type_Error
+    9 [-]: EQ        0 R1 K4      ; if R1 == Unknown_Type_Error then goto 11 else goto 14
+   10 [-]: JMP       3            ; PC += 3 (goto 14)
+   11 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   12 [-]: LOADK     R3 K5        ; R3 := "not factorymode "
+   13 [-]: RETURN    R2 3         ; return R2 to R3
+   14 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   15 [-]: GETTABLE  R2 R2 K6     ; R2 := R2["print"]
+   16 [-]: LOADK     R3 K7        ; R3 := "### set_hw_ver ###"
+   17 [-]: CALL      R2 2 1       ;  := R2(R3)
+   18 [-]: TEST      R0 1         ; if not R0 then goto 20 else goto 22
+   19 [-]: JMP       2            ; PC += 2 (goto 22)
+   20 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   21 [-]: RETURN    R2 2         ; return R2
+   22 [-]: GETTABLE  R2 R0 K8     ; R2 := R0["name"]
+   23 [-]: EQ        0 R2 K9      ; if R2 == "hw_ver" then goto 25 else goto 31
+   24 [-]: JMP       6            ; PC += 6 (goto 31)
+   25 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   26 [-]: GETTABLE  R2 R2 K10    ; R2 := R2["set_productinfo"]
+   27 [-]: MOVE      R3 R0        ; R3 := R0
+   28 [-]: CALL      R2 2 1       ;  := R2(R3)
+   29 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   30 [-]: RETURN    R2 2         ; return R2
+   31 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 159
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+

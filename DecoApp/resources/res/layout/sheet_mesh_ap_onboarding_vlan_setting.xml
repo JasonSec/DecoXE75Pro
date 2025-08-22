@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:id="@+id/description_tv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_10" android:text="@string/quicksetup_ip_setting_unknown" android:layout_marginStart="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginEnd="@dimen/tpds_card_view_tip_margin_horizontal" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/vlan_switch_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" app:layout_constraintTop_toBottomOf="@+id/description_tv" style="?attr/materialCardViewStyle">
+            <com.tplink.design.list.TPSingleLineItemView android:id="@+id/vlan_switch_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="3" app:itemDivider="false" app:itemTitle="@string/quicksetup_vlan_setting_vlan"/>
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout android:orientation="vertical" android:id="@+id/vlan_detail_layout" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/vlan_switch_cv">
+            <com.google.android.material.card.MaterialCardView android:id="@+id/vlan_mode_cv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" style="?attr/materialCardViewStyle">
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/vlan_mode_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/quicksetup_vlan_setting_vlan_mode"/>
+            </com.google.android.material.card.MaterialCardView>
+            <include android:id="@+id/vlan_id_priority_layout_v2" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_16" android:layout_marginStart="@dimen/tpds_all_dp_16" android:layout_marginEnd="@dimen/tpds_all_dp_16" layout="@layout/layout_mesh_ap_onboarding_vlan_v2"/>
+            <include android:id="@+id/vlan_id_priority_layout_v3" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/layout_mesh_ap_onboarding_vlan_v3"/>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

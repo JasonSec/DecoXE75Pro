@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/time_spent_first_layout" android:layout_width="100dp" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+    <ImageView android:id="@+id/time_spent_icon" android:layout_width="55dp" android:layout_height="55dp" android:layout_centerHorizontal="true" app:srcCompat="@drawable/svg_fing_client_detail_other"/>
+    <TextView android:gravity="center" android:id="@+id/time_spent_owner_name" android:layout_width="70dp" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:maxLines="2" android:layout_below="@+id/time_spent_icon" android:layout_centerHorizontal="true" style="@style/Widget.TPDesign.TextView.Secondary.Subtitle1"/>
+    <TextView android:id="@+id/time_spent_time_tv_new" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_below="@+id/time_spent_owner_name" android:layout_centerHorizontal="true" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+</RelativeLayout>

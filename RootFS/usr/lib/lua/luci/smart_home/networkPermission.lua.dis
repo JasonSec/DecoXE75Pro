@@ -1,0 +1,641 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/smart_home/networkPermission.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  18
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.smart_home_controller"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K2        ; R2 := "luci.controller.admin.mobile_app.client"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    7 [-]: GETGLOBAL R3 K0        ; R3 := require
+    8 [-]: LOADK     R4 K3        ; R4 := "luci.tools.debug"
+    9 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   10 [-]: GETGLOBAL R4 K0        ; R4 := require
+   11 [-]: LOADK     R5 K4        ; R5 := "luci.json"
+   12 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   13 [-]: GETGLOBAL R5 K0        ; R5 := require
+   14 [-]: LOADK     R6 K5        ; R6 := "luci.model.app_clientmgmt"
+   15 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   16 [-]: GETGLOBAL R6 K0        ; R6 := require
+   17 [-]: LOADK     R7 K6        ; R7 := "luci.sys"
+   18 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   19 [-]: GETGLOBAL R7 K0        ; R7 := require
+   20 [-]: LOADK     R8 K7        ; R8 := "nixio"
+   21 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   22 [-]: GETGLOBAL R8 K0        ; R8 := require
+   23 [-]: LOADK     R9 K8        ; R9 := "luci.model.uci"
+   24 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   25 [-]: GETTABLE  R9 R8 K9     ; R9 := R8["cursor"]
+   26 [-]: CALL      R9 1 2       ; R9 := R9()
+   27 [-]: LOADK     R10 K10      ; R10 := "/var/run/schedule_client"
+   28 [-]: LOADK     R11 K11      ; R11 := "/tmp/run/ntpd.uptime"
+   29 [-]: CLOSURE   R12 0        ; R12 := closure(Function #0_0)
+   30 [-]: SETTABLE  R2 K12 R12   ; R2["version"] := R12
+   31 [-]: CLOSURE   R12 1        ; R12 := closure(Function #0_1)
+   32 [-]: CLOSURE   R13 2        ; R13 := closure(Function #0_2)
+   33 [-]: MOVE      R0 R3        ; R0 := R3
+   34 [-]: MOVE      R0 R4        ; R0 := R4
+   35 [-]: MOVE      R0 R5        ; R0 := R5
+   36 [-]: MOVE      R0 R10       ; R0 := R10
+   37 [-]: CLOSURE   R14 3        ; R14 := closure(Function #0_3)
+   38 [-]: MOVE      R0 R3        ; R0 := R3
+   39 [-]: MOVE      R0 R4        ; R0 := R4
+   40 [-]: MOVE      R0 R7        ; R0 := R7
+   41 [-]: MOVE      R0 R11       ; R0 := R11
+   42 [-]: MOVE      R0 R6        ; R0 := R6
+   43 [-]: CLOSURE   R15 4        ; R15 := closure(Function #0_4)
+   44 [-]: MOVE      R0 R3        ; R0 := R3
+   45 [-]: MOVE      R0 R4        ; R0 := R4
+   46 [-]: MOVE      R0 R5        ; R0 := R5
+   47 [-]: MOVE      R0 R14       ; R0 := R14
+   48 [-]: NEWTABLE  R16 0 3      ; R16 := {} (size = 0,3)
+   49 [-]: NEWTABLE  R17 0 1      ; R17 := {} (size = 0,1)
+   50 [-]: SETTABLE  R17 K14 R13  ; R17["cb"] := R13
+   51 [-]: SETTABLE  R16 K13 R17  ; R16["query"] := R17
+   52 [-]: NEWTABLE  R17 0 4      ; R17 := {} (size = 0,4)
+   53 [-]: SETTABLE  R17 K16 R1   ; R17["ctl"] := R1
+   54 [-]: SETTABLE  R17 K17 K18  ; R17["form"] := "black_list"
+   55 [-]: SETTABLE  R17 K19 K20  ; R17["oper"] := "modify"
+   56 [-]: SETTABLE  R17 K21 R15  ; R17["pre_hook"] := R15
+   57 [-]: SETTABLE  R16 K15 R17  ; R16["schedule"] := R17
+   58 [-]: NEWTABLE  R17 0 4      ; R17 := {} (size = 0,4)
+   59 [-]: SETTABLE  R17 K16 R1   ; R17["ctl"] := R1
+   60 [-]: SETTABLE  R17 K17 K18  ; R17["form"] := "black_list"
+   61 [-]: SETTABLE  R17 K19 K20  ; R17["oper"] := "modify"
+   62 [-]: SETTABLE  R17 K21 R15  ; R17["pre_hook"] := R15
+   63 [-]: SETTABLE  R16 K22 R17  ; R16["execute"] := R17
+   64 [-]: CLOSURE   R17 5        ; R17 := closure(Function #0_5)
+   65 [-]: MOVE      R0 R3        ; R0 := R3
+   66 [-]: MOVE      R0 R4        ; R0 := R4
+   67 [-]: MOVE      R0 R0        ; R0 := R0
+   68 [-]: MOVE      R0 R16       ; R0 := R16
+   69 [-]: SETTABLE  R2 K23 R17   ; R2["dispatch"] := R17
+   70 [-]: RETURN    R2 2         ; return R2
+   71 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 23
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: LOADK     R0 K0        ; R0 := "1.0"
+    1 [-]: RETURN    R0 2         ; return R0
+    2 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 27
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: LOADK     R1 K0        ; R1 := ""
+    1 [-]: LOADK     R2 K1        ; R2 := Unknown_Type_Error
+    2 [-]: LEN       R3 R0        ; R3 := #R0
+    3 [-]: LOADK     R4 K1        ; R4 := Unknown_Type_Error
+    4 [-]: FORPREP   R2 17        ; R2 -= R4; pc += 17 (goto 22)
+    5 [-]: MOVE      R6 R1        ; R6 := R1
+    6 [-]: GETGLOBAL R7 K2        ; R7 := string
+    7 [-]: GETTABLE  R7 R7 K3     ; R7 := R7["sub"]
+    8 [-]: MOVE      R8 R0        ; R8 := R0
+    9 [-]: MOVE      R9 R5        ; R9 := R5
+   10 [-]: MOVE      R10 R5       ; R10 := R5
+   11 [-]: CALL      R7 4 2       ; R7 := R7(R8 to R10)
+   12 [-]: CONCAT    R1 R6 R7     ; R1 := concat(R6 to R7)
+   13 [-]: MOD       R6 R5 K4     ; R6 := R5 % Unknown_Type_Error
+   14 [-]: EQ        0 R6 K5      ; if R6 == Unknown_Type_Error then goto 16 else goto 22
+   15 [-]: JMP       6            ; PC += 6 (goto 22)
+   16 [-]: LEN       R6 R0        ; R6 := #R0
+   17 [-]: EQ        1 R5 R6      ; if R5 ~= R6 then goto 19 else goto 22
+   18 [-]: JMP       3            ; PC += 3 (goto 22)
+   19 [-]: MOVE      R6 R1        ; R6 := R1
+   20 [-]: LOADK     R7 K6        ; R7 := ":"
+   21 [-]: CONCAT    R1 R6 R7     ; R1 := concat(R6 to R7)
+   22 [-]: FORLOOP   R2 -18       ; R2 += R4; if R2 <= R3 then R5 := R2; PC += -18 , goto 5 end
+   23 [-]: RETURN    R1 2         ; return R1
+   24 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 38
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  12
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    2 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["encode"]
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    5 [-]: MOD       R2 K0 R2     ; R2 := "query_network_permission input:%s" % R2
+    6 [-]: CALL      R1 2 1       ;  := R1(R2)
+    7 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    8 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    9 [-]: TEST      R0 0         ; if R0 then goto 11 else goto 14
+   10 [-]: JMP       3            ; PC += 3 (goto 14)
+   11 [-]: GETTABLE  R3 R0 K2     ; R3 := R0["clientMac"]
+   12 [-]: TEST      R3 1         ; if not R3 then goto 14 else goto 16
+   13 [-]: JMP       2            ; PC += 2 (goto 16)
+   14 [-]: LOADNIL   R3 R3        ; R3 := nil
+   15 [-]: RETURN    R3 2         ; return R3
+   16 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   17 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["check_client_config"]
+   18 [-]: GETTABLE  R4 R0 K2     ; R4 := R0["clientMac"]
+   19 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   20 [-]: TEST      R3 1         ; if not R3 then goto 22 else goto 24
+   21 [-]: JMP       2            ; PC += 2 (goto 24)
+   22 [-]: LOADK     R3 K4        ; R3 := Unknown_Type_Error
+   23 [-]: RETURN    R3 2         ; return R3
+   24 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   25 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["read_schedule_runtime_file"]
+   26 [-]: GETUPVAL  R4 U3        ; R4 := U3
+   27 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   28 [-]: EQ        1 R3 K6      ; if R3 ~= nil then goto 30 else goto 33
+   29 [-]: JMP       3            ; PC += 3 (goto 33)
+   30 [-]: LEN       R4 R3        ; R4 := #R3
+   31 [-]: LE        0 R4 K7      ; if R4 <= Unknown_Type_Error then goto 33 else goto 61
+   32 [-]: JMP       28           ; PC += 28 (goto 61)
+   33 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   34 [-]: NEWTABLE  R5 1 0       ; R5 := {} (size = 1,0)
+   35 [-]: GETUPVAL  R6 U1        ; R6 := U1
+   36 [-]: GETTABLE  R6 R6 K1     ; R6 := R6["encode"]
+   37 [-]: MOVE      R7 R0        ; R7 := R0
+   38 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   39 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   40 [-]: GETTABLE  R7 R7 K1     ; R7 := R7["encode"]
+   41 [-]: GETUPVAL  R8 U3        ; R8 := U3
+   42 [-]: CALL      R7 2 0       ; R7 to top := R7(R8)
+   43 [-]: SETLIST   R5 0 1       ; R5[0] to R5[top] := R6 to top ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=5, b=0, c=1, FPF=50
+   44 [-]: MOD       R5 K8 R5     ; R5 := "ATTENTION:fail to find %s in %s" % R5
+   45 [-]: CALL      R4 2 1       ;  := R4(R5)
+   46 [-]: GETUPVAL  R4 U2        ; R4 := U2
+   47 [-]: GETTABLE  R4 R4 K9     ; R4 := R4["check_client_blacklist"]
+   48 [-]: GETTABLE  R5 R0 K2     ; R5 := R0["clientMac"]
+   49 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   50 [-]: MOVE      R2 R4        ; R2 := R4
+   51 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   52 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   53 [-]: GETTABLE  R5 R5 K1     ; R5 := R5["encode"]
+   54 [-]: MOVE      R6 R2        ; R6 := R2
+   55 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   56 [-]: MOD       R5 K10 R5    ; R5 := "search it in /etc/config/black_list:%s" % R5
+   57 [-]: CALL      R4 2 1       ;  := R4(R5)
+   58 [-]: NEWTABLE  R4 0 1       ; R4 := {} (size = 0,1)
+   59 [-]: SETTABLE  R4 K11 R2    ; R4["internetBlocked"] := R2
+   60 [-]: RETURN    R4 2         ; return R4
+   61 [-]: GETGLOBAL R4 K12       ; R4 := pairs
+   62 [-]: MOVE      R5 R3        ; R5 := R3
+   63 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+   64 [-]: JMP       19           ; PC += 19 (goto 84)
+   65 [-]: GETTABLE  R9 R8 K13    ; R9 := R8["mac"]
+   66 [-]: TEST      R9 0         ; if R9 then goto 68 else goto 81
+   67 [-]: JMP       13           ; PC += 13 (goto 81)
+   68 [-]: GETTABLE  R9 R8 K13    ; R9 := R8["mac"]
+   69 [-]: GETTABLE  R10 R0 K2    ; R10 := R0["clientMac"]
+   70 [-]: EQ        0 R9 R10     ; if R9 == R10 then goto 72 else goto 81
+   71 [-]: JMP       9            ; PC += 9 (goto 81)
+   72 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   73 [-]: GETUPVAL  R9 U0        ; R9 := U0
+   74 [-]: GETUPVAL  R10 U1       ; R10 := U1
+   75 [-]: GETTABLE  R10 R10 K1   ; R10 := R10["encode"]
+   76 [-]: MOVE      R11 R8       ; R11 := R8
+   77 [-]: CALL      R10 2 2      ; R10 := R10(R11)
+   78 [-]: MOD       R10 K14 R10  ; R10 := "query_network_permission get item:%s" % R10
+   79 [-]: CALL      R9 2 1       ;  := R9(R10)
+   80 [-]: GETTABLE  R2 R8 K15    ; R2 := R8["block"]
+   81 [-]: EQ        0 R1 K16     ; if R1 == true then goto 83 else goto 84
+   82 [-]: JMP       1            ; PC += 1 (goto 84)
+   83 [-]: JMP       2            ; PC += 2 (goto 86)
+   84 [-]: TFORLOOP  R4 2         ; R7 to R8 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 86
+   85 [-]: JMP       -21          ; PC += -21 (goto 65)
+   86 [-]: TEST      R1 1         ; if not R1 then goto 88 else goto 113
+   87 [-]: JMP       25           ; PC += 25 (goto 113)
+   88 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   89 [-]: NEWTABLE  R5 1 0       ; R5 := {} (size = 1,0)
+   90 [-]: GETUPVAL  R6 U1        ; R6 := U1
+   91 [-]: GETTABLE  R6 R6 K1     ; R6 := R6["encode"]
+   92 [-]: MOVE      R7 R0        ; R7 := R0
+   93 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   94 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   95 [-]: GETTABLE  R7 R7 K1     ; R7 := R7["encode"]
+   96 [-]: GETUPVAL  R8 U3        ; R8 := U3
+   97 [-]: CALL      R7 2 0       ; R7 to top := R7(R8)
+   98 [-]: SETLIST   R5 0 1       ; R5[0] to R5[top] := R6 to top ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=5, b=0, c=1, FPF=50
+   99 [-]: MOD       R5 K8 R5     ; R5 := "ATTENTION:fail to find %s in %s" % R5
+  100 [-]: CALL      R4 2 1       ;  := R4(R5)
+  101 [-]: GETUPVAL  R4 U2        ; R4 := U2
+  102 [-]: GETTABLE  R4 R4 K9     ; R4 := R4["check_client_blacklist"]
+  103 [-]: GETTABLE  R5 R0 K2     ; R5 := R0["clientMac"]
+  104 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+  105 [-]: MOVE      R2 R4        ; R2 := R4
+  106 [-]: GETUPVAL  R4 U0        ; R4 := U0
+  107 [-]: GETUPVAL  R5 U1        ; R5 := U1
+  108 [-]: GETTABLE  R5 R5 K1     ; R5 := R5["encode"]
+  109 [-]: MOVE      R6 R2        ; R6 := R2
+  110 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+  111 [-]: MOD       R5 K10 R5    ; R5 := "search it in /etc/config/black_list:%s" % R5
+  112 [-]: CALL      R4 2 1       ;  := R4(R5)
+  113 [-]: GETUPVAL  R4 U0        ; R4 := U0
+  114 [-]: GETUPVAL  R5 U1        ; R5 := U1
+  115 [-]: GETTABLE  R5 R5 K1     ; R5 := R5["encode"]
+  116 [-]: MOVE      R6 R2        ; R6 := R2
+  117 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+  118 [-]: MOD       R5 K17 R5    ; R5 := "query_network_permission output:%s" % R5
+  119 [-]: CALL      R4 2 1       ;  := R4(R5)
+  120 [-]: NEWTABLE  R4 0 1       ; R4 := {} (size = 0,1)
+  121 [-]: SETTABLE  R4 K11 R2    ; R4["internetBlocked"] := R2
+  122 [-]: RETURN    R4 2         ; return R4
+  123 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 81
+; #Upvalues:       5
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    2 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["encode"]
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    5 [-]: MOD       R2 K0 R2     ; R2 := "get_client_schedule(%s)" % R2
+    6 [-]: CALL      R1 2 1       ;  := R1(R2)
+    7 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    8 [-]: LOADNIL   R2 R3        ; R2 to R3 := nil
+    9 [-]: LOADK     R4 K2        ; R4 := Unknown_Type_Error
+   10 [-]: EQ        0 R0 K3      ; if R0 == nil then goto 12 else goto 13
+   11 [-]: JMP       1            ; PC += 1 (goto 13)
+   12 [-]: RETURN    R1 2         ; return R1
+   13 [-]: GETTABLE  R5 R0 K4     ; R5 := R0["startTime"]
+   14 [-]: TEST      R5 0         ; if R5 then goto 16 else goto 28
+   15 [-]: JMP       12           ; PC += 12 (goto 28)
+   16 [-]: GETTABLE  R5 R0 K5     ; R5 := R0["endTime"]
+   17 [-]: EQ        0 R5 K3      ; if R5 == nil then goto 19 else goto 28
+   18 [-]: JMP       9            ; PC += 9 (goto 28)
+   19 [-]: GETTABLE  R5 R0 K6     ; R5 := R0["duration"]
+   20 [-]: EQ        0 R5 K3      ; if R5 == nil then goto 22 else goto 28
+   21 [-]: JMP       6            ; PC += 6 (goto 28)
+   22 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   23 [-]: GETGLOBAL R5 K7        ; R5 := tonumber
+   24 [-]: GETTABLE  R6 R0 K4     ; R6 := R0["startTime"]
+   25 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   26 [-]: MOVE      R2 R5        ; R2 := R5
+   27 [-]: MOVE      R3 R4        ; R3 := R4
+   28 [-]: EQ        0 R1 K8      ; if R1 == false then goto 30 else goto 64
+   29 [-]: JMP       34           ; PC += 34 (goto 64)
+   30 [-]: GETTABLE  R5 R0 K5     ; R5 := R0["endTime"]
+   31 [-]: TEST      R5 0         ; if R5 then goto 33 else goto 64
+   32 [-]: JMP       31           ; PC += 31 (goto 64)
+   33 [-]: GETTABLE  R5 R0 K4     ; R5 := R0["startTime"]
+   34 [-]: EQ        0 R5 K3      ; if R5 == nil then goto 36 else goto 64
+   35 [-]: JMP       28           ; PC += 28 (goto 64)
+   36 [-]: GETTABLE  R5 R0 K6     ; R5 := R0["duration"]
+   37 [-]: EQ        0 R5 K3      ; if R5 == nil then goto 39 else goto 64
+   38 [-]: JMP       25           ; PC += 25 (goto 64)
+   39 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   40 [-]: GETTABLE  R5 R5 K9     ; R5 := R5["fs"]
+   41 [-]: GETTABLE  R5 R5 K10    ; R5 := R5["access"]
+   42 [-]: GETUPVAL  R6 U3        ; R6 := U3
+   43 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   44 [-]: TEST      R5 1         ; if not R5 then goto 46 else goto 50
+   45 [-]: JMP       4            ; PC += 4 (goto 50)
+   46 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   47 [-]: LOADK     R6 K11       ; R6 := "NTP is not ok."
+   48 [-]: CALL      R5 2 1       ;  := R5(R6)
+   49 [-]: JMP       14           ; PC += 14 (goto 64)
+   50 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   51 [-]: GETGLOBAL R5 K7        ; R5 := tonumber
+   52 [-]: GETUPVAL  R6 U4        ; R6 := U4
+   53 [-]: GETTABLE  R6 R6 K12    ; R6 := R6["exec"]
+   54 [-]: LOADK     R7 K13       ; R7 := "date +%s"
+   55 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   56 [-]: SELF      R6 R6 K14    ; R7 := R6; R6 := R6["trim"]
+   57 [-]: CALL      R6 2 0       ; R6 to top := R6(R7)
+   58 [-]: CALL      R5 0 2       ; R5 := R5(R6 to top)
+   59 [-]: MOVE      R2 R5        ; R2 := R5
+   60 [-]: GETGLOBAL R6 K7        ; R6 := tonumber
+   61 [-]: GETTABLE  R7 R0 K5     ; R7 := R0["endTime"]
+   62 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   63 [-]: MOVE      R3 R6        ; R3 := R6
+   64 [-]: EQ        0 R1 K8      ; if R1 == false then goto 66 else goto 101
+   65 [-]: JMP       35           ; PC += 35 (goto 101)
+   66 [-]: GETTABLE  R5 R0 K6     ; R5 := R0["duration"]
+   67 [-]: TEST      R5 0         ; if R5 then goto 69 else goto 101
+   68 [-]: JMP       32           ; PC += 32 (goto 101)
+   69 [-]: GETTABLE  R5 R0 K4     ; R5 := R0["startTime"]
+   70 [-]: EQ        0 R5 K3      ; if R5 == nil then goto 72 else goto 101
+   71 [-]: JMP       29           ; PC += 29 (goto 101)
+   72 [-]: GETTABLE  R5 R0 K5     ; R5 := R0["endTime"]
+   73 [-]: EQ        0 R5 K3      ; if R5 == nil then goto 75 else goto 101
+   74 [-]: JMP       26           ; PC += 26 (goto 101)
+   75 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   76 [-]: GETTABLE  R5 R5 K9     ; R5 := R5["fs"]
+   77 [-]: GETTABLE  R5 R5 K10    ; R5 := R5["access"]
+   78 [-]: GETUPVAL  R6 U3        ; R6 := U3
+   79 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   80 [-]: TEST      R5 1         ; if not R5 then goto 82 else goto 86
+   81 [-]: JMP       4            ; PC += 4 (goto 86)
+   82 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   83 [-]: LOADK     R6 K11       ; R6 := "NTP is not ok."
+   84 [-]: CALL      R5 2 1       ;  := R5(R6)
+   85 [-]: JMP       15           ; PC += 15 (goto 101)
+   86 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   87 [-]: GETGLOBAL R5 K7        ; R5 := tonumber
+   88 [-]: GETUPVAL  R6 U4        ; R6 := U4
+   89 [-]: GETTABLE  R6 R6 K12    ; R6 := R6["exec"]
+   90 [-]: LOADK     R7 K13       ; R7 := "date +%s"
+   91 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   92 [-]: SELF      R6 R6 K14    ; R7 := R6; R6 := R6["trim"]
+   93 [-]: CALL      R6 2 0       ; R6 to top := R6(R7)
+   94 [-]: CALL      R5 0 2       ; R5 := R5(R6 to top)
+   95 [-]: MOVE      R2 R5        ; R2 := R5
+   96 [-]: GETGLOBAL R6 K7        ; R6 := tonumber
+   97 [-]: GETTABLE  R7 R0 K6     ; R7 := R0["duration"]
+   98 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   99 [-]: MUL       R6 R6 K15    ; R6 := R6 * Unknown_Type_Error
+  100 [-]: ADD       R3 R2 R6     ; R3 := R2 + R6
+  101 [-]: EQ        0 R1 K8      ; if R1 == false then goto 103 else goto 132
+  102 [-]: JMP       29           ; PC += 29 (goto 132)
+  103 [-]: GETTABLE  R5 R0 K4     ; R5 := R0["startTime"]
+  104 [-]: TEST      R5 0         ; if R5 then goto 106 else goto 132
+  105 [-]: JMP       26           ; PC += 26 (goto 132)
+  106 [-]: GETTABLE  R5 R0 K6     ; R5 := R0["duration"]
+  107 [-]: TEST      R5 0         ; if R5 then goto 109 else goto 132
+  108 [-]: JMP       23           ; PC += 23 (goto 132)
+  109 [-]: GETTABLE  R5 R0 K5     ; R5 := R0["endTime"]
+  110 [-]: EQ        0 R5 K3      ; if R5 == nil then goto 112 else goto 132
+  111 [-]: JMP       20           ; PC += 20 (goto 132)
+  112 [-]: GETGLOBAL R5 K7        ; R5 := tonumber
+  113 [-]: GETTABLE  R6 R0 K4     ; R6 := R0["startTime"]
+  114 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+  115 [-]: LT        0 K2 R5      ; if Unknown_Type_Error < R5 then goto 117 else goto 132
+  116 [-]: JMP       15           ; PC += 15 (goto 132)
+  117 [-]: GETGLOBAL R5 K7        ; R5 := tonumber
+  118 [-]: GETTABLE  R6 R0 K6     ; R6 := R0["duration"]
+  119 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+  120 [-]: LT        0 K2 R5      ; if Unknown_Type_Error < R5 then goto 122 else goto 132
+  121 [-]: JMP       10           ; PC += 10 (goto 132)
+  122 [-]: LOADBOOL  R1 1 0       ; R1 := true
+  123 [-]: GETGLOBAL R5 K7        ; R5 := tonumber
+  124 [-]: GETTABLE  R6 R0 K4     ; R6 := R0["startTime"]
+  125 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+  126 [-]: MOVE      R2 R5        ; R2 := R5
+  127 [-]: GETGLOBAL R5 K7        ; R5 := tonumber
+  128 [-]: GETTABLE  R6 R0 K6     ; R6 := R0["duration"]
+  129 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+  130 [-]: MUL       R5 R5 K15    ; R5 := R5 * Unknown_Type_Error
+  131 [-]: ADD       R3 R2 R5     ; R3 := R2 + R5
+  132 [-]: EQ        0 R1 K8      ; if R1 == false then goto 134 else goto 163
+  133 [-]: JMP       29           ; PC += 29 (goto 163)
+  134 [-]: GETTABLE  R5 R0 K4     ; R5 := R0["startTime"]
+  135 [-]: EQ        0 R5 K3      ; if R5 == nil then goto 137 else goto 163
+  136 [-]: JMP       26           ; PC += 26 (goto 163)
+  137 [-]: GETTABLE  R5 R0 K5     ; R5 := R0["endTime"]
+  138 [-]: TEST      R5 0         ; if R5 then goto 140 else goto 163
+  139 [-]: JMP       23           ; PC += 23 (goto 163)
+  140 [-]: GETTABLE  R5 R0 K6     ; R5 := R0["duration"]
+  141 [-]: TEST      R5 0         ; if R5 then goto 143 else goto 163
+  142 [-]: JMP       20           ; PC += 20 (goto 163)
+  143 [-]: GETGLOBAL R5 K7        ; R5 := tonumber
+  144 [-]: GETTABLE  R6 R0 K5     ; R6 := R0["endTime"]
+  145 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+  146 [-]: LT        0 K2 R5      ; if Unknown_Type_Error < R5 then goto 148 else goto 163
+  147 [-]: JMP       15           ; PC += 15 (goto 163)
+  148 [-]: GETGLOBAL R5 K7        ; R5 := tonumber
+  149 [-]: GETTABLE  R6 R0 K6     ; R6 := R0["duration"]
+  150 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+  151 [-]: LT        0 K2 R5      ; if Unknown_Type_Error < R5 then goto 153 else goto 163
+  152 [-]: JMP       10           ; PC += 10 (goto 163)
+  153 [-]: LOADBOOL  R1 1 0       ; R1 := true
+  154 [-]: GETGLOBAL R5 K7        ; R5 := tonumber
+  155 [-]: GETTABLE  R6 R0 K5     ; R6 := R0["endTime"]
+  156 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+  157 [-]: MOVE      R3 R5        ; R3 := R5
+  158 [-]: GETGLOBAL R5 K7        ; R5 := tonumber
+  159 [-]: GETTABLE  R6 R0 K6     ; R6 := R0["duration"]
+  160 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+  161 [-]: MUL       R5 R5 K15    ; R5 := R5 * Unknown_Type_Error
+  162 [-]: SUB       R2 R3 R5     ; R2 := R3 - R5
+  163 [-]: EQ        0 R1 K8      ; if R1 == false then goto 165 else goto 177
+  164 [-]: JMP       12           ; PC += 12 (goto 177)
+  165 [-]: GETTABLE  R5 R0 K4     ; R5 := R0["startTime"]
+  166 [-]: EQ        0 R5 K3      ; if R5 == nil then goto 168 else goto 177
+  167 [-]: JMP       9            ; PC += 9 (goto 177)
+  168 [-]: GETTABLE  R5 R0 K5     ; R5 := R0["endTime"]
+  169 [-]: EQ        0 R5 K3      ; if R5 == nil then goto 171 else goto 177
+  170 [-]: JMP       6            ; PC += 6 (goto 177)
+  171 [-]: GETTABLE  R5 R0 K6     ; R5 := R0["duration"]
+  172 [-]: EQ        0 R5 K3      ; if R5 == nil then goto 174 else goto 177
+  173 [-]: JMP       3            ; PC += 3 (goto 177)
+  174 [-]: LOADBOOL  R1 1 0       ; R1 := true
+  175 [-]: MOVE      R2 R4        ; R2 := R4
+  176 [-]: MOVE      R3 R4        ; R3 := R4
+  177 [-]: GETTABLE  R5 R0 K4     ; R5 := R0["startTime"]
+  178 [-]: TEST      R5 0         ; if R5 then goto 180 else goto 190
+  179 [-]: JMP       10           ; PC += 10 (goto 190)
+  180 [-]: GETTABLE  R5 R0 K5     ; R5 := R0["endTime"]
+  181 [-]: TEST      R5 0         ; if R5 then goto 183 else goto 190
+  182 [-]: JMP       7            ; PC += 7 (goto 190)
+  183 [-]: GETTABLE  R5 R0 K6     ; R5 := R0["duration"]
+  184 [-]: TEST      R5 0         ; if R5 then goto 186 else goto 190
+  185 [-]: JMP       4            ; PC += 4 (goto 190)
+  186 [-]: GETUPVAL  R5 U0        ; R5 := U0
+  187 [-]: LOADK     R6 K16       ; R6 := "We do NOT allow all the time parameters appear!"
+  188 [-]: CALL      R5 2 1       ;  := R5(R6)
+  189 [-]: LOADBOOL  R1 0 0       ; R1 := false
+  190 [-]: TEST      R2 0         ; if R2 then goto 192 else goto 202
+  191 [-]: JMP       10           ; PC += 10 (goto 202)
+  192 [-]: TEST      R3 0         ; if R3 then goto 194 else goto 202
+  193 [-]: JMP       8            ; PC += 8 (goto 202)
+  194 [-]: LT        0 R3 R2      ; if R3 < R2 then goto 196 else goto 202
+  195 [-]: JMP       6            ; PC += 6 (goto 202)
+  196 [-]: EQ        1 R3 R4      ; if R3 ~= R4 then goto 198 else goto 202
+  197 [-]: JMP       4            ; PC += 4 (goto 202)
+  198 [-]: GETUPVAL  R5 U0        ; R5 := U0
+  199 [-]: LOADK     R6 K17       ; R6 := "this seems a expired command..."
+  200 [-]: CALL      R5 2 1       ;  := R5(R6)
+  201 [-]: SUB       R2 R3 K15    ; R2 := R3 - Unknown_Type_Error
+  202 [-]: EQ        1 R1 K8      ; if R1 ~= false then goto 204 else goto 212
+  203 [-]: JMP       8            ; PC += 8 (goto 212)
+  204 [-]: EQ        1 R2 K3      ; if R2 ~= nil then goto 206 else goto 212
+  205 [-]: JMP       6            ; PC += 6 (goto 212)
+  206 [-]: EQ        1 R3 K3      ; if R3 ~= nil then goto 208 else goto 212
+  207 [-]: JMP       4            ; PC += 4 (goto 212)
+  208 [-]: LT        1 R2 K2      ; if R2 >= Unknown_Type_Error then goto 210 else goto 212
+  209 [-]: JMP       2            ; PC += 2 (goto 212)
+  210 [-]: LT        0 R3 K2      ; if R3 < Unknown_Type_Error then goto 212 else goto 238
+  211 [-]: JMP       26           ; PC += 26 (goto 238)
+  212 [-]: GETUPVAL  R5 U0        ; R5 := U0
+  213 [-]: LOADK     R6 K18       ; R6 := "no valid client schedule params found!"
+  214 [-]: CALL      R5 2 1       ;  := R5(R6)
+  215 [-]: GETUPVAL  R5 U0        ; R5 := U0
+  216 [-]: GETUPVAL  R6 U1        ; R6 := U1
+  217 [-]: GETTABLE  R6 R6 K1     ; R6 := R6["encode"]
+  218 [-]: MOVE      R7 R1        ; R7 := R1
+  219 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+  220 [-]: MOD       R6 K19 R6    ; R6 := "enable_schedule:%s" % R6
+  221 [-]: CALL      R5 2 1       ;  := R5(R6)
+  222 [-]: GETUPVAL  R5 U0        ; R5 := U0
+  223 [-]: GETUPVAL  R6 U1        ; R6 := U1
+  224 [-]: GETTABLE  R6 R6 K1     ; R6 := R6["encode"]
+  225 [-]: MOVE      R7 R2        ; R7 := R2
+  226 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+  227 [-]: MOD       R6 K20 R6    ; R6 := "start_time:%s" % R6
+  228 [-]: CALL      R5 2 1       ;  := R5(R6)
+  229 [-]: GETUPVAL  R5 U0        ; R5 := U0
+  230 [-]: GETUPVAL  R6 U1        ; R6 := U1
+  231 [-]: GETTABLE  R6 R6 K1     ; R6 := R6["encode"]
+  232 [-]: MOVE      R7 R3        ; R7 := R3
+  233 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+  234 [-]: MOD       R6 K21 R6    ; R6 := "stop_time:%s" % R6
+  235 [-]: CALL      R5 2 1       ;  := R5(R6)
+  236 [-]: LOADBOOL  R5 0 0       ; R5 := false
+  237 [-]: RETURN    R5 2         ; return R5
+  238 [-]: MOVE      R5 R1        ; R5 := R1
+  239 [-]: MOVE      R6 R2        ; R6 := R2
+  240 [-]: MOVE      R7 R3        ; R7 := R3
+  241 [-]: RETURN    R5 4         ; return R5 to R7
+  242 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 178
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  12
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    2 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["encode"]
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    5 [-]: MOD       R2 K0 R2     ; R2 := "permission_params_transfer(%s)" % R2
+    6 [-]: CALL      R1 2 1       ;  := R1(R2)
+    7 [-]: TEST      R0 1         ; if not R0 then goto 9 else goto 11
+    8 [-]: JMP       2            ; PC += 2 (goto 11)
+    9 [-]: LOADNIL   R1 R1        ; R1 := nil
+   10 [-]: RETURN    R1 2         ; return R1
+   11 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["clientMacList"]
+   12 [-]: TEST      R1 1         ; if not R1 then goto 14 else goto 19
+   13 [-]: JMP       5            ; PC += 5 (goto 19)
+   14 [-]: GETTABLE  R1 R0 K3     ; R1 := R0["clientMac"]
+   15 [-]: TEST      R1 1         ; if not R1 then goto 17 else goto 19
+   16 [-]: JMP       2            ; PC += 2 (goto 19)
+   17 [-]: LOADNIL   R1 R1        ; R1 := nil
+   18 [-]: RETURN    R1 2         ; return R1
+   19 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+   20 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+   21 [-]: LOADNIL   R3 R3        ; R3 := nil
+   22 [-]: GETTABLE  R4 R0 K3     ; R4 := R0["clientMac"]
+   23 [-]: TEST      R4 0         ; if R4 then goto 25 else goto 36
+   24 [-]: JMP       11           ; PC += 11 (goto 36)
+   25 [-]: GETUPVAL  R4 U2        ; R4 := U2
+   26 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["check_client_config"]
+   27 [-]: GETTABLE  R5 R0 K3     ; R5 := R0["clientMac"]
+   28 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   29 [-]: TEST      R4 1         ; if not R4 then goto 31 else goto 33
+   30 [-]: JMP       2            ; PC += 2 (goto 33)
+   31 [-]: LOADK     R5 K5        ; R5 := Unknown_Type_Error
+   32 [-]: RETURN    R5 2         ; return R5
+   33 [-]: LEN       R5 R2        ; R5 := #R2
+   34 [-]: ADD       R5 R5 K6     ; R5 := R5 + Unknown_Type_Error
+   35 [-]: SETTABLE  R2 R5 R4     ; R2[R5] := R4
+   36 [-]: GETTABLE  R4 R0 K2     ; R4 := R0["clientMacList"]
+   37 [-]: TEST      R4 0         ; if R4 then goto 39 else goto 64
+   38 [-]: JMP       25           ; PC += 25 (goto 64)
+   39 [-]: GETGLOBAL R4 K7        ; R4 := ipairs
+   40 [-]: GETTABLE  R5 R0 K2     ; R5 := R0["clientMacList"]
+   41 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+   42 [-]: JMP       19           ; PC += 19 (goto 62)
+   43 [-]: GETUPVAL  R9 U2        ; R9 := U2
+   44 [-]: GETTABLE  R9 R9 K4     ; R9 := R9["check_client_config"]
+   45 [-]: MOVE      R10 R8       ; R10 := R8
+   46 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   47 [-]: TEST      R9 1         ; if not R9 then goto 49 else goto 59
+   48 [-]: JMP       10           ; PC += 10 (goto 59)
+   49 [-]: TEST      R3 1         ; if not R3 then goto 51 else goto 53
+   50 [-]: JMP       2            ; PC += 2 (goto 53)
+   51 [-]: NEWTABLE  R10 0 0      ; R10 := {} (size = 0,0)
+   52 [-]: MOVE      R3 R10       ; R3 := R10
+   53 [-]: NEWTABLE  R10 0 0      ; R10 := {} (size = 0,0)
+   54 [-]: SETTABLE  R10 K3 R8    ; R10["clientMac"] := R8
+   55 [-]: SETTABLE  R10 K8 K5    ; R10["errorCode"] := Unknown_Type_Error
+   56 [-]: LEN       R11 R3       ; R11 := #R3
+   57 [-]: ADD       R11 R11 K6   ; R11 := R11 + Unknown_Type_Error
+   58 [-]: SETTABLE  R3 R11 R10   ; R3[R11] := R10
+   59 [-]: LEN       R10 R2       ; R10 := #R2
+   60 [-]: ADD       R10 R10 K6   ; R10 := R10 + Unknown_Type_Error
+   61 [-]: SETTABLE  R2 R10 R9    ; R2[R10] := R9
+   62 [-]: TFORLOOP  R4 2         ; R7 to R8 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 64
+   63 [-]: JMP       -21          ; PC += -21 (goto 43)
+   64 [-]: GETTABLE  R4 R0 K10    ; R4 := R0["internetBlocked"]
+   65 [-]: SETTABLE  R1 K9 R4     ; R1["block"] := R4
+   66 [-]: SETTABLE  R1 K11 R2    ; R1["clientList"] := R2
+   67 [-]: SETTABLE  R1 K12 R3    ; R1["failList"] := R3
+   68 [-]: SETTABLE  R1 K13 K14   ; R1["cause"] := "smart_home"
+   69 [-]: GETUPVAL  R4 U3        ; R4 := U3
+   70 [-]: MOVE      R5 R0        ; R5 := R0
+   71 [-]: CALL      R4 2 4       ; R4 to R6 := R4(R5)
+   72 [-]: TEST      R4 0         ; if R4 then goto 74 else goto 78
+   73 [-]: JMP       4            ; PC += 4 (goto 78)
+   74 [-]: EQ        0 R4 K15     ; if R4 == true then goto 76 else goto 78
+   75 [-]: JMP       2            ; PC += 2 (goto 78)
+   76 [-]: SETTABLE  R1 K16 R5    ; R1["start_time"] := R5
+   77 [-]: SETTABLE  R1 K17 R6    ; R1["stop_time"] := R6
+   78 [-]: GETUPVAL  R7 U0        ; R7 := U0
+   79 [-]: GETUPVAL  R8 U1        ; R8 := U1
+   80 [-]: GETTABLE  R8 R8 K1     ; R8 := R8["encode"]
+   81 [-]: MOVE      R9 R1        ; R9 := R1
+   82 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   83 [-]: MOD       R8 K18 R8    ; R8 := "pre_hook:params:%s" % R8
+   84 [-]: CALL      R7 2 1       ;  := R7(R8)
+   85 [-]: RETURN    R1 2         ; return R1
+   86 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 245
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    2 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["encode"]
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    5 [-]: MOD       R2 K0 R2     ; R2 := "networkPermission form:%s" % R2
+    6 [-]: CALL      R1 2 1       ;  := R1(R2)
+    7 [-]: GETUPVAL  R1 U2        ; R1 := U2
+    8 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["dispatch"]
+    9 [-]: GETUPVAL  R2 U3        ; R2 := U3
+   10 [-]: MOVE      R3 R0        ; R3 := R0
+   11 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+   12 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   13 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   14 [-]: GETTABLE  R3 R3 K1     ; R3 := R3["encode"]
+   15 [-]: MOVE      R4 R1        ; R4 := R1
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: MOD       R3 K3 R3     ; R3 := "networkPermission ret:%s" % R3
+   18 [-]: CALL      R2 2 1       ;  := R2(R3)
+   19 [-]: RETURN    R1 2         ; return R1
+   20 [-]: RETURN    R0 1         ; return 
+
+

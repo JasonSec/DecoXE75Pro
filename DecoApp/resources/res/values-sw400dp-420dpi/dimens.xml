@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="quick_setup_introduce_floor_1_left_margin_top_m4">120dp</dimen>
+    <dimen name="quick_setup_introduce_floor_1_right_margin_top_m4">135dp</dimen>
+    <dimen name="quick_setup_introduce_floor_center_margin_top">210dp</dimen>
+</resources>

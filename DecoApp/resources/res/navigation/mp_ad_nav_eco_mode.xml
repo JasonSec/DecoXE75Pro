@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/mp_ad_nav_eco_mode" app:startDestination="@+id/ecoModeSettingFragment">
+    <fragment android:name="com.tplink.apps.feature.ecomode.advanced.view.EcoModeSettingFragment" android:id="@+id/ecoModeSettingFragment">
+        <action android:id="@+id/action_ecoModeSettingFragment_to_ecoModeIntroduceGuideFragment" app:destination="@+id/ecoModeIntroduceGuideFragment"/>
+        <action android:id="@+id/action_ecoModeSettingFragment_to_ecoModeSelectFragment" app:destination="@+id/ecoModeSelectFragment"/>
+        <action android:id="@+id/action_ecoModeSettingFragment_to_ecoModeEffectiveTimeSelectFragment" app:destination="@+id/ecoModeEffectiveTimeSelectFragment"/>
+        <action android:id="@+id/action_ecoModeSettingFragment_to_ecoModeAdvancedChooseFragment" app:destination="@+id/ecoModeAdvancedChooseFragment"/>
+        <action android:id="@+id/action_ecoModeSettingsFragment_to_ecoSmartSettingsFragment" app:destination="@+id/ecoSmartSettingsFragment"/>
+        <action android:id="@+id/action_ecoModeSettingsFragment_to_ecoDeviceSettingFragment" app:destination="@+id/ecoDeviceSettingsFragment"/>
+    </fragment>
+    <fragment android:name="com.tplink.apps.feature.ecomode.advanced.view.EcoModeIntroduceGuideFragment" android:id="@+id/ecoModeIntroduceGuideFragment">
+        <action android:id="@+id/action_ecoModeIntroduceGuideFragment_to_ecoModeSettingFragment" app:destination="@+id/ecoModeSettingFragment"/>
+    </fragment>
+    <fragment android:name="com.tplink.apps.feature.ecomode.advanced.view.EcoModeSelectFragment" android:id="@+id/ecoModeSelectFragment"/>
+    <fragment android:name="com.tplink.apps.feature.ecomode.advanced.view.EcoModeEffectiveTimeSelectFragment" android:id="@+id/ecoModeEffectiveTimeSelectFragment"/>
+    <fragment android:name="com.tplink.apps.feature.ecomode.advanced.view.EcoGuidePowerModeChooseFragment" android:id="@+id/ecoModeAdvancedChooseFragment"/>
+    <fragment android:name="com.tplink.apps.feature.ecomode.advanced.view.smart.EcoSmartSettingsFragment" android:id="@+id/ecoSmartSettingsFragment">
+        <action android:id="@+id/ecoModeSmartSettings_to_ecoModeDeviceSettings" app:destination="@+id/ecoDeviceSettingsFragment"/>
+        <action android:id="@+id/ecoModeSmartSettings_to_ecoModePowerModeSelect" app:destination="@+id/ecoModeAdvancedChooseFragment"/>
+        <action android:id="@+id/ecoModeSmartSettings_to_ecoModeEffectiveSchedule" app:destination="@+id/ecoModeEffectiveTimeSelectFragment"/>
+    </fragment>
+    <fragment android:name="com.tplink.apps.feature.ecomode.advanced.view.smart.EcoDeviceSettingsFragment" android:id="@+id/ecoDeviceSettingsFragment">
+        <action android:id="@+id/ecoDeviceSettings_to_devicePowerModeSelected" app:destination="@+id/ecoModeAdvancedChooseFragment"/>
+        <action android:id="@+id/ecoDeviceSettings_to_deviceEffectiveSet" app:destination="@+id/ecoModeEffectiveTimeSelectFragment"/>
+    </fragment>
+</navigation>

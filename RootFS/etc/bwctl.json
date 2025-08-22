@@ -1,0 +1,11 @@
+{
+	"begin_time": 2,
+	"end_time": 5,
+	"time_interval": 30,
+	"cli_flow_threshold": 60000,
+	"wan_flow_threshold": 3000000,
+	"satisfy_times": 60,
+	"nums_of_5g_client": 10,
+	"device_type_hex": 255,
+	"sta_internal_traffic": 5000,
+}

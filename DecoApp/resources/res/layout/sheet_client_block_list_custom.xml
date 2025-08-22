@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="@string/blacklist_add_other_device_custom_set_mac" android:layout_marginStart="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginEnd="@dimen/tpds_card_view_tip_margin_horizontal" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+    <com.google.android.material.card.MaterialCardView android:id="@+id/custom_mac_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" style="?attr/materialCardViewStyle">
+        <com.tplink.design.text.TPTextField android:id="@+id/custom_mac_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionDone" app:boxStrokeWidth="0dp" app:boxStrokeWidthFocused="0dp" app:endIconMode="2" app:placeholderText="@string/client_block_list_placeholder_text" style="@style/Widget.TPDesign.TextInputLayout.NoTitle">
+            <requestFocus/>
+        </com.tplink.design.text.TPTextField>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

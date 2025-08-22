@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/mp_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.tplink.design.list.TPListSectionView android:id="@+id/queng_title_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/additional_information_qeng" app:layout_constraintTop_toTopOf="0"/>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/queng_rv_card" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/queng_title_tv" style="?attr/materialCardViewStyle">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/queng_rv" android:layout_width="0dp" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.list.TPListSectionView android:id="@+id/qcainfo_title_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/additional_information_qcainfo" app:layout_constraintTop_toBottomOf="@+id/queng_rv_card"/>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/qcainfo_rv_card" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@+id/qcainfo_title_tv" style="?attr/materialCardViewStyle">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/qcainfo_rv" android:layout_width="0dp" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing" android:layout_marginRight="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginBottom="@dimen/tpds_card_view_tip_spacing" android:text="@string/additional_information_tips" android:layout_marginHorizontal="@dimen/tpds_card_view_tip_margin_horizontal" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/qcainfo_rv_card" app:layout_constraintVertical_bias="0" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

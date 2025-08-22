@@ -1,0 +1,254 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/http/protocol/conditionals.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.http.protocol.conditionals"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.http.protocol.date"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: CLOSURE   R1 0         ; R1 := closure(Function #0_0)
+    9 [-]: SETGLOBAL R1 K6        ; mk_etag := R1
+   10 [-]: CLOSURE   R1 1         ; R1 := closure(Function #0_1)
+   11 [-]: SETGLOBAL R1 K7        ; if_match := R1
+   12 [-]: CLOSURE   R1 2         ; R1 := closure(Function #0_2)
+   13 [-]: MOVE      R0 R0        ; R0 := R0
+   14 [-]: SETGLOBAL R1 K8        ; if_modified_since := R1
+   15 [-]: CLOSURE   R1 3         ; R1 := closure(Function #0_3)
+   16 [-]: MOVE      R0 R0        ; R0 := R0
+   17 [-]: SETGLOBAL R1 K9        ; if_none_match := R1
+   18 [-]: CLOSURE   R1 4         ; R1 := closure(Function #0_4)
+   19 [-]: SETGLOBAL R1 K10       ; if_range := R1
+   20 [-]: CLOSURE   R1 5         ; R1 := closure(Function #0_5)
+   21 [-]: MOVE      R0 R0        ; R0 := R0
+   22 [-]: SETGLOBAL R1 K11       ; if_unmodified_since := R1
+   23 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 27
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 10
+    1 [-]: JMP       8            ; PC += 8 (goto 10)
+    2 [-]: GETGLOBAL R1 K1        ; R1 := string
+    3 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["format"]
+    4 [-]: LOADK     R2 K3        ; R2 := "\"%x-%x-%x\""
+    5 [-]: GETTABLE  R3 R0 K4     ; R3 := R0["ino"]
+    6 [-]: GETTABLE  R4 R0 K5     ; R4 := R0["size"]
+    7 [-]: GETTABLE  R5 R0 K6     ; R5 := R0["mtime"]
+    8 [-]: TAILCALL  R1 5 0       ; R1 to top := R1(R2 to R5)
+    9 [-]: RETURN    R1 0         ; return R1 to top
+   10 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 40
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["headers"]
+    1 [-]: GETGLOBAL R3 K1        ; R3 := mk_etag
+    2 [-]: MOVE      R4 R1        ; R4 := R1
+    3 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    4 [-]: GETGLOBAL R4 K2        ; R4 := type
+    5 [-]: GETTABLE  R5 R2 K3     ; R5 := R2["If-Match"]
+    6 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+    7 [-]: EQ        0 R4 K4      ; if R4 == "string" then goto 9 else goto 27
+    8 [-]: JMP       18           ; PC += 18 (goto 27)
+    9 [-]: GETTABLE  R4 R2 K3     ; R4 := R2["If-Match"]
+   10 [-]: SELF      R4 R4 K5     ; R5 := R4; R4 := R4["gmatch"]
+   11 [-]: LOADK     R6 K6        ; R6 := "([^, ]+)"
+   12 [-]: CALL      R4 3 4       ; R4 to R6 := R4(R5 to R6)
+   13 [-]: JMP       8            ; PC += 8 (goto 22)
+   14 [-]: EQ        1 R7 K7      ; if R7 ~= "*" then goto 16 else goto 18
+   15 [-]: JMP       2            ; PC += 2 (goto 18)
+   16 [-]: EQ        0 R7 R3      ; if R7 == R3 then goto 18 else goto 22
+   17 [-]: JMP       4            ; PC += 4 (goto 22)
+   18 [-]: EQ        1 R1 K8      ; if R1 ~= nil then goto 20 else goto 22
+   19 [-]: JMP       2            ; PC += 2 (goto 22)
+   20 [-]: LOADBOOL  R8 1 0       ; R8 := true
+   21 [-]: RETURN    R8 2         ; return R8
+   22 [-]: TFORLOOP  R4 1         ; R7 := R4(R5,R6); if R7 ~= nil then R6 := R7 else goto 24
+   23 [-]: JMP       -10          ; PC += -10 (goto 14)
+   24 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   25 [-]: LOADK     R5 K9        ; R5 := Unknown_Type_Error
+   26 [-]: RETURN    R4 3         ; return R4 to R5
+   27 [-]: LOADBOOL  R4 1 0       ; R4 := true
+   28 [-]: RETURN    R4 2         ; return R4
+   29 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 66
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["headers"]
+    1 [-]: GETGLOBAL R3 K1        ; R3 := type
+    2 [-]: GETTABLE  R4 R2 K2     ; R4 := R2["If-Modified-Since"]
+    3 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    4 [-]: EQ        0 R3 K3      ; if R3 == "string" then goto 6 else goto 37
+    5 [-]: JMP       31           ; PC += 31 (goto 37)
+    6 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    7 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["to_unix"]
+    8 [-]: GETTABLE  R4 R2 K2     ; R4 := R2["If-Modified-Since"]
+    9 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   10 [-]: EQ        1 R1 K5      ; if R1 ~= nil then goto 12 else goto 15
+   11 [-]: JMP       3            ; PC += 3 (goto 15)
+   12 [-]: GETTABLE  R4 R1 K6     ; R4 := R1["mtime"]
+   13 [-]: LT        0 R3 R4      ; if R3 < R4 then goto 15 else goto 17
+   14 [-]: JMP       2            ; PC += 2 (goto 17)
+   15 [-]: LOADBOOL  R4 1 0       ; R4 := true
+   16 [-]: RETURN    R4 2         ; return R4
+   17 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   18 [-]: LOADK     R5 K7        ; R5 := Unknown_Type_Error
+   19 [-]: NEWTABLE  R6 0 3       ; R6 := {} (size = 0,3)
+   20 [-]: GETGLOBAL R7 K9        ; R7 := mk_etag
+   21 [-]: MOVE      R8 R1        ; R8 := R1
+   22 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   23 [-]: SETTABLE  R6 K8 R7     ; R6["ETag"] := R7
+   24 [-]: GETUPVAL  R7 U0        ; R7 := U0
+   25 [-]: GETTABLE  R7 R7 K11    ; R7 := R7["to_http"]
+   26 [-]: GETGLOBAL R8 K12       ; R8 := os
+   27 [-]: GETTABLE  R8 R8 K13    ; R8 := R8["time"]
+   28 [-]: CALL      R8 1 0       ; R8 to top := R8()
+   29 [-]: CALL      R7 0 2       ; R7 := R7(R8 to top)
+   30 [-]: SETTABLE  R6 K10 R7    ; R6["Date"] := R7
+   31 [-]: GETUPVAL  R7 U0        ; R7 := U0
+   32 [-]: GETTABLE  R7 R7 K11    ; R7 := R7["to_http"]
+   33 [-]: GETTABLE  R8 R1 K6     ; R8 := R1["mtime"]
+   34 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   35 [-]: SETTABLE  R6 K14 R7    ; R6["Last-Modified"] := R7
+   36 [-]: RETURN    R4 4         ; return R4 to R6
+   37 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   38 [-]: RETURN    R3 2         ; return R3
+   39 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 95
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  14
+
+    0 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["headers"]
+    1 [-]: GETGLOBAL R3 K1        ; R3 := mk_etag
+    2 [-]: MOVE      R4 R1        ; R4 := R1
+    3 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    4 [-]: GETTABLE  R4 R0 K2     ; R4 := R0["env"]
+    5 [-]: TEST      R4 0         ; if R4 then goto 7 else goto 11
+    6 [-]: JMP       4            ; PC += 4 (goto 11)
+    7 [-]: GETTABLE  R4 R0 K2     ; R4 := R0["env"]
+    8 [-]: GETTABLE  R4 R4 K3     ; R4 := R4["REQUEST_METHOD"]
+    9 [-]: TEST      R4 1         ; if not R4 then goto 11 else goto 12
+   10 [-]: JMP       1            ; PC += 1 (goto 12)
+   11 [-]: LOADK     R4 K4        ; R4 := "GET"
+   12 [-]: GETGLOBAL R5 K5        ; R5 := type
+   13 [-]: GETTABLE  R6 R2 K6     ; R6 := R2["If-None-Match"]
+   14 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   15 [-]: EQ        0 R5 K7      ; if R5 == "string" then goto 17 else goto 55
+   16 [-]: JMP       38           ; PC += 38 (goto 55)
+   17 [-]: GETTABLE  R5 R2 K6     ; R5 := R2["If-None-Match"]
+   18 [-]: SELF      R5 R5 K8     ; R6 := R5; R5 := R5["gmatch"]
+   19 [-]: LOADK     R7 K9        ; R7 := "([^, ]+)"
+   20 [-]: CALL      R5 3 4       ; R5 to R7 := R5(R6 to R7)
+   21 [-]: JMP       31           ; PC += 31 (goto 53)
+   22 [-]: EQ        1 R8 K10     ; if R8 ~= "*" then goto 24 else goto 26
+   23 [-]: JMP       2            ; PC += 2 (goto 26)
+   24 [-]: EQ        0 R8 R3      ; if R8 == R3 then goto 26 else goto 53
+   25 [-]: JMP       27           ; PC += 27 (goto 53)
+   26 [-]: EQ        1 R1 K11     ; if R1 ~= nil then goto 28 else goto 53
+   27 [-]: JMP       25           ; PC += 25 (goto 53)
+   28 [-]: EQ        1 R4 K4      ; if R4 ~= "GET" then goto 30 else goto 32
+   29 [-]: JMP       2            ; PC += 2 (goto 32)
+   30 [-]: EQ        0 R4 K12     ; if R4 == "HEAD" then goto 32 else goto 50
+   31 [-]: JMP       18           ; PC += 18 (goto 50)
+   32 [-]: LOADBOOL  R9 0 0       ; R9 := false
+   33 [-]: LOADK     R10 K13      ; R10 := Unknown_Type_Error
+   34 [-]: NEWTABLE  R11 0 3      ; R11 := {} (size = 0,3)
+   35 [-]: SETTABLE  R11 K14 R3   ; R11["ETag"] := R3
+   36 [-]: GETUPVAL  R12 U0       ; R12 := U0
+   37 [-]: GETTABLE  R12 R12 K16  ; R12 := R12["to_http"]
+   38 [-]: GETGLOBAL R13 K17      ; R13 := os
+   39 [-]: GETTABLE  R13 R13 K18  ; R13 := R13["time"]
+   40 [-]: CALL      R13 1 0      ; R13 to top := R13()
+   41 [-]: CALL      R12 0 2      ; R12 := R12(R13 to top)
+   42 [-]: SETTABLE  R11 K15 R12  ; R11["Date"] := R12
+   43 [-]: GETUPVAL  R12 U0       ; R12 := U0
+   44 [-]: GETTABLE  R12 R12 K16  ; R12 := R12["to_http"]
+   45 [-]: GETTABLE  R13 R1 K20   ; R13 := R1["mtime"]
+   46 [-]: CALL      R12 2 2      ; R12 := R12(R13)
+   47 [-]: SETTABLE  R11 K19 R12  ; R11["Last-Modified"] := R12
+   48 [-]: RETURN    R9 4         ; return R9 to R11
+   49 [-]: JMP       3            ; PC += 3 (goto 53)
+   50 [-]: LOADBOOL  R9 0 0       ; R9 := false
+   51 [-]: LOADK     R10 K21      ; R10 := Unknown_Type_Error
+   52 [-]: RETURN    R9 3         ; return R9 to R10
+   53 [-]: TFORLOOP  R5 1         ; R8 := R5(R6,R7); if R8 ~= nil then R7 := R8 else goto 55
+   54 [-]: JMP       -33          ; PC += -33 (goto 22)
+   55 [-]: LOADBOOL  R5 1 0       ; R5 := true
+   56 [-]: RETURN    R5 2         ; return R5
+   57 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 128
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    1 [-]: LOADK     R3 K0        ; R3 := Unknown_Type_Error
+    2 [-]: RETURN    R2 3         ; return R2 to R3
+    3 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 140
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["headers"]
+    1 [-]: GETGLOBAL R3 K1        ; R3 := type
+    2 [-]: GETTABLE  R4 R2 K2     ; R4 := R2["If-Unmodified-Since"]
+    3 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    4 [-]: EQ        0 R3 K3      ; if R3 == "string" then goto 6 else goto 18
+    5 [-]: JMP       12           ; PC += 12 (goto 18)
+    6 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    7 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["to_unix"]
+    8 [-]: GETTABLE  R4 R2 K2     ; R4 := R2["If-Unmodified-Since"]
+    9 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   10 [-]: EQ        1 R1 K5      ; if R1 ~= nil then goto 12 else goto 18
+   11 [-]: JMP       6            ; PC += 6 (goto 18)
+   12 [-]: GETTABLE  R4 R1 K6     ; R4 := R1["mtime"]
+   13 [-]: LE        0 R3 R4      ; if R3 <= R4 then goto 15 else goto 18
+   14 [-]: JMP       3            ; PC += 3 (goto 18)
+   15 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   16 [-]: LOADK     R5 K7        ; R5 := Unknown_Type_Error
+   17 [-]: RETURN    R4 3         ; return R4 to R5
+   18 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   19 [-]: RETURN    R3 2         ; return R3
+   20 [-]: RETURN    R0 1         ; return 
+
+

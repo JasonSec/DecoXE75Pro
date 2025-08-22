@@ -1,0 +1,79 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2012-2019 TPLINK
+
+USE_PROCD=1
+
+START=80
+STOP=25
+
+CRON_TASK_SCRIPT=/lib/process_monit/process_monit_proclist
+
+PC_LIBDIR=/lib/parental_control
+. $PC_LIBDIR/core_check.sh
+
+add_cron(){
+	local replace=$(sed -n '/^#local url_class/p' "$CRON_TASK_SCRIPT")
+	local line_num=$(awk '/^#local url_class/{print NR}' "$CRON_TASK_SCRIPT")
+	
+	if [ -n "$replace" ];then
+		sed -i "${line_num}c ${replace#*#}" "$CRON_TASK_SCRIPT"
+	fi
+}
+
+del_cron(){
+	local replace=$(sed -n '/^local url_class/p' "$CRON_TASK_SCRIPT")
+	local line_num=$(awk '/^local url_class/{print NR}' "$CRON_TASK_SCRIPT")
+	
+	if [ -n "$replace" ];then
+		sed -i "${line_num}c #$replace" "$CRON_TASK_SCRIPT"
+	fi
+}
+
+read_from_partition(){
+    if [ ! -f "/tmp/auc_tp.session" ];then
+        nvrammanager -r /tmp/auc_tp_session.tar.gz -p auc_data
+        tar -zxf /tmp/auc_tp_session.tar.gz -C /tmp/
+        rm /tmp/auc_tp_session.tar.gz 
+    fi
+}
+
+write_to_partition(){
+    if [ -f "/tmp/auc_tp.session" ];then
+        tar -zcf /tmp/auc_tp_session.tar.gz /tmp/auc_tp.session
+        nvrammanager -w /tmp/auc_tp_session.tar.gz -p auc_data
+        rm /tmp/auc_tp_session.tar.gz 
+    fi
+}
+
+start_service() {
+	
+	local ret
+	ret=$(is_pctl_necessary)
+	if [ "$ret" == "0" ];then
+		echo "===url_class=== no need to start" > /dev/console
+		return
+	fi
+
+	export LD_LIBRARY_PATH=/usr/lib/avira:$LD_LIBRARY_PATH
+	# 2020.7.23 url-class now is free to customers
+	# local state=`uci -q get avira.info.state`
+	# if [ "x$state" != "xpaid" ];then
+	# 	del_cron
+	# 	return
+	# fi
+
+	read_from_partition
+	add_cron
+
+	local avira_status=$(uci get avira.info.status)
+	local auc_service="tplink"
+	if [ "$avira_status" = "available" ] || [ "$avira_status" = "libauc_available" ]; then
+		auc_service="avira"
+	fi
+
+	procd_open_instance
+	procd_set_param command /usr/sbin/url-class -s $auc_service
+	procd_set_param respawn
+	procd_set_param env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH"
+	procd_close_instance
+}

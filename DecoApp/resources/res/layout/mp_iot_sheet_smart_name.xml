@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/smart_name_ll" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" style="@style/Widget.TPDesign.CardView">
+            <com.tplink.design.text.TPTextField android:id="@+id/smart_name_edit_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/mp_iot_m6_shortcut_name_toolbar_title" android:maxLength="64" app:boxStrokeWidth="0dp" app:boxStrokeWidthFocused="0dp" style="@style/Widget.TPDesign.TextInputLayout.NoTitle"/>
+        </com.google.android.material.card.MaterialCardView>
+        <com.tplink.design.list.TPListSectionView android:id="@+id/smart_icon_describe_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/mp_iot_m6_shortcut_function_describe_select_icon"/>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" style="@style/Widget.TPDesign.CardView">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/smart_icons_rv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginBottom="10dp"/>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,240 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/tmp_decrypt.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  34
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.tmp_decrypt"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.subprocess"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "nixio"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "io"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: LOADK     R3 K8        ; R3 := "openssl rsautl -decrypt %s %s"
+   15 [-]: LOADK     R4 K9        ; R4 := "-in %q"
+   16 [-]: LOADK     R5 K10       ; R5 := "-inkey %q"
+   17 [-]: LOADK     R6 K11       ; R6 := "etc/tmp_private_key.pem"
+   18 [-]: LOADK     R7 K12       ; R7 := "-----BEGIN RSA PRIVATE KEY-----\n"
+   19 [-]: LOADK     R8 K13       ; R8 := "MIIEpAIBAAKCAQEAwl9IoJBfkDjORrwnFkE8+gykYmjyOU9XjLaglwX0kDvSsGWk\n"
+   20 [-]: LOADK     R9 K14       ; R9 := "R0Fa2uJJ25Kw0efPf5OjsiY2B6U79mcYjsye0sS+DjVGcCBGLqp/WL6aQ1Dy2MBR\n"
+   21 [-]: LOADK     R10 K15      ; R10 := "brGBJ/TkjVqsQWGlvMYkOu9gUsvJ/+ii6pxeX7jUHAj4wGeJOAvYGyNXQN1AHkND\n"
+   22 [-]: LOADK     R11 K16      ; R11 := "FTtdTfzP73vli/wGOQvtfMMFR2dIofBDopQkv2lO+I6/lLKC9drzCjG52fedNvcA\n"
+   23 [-]: LOADK     R12 K17      ; R12 := "5OU2HpnLZcnfopSWzGOQq20J0Lu9BBUzyK6Qe/v9+f/F1AWVcvDHM/txyf7Qmsf+\n"
+   24 [-]: LOADK     R13 K18      ; R13 := "eibV77Tro5CG2jMe/kTgX16nSKb5SnisgtucqwIDAQABAoIBAQCJ1NmCin5Jng6g\n"
+   25 [-]: LOADK     R14 K19      ; R14 := "WEH7ZQ2hXx+ebT7+5sV1kfe0wFNZiCJyVdE1eiG8P2USYCYk4xXgKMiWxsPfjgtE\n"
+   26 [-]: LOADK     R15 K20      ; R15 := "Qn1GndEuMrd3Cc5GKoy6AMtHGfn4LEnY7B+SuCqXM/ByUE8AGgdWIseER0Tt0XcP\n"
+   27 [-]: LOADK     R16 K21      ; R16 := "kl8csP+3LzCyJKaIgaLrbHK1Y802v7FQP6XLTtr2HMXNp0tVR/MwIvC+yVco9c5r\n"
+   28 [-]: LOADK     R17 K22      ; R17 := "zmFS/Eez2Mn+jaIjaTri+6GI7eJjFyPtRSHz+PtH+iMtip+OD6G+TPQBc2CmhZKF\n"
+   29 [-]: LOADK     R18 K23      ; R18 := "lQEId90i3F1TvxF53a0AaBGdn3BVU70bdhIruI8L84l7KvJ4UGoqFnzRSjhmF9sW\n"
+   30 [-]: LOADK     R19 K24      ; R19 := "Mbf6ndfJAoGBAOkrTIHLM+kq12Tpv5GldM0mssqXi7atWg12cktcegRmRCyLyiye\n"
+   31 [-]: LOADK     R20 K25      ; R20 := "2lp97FukPc9gi4i2qoCwb0tJq5EyaMDMWzLdYyuIlQQaqFINV5yBSmIZThpSZnzz\n"
+   32 [-]: LOADK     R21 K26      ; R21 := "JqTS5Cl+9jFjsk2W82Sew2vPB4iekyzOkq2PnJQjYg2wI8k7F9+CwlBNAoGBANVn\n"
+   33 [-]: LOADK     R22 K27      ; R22 := "fKsSxke9BMZTHpyfHQ23/YYbN1RRaQjx4QTPMM0mydjlAATPsgl/g7M9swdW4Wmi\n"
+   34 [-]: LOADK     R23 K28      ; R23 := "SVI1Lr7Am21WrIVzyPB8Of8ddbiixF6aC37NOm2p+r/Xw3k/4y6pjRp6YDynsj9M\n"
+   35 [-]: LOADK     R24 K29      ; R24 := "BPURsX/4ysAo/F+KohDD2AvwgKRpsZR4WFgbSNzXAoGALtTmge85Vuym5HraYjt0\n"
+   36 [-]: LOADK     R25 K30      ; R25 := "MTxDjtNPWXqJ6shOfnpte3K64KOXEM07GA/QqDtdusguXmAp8Lz/LYT3c6tHROoG\n"
+   37 [-]: LOADK     R26 K31      ; R26 := "qzmyEG1XWMKt6gUKAsIpGXjxqfHA6fnAWjyNXRRGCHd4uYLHEf+dSosDfVo0Pzyi\n"
+   38 [-]: LOADK     R27 K32      ; R27 := "Uz/T+CD/MbaeCW3YBqlxs8UCgYA22fOsURYP6GCqzUCIB0nDdfA/IQ22qXoy52Ds\n"
+   39 [-]: LOADK     R28 K33      ; R28 := "CIlFodut2SaJFg1v7YufbZNvpoAn06O+8paCRyVsFCQh5SHX1kZd8WeJvqR0oGml\n"
+   40 [-]: LOADK     R29 K34      ; R29 := "/QAwockmuEGxD5/IJaJ0FNJZpMznAhYgG50hBISwoZhEwnBnmL8WSon2OIiBXfFv\n"
+   41 [-]: LOADK     R30 K35      ; R30 := "LAwtXwKBgQDoXJL/Emj+Uy0V6e5fP6DQPhmJQI2+ibyqnpRgjhFEeDQcbQWfWTFG\n"
+   42 [-]: LOADK     R31 K36      ; R31 := "5ZbSuwzJ4ikMCtF9dtXN4cT3cnykSLrqHsLudYrQgjcYZKv7IHvAmHurJcC2UT66\n"
+   43 [-]: LOADK     R32 K37      ; R32 := "ozRwZKahQTImPgyktZaSlbruqB7v9a3dSGnJ5SZiact6XFOZHM/Faw==\n"
+   44 [-]: LOADK     R33 K38      ; R33 := "-----END RSA PRIVATE KEY-----\n"
+   45 [-]: CONCAT    R7 R7 R33    ; R7 := concat(R7 to R33)
+   46 [-]: CLOSURE   R8 0         ; R8 := closure(Function #0_0)
+   47 [-]: MOVE      R0 R3        ; R0 := R3
+   48 [-]: MOVE      R0 R4        ; R0 := R4
+   49 [-]: MOVE      R0 R5        ; R0 := R5
+   50 [-]: CLOSURE   R9 1         ; R9 := closure(Function #0_1)
+   51 [-]: MOVE      R0 R2        ; R0 := R2
+   52 [-]: MOVE      R0 R6        ; R0 := R6
+   53 [-]: MOVE      R0 R7        ; R0 := R7
+   54 [-]: CLOSURE   R10 2        ; R10 := closure(Function #0_2)
+   55 [-]: MOVE      R0 R2        ; R0 := R2
+   56 [-]: MOVE      R0 R6        ; R0 := R6
+   57 [-]: CLOSURE   R11 3        ; R11 := closure(Function #0_3)
+   58 [-]: MOVE      R0 R8        ; R0 := R8
+   59 [-]: MOVE      R0 R6        ; R0 := R6
+   60 [-]: MOVE      R0 R0        ; R0 := R0
+   61 [-]: CLOSURE   R12 4        ; R12 := closure(Function #0_4)
+   62 [-]: MOVE      R0 R1        ; R0 := R1
+   63 [-]: MOVE      R0 R11       ; R0 := R11
+   64 [-]: CLOSURE   R13 5        ; R13 := closure(Function #0_5)
+   65 [-]: MOVE      R0 R9        ; R0 := R9
+   66 [-]: MOVE      R0 R12       ; R0 := R12
+   67 [-]: MOVE      R0 R10       ; R0 := R10
+   68 [-]: MOVE      R0 R1        ; R0 := R1
+   69 [-]: SETGLOBAL R13 K39      ; tmp_handle_string := R13
+   70 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 43
+; #Upvalues:       3
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := string
+    1 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["format"]
+    2 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    3 [-]: TEST      R0 0         ; if R0 then goto 5 else goto 12
+    4 [-]: JMP       7            ; PC += 7 (goto 12)
+    5 [-]: GETGLOBAL R4 K0        ; R4 := string
+    6 [-]: GETTABLE  R4 R4 K1     ; R4 := R4["format"]
+    7 [-]: GETUPVAL  R5 U1        ; R5 := U1
+    8 [-]: MOVE      R6 R0        ; R6 := R0
+    9 [-]: CALL      R4 3 2       ; R4 := R4(R5 to R6)
+   10 [-]: TEST      R4 1         ; if not R4 then goto 12 else goto 13
+   11 [-]: JMP       1            ; PC += 1 (goto 13)
+   12 [-]: LOADK     R4 K2        ; R4 := ""
+   13 [-]: GETGLOBAL R5 K0        ; R5 := string
+   14 [-]: GETTABLE  R5 R5 K1     ; R5 := R5["format"]
+   15 [-]: GETUPVAL  R6 U2        ; R6 := U2
+   16 [-]: MOVE      R7 R1        ; R7 := R1
+   17 [-]: CALL      R5 3 0       ; R5 to top := R5(R6 to R7)
+   18 [-]: TAILCALL  R2 0 0       ; R2 to top := R2(R3 to top)
+   19 [-]: RETURN    R2 0         ; return R2 to top
+   20 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 48
+; #Upvalues:       3
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["open"]
+    2 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    3 [-]: LOADK     R2 K1        ; R2 := "w+"
+    4 [-]: CALL      R0 3 2       ; R0 := R0(R1 to R2)
+    5 [-]: TEST      R0 1         ; if not R0 then goto 7 else goto 9
+    6 [-]: JMP       2            ; PC += 2 (goto 9)
+    7 [-]: LOADNIL   R1 R1        ; R1 := nil
+    8 [-]: RETURN    R1 2         ; return R1
+    9 [-]: SELF      R1 R0 K2     ; R2 := R0; R1 := R0["write"]
+   10 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   11 [-]: CALL      R1 3 1       ;  := R1(R2 to R3)
+   12 [-]: SELF      R1 R0 K3     ; R2 := R0; R1 := R0["close"]
+   13 [-]: CALL      R1 2 1       ;  := R1(R2)
+   14 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 59
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: GETTABLE  R0 R0 K0     ; R0 := R0["open"]
+    2 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    3 [-]: LOADK     R2 K1        ; R2 := "w+"
+    4 [-]: CALL      R0 3 2       ; R0 := R0(R1 to R2)
+    5 [-]: TEST      R0 1         ; if not R0 then goto 7 else goto 9
+    6 [-]: JMP       2            ; PC += 2 (goto 9)
+    7 [-]: LOADNIL   R1 R1        ; R1 := nil
+    8 [-]: RETURN    R1 2         ; return R1
+    9 [-]: SELF      R1 R0 K2     ; R2 := R0; R1 := R0["write"]
+   10 [-]: LOADK     R3 K3        ; R3 := ""
+   11 [-]: CALL      R1 3 1       ;  := R1(R2 to R3)
+   12 [-]: SELF      R1 R0 K4     ; R2 := R0; R1 := R0["close"]
+   13 [-]: CALL      R1 2 1       ;  := R1(R2)
+   14 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 70
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := type
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    3 [-]: EQ        1 R1 K1      ; if R1 ~= "string" then goto 5 else goto 7
+    4 [-]: JMP       2            ; PC += 2 (goto 7)
+    5 [-]: LOADNIL   R1 R1        ; R1 := nil
+    6 [-]: RETURN    R1 2         ; return R1
+    7 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    8 [-]: LOADNIL   R2 R2        ; R2 := nil
+    9 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   10 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+   11 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   12 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["call_output_shell"]
+   13 [-]: MOVE      R3 R1        ; R3 := R1
+   14 [-]: MOVE      R4 R0        ; R4 := R0
+   15 [-]: CALL      R2 3 3       ; R2 to R3 := R2(R3 to R4)
+   16 [-]: EQ        0 R3 K3      ; if R3 == Unknown_Type_Error then goto 18 else goto 20
+   17 [-]: JMP       2            ; PC += 2 (goto 20)
+   18 [-]: RETURN    R2 2         ; return R2
+   19 [-]: JMP       2            ; PC += 2 (goto 22)
+   20 [-]: LOADNIL   R4 R4        ; R4 := nil
+   21 [-]: RETURN    R4 2         ; return R4
+   22 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 84
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["bin"]
+    2 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["b64decode"]
+    3 [-]: MOVE      R2 R0        ; R2 := R0
+    4 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    5 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    6 [-]: MOVE      R3 R1        ; R3 := R1
+    7 [-]: TAILCALL  R2 2 0       ; R2 to top := R2(R3)
+    8 [-]: RETURN    R2 0         ; return R2 to top
+    9 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 90
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: CALL      R1 1 1       ;  := R1()
+    2 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    3 [-]: MOVE      R2 R0        ; R2 := R0
+    4 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    5 [-]: GETUPVAL  R2 U2        ; R2 := U2
+    6 [-]: CALL      R2 1 1       ;  := R2()
+    7 [-]: EQ        1 R1 K0      ; if R1 ~= nil then goto 9 else goto 16
+    8 [-]: JMP       7            ; PC += 7 (goto 16)
+    9 [-]: GETUPVAL  R2 U3        ; R2 := U3
+   10 [-]: GETTABLE  R2 R2 K1     ; R2 := R2["bin"]
+   11 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["b64encode"]
+   12 [-]: MOVE      R3 R1        ; R3 := R1
+   13 [-]: TAILCALL  R2 2 0       ; R2 to top := R2(R3)
+   14 [-]: RETURN    R2 0         ; return R2 to top
+   15 [-]: JMP       2            ; PC += 2 (goto 18)
+   16 [-]: LOADNIL   R2 R2        ; R2 := nil
+   17 [-]: RETURN    R2 2         ; return R2
+   18 [-]: RETURN    R0 1         ; return 
+
+

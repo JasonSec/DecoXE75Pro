@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.tplink.design.list.TPListSectionView android:id="@+id/sip_info_title_tv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/voip_call_number_type_landline" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/sip_info_title_tv" style="?attr/materialCardViewStyle">
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/call_status_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="0" app:itemDivider="true" app:itemTitle="@string/sip_info_call_status" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/fxs_status_iv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="0" app:itemDivider="false" app:itemTitle="@string/sip_info_fxs_status" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/call_status_item"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

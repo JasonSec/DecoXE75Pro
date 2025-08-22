@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item android:id="@+id/tools_bottom_pp_item" android:title="@string/tools_privacy_policy"/>
+    <item android:id="@+id/tools_bottom_tou_item" android:title="@string/tools_terms_of_use"/>
+</menu>

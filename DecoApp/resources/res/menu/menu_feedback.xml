@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item android:id="@+id/end_chat" android:visible="true" android:orderInCategory="100" android:title="@string/support_center_livechat_end_sure_btn" android:contentDescription="@string/support_center_livechat_end_sure_btn" app:showAsAction="ifRoom"/>
+    <item android:icon="@drawable/mp_svg_nav_cross" android:id="@+id/common_close" android:visible="true" android:orderInCategory="100" android:title="@string/common_close" android:contentDescription="@string/common_close" app:showAsAction="ifRoom"/>
+    <item android:icon="@drawable/mp_svg_nav_more" android:id="@+id/common_option_more" android:visible="true" android:orderInCategory="100" android:title="@string/m6_setting_more_title" android:contentDescription="@string/m6_setting_more_title" app:showAsAction="ifRoom"/>
+</menu>

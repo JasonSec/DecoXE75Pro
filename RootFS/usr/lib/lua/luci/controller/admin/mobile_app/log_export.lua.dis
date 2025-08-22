@@ -1,0 +1,353 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/mobile_app/log_export.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  14
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.mobile_app.log_export"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.controller"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "nixio"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: LOADK     R2 K7        ; R2 := Unknown_Type_Error
+   12 [-]: LOADK     R3 K8        ; R3 := Unknown_Type_Error
+   13 [-]: LOADK     R4 K9        ; R4 := Unknown_Type_Error
+   14 [-]: LOADK     R5 K10       ; R5 := Unknown_Type_Error
+   15 [-]: LOADK     R6 K11       ; R6 := Unknown_Type_Error
+   16 [-]: LOADK     R7 K12       ; R7 := Unknown_Type_Error
+   17 [-]: LOADK     R8 K13       ; R8 := Unknown_Type_Error
+   18 [-]: LOADK     R9 K14       ; R9 := Unknown_Type_Error
+   19 [-]: CLOSURE   R10 0        ; R10 := closure(Function #0_0)
+   20 [-]: MOVE      R0 R7        ; R0 := R7
+   21 [-]: MOVE      R0 R9        ; R0 := R9
+   22 [-]: MOVE      R0 R1        ; R0 := R1
+   23 [-]: SETGLOBAL R10 K15      ; feedback_log_build := R10
+   24 [-]: NEWTABLE  R10 0 1      ; R10 := {} (size = 0,1)
+   25 [-]: NEWTABLE  R11 0 1      ; R11 := {} (size = 0,1)
+   26 [-]: NEWTABLE  R12 0 1      ; R12 := {} (size = 0,1)
+   27 [-]: GETGLOBAL R13 K15      ; R13 := feedback_log_build
+   28 [-]: SETTABLE  R12 K18 R13  ; R12["cb"] := R13
+   29 [-]: SETTABLE  R11 K17 R12  ; R11["build"] := R12
+   30 [-]: SETTABLE  R10 K16 R11  ; R10["feedback_log"] := R11
+   31 [-]: CLOSURE   R11 1        ; R11 := closure(Function #0_1)
+   32 [-]: MOVE      R0 R0        ; R0 := R0
+   33 [-]: MOVE      R0 R10       ; R0 := R10
+   34 [-]: SETGLOBAL R11 K19      ; dispatch := R11
+   35 [-]: CLOSURE   R11 2        ; R11 := closure(Function #0_2)
+   36 [-]: SETGLOBAL R11 K20      ; index := R11
+   37 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 17
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  30
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := require
+    1 [-]: LOADK     R2 K1        ; R2 := "luci.model.uci"
+    2 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    3 [-]: GETTABLE  R2 R1 K2     ; R2 := R1["cursor"]
+    4 [-]: CALL      R2 1 2       ; R2 := R2()
+    5 [-]: GETGLOBAL R3 K0        ; R3 := require
+    6 [-]: LOADK     R4 K3        ; R4 := "luci.tools.debug"
+    7 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+    8 [-]: GETGLOBAL R4 K0        ; R4 := require
+    9 [-]: LOADK     R5 K4        ; R5 := "luci.sys.config"
+   10 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   11 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   12 [-]: LOADK     R6 K5        ; R6 := "/tmp/log_export.log"
+   13 [-]: LOADK     R7 K6        ; R7 := "feedback.log"
+   14 [-]: LOADNIL   R8 R11       ; R8 to R11 := nil
+   15 [-]: GETTABLE  R12 R4 K7    ; R12 := R4["is_device_config"]
+   16 [-]: LOADK     R13 K8       ; R13 := "log_export"
+   17 [-]: CALL      R12 2 2      ; R12 := R12(R13)
+   18 [-]: TEST      R12 1        ; if not R12 then goto 20 else goto 22
+   19 [-]: JMP       2            ; PC += 2 (goto 22)
+   20 [-]: LOADBOOL  R13 0 0      ; R13 := false
+   21 [-]: RETURN    R13 2        ; return R13
+   22 [-]: SELF      R13 R2 K9    ; R14 := R2; R13 := R2["get_all"]
+   23 [-]: LOADK     R15 K8       ; R15 := "log_export"
+   24 [-]: LOADK     R16 K10      ; R16 := "config"
+   25 [-]: CALL      R13 4 2      ; R13 := R13(R14 to R16)
+   26 [-]: GETTABLE  R14 R13 K11  ; R14 := R13["enable"]
+   27 [-]: EQ        0 R14 K12    ; if R14 == "0" then goto 29 else goto 31
+   28 [-]: JMP       2            ; PC += 2 (goto 31)
+   29 [-]: LOADBOOL  R14 0 0      ; R14 := false
+   30 [-]: RETURN    R14 2        ; return R14
+   31 [-]: GETTABLE  R14 R13 K13  ; R14 := R13["path"]
+   32 [-]: TEST      R14 1        ; if not R14 then goto 34 else goto 36
+   33 [-]: JMP       2            ; PC += 2 (goto 36)
+   34 [-]: LOADK     R10 K14      ; R10 := "/tmp/"
+   35 [-]: JMP       3            ; PC += 3 (goto 39)
+   36 [-]: GETTABLE  R14 R13 K13  ; R14 := R13["path"]
+   37 [-]: LOADK     R15 K15      ; R15 := "/"
+   38 [-]: CONCAT    R10 R14 R15  ; R10 := concat(R14 to R15)
+   39 [-]: GETTABLE  R14 R13 K16  ; R14 := R13["log_file_name"]
+   40 [-]: TEST      R14 1        ; if not R14 then goto 42 else goto 44
+   41 [-]: JMP       2            ; PC += 2 (goto 44)
+   42 [-]: LOADK     R7 K6        ; R7 := "feedback.log"
+   43 [-]: JMP       1            ; PC += 1 (goto 45)
+   44 [-]: GETTABLE  R7 R13 K16   ; R7 := R13["log_file_name"]
+   45 [-]: MOVE      R8 R6        ; R8 := R6
+   46 [-]: MOVE      R14 R10      ; R14 := R10
+   47 [-]: MOVE      R15 R7       ; R15 := R7
+   48 [-]: CONCAT    R9 R14 R15   ; R9 := concat(R14 to R15)
+   49 [-]: TEST      R0 0         ; if R0 then goto 51 else goto 54
+   50 [-]: JMP       3            ; PC += 3 (goto 54)
+   51 [-]: GETTABLE  R14 R0 K17   ; R14 := R0["log_level"]
+   52 [-]: TEST      R14 1        ; if not R14 then goto 54 else goto 56
+   53 [-]: JMP       2            ; PC += 2 (goto 56)
+   54 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   55 [-]: JMP       27           ; PC += 27 (goto 83)
+   56 [-]: GETTABLE  R14 R3 K18   ; R14 := R3["print"]
+   57 [-]: LOADK     R15 K19      ; R15 := "log_levle"
+   58 [-]: GETTABLE  R16 R0 K17   ; R16 := R0["log_level"]
+   59 [-]: CONCAT    R15 R15 R16  ; R15 := concat(R15 to R16)
+   60 [-]: CALL      R14 2 1      ;  := R14(R15)
+   61 [-]: GETGLOBAL R14 K20      ; R14 := tonumber
+   62 [-]: GETTABLE  R15 R0 K17   ; R15 := R0["log_level"]
+   63 [-]: CALL      R14 2 2      ; R14 := R14(R15)
+   64 [-]: MOVE      R5 R14       ; R5 := R14
+   65 [-]: GETTABLE  R14 R3 K18   ; R14 := R3["print"]
+   66 [-]: LOADK     R15 K19      ; R15 := "log_levle"
+   67 [-]: MOVE      R16 R5       ; R16 := R5
+   68 [-]: CONCAT    R15 R15 R16  ; R15 := concat(R15 to R16)
+   69 [-]: CALL      R14 2 1      ;  := R14(R15)
+   70 [-]: GETUPVAL  R14 U1       ; R14 := U1
+   71 [-]: LT        0 R14 R5     ; if R14 < R5 then goto 73 else goto 83
+   72 [-]: JMP       10           ; PC += 10 (goto 83)
+   73 [-]: GETTABLE  R14 R3 K18   ; R14 := R3["print"]
+   74 [-]: LOADK     R15 K19      ; R15 := "log_levle"
+   75 [-]: MOVE      R16 R5       ; R16 := R5
+   76 [-]: LOADK     R17 K21      ; R17 := " > "
+   77 [-]: GETUPVAL  R18 U1       ; R18 := U1
+   78 [-]: LOADK     R19 K22      ; R19 := "! Now set it to "
+   79 [-]: GETUPVAL  R20 U1       ; R20 := U1
+   80 [-]: CONCAT    R15 R15 R20  ; R15 := concat(R15 to R20)
+   81 [-]: CALL      R14 2 1      ;  := R14(R15)
+   82 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   83 [-]: GETTABLE  R14 R3 K18   ; R14 := R3["print"]
+   84 [-]: LOADK     R15 K23      ; R15 := "log_levle(222)"
+   85 [-]: MOVE      R16 R5       ; R16 := R5
+   86 [-]: CONCAT    R15 R15 R16  ; R15 := concat(R15 to R16)
+   87 [-]: CALL      R14 2 1      ;  := R14(R15)
+   88 [-]: GETUPVAL  R14 U2       ; R14 := U2
+   89 [-]: GETTABLE  R14 R14 K24  ; R14 := R14["fs"]
+   90 [-]: GETTABLE  R14 R14 K25  ; R14 := R14["access"]
+   91 [-]: MOVE      R15 R8       ; R15 := R8
+   92 [-]: CALL      R14 2 2      ; R14 := R14(R15)
+   93 [-]: TEST      R14 0        ; if R14 then goto 95 else goto 112
+   94 [-]: JMP       17           ; PC += 17 (goto 112)
+   95 [-]: GETTABLE  R14 R3 K18   ; R14 := R3["print"]
+   96 [-]: LOADK     R15 K26      ; R15 := "remove"
+   97 [-]: MOVE      R16 R8       ; R16 := R8
+   98 [-]: CONCAT    R15 R15 R16  ; R15 := concat(R15 to R16)
+   99 [-]: CALL      R14 2 1      ;  := R14(R15)
+  100 [-]: LOADK     R14 K27      ; R14 := "rm -rf "
+  101 [-]: MOVE      R15 R8       ; R15 := R8
+  102 [-]: CONCAT    R11 R14 R15  ; R11 := concat(R14 to R15)
+  103 [-]: GETGLOBAL R14 K28      ; R14 := os
+  104 [-]: GETTABLE  R14 R14 K29  ; R14 := R14["execute"]
+  105 [-]: MOVE      R15 R11      ; R15 := R11
+  106 [-]: CALL      R14 2 1      ;  := R14(R15)
+  107 [-]: GETTABLE  R14 R3 K18   ; R14 := R3["print"]
+  108 [-]: LOADK     R15 K30      ; R15 := "cmd"
+  109 [-]: MOVE      R16 R11      ; R16 := R11
+  110 [-]: CONCAT    R15 R15 R16  ; R15 := concat(R15 to R16)
+  111 [-]: CALL      R14 2 1      ;  := R14(R15)
+  112 [-]: GETUPVAL  R14 U2       ; R14 := U2
+  113 [-]: GETTABLE  R14 R14 K24  ; R14 := R14["fs"]
+  114 [-]: GETTABLE  R14 R14 K25  ; R14 := R14["access"]
+  115 [-]: MOVE      R15 R9       ; R15 := R9
+  116 [-]: CALL      R14 2 2      ; R14 := R14(R15)
+  117 [-]: TEST      R14 0        ; if R14 then goto 119 else goto 136
+  118 [-]: JMP       17           ; PC += 17 (goto 136)
+  119 [-]: GETTABLE  R14 R3 K18   ; R14 := R3["print"]
+  120 [-]: LOADK     R15 K26      ; R15 := "remove"
+  121 [-]: MOVE      R16 R9       ; R16 := R9
+  122 [-]: CONCAT    R15 R15 R16  ; R15 := concat(R15 to R16)
+  123 [-]: CALL      R14 2 1      ;  := R14(R15)
+  124 [-]: LOADK     R14 K27      ; R14 := "rm -rf "
+  125 [-]: MOVE      R15 R9       ; R15 := R9
+  126 [-]: CONCAT    R11 R14 R15  ; R11 := concat(R14 to R15)
+  127 [-]: GETGLOBAL R14 K28      ; R14 := os
+  128 [-]: GETTABLE  R14 R14 K29  ; R14 := R14["execute"]
+  129 [-]: MOVE      R15 R11      ; R15 := R11
+  130 [-]: CALL      R14 2 1      ;  := R14(R15)
+  131 [-]: GETTABLE  R14 R3 K18   ; R14 := R3["print"]
+  132 [-]: LOADK     R15 K30      ; R15 := "cmd"
+  133 [-]: MOVE      R16 R11      ; R16 := R11
+  134 [-]: CONCAT    R15 R15 R16  ; R15 := concat(R15 to R16)
+  135 [-]: CALL      R14 2 1      ;  := R14(R15)
+  136 [-]: LOADK     R14 K31      ; R14 := "/sbin/logread "
+  137 [-]: LOADK     R15 K32      ; R15 := " -F "
+  138 [-]: MOVE      R16 R8       ; R16 := R8
+  139 [-]: LOADK     R17 K33      ; R17 := " -L "
+  140 [-]: MOVE      R18 R5       ; R18 := R5
+  141 [-]: CONCAT    R11 R14 R18  ; R11 := concat(R14 to R18)
+  142 [-]: GETTABLE  R14 R3 K18   ; R14 := R3["print"]
+  143 [-]: LOADK     R15 K30      ; R15 := "cmd"
+  144 [-]: MOVE      R16 R11      ; R16 := R11
+  145 [-]: CONCAT    R15 R15 R16  ; R15 := concat(R15 to R16)
+  146 [-]: CALL      R14 2 1      ;  := R14(R15)
+  147 [-]: GETGLOBAL R14 K28      ; R14 := os
+  148 [-]: GETTABLE  R14 R14 K29  ; R14 := R14["execute"]
+  149 [-]: MOVE      R15 R11      ; R15 := R11
+  150 [-]: CALL      R14 2 1      ;  := R14(R15)
+  151 [-]: GETUPVAL  R14 U2       ; R14 := U2
+  152 [-]: GETTABLE  R14 R14 K24  ; R14 := R14["fs"]
+  153 [-]: GETTABLE  R14 R14 K25  ; R14 := R14["access"]
+  154 [-]: MOVE      R15 R8       ; R15 := R8
+  155 [-]: CALL      R14 2 2      ; R14 := R14(R15)
+  156 [-]: TEST      R14 0        ; if R14 then goto 158 else goto 259
+  157 [-]: JMP       101          ; PC += 101 (goto 259)
+  158 [-]: GETGLOBAL R14 K0       ; R14 := require
+  159 [-]: LOADK     R15 K34      ; R15 := "luci.model.crypto"
+  160 [-]: CALL      R14 2 2      ; R14 := R14(R15)
+  161 [-]: GETGLOBAL R15 K0       ; R15 := require
+  162 [-]: LOADK     R16 K35      ; R16 := "luci.model.app_wifi"
+  163 [-]: CALL      R15 2 2      ; R15 := R15(R16)
+  164 [-]: GETTABLE  R15 R15 K36  ; R15 := R15["Wifi"]
+  165 [-]: CALL      R15 1 2      ; R15 := R15()
+  166 [-]: SELF      R16 R15 K9   ; R17 := R15; R16 := R15["get_all"]
+  167 [-]: CALL      R16 2 2      ; R16 := R16(R17)
+  168 [-]: GETTABLE  R17 R16 K37  ; R17 := R16["ap"]
+  169 [-]: LOADNIL   R18 R18      ; R18 := nil
+  170 [-]: GETTABLE  R19 R17 K38  ; R19 := R17["ssid"]
+  171 [-]: TEST      R19 1        ; if not R19 then goto 173 else goto 183
+  172 [-]: JMP       10           ; PC += 10 (goto 183)
+  173 [-]: GETTABLE  R19 R3 K18   ; R19 := R3["print"]
+  174 [-]: LOADK     R20 K39      ; R20 := "ap ssid is null, now use default ssid:TP-LINK"
+  175 [-]: CALL      R19 2 1      ;  := R19(R20)
+  176 [-]: LOADK     R18 K40      ; R18 := "TP-LINK"
+  177 [-]: GETTABLE  R19 R3 K18   ; R19 := R3["print"]
+  178 [-]: LOADK     R20 K41      ; R20 := "ap ssid is null, now use default ssid:"
+  179 [-]: MOVE      R21 R18      ; R21 := R18
+  180 [-]: CONCAT    R20 R20 R21  ; R20 := concat(R20 to R21)
+  181 [-]: CALL      R19 2 1      ;  := R19(R20)
+  182 [-]: JMP       1            ; PC += 1 (goto 184)
+  183 [-]: GETTABLE  R18 R17 K38  ; R18 := R17["ssid"]
+  184 [-]: GETUPVAL  R19 U2       ; R19 := U2
+  185 [-]: GETTABLE  R19 R19 K42  ; R19 := R19["bin"]
+  186 [-]: GETTABLE  R19 R19 K43  ; R19 := R19["b64encode"]
+  187 [-]: MOVE      R20 R18      ; R20 := R18
+  188 [-]: CALL      R19 2 2      ; R19 := R19(R20)
+  189 [-]: GETTABLE  R20 R3 K18   ; R20 := R3["print"]
+  190 [-]: LOADK     R21 K44      ; R21 := "ssid:"
+  191 [-]: MOVE      R22 R18      ; R22 := R18
+  192 [-]: LOADK     R23 K45      ; R23 := "key:"
+  193 [-]: MOVE      R24 R19      ; R24 := R19
+  194 [-]: CONCAT    R21 R21 R24  ; R21 := concat(R21 to R24)
+  195 [-]: CALL      R20 2 1      ;  := R20(R21)
+  196 [-]: GETTABLE  R20 R14 K46  ; R20 := R14["enc_file_entry_prv_by_key"]
+  197 [-]: MOVE      R21 R8       ; R21 := R8
+  198 [-]: MOVE      R22 R9       ; R22 := R9
+  199 [-]: LOADBOOL  R23 1 0      ; R23 := true
+  200 [-]: MOVE      R24 R19      ; R24 := R19
+  201 [-]: CALL      R20 5 2      ; R20 := R20(R21 to R24)
+  202 [-]: TEST      R20 1        ; if not R20 then goto 204 else goto 216
+  203 [-]: JMP       12           ; PC += 12 (goto 216)
+  204 [-]: GETTABLE  R20 R3 K18   ; R20 := R3["print"]
+  205 [-]: LOADK     R21 K47      ; R21 := "enc_file_entry_prv_by_key failed"
+  206 [-]: CALL      R20 2 1      ;  := R20(R21)
+  207 [-]: LOADK     R20 K27      ; R20 := "rm -rf "
+  208 [-]: MOVE      R21 R8       ; R21 := R8
+  209 [-]: CONCAT    R11 R20 R21  ; R11 := concat(R20 to R21)
+  210 [-]: GETGLOBAL R20 K28      ; R20 := os
+  211 [-]: GETTABLE  R20 R20 K29  ; R20 := R20["execute"]
+  212 [-]: MOVE      R21 R11      ; R21 := R11
+  213 [-]: CALL      R20 2 1      ;  := R20(R21)
+  214 [-]: LOADBOOL  R20 0 0      ; R20 := false
+  215 [-]: RETURN    R20 2        ; return R20
+  216 [-]: LOADK     R20 K27      ; R20 := "rm -rf "
+  217 [-]: MOVE      R21 R8       ; R21 := R8
+  218 [-]: CONCAT    R11 R20 R21  ; R11 := concat(R20 to R21)
+  219 [-]: GETGLOBAL R20 K28      ; R20 := os
+  220 [-]: GETTABLE  R20 R20 K29  ; R20 := R20["execute"]
+  221 [-]: MOVE      R21 R11      ; R21 := R11
+  222 [-]: CALL      R20 2 1      ;  := R20(R21)
+  223 [-]: GETGLOBAL R20 K48      ; R20 := string
+  224 [-]: GETTABLE  R20 R20 K49  ; R20 := R20["find"]
+  225 [-]: MOVE      R21 R9       ; R21 := R9
+  226 [-]: LOADK     R22 K50      ; R22 := "/www/"
+  227 [-]: CALL      R20 3 3      ; R20 to R21 := R20(R21 to R22)
+  228 [-]: GETGLOBAL R22 K48      ; R22 := string
+  229 [-]: GETTABLE  R22 R22 K51  ; R22 := R22["sub"]
+  230 [-]: MOVE      R23 R9       ; R23 := R9
+  231 [-]: MOVE      R24 R21      ; R24 := R21
+  232 [-]: LOADK     R25 K52      ; R25 := Unknown_Type_Error
+  233 [-]: CALL      R22 4 2      ; R22 := R22(R23 to R25)
+  234 [-]: GETTABLE  R23 R1 K2    ; R23 := R1["cursor"]
+  235 [-]: LOADK     R24 K53      ; R24 := "/etc/profile.d"
+  236 [-]: CALL      R23 2 2      ; R23 := R23(R24)
+  237 [-]: SELF      R24 R23 K54  ; R25 := R23; R24 := R23["get"]
+  238 [-]: LOADK     R26 K55      ; R26 := "profile"
+  239 [-]: LOADK     R27 K8       ; R27 := "log_export"
+  240 [-]: LOADK     R28 K56      ; R28 := "port"
+  241 [-]: CALL      R24 5 2      ; R24 := R24(R25 to R28)
+  242 [-]: TEST      R24 1        ; if not R24 then goto 244 else goto 245
+  243 [-]: JMP       1            ; PC += 1 (goto 245)
+  244 [-]: LOADK     R24 K57      ; R24 := "80"
+  245 [-]: SELF      R25 R23 K54  ; R26 := R23; R25 := R23["get"]
+  246 [-]: LOADK     R27 K55      ; R27 := "profile"
+  247 [-]: LOADK     R28 K8       ; R28 := "log_export"
+  248 [-]: LOADK     R29 K58      ; R29 := "protocol"
+  249 [-]: CALL      R25 5 2      ; R25 := R25(R26 to R29)
+  250 [-]: TEST      R25 1        ; if not R25 then goto 252 else goto 253
+  251 [-]: JMP       1            ; PC += 1 (goto 253)
+  252 [-]: LOADK     R25 K59      ; R25 := "http"
+  253 [-]: NEWTABLE  R26 0 3      ; R26 := {} (size = 0,3)
+  254 [-]: SETTABLE  R26 K60 R22  ; R26["log_file_path"] := R22
+  255 [-]: SETTABLE  R26 K56 R24  ; R26["port"] := R24
+  256 [-]: SETTABLE  R26 K58 R25  ; R26["protocol"] := R25
+  257 [-]: RETURN    R26 2        ; return R26
+  258 [-]: JMP       8            ; PC += 8 (goto 267)
+  259 [-]: GETTABLE  R14 R3 K18   ; R14 := R3["print"]
+  260 [-]: LOADK     R15 K61      ; R15 := "create log file "
+  261 [-]: MOVE      R16 R6       ; R16 := R6
+  262 [-]: LOADK     R17 K62      ; R17 := "failed"
+  263 [-]: CONCAT    R15 R15 R17  ; R15 := concat(R15 to R17)
+  264 [-]: CALL      R14 2 1      ;  := R14(R15)
+  265 [-]: LOADBOOL  R14 0 0      ; R14 := false
+  266 [-]: RETURN    R14 2        ; return R14
+  267 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 138
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 142
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: RETURN    R0 1         ; return 
+
+

@@ -1,0 +1,1260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="1187" android:versionName="3.9.98" android:compileSdkVersion="34" android:compileSdkVersionCodename="14" android:requiredSplitTypes="base__abi,base__density" android:splitTypes="" package="com.tplink.tpm5" platformBuildVersionCode="34" platformBuildVersionName="14">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+    <uses-permission android:name="android.permission.REORDER_TASKS"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="true"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" android:minSdkVersion="33"/>
+    <permission-group android:name="com.tplink.tpm5.andpermission"/>
+    <queries>
+        <package android:name="com.amazon.dee.app"/>
+        <package android:name="com.spotify.music"/>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <package android:name="com.google.android.apps.maps"/>
+        <intent>
+            <action android:name="androidx.camera.extensions.action.VENDOR_ACTION"/>
+        </intent>
+        <intent>
+            <action android:name="com.android.vending.billing.InAppBillingService.BIND"/>
+        </intent>
+    </queries>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED"/>
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <uses-permission android:name="android.permission.USE_FINGERPRINT"/>
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+    <uses-feature android:glEsVersion="20000" android:required="true"/>
+    <uses-permission android:name="com.android.vending.BILLING"/>
+    <permission android:name="com.tplink.tpm5.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.tplink.tpm5.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <application android:theme="@style/Theme.Mesh.Default" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:name="com.tplink.tpm5.component.core.MeshApplication" android:allowBackup="false" android:hardwareAccelerated="true" android:largeHeap="true" android:supportsRtl="true" android:extractNativeLibs="false" android:usesCleartextTraffic="true" android:resizeableActivity="false" android:networkSecurityConfig="@xml/network_security_config" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:requestLegacyExternalStorage="true">
+        <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyCJx85HZBUxvPBiS49uNkG5VpKYf0nYtPw"/>
+        <meta-data android:name="android.max_aspect" android:value="2.2"/>
+        <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false"/>
+        <provider android:name="androidx.core.content.FileProvider" android:exported="false" android:authorities="com.tplink.tpm5.provider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/provider_paths"/>
+        </provider>
+        <provider android:name="androidx.startup.InitializationProvider" android:exported="false" android:authorities="com.tplink.tpm5.androidx-startup">
+            <meta-data android:name="com.tplink.tpm5.base.startup.TPSDKInitializer" android:value="@string/androidx_startup"/>
+            <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
+        </provider>
+        <service android:name="com.tplink.apps.network.notification.AppFirebaseMessagingService" android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_notification_msg"/>
+        <receiver android:label="@string/widget_network_topology_title" android:name="com.tplink.tpm5.component.appwidget.topology.NetworkTopologyProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="component.appwidget.action.APP_WIDGET_LAUNCHER_ACTION"/>
+                <action android:name="component.appwidget.action.NETWORK_TOPOLOGY_PASSIVE_WIDGET_UPDATE_ACTION"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_network_topology_info" android:scheme="package"/>
+        </receiver>
+        <receiver android:label="@string/widget_network_speed_title" android:name="com.tplink.tpm5.component.appwidget.speed.NetworkSpeedProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="component.appwidget.action.APP_WIDGET_LAUNCHER_ACTION"/>
+                <action android:name="component.appwidget.action.NETWORK_SPEED_PASSIVE_WIDGET_UPDATE_ACTION"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_network_speed_info" android:scheme="package"/>
+        </receiver>
+        <receiver android:label="@string/wireless_guest_network" android:name="com.tplink.tpm5.component.appwidget.guest.NetworkGuestProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="component.appwidget.action.APP_WIDGET_LAUNCHER_ACTION"/>
+                <action android:name="component.appwidget.action.GUEST_NETWORK_PASSIVE_WIDGET_UPDATE_ACTION"/>
+                <action android:name="component.appwidget.action.GUEST_NETWORK_SHOW_PASSWORD_ACTION"/>
+                <action android:name="component.appwidget.action.GUEST_NETWORK_SWITCH_ENABLE_ACTION"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_guest_network_info" android:scheme="package"/>
+        </receiver>
+        <receiver android:label="@string/widget_parent_control_title" android:name="com.tplink.tpm5.component.appwidget.parentcontrol.normal.ParentControlProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="component.appwidget.action.APP_WIDGET_LAUNCHER_ACTION"/>
+                <action android:name="component.appwidget.action.PARENT_CONTROL_PASSIVE_WIDGET_UPDATE_ACTION"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_parent_control_info" android:scheme="package"/>
+        </receiver>
+        <receiver android:label="@string/widget_parent_control_title" android:name="com.tplink.tpm5.component.appwidget.parentcontrol.small.ParentControlSmallProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="component.appwidget.action.APP_WIDGET_LAUNCHER_ACTION"/>
+                <action android:name="component.appwidget.action.PARENT_CONTROL_PASSIVE_WIDGET_UPDATE_ACTION"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_parent_control_info_small" android:scheme="package"/>
+        </receiver>
+        <receiver android:label="@string/vpn_client" android:name="com.tplink.tpm5.component.appwidget.vpn.VpnProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="component.appwidget.action.APP_WIDGET_LAUNCHER_ACTION"/>
+                <action android:name="component.appwidget.action.VPN_PASSIVE_WIDGET_UPDATE_ACTION"/>
+                <action android:name="component.appwidget.action.VPN_SWITCH_ENABLE_ACTION"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_vpn_client_info" android:scheme="package"/>
+        </receiver>
+        <activity android:label="" android:name="com.tplink.tpm5.component.appwidget.parentcontrol.config.ParentControlProfileSelectActivity" android:exported="true" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+            </intent-filter>
+        </activity>
+        <receiver android:name="com.tplink.tpm5.component.parentalcontrol.avira.onthego.notification.AlarmReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.component.parentalcontrol.avira.onthego.view.advancedsetting.AlarmReceiver"/>
+            </intent-filter>
+        </receiver>
+        <activity android:theme="@style/Theme.NoDisplay" android:name="com.amazon.identity.auth.device.workflow.WorkflowActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:allowTaskReparenting="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="amzn" android:host="com.tplink.tpm5"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Welcome" android:name="com.tplink.tpm5.component.account.welcome.view.WelcomeActivity" android:exported="true" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="download-app.tp-link.com" android:pathPrefix="/deco"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.dashboard.view.MainActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/dashboard"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.dashboard.view.NetworkListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.login.view.LoginActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustUnspecified|stateVisible|adjustResize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/account/login"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.guide.view.LoginGuideContainerActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.login.view.AccountPasswordResetActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustUnspecified|stateVisible|adjustResize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.login.view.CreateIdActivity" android:launchMode="singleTask" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustUnspecified|stateVisible|adjustResize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.login.view.AccountPasswordSetActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustUnspecified|stateVisible|adjustResize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.account.login.view.CheckMailboxActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.parentalcontrol.tm.view.ParentControlTMProfileInfoActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.parentalcontrol.tm.view.client.ParentControlTMClientEditActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.parentalcontrol.tm.view.base.ParentControlTMContainerActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.parentalcontrol.tm.view.insight.ParentControlTMInsightsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.parentalcontrol.tm.view.insight.ParentControlTMInsightsHistoryActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessHomeActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/wireless_home"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessSettingActivity" android:launchMode="singleTask" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessGuestHomeActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/wireless_guest"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessIoTSettingHomeActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/wireless_iot"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessIoTAdvanceSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessGuestSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessDetailSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustPan"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessAdvancedSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustPan"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessMloSettingHomeActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustPan"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.BandwidthSwitchSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustPan"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.BandwidthSwitchCountDownActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/wireless_count_down"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessGuestBandwidthActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustPan"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessAmazonFFSSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessChannelLimitsSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.detail.view.AccountActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.account.detail.view.AccountChangePasswordActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="stateVisible"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.network.device.view.DeviceListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.network.device.view.DeviceFullScreenActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.network.device.view.DeviceDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.network.device.view.DeviceRebootActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.device.view.DeviceSetGatewayActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.device.view.DeviceSignalSourceActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.managers.view.ManagersActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.antivirus.tm.view.SecurityDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.antivirus.tm.view.SecurityInfoSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.antivirus.tm.view.SecurityWhitelistActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.about.view.AppSettingsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.about.view.AboutActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.feedback.view.CommonWebActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/account/feedback/common_web"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.about.view.LicensesActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.about.view.LicenseItemActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.about.view.PrivacySettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.about.view.PrivacySettingDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.ipreservation.view.AddressReservationActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/address_reservation"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.ipreservation.view.AddressDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.ipreservation.view.AddressCustomDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.ddns.view.DDNSActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.ddns.view.DDNSV3SelectActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.portforwarding.view.PortForwardingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/port_forwarding"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.portforwarding.view.PortForwardingEditActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.workingmode.view.WorkingModeActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.workingmode.view.BackupActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/backup"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.workingmode.view.DslBackupActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.workingmode.view.OfflineDetectionActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshOfflineDetectionActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/hybrid_mesh"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.usb.view.UsbSharingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.usb.view.TimeMachineSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.usb.view.UsbSettingDetailMoreActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.usb.view.UsbSettingDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.usb.view.AccessAuthenticationActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.usb.view.UsbSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.usb.view.TimeMachineActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.more.speedtest.view.SpeedTestActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.rebootschedule.view.RebootScheduleSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.rebootschedule.view.RebootDateSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.feedback.view.FeedBackWebActivity" android:exported="false" android:taskAffinity=".FeedBackWebActivity" android:excludeFromRecents="true" android:launchMode="singleTask" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/account/feedback"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.cooperation.view.WebEmbedSelectActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.cooperation.view.WebInterfaceActivity" android:exported="true" android:launchMode="singleTop" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter android:label="@string/app_name" android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="api-alexa-router.tplinknbu.com" android:pathPrefix="/v1/public/auth/callback/amazon"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.scaffold.view.SystemScaffoldActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.firmware.view.FirmwareActivity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/firmware"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.firmware.view.FirmwareAutoUpdateActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.quicksetup.view.ap.entrance.MeshScanDeviceActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/onboarding"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.quicksetup.view.ap.entrance.ocr.OnboardingOcrActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.quicksetup.view.MeshOnboardingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.message.view.RepeatAutomationActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientTypeSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.parentalcontrol.tm.view.ClientOwnerActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parent_control/tm/client_owner"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientOwnerAviraActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/network/client/client_owner_avira"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientOwnerHomeCareActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/network/client/client_owner_home_care"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientNameSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="stateVisible"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientLinkPriorityActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.clientisolation.view.ClientDetailIsolationActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/client/client_isolation_switch"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientMeshTechnologyActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.message.view.MessageCenterActivity" android:launchMode="singleTop" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.message.view.MessageListActivity" android:launchMode="singleTop" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.report.tm.view.MonthlyReportActivity" android:launchMode="singleTop" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.more.report.tm.view.TMMonthlyReportActivity" android:launchMode="singleTop" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientBlockListActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/client/client_block_list"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientAccessControlActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/client/client_access_control"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientAccessModeActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientDetailActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/client/client_detail"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientInfoEditActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.scaffold.view.AdvancedSettingV2Activity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.scaffold.view.AdvancedNatForwardingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.led.view.LedSettingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/led"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.led.view.LedScheduleDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.systemtime.view.SystemTimeSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.account.notify.view.NotificationSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.vlan.view.VlanSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.roaming.view.FastRoamingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.beamforming.view.BeamformingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.sip.view.SipAlgSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.iptv.view.IPTVSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.dslsetting.view.DSLSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.macclone.view.MacCloneSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.macclone.view.MacCloneClientsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.bandwidthenhance.view.BandwidthEnhanceSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.upnp.view.UPnPSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.antenas.view.ExternalAntennasActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshExternalAntennasActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.location.view.LocationOptimizeActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.backhaul.view.DedicatedBackhaulActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.datasetting.view.DataSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.datasetting.view.DataSettingAlertActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.datasetting.view.DataUsageTypeActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.datasetting.view.DataSettingStartDateActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.datasetting.view.DataSettingPercentageActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.workingmode.view.BackupDataSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshDataSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.sms.view.SmsListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.sms.view.SmsDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.network.qos.view.QosAviraActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.qos.view.QoSSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.qos.view.QosBandwidthSetActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.network.qos.view.QosClientAccelerationActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.WindowTransparent.StatusBarTransparent" android:label="" android:name="com.tplink.tpm5.component.network.qos.view.QoSSpeedTestContainerActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/qos/dpi/speed_test"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.lan.view.LanIPSettingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/lan/ip/lanip"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.lan.view.SubnetMaskSelectActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustPan"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.lan.view.DHCPServerSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.smartdhcp.view.SmartDHCPSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.callblocking.view.CallBlockingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/call_blocking"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.callblocking.view.CallNumberListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.callforwarding.view.CallForwardingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/call_forwarding"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.voicemail.view.VoiceMailSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.voicemail.view.VoiceMailActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/voice_mail"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.wps.view.WPSListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.report.tm.view.TMMonthlyReportSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.firewall_ipv6.view.FirewallRulesActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/firewall_rules"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.firewall_ipv6.view.FirewallDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.pair.view.PairActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.more.optimization.tm.view.NetworkOptimizationTMActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.alert.view.ConnectionAlertsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.alert.view.NewDeviceAlertsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.alert.view.KnownDeviceAlertsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.more.firewall.view.FirewallSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.workingmode.view.BackupInternetSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshInternetSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.cpe.view.InternetSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.cpe.view.BandSearchActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridBandSearchActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.cpe.view.NetworkSearchActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshNetworkSearchActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.cpe.view.RadioFrequencyActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshRadioFrequencyActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.pin.view.PinManagementActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshPinManagementActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.pin.view.ChangePinActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshChangePinActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.dslwan.view.DSLWanActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.lab.LaboratoryFeatureActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.avs.view.AvsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.avs.view.AvsDeviceActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.avs.view.AvsLangActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.account.cooperation.view.SpotifyIntroduceActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.telephonebook.view.TelephoneBookActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/telephone_book"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.calllog.view.CallLogActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/call_log"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.telephonydevice.view.TelephonyDeviceActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/telephony_device"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.dnd.view.DoNotDisturbActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/do_not_disturb"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.emergency.view.EmergencyActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/emergency_number"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.telephonenumber.view.TelephoneNumberActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/telephone_number"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.telephonenumber.view.TelephoneNumberSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.voip.telephonenumber.view.RegionChooseActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.login.view.AppUpgrade2FaActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.iptv.view.IPTVModeSelectActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vlan.view.VlanModeSelectActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vlan.view.IPTVPortDeviceActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vlan.view.IPTVPortActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vlan.view.PPPoEAccountActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vlan.view.VlanCommonSelectActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wan.view.InternetConnectionActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wan.view.InternetConnectionSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustUnspecified|stateHidden|adjustResize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wan.view.ConnectionTypeSelectActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wan.view.WanPPPoEAdvancedActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wan.view.WanDnsAddressActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wan.view.WanCommonSelectActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.clientisolation.view.ClientIsolationActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/client/client_isolation"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.fixedwanport.view.FixedWanPortActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.dslstatus.view.DslStatusActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.mounting.view.MountingGuideActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.routestatic.view.RouteStaticActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.routestatic.view.RouteStaticModifyActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.routestatic.view.RouteStaticModifyInterfaceActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.about.view.DeleteAccountWebActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vpn.view.server.VPNServerActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vpn.view.client.VPNClientActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/wan/vpn_client"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vpn.view.client.detail.ServerManageActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vpn.view.client.detail.ClientManageActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vpn.view.client.detail.AccessPermissionActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.account.about.view.DiscoverActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.more.optimization.avira.view.NetworkOptimizationArivaActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.smartantenna.view.SmartAntennaActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wifischedule.view.WifiScheduleActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/wifischedule"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.comboport.view.ComboPortRebootActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.comboport.view.ComboPortActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.comboport.view.ComboPortSwitchActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.speednegotiation.view.SpeedNegotiationActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.voip.sipinfo.view.SipInfoActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/sip_info"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.security.view.LoginSecurityActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/account/2fa"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.security.view.LoginHistoryActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.security.view.TrustedDevicesActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.security.view.NotificationCodeActivity" android:launchMode="singleTop" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.biometric.view.BiometricSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.rebootschedule.view.RebootDeviceSelectActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.security.view.AbnormalLoginActivity" android:launchMode="singleTop" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.ofdma.view.OfdmaActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.ofdma.view.OfdmaModeActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.account.appearance.view.AppearanceSettingsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.camerasecurity.view.CameraSecurityActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/camera_security"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.more.camerasecurity.view.HomeModeActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.camerasecurity.view.BlockScheduleActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.camerasecurity.view.BlockWhenConnectedActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.more.camerasecurity.view.LocalOnlyModeActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.CaptivePortalActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.CaptivePortalDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.CaptivePortalLoginPageActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Full" android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.CaptivePortalPictureZoomActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Full" android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.CaptivePortalPreviewActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.preamblepuncturing.view.PreamblePuncturingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.more.vpn.view.client.detail.VPNScanActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.cpe.view.WanIpActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshWanIpActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.network.client.view.ClientSpeedLimitActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/client/client_speed_limit"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.fixedwanport.view.AutoWanPortActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vpn.view.client.thirdparty.web.ThirdPartyWebViewActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vpn.view.client.guide.VPNClientInfoActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vpn.view.client.thirdparty.web.ThirdPartySubscribeActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/wan/vpn/client/subscribe"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.bridgeport.view.BridgePortActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.pp.view.FingAuthorizationActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.ChannelWidthSwitchActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.ChannelSwitchActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.doh.view.DohActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.doh.view.DnsConfigActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.network.device.view.DeviceInfoListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.network.device.view.DeviceResourceInfoActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.WindowTransparent.StatusBarTransparent" android:label="" android:name="com.tplink.tpm5.component.account.iac.view.IacContainerActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.sms.view.SmsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.sms.view.SmsV2DetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.cpe.view.CellLockActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustUnspecified|stateHidden|adjustResize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.cpe.view.CellLockSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.vpn.view.VPNFunctionActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.backhaul.view.BackhaulOptimizationActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.easymesh.view.EasyMeshActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.internetbackup.view.InternetBackupActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/internet_backup"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.internetbackup.view.InternetBackupHotspotInfoActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.internetbackup.view.InternetBackupSpeedLimitActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.internetbackup.view.InternetBackupClientAccessActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.internetbackup.view.InternetBackupModeActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/internet_backup_mode"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Default" android:label="" android:name="com.tplink.tpm5.component.more.internetbackup.view.flow.InternetBackupConnectWifiActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshSmsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshSmsV2DetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshSmsListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshSmsDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.hybridmesh.view.HybridMeshCellLockActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.tpm5.component.more.wireless.view.WirelessBandsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.more.configbackup.view.ConfigBackupActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.WindowTransparent.StatusBarTransparent" android:label="" android:name="com.tplink.tpm5.component.network.qos.view.QosRouterBandWidthActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/client/qos"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Mesh.Transparent" android:label="" android:name="com.tplink.tpm5.component.parentalcontrol.tm.view.ParentControlTMProfileCreateActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_control/tm/profile_create"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.security.homeshield.view.AntivirusSecurityTypeActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/security/antivirus_security_type"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.security.homeshield.view.AntivirusSecurityDetailActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/security/antivirus_security_detail"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.security.homeshield.view.AntivirusAllowListActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/security/antivirus_allow_list"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.security.norton.view.NortonSecurityActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/security/norton_scan_result"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.security.norton.view.PublicIpLookUpActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/security/norton/publiciplookup"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.security.norton.view.MacAddressLookupActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/security/norton/maclookup"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.security.norton.view.PortCheckerActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/security/norton/portchecker"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.report.view.HomeCareAviraReportActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/report/avira_report"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.report.view.HomeCareDpiReportActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/report/dpi_report"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.report.view.HomecareAviraReportSettingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.profile.OnTheGoProfileInfoActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/on_the_go/profile_info"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.profile.OnTheGoContainerActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.profile.OnTheGoProfileRemoveGuideActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.filter.OnTheGoWhiteListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.inisghts.OnTheGoInsightsWebsitesActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.inisghts.OnTheGoInsightsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.appmanage.applimit.OnTheGoSetLimitsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.appmanage.applimit.OnTheGoEditLimitsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.location.KidShieldLocationActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.advancedsetting.AdvancedSetupActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.client.OnTheGoClientActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.WindowTransparent.StatusBarTransparent" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.onthego.view.OnTheGoProfileRequestActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/on_the_go/profile_request"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.apps.feature.parentalcontrols.athome.view.profile.AtHomeProfileInfoActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/at_home/profile_info"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.apps.feature.parentalcontrols.athome.view.client.AtHomeClientEditActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/at_home/client_edit"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.apps.feature.parentalcontrols.athome.view.profile.AtHomeContainerActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/at_home/container"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.athome.view.insights.AtHomeInsightsActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/at_home/insights"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.athome.view.insights.AtHomeInsightsDetailTabActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/at_home/insights_detail_tab"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.athome.view.insights.DpiDateModeSelectActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/at_home/dpi_date_mode"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.WindowTransparent.StatusBarTransparent" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.athome.view.profile.AtHomeProfileCreateActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/at_home/profile_create"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.athome.view.appmanagement.applimit.DpiEditLimitsActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/at_home/dpi_edit_limit"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.athome.view.appmanagement.applimit.DpiSetLimitsActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/at_home/dpi_set_limit"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.apps.feature.parentalcontrols.athome.view.ParentControlRandomMacActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/at_home/random_mac"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.parentalcontrols.athome.view.insights.ParentControlHistoryActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/parental_controls/at_home/history"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.WindowTransparent" android:label="" android:name="com.tplink.apps.feature.subscription.view.BillingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/account/subscription/billing"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.apps.feature.subscription.view.PromotionCodeActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/account/subscription/promotion_code"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.apps.feature.subscription.view.BillingFaqWebActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.qos.dpi.view.DpiQosActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/qos/dpi_qos"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.TPDesign.Default" android:label="" android:name="com.tplink.apps.feature.ecomode.advanced.view.EcoModeActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/ecomode"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.TPDesign.Default" android:label="" android:name="com.tplink.apps.feature.ecomode.general.view.EcoModeGeneralActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/ecomode/general"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.TPDesign.Default" android:label="" android:name="com.tplink.apps.feature.ecomode.general.view.EcoModeSelectTimeActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.TPDesign.Default" android:label="" android:name="com.tplink.apps.feature.ecomode.general.view.EcoModeSelectModeActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.advanced.more.rebootschedule.view.RebootScheduleActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/rebootschedule"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.advanced.more.operationmode.view.OperationModeActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/operationmode"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.advanced.more.mountingguide.view.MountingGuideActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/mountingguide"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.advanced.more.afc.view.AfcActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/afc"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.advanced.more.firewall.view.FirewallSettingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/more/firewall_setting"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.apps.feature.lan.ip.dhcp.view.DHCPServerActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/ip/dhcp"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.apps.feature.lan.ip.lanip.view.LanIpActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/ip/lanip"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.nat.upnp.view.UPnPActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/nat/upnp"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.nat.upnp.view.UPnPPortMapTableActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/nat/upnp_port_map"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.nat.alg.view.AlgActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/nat/alg"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.nat.dmz.view.DmzSettingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/nat/dmz"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.nat.portforwarding.view.PortForwardingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/nat/port_forwarding"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.nat.portforwarding.view.PortForwardingEditActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/nat/port_forwarding/edit"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.nat.porttriggering.view.PortTriggeringActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/nat/port_triggering"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.nat.porttriggering.view.PortTriggeringEditActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/nat/port_triggering/edit"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.nat.addressreservation.view.AddressReservationActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/nat/address_reservation"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.nat.scaffold.view.NatActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/nat/scaffold"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.nat.ipmacbinding.view.IpMacBindingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/lan/nat/ip_mac_binding"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.apps.feature.iptv.wan.view.IPTVWanActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/wan/iptv"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.apps.feature.iptv.multiwan.view.IPTVMultiWanProfileActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.apps.feature.iptv.wan.view.IPTVPortActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.apps.feature.iptv.multiwan.view.IPTVMultiWanActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.voip.view.VoIPMultiWanProfileActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/wan/voip_multiwan_profile"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.voip.view.VoIPConnectionInfoActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/wan/voip_connection_info"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.internet.wan.view.InternetConnectionActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/wan/internet"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.internet.multiwan.view.InternetMultiWanProfileActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:name="com.tplink.apps.feature.telephony.scaffold.view.TelephonyActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/voip"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.IoTHueBridgeListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.IoTHueBridgeOfflineActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.IoTOnboardingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.IoTOtherDeviceCategoryActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.IoTOtherDeviceTypeListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.IoTProductBrandSelectActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/iotonboarding/brand_select"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.IoTPSECertificationJPActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.IoTTPLinkDeviceCategoryActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.IoTTPLinkDeviceTypeListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.IotWhiteListAddActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustUnspecified|stateVisible|adjustResize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.IoTWifiCheckPreparedActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.onboarding.view.step.placementguide.SmartPlacementGuideActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/iotonboarding/placementguide"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.MatterPairingCodeActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartClientDetailActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/management/smart_client_detail"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartClientLightStripLengthActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartClientLinkPriorityActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartClientNameSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartLightActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartLightStripActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartLightStripUserGuideActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartLockActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartOccupancyTagActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartSensorActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartSwitchActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:label="" android:name="com.tplink.apps.feature.smart.management.scaffold.view.SmartDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.management.space.view.ClientSpaceActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartClientInfoEditActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartClientMeshTechnologyActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.management.client.view.SmartClientLightSettingActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.smartaction.base.view.base.SmartActionActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/iotsmartaction/smartaction_home"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.smartaction.automation.view.SmartAutomationHistoryActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.smartaction.shortcut.view.SmartShortcutHistoryActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.WindowTransparent.StatusBarTransparent" android:label="" android:name="com.tplink.apps.feature.smart.smartaction.automation.view.SmartAutomationSettingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/iotsmartaction/automation_setting"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.WindowTransparent.StatusBarTransparent" android:label="" android:name="com.tplink.apps.feature.smart.smartaction.shortcut.view.SmartShortcutSettingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/iotsmartaction/shortcut_setting"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.smartaction.schedule.view.SmartScheduleListActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/smartaction/schedule_list"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.smartaction.schedule.view.SmartScheduleEditActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.smart.smartaction.automation.view.SmartAutomationListActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/smartaction/automation_list"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="" android:name="com.tplink.apps.feature.tss.view.QuickSetupSelectActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:label="" android:name="com.tplink.apps.feature.tss.view.DownloadAppGuideActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:name="com.tplink.apps.feature.trafficusage.view.TrafficUsageActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/traffic_usage/traffic_usage"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Transparent" android:name="com.tplink.apps.feature.trafficusage.view.TrafficUsageSettingsActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Transparent" android:name="com.tplink.apps.feature.trafficusage.view.TrafficUsageClientActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/traffic_usage/traffic_client_usage"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.account.accessibility.view.AppDynamicFontSizeSettingActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"/>
+        <activity android:theme="@style/Theme.MP.Default" android:label="" android:name="com.tplink.apps.feature.account.accessibility.view.AccessibilitySettingsActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/account/accessibility"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:label="@string/tools_app_name" android:name="com.tplink.lib.networktoolsbox.ui.guiding.view.GuideActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.monitor.view.MonitorActivity" android:launchMode="singleTask" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.terminal.view.TerminalSearchActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.camera_detection.view.CameraDetectionActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTool.FullScreen" android:name="com.tplink.lib.networktoolsbox.ui.camera_detection.view.CameraManualDetectActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.wireless_examine.view.WirelessExamineActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.port_checker.view.PortCheckerActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.ipLookUp.view.PublicIpLookUpActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.macLookup.view.MacLookupActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Gray" android:name="com.tplink.lib.networktoolsbox.ui.pingTest.view.PingTestActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Gray" android:name="com.tplink.lib.networktoolsbox.ui.pingTest.view.PingTestSituationActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Black" android:name="com.tplink.lib.networktoolsbox.ui.speedTest.view.SpeedTestActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.wifi_interfer.view.WifiInterferActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.permission.view.WifiLocationPermissionActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.settings.view.AboutActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.settings.view.PrivacySettingsActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.settings.view.CommonWebActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.settings.view.FeedbackActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.settings.view.LicenseListActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Base" android:name="com.tplink.lib.networktoolsbox.ui.settings.view.LicenseDetailActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <activity android:theme="@style/Theme.NetworkTools.Gray" android:name="com.tplink.lib.networktoolsbox.ui.vpn.view.VPNActivity" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize"/>
+        <meta-data android:name="com.baidu.lbsapi.API_KEY" android:value="yYhtaOHYi7f3ZGSjr43n2NdMWN8mTDOH"/>
+        <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+        <activity android:label="" android:name="com.tplink.apps.design.view.CommonWebActivity" android:exported="false" android:screenOrientation="behind" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="com.tplink.tpm5.apps.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="tplink" android:host="modular.platform" android:path="/feature/common/web"/>
+            </intent-filter>
+        </activity>
+        <meta-data android:name="ACCESS_KEY" android:value="6de037bb503542b890fd9179977c927d"/>
+        <meta-data android:name="SECRET" android:value="da7dee1f1c5a4e5a99fec6c3323bb97d"/>
+        <meta-data android:name="ANALYTICS_URL" android:value="https://n-da.tplinkcloud.com"/>
+        <receiver android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver" android:permission="com.google.android.c2dm.permission.SEND" android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE"/>
+            </intent-filter>
+        </receiver>
+        <service android:name="com.google.firebase.messaging.FirebaseMessagingService" android:exported="false" android:directBootAware="true">
+            <intent-filter android:priority="-500">
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <service android:name="com.google.firebase.components.ComponentDiscoveryService" android:exported="false" android:directBootAware="true">
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.crashlytics.CrashlyticsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+        </service>
+        <service android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService" android:exported="false" android:directBootAware="true">
+            <meta-data android:name="com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+        </service>
+        <provider android:name="com.google.mlkit.common.internal.MlKitInitProvider" android:exported="false" android:authorities="com.tplink.tpm5.mlkitinitprovider" android:initOrder="99"/>
+        <activity android:theme="@style/Theme.Translucent.NoTitleBar" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:exported="false"/>
+        <provider android:name="com.google.firebase.provider.FirebaseInitProvider" android:exported="false" android:authorities="com.tplink.tpm5.firebaseinitprovider" android:initOrder="100" android:directBootAware="true"/>
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+        <uses-library android:name="androidx.window.extensions" android:required="false"/>
+        <uses-library android:name="androidx.window.sidecar" android:required="false"/>
+        <service android:name="androidx.room.MultiInstanceInvalidationService" android:exported="false" android:directBootAware="true"/>
+        <uses-library android:name="androidx.camera.extensions.impl" android:required="false"/>
+        <service android:name="androidx.camera.core.impl.MetadataHolderService" android:enabled="false" android:exported="false">
+            <meta-data android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER" android:value="androidx.camera.camera2.Camera2Config$DefaultProvider"/>
+        </service>
+        <meta-data android:name="com.google.android.play.billingclient.version" android:value="6.0.1"/>
+        <activity android:theme="@style/Theme.Translucent.NoTitleBar" android:name="com.android.billingclient.api.ProxyBillingActivity" android:exported="false" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize"/>
+        <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" android:exported="false">
+            <meta-data android:name="backend:com.google.android.datatransport.cct.CctBackendFactory" android:value="cct"/>
+        </service>
+        <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
+        <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" android:exported="false"/>
+        <meta-data android:name="com.android.vending.splits.required" android:value="true"/>
+        <meta-data android:name="com.android.stamp.source" android:value="https://play.google.com/store"/>
+        <meta-data android:name="com.android.stamp.type" android:value="STAMP_TYPE_DISTRIBUTION_APK"/>
+        <meta-data android:name="com.android.vending.splits" android:resource="@xml/splits0"/>
+        <meta-data android:name="com.android.vending.derived.apk.id" android:value="2"/>
+    </application>
+</manifest>

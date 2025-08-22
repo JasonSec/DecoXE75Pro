@@ -1,0 +1,97 @@
+#!/bin/sh /etc/rc.common
+
+START=68
+STOP=32
+
+PC_LIBDIR=/lib/parental_control
+. $PC_LIBDIR/core_check.sh
+
+IS_AVIRA_SENTINEL_LITE_RESTART=0
+
+
+start () {
+    local ret
+    local changed="n"
+    local service="stop"
+    ret=$(is_pctl_necessary)
+    if [ "$ret" == "0" ];then
+        echo "===avirasentinellite=== no need to start" > /dev/console
+        return
+    fi
+    export LD_LIBRARY_PATH=/usr/lib/avira:$LD_LIBRARY_PATH
+    export PATH=/usr/bin/avira:$PATH
+    echo "Start post install script"
+    echo "Enabling service"
+    service_start /usr/bin/avira/avirasentinellite/avirasentinellite
+    if [ ! -f /etc/config/avira ];then
+        touch /etc/config/avira
+        uci set avira.info='global'
+        uci set avira.info.state='free'
+        uci set avira.info.service='stop'
+        uci commit avira
+        lua -e 'require("luci.sys.config").saveconfig("device-config")'
+    fi
+    uci -P /var/state revert avira.info.process
+    uci -P /var/state set avira.info.process='lite'
+
+    # if [ "$changed" == "y" ];then
+    #     # 2020.7.23 url-class now is free to customers
+    #     # /etc/init.d/url_class stop
+    #     ### Now only change expired according to homecare cloud passthrough
+    #     # uci set avira.info.expired='yes'
+    #     # avira belongs to device-config
+    #     # lua -e 'require("luci.sys.config").saveconfig("device-config")'
+    # fi
+
+    # #save config to flash
+    # lua -e 'require("luci.sys.config").save_config_version(0)'
+    ### Now only change when running 'aviraservice update'
+    # lua /usr/sbin/report_upload_components lite $changed
+    lua /usr/sbin/report_upload_components lite n
+
+    service=$(uci get avira.info.service)
+    if [ $service = "start" ]; then
+        /usr/sbin/aviraservice check fast
+    elif [ $service = "stop" ]; then
+        /usr/sbin/aviraservice check slow
+    fi
+    /etc/init.d/aviraserviceselector reload
+
+
+    [ -e /proc/sys/net/ecm/ecm_nss_ipv4_is_sniffer_started ] && echo 0 > /proc/sys/net/ecm/ecm_nss_ipv4_is_sniffer_started
+
+
+}
+
+stop() {
+    service_stop /usr/bin/avira/avirasentinellite/avirasentinellite
+
+	echo "[aviraSentinelLite]: stop IS_AVIRA_SENTINEL_LITE_RESTART: $IS_AVIRA_SENTINEL_LITE_RESTART ">/dev/console
+	if [ $IS_AVIRA_SENTINEL_LITE_RESTART == 0 ]; then
+        /etc/init.d/avirasentinellite disable
+        uci -P /var/state revert avira.info.process
+        uci -P /var/state set avira.info.process='null'
+
+        ps_avirasentinelfull=$(ps|grep avira/avirasentinelfull|grep -v grep 2>/dev/null)
+        # WORKAROUND to fix bug 490795  by liujianan 2021.8.9
+        if [ -n "$ps_avirasentinelfull" ]; then
+            echo "==== Stop full when stop lite, let selector selects ====" > /dev/console
+            /etc/init.d/avirasentinelfull stop
+        fi
+		# /etc/init.d/url_class stop
+	fi
+}
+
+restart()
+{
+	echo "[aviraSentinelLite]: restart">/dev/console
+	echo "[aviraSentinelLite]: restart IS_AVIRA_SENTINEL_LITE_RESTART: $IS_AVIRA_SENTINEL_LITE_RESTART ">/dev/console
+	IS_AVIRA_SENTINEL_LITE_RESTART=1
+	
+	stop "$@"
+	start "$@"
+}
+
+reload() {
+	killall -SIGHUP avirasentinellite
+}

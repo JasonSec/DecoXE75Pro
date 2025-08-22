@@ -1,0 +1,122 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./cloud_req/cloud_clientmgmt.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.sys"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K2        ; R2 := "luci.tools.debug"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: GETGLOBAL R2 K0        ; R2 := require
+    7 [-]: LOADK     R3 K3        ; R3 := "luci.model.app_clientmgmt"
+    8 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    9 [-]: LOADK     R3 K4        ; R3 := "/tmp/cloud/"
+   10 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_0)
+   11 [-]: MOVE      R0 R1        ; R0 := R1
+   12 [-]: MOVE      R0 R2        ; R0 := R2
+   13 [-]: SETGLOBAL R4 K5        ; notify_new_client := R4
+   14 [-]: CLOSURE   R4 1         ; R4 := closure(Function #0_1)
+   15 [-]: MOVE      R0 R1        ; R0 := R1
+   16 [-]: MOVE      R0 R2        ; R0 := R2
+   17 [-]: SETGLOBAL R4 K6        ; client_access_handle := R4
+   18 [-]: CLOSURE   R4 2         ; R4 := closure(Function #0_2)
+   19 [-]: MOVE      R0 R1        ; R0 := R1
+   20 [-]: MOVE      R0 R2        ; R0 := R2
+   21 [-]: SETGLOBAL R4 K7        ; client_iot_handle := R4
+   22 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 17
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    1 [-]: GETTABLE  R2 R2 K0     ; R2 := R2["print"]
+    2 [-]: LOADK     R3 K1        ; R3 := "===notify_new_client=== begin."
+    3 [-]: CALL      R2 2 1       ;  := R2(R3)
+    4 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    5 [-]: SETTABLE  R2 K2 R0     ; R2["mac"] := R0
+    6 [-]: SETTABLE  R2 K3 K4     ; R2["action"] := "associate"
+    7 [-]: SETTABLE  R2 K5 R1     ; R2["name"] := R1
+    8 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    9 [-]: GETTABLE  R3 R3 K6     ; R3 := R3["new_client_access"]
+   10 [-]: MOVE      R4 R2        ; R4 := R2
+   11 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   12 [-]: TEST      R3 1         ; if not R3 then goto 14 else goto 16
+   13 [-]: JMP       2            ; PC += 2 (goto 16)
+   14 [-]: LOADK     R4 K7        ; R4 := "FAIL"
+   15 [-]: RETURN    R4 2         ; return R4
+   16 [-]: LOADK     R4 K8        ; R4 := "OK"
+   17 [-]: RETURN    R4 2         ; return R4
+   18 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 33
+; #Upvalues:       2
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    1 [-]: GETTABLE  R3 R3 K0     ; R3 := R3["print"]
+    2 [-]: LOADK     R4 K1        ; R4 := "===client_access_handle=== begin."
+    3 [-]: CALL      R3 2 1       ;  := R3(R4)
+    4 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+    5 [-]: SETTABLE  R3 K2 R0     ; R3["mac"] := R0
+    6 [-]: SETTABLE  R3 K3 R1     ; R3["action"] := R1
+    7 [-]: SETTABLE  R3 K4 R2     ; R3["guest"] := R2
+    8 [-]: GETUPVAL  R4 U1        ; R4 := U1
+    9 [-]: GETTABLE  R4 R4 K5     ; R4 := R4["client_access_handle"]
+   10 [-]: MOVE      R5 R3        ; R5 := R3
+   11 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   12 [-]: TEST      R4 1         ; if not R4 then goto 14 else goto 16
+   13 [-]: JMP       2            ; PC += 2 (goto 16)
+   14 [-]: LOADK     R5 K6        ; R5 := "FAIL"
+   15 [-]: RETURN    R5 2         ; return R5
+   16 [-]: LOADK     R5 K7        ; R5 := "OK"
+   17 [-]: RETURN    R5 2         ; return R5
+   18 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 49
+; #Upvalues:       2
+; #Parameters:     6
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: GETUPVAL  R6 U0        ; R6 := U0
+    1 [-]: GETTABLE  R6 R6 K0     ; R6 := R6["print"]
+    2 [-]: LOADK     R7 K1        ; R7 := "===client_iot_handle=== begin."
+    3 [-]: CALL      R6 2 1       ;  := R6(R7)
+    4 [-]: NEWTABLE  R6 0 0       ; R6 := {} (size = 0,0)
+    5 [-]: SETTABLE  R6 K2 R0     ; R6["id"] := R0
+    6 [-]: SETTABLE  R6 K3 R1     ; R6["module"] := R1
+    7 [-]: SETTABLE  R6 K4 R2     ; R6["category"] := R2
+    8 [-]: SETTABLE  R6 K5 R3     ; R6["name"] := R3
+    9 [-]: SETTABLE  R6 K6 R4     ; R6["state"] := R4
+   10 [-]: SETTABLE  R6 K7 R5     ; R6["action"] := R5
+   11 [-]: GETUPVAL  R7 U1        ; R7 := U1
+   12 [-]: GETTABLE  R7 R7 K8     ; R7 := R7["client_iot_device_handle"]
+   13 [-]: MOVE      R8 R6        ; R8 := R6
+   14 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   15 [-]: TEST      R7 1         ; if not R7 then goto 17 else goto 19
+   16 [-]: JMP       2            ; PC += 2 (goto 19)
+   17 [-]: LOADK     R8 K9        ; R8 := "FAIL"
+   18 [-]: RETURN    R8 2         ; return R8
+   19 [-]: LOADK     R8 K10       ; R8 := "OK"
+   20 [-]: RETURN    R8 2         ; return R8
+   21 [-]: RETURN    R0 1         ; return 
+
+

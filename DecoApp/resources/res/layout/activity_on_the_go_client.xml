@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/device_name_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_10" app:layout_constraintTop_toBottomOf="@+id/toolbar" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.list.TPSingleLineItemView android:id="@+id/item_device_name" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false"/>
+    </com.tplink.design.card.TPConstraintCardView>
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/device_info_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" app:layout_constraintTop_toBottomOf="@+id/device_name_card" style="@style/Widget.TPDesign.CardView">
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/item_model_name" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/sub_page_iot_detail_model" app:layout_constraintTop_toTopOf="0"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/item_os_version" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/kidshield_terminal_os_version" app:layout_constraintTop_toBottomOf="@+id/item_model_name"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

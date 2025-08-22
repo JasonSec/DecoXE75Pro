@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item android:state_checkable="true" android:state_selected="true" android:color="?attr/colorCardBackground"/>
+    <item android:state_checkable="true" android:state_selected="false" android:color="?attr/colorCardBackground" android:alpha="0.6"/>
+    <item android:state_checkable="false" android:color="?android:attr/textColorPrimary" android:alpha="0.06"/>
+</selector>

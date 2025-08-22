@@ -1,0 +1,207 @@
+#!/usr/bin/lua
+--created by wanghao
+
+local error = require "cloud_report.report_error"
+local sys   = require "luci.sys"
+local nixio = require "nixio"
+local dbg   = require "luci.tools.debug"
+local json = require "luci.json"
+local io    = require "io"
+local uci			= require "luci.model.uci"
+local uci_r			= uci.cursor()
+local getfirm = require "luci.model.getfirm"
+local avira_func = require "luci.model.avira"
+
+local content_type = "Content-type: application/json"
+local url_postfix = "/v1/services/insights-time"
+local CLOUD_HOMECARE_TOKEN_FILE = "/tmp/cloud/cloud_token_homecare"
+local CLOUD_GET_TIME_SUCCESS = "/var/log/cloud_get_elapsedTime.success"
+local CACERT_FILE = "/etc/certificate/2048_newroot.cer"
+local CLOUD_GET_TIME_FLAG = "/tmp/elapsedTime_flag"
+
+local retry_count = 0
+local token
+local origin_url
+local fp
+local retry = true
+--local i = 2
+local i = 8
+local ret
+local ownerId
+local is_profile_found
+
+local PC_AVIRA_CONFIG_NAME = "homecare_avira"
+
+if nixio.fs.access(CLOUD_GET_TIME_SUCCESS) then
+	dbg.print("##### CLOUD_GET_TIME HAVE DONE #####")
+	if nixio.fs.access(CLOUD_GET_TIME_FLAG) then
+		sys.call("rm " .. CLOUD_GET_TIME_FLAG)
+	end
+	return
+end
+
+local function get_curTimeLimit(profile_id)
+	local timelimit = 1440
+	
+	if not profile_id then
+		return timelimit
+	end
+
+	local tl_enable = uci_r:get("homecare_avira", profile_id, "tl_enable")
+	local today = os.date("%a")
+	if tonumber(tl_enable) == 1 then
+		local tl_mode = uci_r:get("homecare_avira", profile_id, "tl_mode")
+		if tl_mode == "daily" then
+			timelimit = uci_r:get("homecare_avira", profile_id, "tl_daily_time") or 1440
+		elseif tl_mode == "workday" then
+			local is_workday = false
+			local workdays = uci_r:get("homecare_avira", profile_id, "workdays") or "0"
+        	local workdays = avira_func.numtodayarray(tonumber(workdays))
+        	for k, v in ipairs(workdays) do
+        		if today == v then
+        			is_workday = true
+        			break
+        		end
+        	end
+        	if is_workday then
+        		local workday_limit = uci_r:get("homecare_avira", profile_id, "tl_enable_workday") or "0"
+        		if workday_limit == "1" then
+        			timelimit = uci_r:get("homecare_avira", profile_id, "tl_workday_time") or 1440
+        		end
+        	else
+        		local weekend_limit = uci_r:get("homecare_avira", profile_id, "tl_enable_weekend") or "0"
+        		if weekend_limit == "1" then
+        			timelimit = uci_r:get("homecare_avira", profile_id, "tl_weekend_time") or 1440
+        		end
+        	end
+		elseif tl_mode == "custom" then
+			local enableCustomTimeLimit = uci_r:get("homecare_avira", profile_id, "tl_enable_custom_day") or "0"
+			local days = avira_func.numtodayarray(tonumber(enableCustomTimeLimit))
+        	local enableTimeLimits = false
+        	for k, v in ipairs(days) do
+        		if today == v then
+        			enableTimeLimits = true
+        			break
+        		end
+        	end
+        	if enableTimeLimits == true then
+        		today = "tl_" .. string.lower(today) ..  "_time"
+        		timelimit = uci_r:get("homecare_avira", profile_id, today) or 1440
+        	end
+        end
+	end
+	return timelimit
+end
+
+--while(retry_count <= 2)
+while(true)
+do
+	--retry_count = retry_count + 1
+	retry = true
+
+	if not nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+		sys.call("cloud_getDevToken homecare")
+	end
+
+	if nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+		fp = io.open(CLOUD_HOMECARE_TOKEN_FILE, "r")
+		token = fp:read("*line")
+		origin_url = fp:read("*line")..url_postfix
+		fp:close()
+	else
+		-- try again when not get the homecare token
+		while (i > 0) do
+			sys.call("cloud_getDevToken homecare")
+			if nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+				fp = io.open(CLOUD_HOMECARE_TOKEN_FILE, "r")
+				token = fp:read("*line")
+				origin_url = fp:read("*line") .. url_postfix
+				fp:close()
+				break
+			end
+			i = i - 1 
+                        os.execute("sleep 10")
+		end
+	end
+	
+	if i == 0 then
+		dbg.print("can't get homecare token\n")
+		if nixio.fs.access(CLOUD_GET_TIME_FLAG) then
+			sys.call("rm " .. CLOUD_GET_TIME_FLAG)
+		end
+		return false
+	end
+
+	local data = {
+		["deviceId"] = string.match(getfirm.getfirm_cached("DEV_ID"), "%w+")
+	}
+	
+	sys.call("echo `date` >/var/log/cloud_get_elapsedTime.result; echo '%s' >>/var/log/cloud_get_elapsedTime.result" % {json.encode(data)})
+	dbg.print("cloud_dowload request:", json.encode(data))
+	
+	fp = io.popen("curl -S -l -H \"%s\" -H \"Authorization: %s\" -X POST -d \'%s\' --cacert %s --connect-timeout 8 %s --retry 3 --retry-delay 1 2>>/var/log/cloud_get_elapsedTime.result" % {content_type, token, json.encode(data), CACERT_FILE, origin_url})
+	if fp then
+		ret = fp:read("*all")
+		fp:close()
+	end
+
+	dbg.print("cloud_dowload response:",ret)
+	ret = json.decode(ret)
+
+	if ret ~= nil then
+		if ret.code == nil then
+			retry = false
+			sys.call("echo '%s' > '%s'" % {json.encode(ret), CLOUD_GET_TIME_SUCCESS})
+		else 
+			if tonumber(ret.code) == error.ERROR_MSG.ERROR_INVALID_DEVICE_TOKEN[1] then
+				--refresh token and upload again
+				sys.call("rm " .. CLOUD_HOMECARE_TOKEN_FILE)
+			else
+				retry = false
+			end
+		end
+	end
+	
+	if retry == false then
+		break
+	end
+	
+	os.execute("sleep 5")
+	
+end
+
+--set to parental control
+if ret.code == nil then
+	for _, profile in ipairs(ret.profileList) do
+		--ownerId = profile.profileId
+                is_profile_found = 0
+		uci_r:foreach(PC_AVIRA_CONFIG_NAME, "owner",
+			function(section)
+				if section.profile_id == profile.profileId then
+					ownerId = section.owner_id
+                                        is_profile_found = 1
+				end
+			end
+		)
+  
+                if is_profile_found == 1 then
+		    local cur_onlineTime = tonumber(sys.exec("head -1 /proc/pctl/%s | awk '{print $1}'" %ownerId))
+		    local cur_timeLimit = tonumber(get_curTimeLimit(ownerId))
+		    local cur_bonusTime = tonumber(uci_r.get("homecare_avira", ownerId, "today_bonus_time")) or 0
+		    local todayTotalAllowTime_tmp = cur_timeLimit + cur_bonusTime
+		    local todayTotalAllowTime = math.min(todayTotalAllowTime_tmp, 1440)
+
+		    local elapsedTime = tonumber(profile.spendTime.elapsedTime)
+		    if cur_onlineTime + elapsedTime > todayTotalAllowTime then
+			    local elapsedTime_new = elapsedTime - cur_onlineTime
+			    sys.call("echo t %d > /proc/pctl/%s" % {elapsedTime_new, ownerId})
+		    else
+			    sys.call("echo t %d > /proc/pctl/%s" % {elapsedTime, ownerId})
+		    end
+                end
+	end
+	if nixio.fs.access(CLOUD_GET_TIME_FLAG) then
+		sys.call("rm " .. CLOUD_GET_TIME_FLAG)
+	end
+end
+

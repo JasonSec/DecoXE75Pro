@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.tplink.design.card.TPConstraintCardView android:id="@+id/mode_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" app:layout_constraintTop_toTopOf="0" style="?attr/materialCardViewStyle">
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/mode_lv" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemContent="@string/wifi_access_control_block_list_mode" app:itemContentTextColor="?android:attr/textColorPrimary" app:itemDivider="false" app:itemEndIcon="@drawable/mp_svg_arrow_end" app:itemTitle="@string/m6_automation_add_new_task_action_complete_thermostat_mode" app:itemTitleTextColor="?android:attr/textColorSecondary" app:layout_constraintTop_toTopOf="0"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

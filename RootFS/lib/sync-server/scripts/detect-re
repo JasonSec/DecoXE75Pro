@@ -1,0 +1,207 @@
+#!/usr/bin/lua
+
+local tmpv2 = require "tmpv2"
+local json = require "luci.json"
+local sync = require "luci.model.sync"
+local dbg = require "luci.tools.debug"
+local script = require "sync-script"
+local update = require "update-info"
+local subprocess = require "luci.model.subprocess"
+local Locker = require("luci.model.locker").Locker
+
+local RECORD_DEVID = "/var/run/record_devid"
+local RECORD_DEVID_LOCK = "/var/run/record_devid.lock"
+local MESH_DEV_LIST = "/tmp/sync-server/mesh_dev_list"
+local MAJOR_RE_LIST = "/var/run/major_re"
+local my_devid = sync.get_device_id()
+local group = sync.read_group_info()
+
+local function detect_re(tmpcli)
+    data, msg = tmpcli:request("SYNC_DETECT_SLAVE", json.encode{
+                                   params = {
+                                       group_id = group.gid
+                                   }
+    })
+
+    data, msg = script.check_tmp_data(data, msg)
+    if not data then
+        return nil, msg
+    end
+
+    return true
+end
+
+local function get_onboarding_status()
+    local ret = false
+    local ONBOARDING_FILE = "/tmp/onboarding"
+    local fp
+    local value
+
+    local fs = require "nixio.fs"
+    if fs.access(ONBOARDING_FILE) then
+        fp = io.open(ONBOARDING_FILE, "r")
+        if not fp then
+            dbg("open onboarding file with unexpect error")
+            return ret
+        end
+        value = fp:read("*line")
+        fp:close()
+        if value and tostring(value) == "1" then
+            ret = true
+        end
+    end
+
+    return ret
+end
+
+local function get_data(path)
+    local fp = io.open(path, "r")
+    local data = {}
+    if fp == nil then
+        dbg("error open file failed:" .. path)
+        return data
+    end
+    local lines = fp:read("*all")
+    fp:close()
+    data = json.decode(lines)
+    return data
+end
+
+local function is_major_re( devid )
+    local fp = io.open(MAJOR_RE_LIST, "r")
+    if fp == nil then
+        dbg("error open file failed:" .. MAJOR_RE_LIST)
+        return false
+    end
+
+    local lines = fp:read("*all")
+    fp:close()
+    local major_re_list = json.decode(lines)
+    if major_re_list[devid[1]] then
+        return true
+    end
+    return false
+end
+
+local function delete_record_devid( devid )
+    local locker = Locker(RECORD_DEVID_LOCK)
+    locker:lock()
+    local fp = io.open(RECORD_DEVID, "r")
+    if fp == nil then
+        dbg("error open file failed:" .. RECORD_DEVID)
+        return false
+    end
+
+    local lines = fp:read("*all")
+    fp:close()
+    local record_devid = json.decode(lines)
+    for i=#record_devid, 1, -1 do
+        if record_devid[i] == devid then
+            table.remove(record_devid, i)
+            dbg("delete record_devid success:", devid)
+            break
+        end
+    end
+
+    local fp = io.open(RECORD_DEVID, "w")
+    if fp == nil then
+        dbg("error open file failed:" .. RECORD_DEVID)
+        return false
+    end
+    fp:write(json.encode(record_devid))
+    fp:close()
+    locker:ulock()
+    return true
+end
+
+local function main()
+    local uci = require "luci.model.uci"
+    local uci_s = uci.cursor_state()
+    local my_mode = uci_s:get("repacd", "repacd", "DeviceType")
+
+    if my_mode ~= "AP" then
+        return
+    end
+
+    local get_info_status_cmd = io.popen("ps | grep get-info | wc -l ")
+    local get_info_status = get_info_status_cmd:read("*all")
+    get_info_status_cmd:close()
+    if get_info_status then
+        if tonumber(get_info_status) > 2 then
+            dbg("getting info now, detect_re relay")
+            return
+        end
+    end
+
+    if get_onboarding_status() then
+        dbg("onboarding now, stop detect_re")
+        return
+    end
+
+    local record_devid = get_data(RECORD_DEVID)
+    local mesh_dev_list = get_data(MESH_DEV_LIST)
+
+    if update.is_nil_table(record_devid) or update.is_nil_table(mesh_dev_list) then
+        dbg("error: record_devid or mesh_dev_list is nil, do nothing")
+        return
+    end
+
+    local is_delete = false
+    local major_re_leave = false
+    for index=1, #record_devid do
+        local recode_id = record_devid[index]
+        local dev_info = mesh_dev_list[recode_id]
+        if recode_id ~= my_devid then
+            local id_list ={}
+            if dev_info == nil then
+                id_list = {recode_id}
+                dbg("in record_devid but not in mesh_dev_list, delete record " .. json.encode(id_list))
+            else
+                local ip = dev_info["ip"]
+                local arg = {ip, "1"}
+                --local data = script.iterate_request(detect_re, nil, nil, arg, 1, #arg)
+                --if data.errmsg then
+                local rc = subprocess.call({"ping", "-q", "-c", "1", "-W" , "1", ip})
+                if rc ~=0 then
+                    rc = subprocess.call({"ping", "-q", "-c", "1", "-W" , "1", ip})
+                    -- try again
+                    if rc ~=0 then
+                        id_list = {recode_id}
+                        dbg("detect_re error, delete record " .. json.encode(id_list))
+                    end
+                end
+            end
+            if #id_list > 0 then
+                if is_major_re(id_list) then
+                    major_re_leave = true
+                else
+                    dbg(json.encode(id_list[1]), "is not major re, just delete record devid")
+                end
+                if delete_record_devid(id_list[1]) == false then
+                    dbg("Error! delete_record_devid " .. json.encode(id_list))
+                end
+                is_delete = true
+                -- if update.delete_table_record(id_list) == false then
+                --     dbg("Error! delete_table_record " .. json.encode(id_list))
+                -- end
+                -- if update.record_to_lookup_table() == false then
+                --     dbg("Error! record_to_lookup_table ")
+                -- end
+            end
+        end
+    end
+    if major_re_leave then
+           if update.record_to_lookup_table() == false then
+                dbg("Error! record_to_lookup_table ")
+            else
+                update.update_role_info()
+            end
+    end
+    -- if is_delete == true then
+        
+    --     --update.update_dev_list()
+    --     update.update_role_info()
+    -- end
+end
+
+script.run(main)

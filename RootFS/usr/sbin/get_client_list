@@ -1,0 +1,133 @@
+#!/usr/bin/lua
+
+local sys   = require "luci.sys"
+local nixio = require "nixio"
+local dbg   = require "luci.tools.debug"
+local json  = require "luci.json"
+local io    = require "io"
+local nixio = require "nixio"
+local socket = require "socket"
+local ubus = require "ubus"
+local sync = require "luci.model.sync"
+local ctl_client = require "luci.controller.admin.mobile_app.client"
+
+local ctl_tbl = {
+    get_client = {
+        ctl = ctl_client,
+        form = "client_list",
+        oper = "read"
+    }
+}
+
+local function control_dispatch(ctl_object, params, config_version)
+    local ret = {}
+    local ctl_form = {}
+    ctl_form.form = ctl_object.form
+    ctl_form.operation = ctl_object.oper
+    ctl_form.params = params
+    ctl_form.config_version = config_version and tostring(config_version)
+    dbg.print("control_dispatch: request is "..json.encode(ctl_form))
+    ret = ctl_object.ctl.dispatch(ctl_form)
+    dbg.print("control_dispatch:response is "..json.encode(ret))
+    if ret.error_code ~= nil and ret.error_code == 0 then
+        return  true,ret.result
+    end
+
+    return false,nil    
+end
+
+local function get_remote_client()
+    local client_list = ""
+    local fp
+    local _ubus = ubus.connect()
+
+    local args = {}
+    args.opcode = 0xc457
+    args.target_type = "AP"  
+    local params = {}
+    params.params = {}
+    params.params.method = "get"
+    params.params.data = {}
+    args.data = params   
+    
+
+    dbg.print("get_remote_client args: " .. json.encode(args))
+    local result = _ubus:call("sync", "request", args)
+    _ubus:close()
+
+    if not result or not result.success then 
+        dbg.print("get_remote_client sync request inner error")
+ 
+    elseif result.success < 0 then
+        dbg.print("get_remote_client sync request error: " .. json.encode(result))
+
+    elseif result.success > 0 then   
+        -- dbg.print("get_remote_client sync request OK : " .. json.encode(result))
+        local res = {}
+        if result.success == 1 then
+            res[#res + 1] = result.data      
+        else
+            res = result.data   
+        end  
+
+        if not res then
+            return client_list
+        end
+            
+        for i, v_r in ipairs(res) do 
+            local error_code = res[i].error_code
+            if error_code ~= 0 then
+                dbg.print("get_remote_client one result error." .. json.encode(res[i]))
+                
+            else
+                local value = {}
+                value = res[i].result
+
+                dbg.print("get_remote_client recv one result: " .. json.encode(value))
+                client_list = value.client_list
+            end  
+        end
+    else
+        dbg.print("get_dhcpd_remote_info sync request timeout")
+    end
+
+    return client_list
+end
+
+local function get_client_list()
+    local form = {}
+    local res = {}
+    
+    local suc, result = control_dispatch(ctl_tbl.get_client, nil, tostring(socket.gettime()*1000):gsub("%.%d", ""))
+    if suc ~= true or not result.client_list then
+        return ""
+    end
+    
+    return json.encode(result.client_list)
+end
+
+local function dispatch_get_client_list()
+    local client_list = ""
+    local role = sync.get_role()
+    if role == "AP" then 
+        client_list = get_client_list()
+    else
+        
+        client_list = get_remote_client()
+    end
+
+    dbg.print("dispatch_get_client_list: " .. client_list)
+    return client_list
+end
+
+local client_list = dispatch_get_client_list()
+local path = "/tmp/network_device/"
+local file = "get_client_list.result"
+if not nixio.fs.access(path) then
+    os.execute("mkdir -p "..path)
+end
+local fp = io.open(path..file, "w+")
+if fp then
+    fp:write(client_list)
+    fp:close()
+end

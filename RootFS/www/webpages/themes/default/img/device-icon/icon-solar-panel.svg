@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>SPF/ICON40*40/Solar Panel</title>
+    <g id="SPF/ICON40*40/Solar-Panel" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="7 16.7499999 12.4736842 16.7499999 12.4736842 20.9285714 7 20.9285714"></polygon>
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="13.8421053 16.7499999 19.3157895 16.7499999 19.3157895 20.9285714 13.8421053 20.9285714"></polygon>
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="20.6842105 16.7499999 26.1578947 16.7499999 26.1578947 20.9285714 20.6842105 20.9285714"></polygon>
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="27.5263158 16.7499999 33 16.7499999 33 20.9285714 27.5263158 20.9285714"></polygon>
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="7 22.3214285 12.4736842 22.3214285 12.4736842 26.5 7 26.5"></polygon>
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="13.8421053 22.3214285 19.3157895 22.3214285 19.3157895 26.5 13.8421053 26.5"></polygon>
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="20.6842105 22.3214285 26.1578947 22.3214285 26.1578947 26.5 20.6842105 26.5"></polygon>
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="27.5263158 22.3214285 33 22.3214285 33 26.5 27.5263158 26.5"></polygon>
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="7 27.8928571 12.4736842 27.8928571 12.4736842 32.0714286 7 32.0714286"></polygon>
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="13.8421053 27.8928571 19.3157895 27.8928571 19.3157895 32.0714286 13.8421053 32.0714286"></polygon>
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="20.6842105 27.8928571 26.1578947 27.8928571 26.1578947 32.0714286 20.6842105 32.0714286"></polygon>
+        <polygon id="路径" fill="#4ACBD6" fill-rule="nonzero" points="27.5263158 27.8928571 33 27.8928571 33 32.0714286 27.5263158 32.0714286"></polygon>
+        <path d="M20,7.35714274 C22.1635419,7.35714274 24.1214286,8.2511425 25.5389762,9.69400348 C26.7448074,10.9213673 27.5600268,12.5455358 27.7814424,14.3571427 L12.2185576,14.3571427 C12.4399732,12.5455358 13.2551926,10.9213673 14.4610238,9.69400348 C15.8785714,8.2511425 17.8364581,7.35714274 20,7.35714274 Z" id="路径" stroke="#4ACBD6" stroke-width="2"></path>
+    </g>
+</svg>

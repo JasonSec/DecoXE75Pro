@@ -1,0 +1,58 @@
+#!/bin/sh
+
+. /lib/functions.sh
+
+enable="$(uci get tipc_config.settings.enabled)"
+
+[ "$enable" = "1" ] || exit 0;
+
+
+device_id="$(getfirm DEV_ID)"
+list_node=$(uci get tipc_list."$device_id".node)
+
+zone="$(uci get tipc_config.settings.zone)"
+cluster="$(uci get tipc_config.settings.cluster)"
+node="$(uci get tipc_config.settings.node)"
+
+media="$(uci get tipc_config.settings.media)"
+interface="$(uci get tipc_config.settings.interface)"
+
+groupinfo="$(cat /tmp/group-info)"
+role=${groupinfo#*role\":\"} && role=${role%%\"*}
+
+[ -n "$list_node" ] && [ "$list_node" != "$node" ] && {
+    uci set tipc_config.settings.node="$list_node"
+    uci commit tipc_config
+    saveconfig
+    node=$list_node
+}
+
+
+role_id=1
+[ "$role" != "AP" ] && role_id=0
+
+last="$(cat /tmp/tipc_runtime_addr)"
+now="$zone.$cluster.$node"
+set_addr="tipc-config -addr=$zone.$cluster.$node"
+
+[ "$last" != "$now" ] && [ "$last" != "" ] && {
+	/usr/sbin/tipc_reset_module
+	rm /tmp/tipc_runtime_bear
+}
+
+[ "$last" != "$now" ] && eval "$set_addr"
+echo "$zone.$cluster.$node" > /tmp/tipc_runtime_addr
+
+clear_bear="tipc-config -bd=$media:$interface"
+set_bear="tipc-config -be=$media:$interface"
+
+[ "$media" = "deco" ] && set_bear="tipc-config -be=$media:$interface:$role_id";
+
+last="$(cat /tmp/tipc_runtime_bear)"
+[ "$last" = "$set_bear" ] && return 0
+echo "$set_bear" > /tmp/tipc_runtime_bear
+
+[ "$last" != "" ] && eval "$clear_bear" && sleep 5
+eval "$set_bear"
+
+exit 0

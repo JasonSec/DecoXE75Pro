@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="48dp" android:width="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="@drawable/$svg_fing_client_detail_firewall__0" android:pathData="M9,5L28.75,5L28.75,5L28.75,16.083L5,16.083L5,9C5,6.791 6.791,5 9,5ZM19.25,19.25L43,19.25L43,30.333L19.25,30.333L19.25,19.25ZM5,19.25L16.083,19.25L16.083,30.333L5,30.333L5,19.25ZM31.917,33.5L43,33.5L43,39C43,41.209 41.209,43 39,43L31.917,43L31.917,43L31.917,33.5ZM31.917,5L39,5C41.209,5 43,6.791 43,9L43,16.083L43,16.083L31.917,16.083L31.917,5ZM5,33.5L28.75,33.5L28.75,43L9,43C6.791,43 5,41.209 5,39L5,33.5L5,33.5Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+</vector>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/mp_toolbar_collapsing"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/account_info_card" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="0" style="?attr/materialCardViewStyle">
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/account_email_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/common_email" app:layout_constraintTop_toTopOf="0"/>
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/account_avatar_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemContent="" app:itemTitle="@string/sidebar_profile_photo" app:layout_constraintTop_toBottomOf="@+id/account_email_item"/>
+                <com.tplink.design.list.TPTwoLineItemView android:id="@+id/account_nickname_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/common_name" app:layout_constraintTop_toBottomOf="@+id/account_avatar_item"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/account_security_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" app:layout_constraintTop_toBottomOf="@+id/account_info_card" style="?attr/materialCardViewStyle">
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/account_password_item" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="true" app:itemTitle="@string/title_change_password" app:layout_constraintTop_toTopOf="0"/>
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/account_login_security" android:focusable="true" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="true" app:itemTitle="@string/mfa_login_security" app:layout_constraintTop_toBottomOf="@+id/account_password_item"/>
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/account_authentication_method" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/biometric_fingerprint_login" app:layout_constraintTop_toBottomOf="@+id/account_login_security"/>
+            </com.tplink.design.card.TPConstraintCardView>
+            <com.tplink.design.card.TPConstraintCardView android:id="@+id/account_logout_card" android:focusable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing" app:layout_constraintTop_toBottomOf="@+id/account_security_card" style="?attr/materialCardViewStyle">
+                <com.tplink.design.list.TPSingleLineItemView android:id="@+id/account_logout_item" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/common_logout" app:itemTitleTextColor="?attr/colorPrimary"/>
+            </com.tplink.design.card.TPConstraintCardView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,342 @@
+#!/usr/bin/lua
+--[[
+Copyright(c) 2013 Shenzhen TP-LINK Technologies Co.Ltd.
+File    :  report_tether_components
+Details :  script for uploading components to cloud.
+Author  :  Feng Jiashuang <fengjiashuang@tp-link.com.cn>
+Version :  1.0.0
+Date    :  1 Nov, 2019
+]]--
+local error = require "cloud_report.report_error"
+local dbg			= require "luci.tools.debug"
+local io			= require "io"
+local json			= require "luci.json"
+local nixio			= require "nixio"
+local sys			= require "luci.sys"
+--local uci			= require "luci.model.uci"
+--local uci_r			= uci.cursor()
+local uci = require "luci.model.uci"
+local uci_r = uci.cursor_state()
+local cfg = require "luci.sys.config"
+local sync = require "luci.model.sync"
+local appcli			= require "luci.model.app_clientmgmt"
+local avira			= require "luci.model.avira"
+local getfirm = require "luci.model.getfirm"
+local CLOUD_HOMECARE_TOKEN_FILE = "/tmp/cloud/cloud_token_homecare"
+local RESULT_FILE = "/var/log/cloud_report_component"
+local SUCCESS_FILE_LITE = "/var/log/upload_components_success_lite"
+local SUCCESS_FILE_FULL = "/var/log/upload_components_success_full"
+local CACERT_FILE = "/etc/certificate/2048_newroot.cer"
+local PC_AVIRA_CONFIG_NAME = "homecare_avira"
+local FT_AVIRA_CONFIG_NAME = "family_time"
+local URL = "/v1/devices/components"
+local HTTP_CONTENT_TYPE = "Content-type: application/json"
+local AVIRA_COMPLIST_RT = {
+	{id = "ASTMobileSDK",	version = "16385"},
+	{id = "monthlyReport",	version = "16385"},
+	{id = "insights",		version = "16385"},
+	{id = "antivirus",		version = "16385"},
+	{id = "messaging",		version = "16385"},
+}
+local AVIRA_COMPLIST_AP = {}
+local AVIRA_COMPLIST_FREE = {
+	{id = "ASTMobileSDK",	version = "1"},
+	{id = "monthlyReport",	version = "1"},
+	{id = "insights",		version = "1"},
+	{id = "messaging",		version = "1"},
+}
+local componentRT = AVIRA_COMPLIST_FREE
+function TrimStr(str)
+	local tmpstr = str
+	if not str then
+		return ""
+	end
+	tmpstr = string.gsub(tmpstr, "-", "")
+	str = string.match(tmpstr, "%w+")
+	str = str:upper()
+	return str
+end
+local MAX_RETRY_NUM = 1
+local retry_count = 0
+local data = {}
+local retry
+local ret
+if arg[1] ~= nil then
+	if arg[1] == "full" then
+		componentRT = AVIRA_COMPLIST_RT
+	elseif arg[1] == "lite" then
+		componentRT = AVIRA_COMPLIST_FREE
+	else
+		dbg.print("invalid arg!")
+		return false, "invalid arg!"
+	end
+end
+
+local function comps(a, b)
+	return tonumber(a.access_time) < tonumber(b.access_time)
+end
+
+local function store_client_info(client)
+	local max_num = avira.get_max_client()
+	local tmp = {}
+	local clist_u = {}
+
+	-- 1. check client num
+	uci_r:foreach("client_mgmt", "client",
+		function(section)               
+			local cli = section
+			local mac = uci_r:get("client_mgmt", section[".name"], "mac")
+			if nil == tmp[mac] then
+				tmp[mac] = {}
+				clist_u[#clist_u + 1] = cli
+			end
+		end
+	)
+
+	-- 2. if exceeds max_num, delete one client's all rules [OneMesh]
+	if (#clist_u) >= tonumber(max_num) then
+		table.sort(clist_u, comps)
+		local cli = clist_u[1]
+		local secArray = {}
+		secArray[#secArray + 1] = cli[".name"]
+		local mac = cli.mac
+		uci_r:foreach("client_mgmt", "client",
+			function(section)
+				local mac1 = uci_r:get("client_mgmt", section[".name"], "mac")
+				if mac == mac1 then
+					secArray[#secArray + 1] = section[".name"]
+				end
+			end
+		)
+		for _, secName in pairs(secArray) do
+			uci_r:delete("client_mgmt", secName)
+		end       
+	end
+
+	-- 3. set, mac is proxy_mac
+	-- add original mac
+	local client_mac = avira.TrimStr(client.mac)
+	uci_r:section("client_mgmt", "client", client_mac, client)
+
+	return true
+end
+
+function batch_set_client_info(client_list)
+	local found = false
+	for k,client in ipairs(client_list) do
+		found = false
+		uci_r:foreach("client_mgmt", "client",
+			function(section)
+				if not found and client.mac == section.mac then
+					found = true
+					uci_r:section("client_mgmt", "client", section[".name"], client)    
+				end
+			end
+		)
+
+		if not found then
+			store_client_info(client, false)
+		end
+	end
+
+	uci_r:rawcommit("client_mgmt")
+	cfg.saveconfig("user-config")
+	cfg.save_config_version("0")
+	sync.sync_boost()
+end
+
+if arg[1] == "lite" then
+	if os.remove(SUCCESS_FILE_FULL) then
+		dbg.print("[cloud-report]lite: rm upload_components_success_full")
+	end
+elseif arg[1] == "full" then
+	if os.remove(SUCCESS_FILE_LITE) then
+		dbg.print("[cloud-report]full: rm upload_components_success_lite")
+	end
+end
+
+
+while (retry_count <= MAX_RETRY_NUM) do
+	retry_count = retry_count + 1
+	retry = false
+	if not nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+		sys.call("cloud_getDevToken homecare")
+	end
+	if not nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+		-- try again when not get the homecare token
+		local i = 3
+		while (i > 0) do
+			sys.call("cloud_getDevToken homecare")
+			if nixio.fs.access(CLOUD_HOMECARE_TOKEN_FILE) then
+				break
+			end
+			i = i - 1 
+            os.execute("sleep 3")
+		end
+
+		if i == 0 then
+			dbg.print("[cloud-report]can't get homecare token\n")
+			return false, "Device Offline"
+		end
+	end
+	local fp, token, url
+	fp = io.open(CLOUD_HOMECARE_TOKEN_FILE, "r")
+	token = fp:read("*line")
+	url = fp:read("*line") .. URL
+	fp:close()
+	data.deviceId = TrimStr(getfirm.getfirm_cached("DEV_ID"))
+	local mode = uci_r:get("sysmode","sysmode", "mode") or "Router"
+	if mode == "Router" then
+		data.componentList = componentRT
+	elseif mode == "AP" then
+		data.componentList = AVIRA_COMPLIST_AP
+	end
+	
+	sys.call("echo `date` >'%s.result'; echo '%s' >>'%s.result'" % {RESULT_FILE, json.encode(data), RESULT_FILE})
+	dbg.print("cloud_upload request:", json.encode(data))
+	
+	fp = io.popen("curl -S -l -H \"%s\" -H \"Authorization: %s\" -X POST -d \'%s\' --cacert %s --connect-timeout 8 %s 2>>%s.result" % {HTTP_CONTENT_TYPE, token, json.encode(data), CACERT_FILE, url, RESULT_FILE})
+	if fp then
+		ret = fp:read("*all")
+		fp:close()
+	end
+	dbg.print("cloud_upload response:",ret)
+	ret = json.decode(ret)
+	if ret ~= nil then
+		if tonumber(ret.code) == error.ERROR_MSG.ERROR_INVALID_DEVICE_TOKEN[1] then
+			--refresh token and upload again
+			sys.call("rm -rf" .. CLOUD_HOMECARE_TOKEN_FILE)
+			retry = true
+		end
+	else
+		local tmp_file
+		if arg[1] == "lite" then
+			tmp_file = io.open(SUCCESS_FILE_LITE, "w+")
+			sys.fork_exec("rm " .. SUCCESS_FILE_FULL)
+		elseif arg[1] == "full" then
+			tmp_file = io.open(SUCCESS_FILE_FULL, "w+")
+			sys.fork_exec("rm " .. SUCCESS_FILE_LITE)
+		end
+		tmp_file:close()
+	end
+	if retry == false then
+		break
+	end
+end
+
+if arg[2] ~= nil then
+	if arg[2] == "n" then
+		return true, "payment not changed"
+	end
+end
+-- free to paid
+if arg[1] == "full" then
+	-- NOTE: set to available
+	uci_r:foreach(PC_AVIRA_CONFIG_NAME, "owner",
+        function(section)
+			if section.available and section.available == "false" then
+				uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "true")
+			end
+		end
+    )
+
+-- paid to free
+elseif arg[1] == "lite" then
+	-- NOTE: set to ash
+	local available_count
+	--local owner_ids = {}
+	uci_r:foreach(PC_AVIRA_CONFIG_NAME, "owner",
+		function(section)
+			-- ban the profile first
+			--local bt_mode = section.bt_mode
+			--local tl_enable = section.tl_enable
+			--local bt_enable = section.bt_enable
+			--local ot_enable = section.ot_enable
+
+			--local mac_list = appcli.get_devices_mac(tostring(section.owner_id))
+			--local owner_id = uci_r:get(PC_AVIRA_CONFIG_NAME, section[".name"], "owner_id")
+			--if tl_enable == "1" or ot_enable == "1" then
+			--	uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "false")
+			--else
+			--	if bt_mode ~= "daily" and bt_enable == "1" then
+			--		uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "false")
+			--	end
+			--end
+
+			--local appBlock = section.category_id or "noblock"
+			--if appBlock ~= "noblock"  then
+            --	uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "false")
+        	--end
+
+			--profile is always available
+			if section.available and section.available == "false" then
+				uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "true")
+			end
+
+		end	
+	)
+
+	-- ban profile by created date
+	-- if next(owner_ids) ~= nil and #owner_ids > 2 then
+	-- 	table.sort(owner_ids)
+	-- 	available_count = 0
+	-- 	uci_r:foreach(PC_AVIRA_CONFIG_NAME, "owner",
+	-- 		function(section)
+	-- 			local owner_id = uci_r:get(PC_AVIRA_CONFIG_NAME, section[".name"], "owner_id")
+	-- 			owner_id = tonumber(owner_id)
+	-- 			if available_count < 2 then
+	-- 				if owner_id == owner_ids[1] or owner_id == owner_ids[2] then
+	-- 					uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "true")
+	-- 					available_count = available_count + 1
+	-- 				else
+	-- 					uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "false")
+	-- 				end
+	-- 			else
+	-- 				uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "false")
+	-- 			end
+	-- 		end
+	-- 	)
+	-- elseif next(owner_ids) ~= nil and #owner_ids <= 2 then
+	-- 	uci_r:foreach(PC_AVIRA_CONFIG_NAME, "owner",
+	-- 		function(section)
+	-- 			local owner_id = uci_r:get(PC_AVIRA_CONFIG_NAME, section[".name"], "owner_id")
+	-- 			owner_id = tonumber(owner_id)
+	-- 			if owner_id == owner_ids[1] then
+	-- 				uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "true")
+	-- 			elseif owner_ids[2] ~= nil then
+	-- 				if owner_id == owner_ids[2] then
+	-- 					uci_r:set(PC_AVIRA_CONFIG_NAME, section.owner_id, "available", "true")
+	-- 				end
+	-- 			end
+	-- 		end
+	-- 	)
+	-- end
+	-- NOTE: disable family time
+	-- STEP1: Remove all devices.
+	local familyMacList
+	local family_list = {}
+	familyMacList = appcli.get_devices_family()
+	if familyMacList then
+		for k, v in ipairs(familyMacList) do
+			local client = {}
+			client.mac = v
+			client.family = "off"
+			family_list[#family_list + 1] = client
+		end
+	end
+	local res = batch_set_client_info(family_list)
+	if not res then
+		dbg.print("Remove all devices failed")
+	end
+	-- STEP2: disable familytime
+	uci_r:set(FT_AVIRA_CONFIG_NAME, "familytime", "enable", "false")
+	uci_r:set(FT_AVIRA_CONFIG_NAME, "familytime", "time", 0)
+end
+uci_r:rawcommit(PC_AVIRA_CONFIG_NAME)
+uci_r:rawcommit(FT_AVIRA_CONFIG_NAME)
+cfg.saveconfig("user-config")
+cfg.save_config_version("0")
+sync.sync_boost()
+
+sys.fork_exec("/etc/init.d/family_time reload")
+sys.fork_exec("/etc/init.d/parental_control reload")

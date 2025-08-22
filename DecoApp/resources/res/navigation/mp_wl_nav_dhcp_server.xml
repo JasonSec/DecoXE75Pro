@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/nav_dhcp_server" app:startDestination="@+id/serverConfigFragment">
+    <fragment android:label="" android:name="com.tplink.apps.feature.lan.ip.dhcp.view.DHCPServerConfigFragment" android:id="@+id/serverConfigFragment">
+        <action android:id="@+id/action_serverConfigFragment_to_modeFragment" app:destination="@+id/modeFragment"/>
+    </fragment>
+    <fragment android:label="" android:name="com.tplink.apps.feature.lan.ip.dhcp.view.DHCPModeFragment" android:id="@+id/modeFragment">
+        <action android:id="@+id/action_modeFragment_to_serverConfigFragment" app:destination="@+id/serverConfigFragment" app:popUpTo="@+id/serverConfigFragment" app:popUpToInclusive="true"/>
+    </fragment>
+</navigation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:gravity="center_horizontal" android:orientation="horizontal" android:padding="3dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/strength_left" android:layout_width="15dp" android:layout_height="8dp" android:src="@drawable/mp_level_psw_strength_left" android:scaleType="centerInside" android:importantForAccessibility="no"/>
+    <ImageView android:id="@+id/strength_middle" android:layout_width="15dp" android:layout_height="8dp" android:src="@drawable/mp_level_psw_strength_medium" android:scaleType="centerInside" android:importantForAccessibility="no" android:layout_marginStart="3dp"/>
+    <ImageView android:id="@+id/strength_right" android:layout_width="15dp" android:layout_height="8dp" android:src="@drawable/mp_level_psw_strength_right" android:scaleType="centerInside" android:importantForAccessibility="no" android:layout_marginStart="3dp"/>
+</LinearLayout>

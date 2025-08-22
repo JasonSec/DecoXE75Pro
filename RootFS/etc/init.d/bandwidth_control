@@ -1,0 +1,30 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2021 Tp-link.com
+# Author: Zhang Qiaoyu <zhangqiaoyu@tp-link.com.cn>
+# Date: 16Mar21
+
+START=99
+
+USE_PROCD=1
+PROG=/usr/sbin/bandwidth_control
+
+start_service()
+{
+    cp /etc/bwctl.json /tmp/bwctl.json
+
+    procd_open_instance
+    procd_set_param command "$PROG" -l i
+    procd_set_param respawn
+    procd_close_instance
+}
+
+stop_service()
+{
+    service_stop ${PROG}
+}
+
+
+service_triggers()
+{
+    procd_add_reload_trigger "bandwidth_control"
+}

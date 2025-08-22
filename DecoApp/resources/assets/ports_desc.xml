@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+    <port name="1" desc="TCP Port Service Multiplexer (TCPMUX). Historic. Both TCP and UDP have been assigned to TCPMUX by IANA, but by design only TCP is specified." />
+    <port name="5" desc="Remote Job Entry was historically using socket 5 in its old socket form, while MIB PIM has identified it as TCP/5 and IANA has assigned both TCP and UDP 5 to it." />
+    <port name="7" desc="Echo Protocol" />
+    <port name="9" desc="Wake-on-LAN" />
+    <port name="9" desc="Discard Protocol" />
+    <port name="11" desc="Active Users (systat service)" />
+    <port name="13" desc="Daytime Protocol" />
+    <port name="15" desc="Previously netstat service" />
+    <port name="17" desc="Quote of the Day (QOTD)" />
+    <port name="18" desc="Message Send Protocol" />
+    <port name="19" desc="Character Generator Protocol (CHARGEN)" />
+    <port name="20" desc="File Transfer Protocol (FTP) data transfer" />
+    <port name="21" desc="File Transfer Protocol (FTP) control (command)" />
+    <port name="22" desc="Secure Shell (SSH), secure logins, file transfers (scp, sftp) and port forwarding" />
+    <port name="23" desc="Telnet protocol—unencrypted text communications" />
+    <port name="25" desc="Simple Mail Transfer Protocol (SMTP), used for email routing between mail servers" />
+    <port name="37" desc="Time Protocol" />
+    <port name="42" desc="Host Name Server Protocol" />
+    <port name="43" desc="WHOIS protocol" />
+    <port name="49" desc="TACACS Login Host protocol. TACACS+, still in draft which is an improved but distinct version of TACACS, only uses TCP 49." />
+    <port name="51" desc="Historically used for Interface Message Processor logical address management, entry has been removed by IANA on 2013-05-25" />
+    <port name="52" desc="Xerox Network Systems (XNS) Time Protocol. Despite this port being assigned by IANA, the service is meant to work on SPP (ancestor of IPX/SPX), instead of TCP/IP." />
+    <port name="53" desc="Domain Name System (DNS)" />
+    <port name="54" desc="Xerox Network Systems (XNS) Clearinghouse (Name Server). Despite this port being assigned by IANA, the service is meant to work on SPP (ancestor of IPX/SPX), instead of TCP/IP." />
+    <port name="56" desc="Xerox Network Systems (XNS) Authentication Protocol. Despite this port being assigned by IANA, the service is meant to work on SPP (ancestor of IPX/SPX), instead of TCP/IP." />
+    <port name="58" desc="Xerox Network Systems (XNS) Mail. Despite this port being assigned by IANA, the service is meant to work on SPP (ancestor of IPX/SPX), instead of TCP/IP." />
+    <port name="61" desc="Historically assigned to the NIFTP-Based Mail protocol, but was never documented in the related IEN. The port number entry was removed from IANA's registry on 2017-05-18." />
+    <port name="67" desc="Bootstrap Protocol (BOOTP) server; also used by Dynamic Host Configuration Protocol (DHCP)" />
+    <port name="68" desc="Bootstrap Protocol (BOOTP) client; also used by Dynamic Host Configuration Protocol (DHCP)" />
+    <port name="69" desc="Trivial File Transfer Protocol (TFTP)" />
+    <port name="70" desc="Gopher protocol" />
+    <port name="79" desc="Finger protocol" />
+    <port name="80" desc="QUIC, a transport protocol over UDP (still in draft as of April 2020), using stream multiplexing, encryption by default with TLS, and currently supporting HTTP/2. QUIC has been renamed to HTTP/3, which is currently an Internet Draft." />
+    <port name="80" desc="Hypertext Transfer Protocol (HTTP)" />
+    <port name="81" desc="TorPark onion routing" />
+    <port name="82" desc="TorPark control" />
+    <port name="83" desc="MIT ML Device, networking file system " />
+    <port name="88" desc="Kerberos authentication system" />
+    <port name="90" desc="PointCast (dotcom)" />
+    <port name="95" desc="SUPDUP, terminal-independent remote login " />
+    <port name="101" desc="NIC host name" />
+    <port name="102" desc="ISO Transport Service Access Point (TSAP) Class 0 protocol;" />
+    <port name="104" desc="Digital Imaging and Communications in Medicine (DICOM; also port 11112)" />
+    <port name="105" desc="CCSO Nameserver" />
+    <port name="107" desc="Remote User Telnet Service (RTelnet)" />
+    <port name="108" desc="IBM Systems Network Architecture (SNA) gateway access server" />
+    <port name="109" desc="Post Office Protocol, version 2 (POP2)" />
+    <port name="110" desc="Post Office Protocol, version 3 (POP3)" />
+    <port name="111" desc="Open Network Computing Remote Procedure Call (ONC RPC, sometimes referred to as Sun RPC)" />
+    <port name="113" desc="Ident, authentication service/identification protocol, used by IRC servers to identify users" />
+    <port name="113" desc="Authentication Service (auth), the predecessor to identification protocol. Used to determine a user's identity of a particular TCP connection." />
+    <port name="115" desc="Simple File Transfer Protocol" />
+    <port name="117" desc="UUCP Mapping Project (path service)" />
+    <port name="118" desc="Structured Query Language (SQL) Services" />
+    <port name="119" desc="Network News Transfer Protocol (NNTP), retrieval of newsgroup messages" />
+    <port name="123" desc="Network Time Protocol (NTP), used for time synchronization" />
+    <port name="126" desc="Formerly Unisys Unitary Login, renamed by Unisys to NXEdit. Used by Unisys Programmer's Workbench for Clearpath MCP, an IDE for Unisys MCP software development" />
+    <port name="135" desc="Microsoft EPMAP (End Point Mapper), also known as DCE/RPC Locator service, used to remotely manage services including DHCP server, DNS server and WINS. Also used by DCOM" />
+    <port name="135" desc="DCE endpoint resolution" />
+    <port name="137" desc="NetBIOS Name Service, used for name registration and resolution" />
+    <port name="138" desc="NetBIOS Datagram Service" />
+    <port name="139" desc="NetBIOS Session Service" />
+    <port name="143" desc="Internet Message Access Protocol (IMAP), management of electronic mail messages on a server" />
+    <port name="152" desc="Background File Transfer Program (BFTP)" />
+    <port name="153" desc="Simple Gateway Monitoring Protocol (SGMP), a protocol for remote inspection and alteration of gateway management information" />
+    <port name="156" desc="Structured Query Language (SQL) Service" />
+    <port name="158" desc="Distributed Mail System Protocol (DMSP, sometimes referred to as Pcmail)" />
+    <port name="161" desc="Simple Network Management Protocol (SNMP)" />
+    <port name="162" desc="Simple Network Management Protocol Trap (SNMPTRAP)" />
+    <port name="170" desc="Network PostScript print server" />
+    <port name="177" desc="X Display Manager Control Protocol (XDMCP), used for remote logins to an X Display Manager server" />
+    <port name="179" desc="Border Gateway Protocol (BGP), used to exchange routing and reachability information among autonomous systems (AS) on the Internet" />
+    <port name="194" desc="Internet Relay Chat (IRC)" />
+    <port name="199" desc="SNMP Unix Multiplexer (SMUX)" />
+    <port name="201" desc="AppleTalk Routing Maintenance" />
+    <port name="209" desc="Quick Mail Transfer Protocol" />
+    <port name="210" desc="ANSI Z39.50" />
+    <port name="213" desc="Internetwork Packet Exchange (IPX)" />
+    <port name="218" desc="Message posting protocol (MPP)" />
+    <port name="220" desc="Internet Message Access Protocol (IMAP), version 3" />
+    <port name="259" desc="Efficient Short Remote Operations (ESRO)" />
+    <port name="262" desc="Arcisdms" />
+    <port name="264" desc="Border Gateway Multicast Protocol (BGMP)" />
+    <port name="280" desc="http-mgmt" />
+    <port name="300" desc="ThinLinc Web Access" />
+    <port name="308" desc="Novastor Online Backup" />
+    <port name="311" desc="Mac OS X Server Admin (officially AppleShare IP Web administration)" />
+    <port name="318" desc="PKIX Time Stamp Protocol (TSP)" />
+    <port name="319" desc="Precision Time Protocol (PTP) event messages" />
+    <port name="320" desc="Precision Time Protocol (PTP) general messages" />
+    <port name="350" desc="Mapping of Airline Traffic over Internet Protocol (MATIP) type A" />
+    <port name="351" desc="MATIP type B" />
+    <port name="356" desc="cloanto-net-1 (used by Cloanto Amiga Explorer and VMs)" />
+    <port name="366" desc="On-Demand Mail Relay (ODMR)" />
+    <port name="369" desc="Rpc2portmap" />
+    <port name="370" desc="securecast1, outgoing packets to NAI's SecureCast serversAs of 2000" />
+    <port name="370" desc="codaauth2, Coda authentication server" />
+    <port name="371" desc="ClearCase albd" />
+    <port name="383" desc="HP data alarm manager" />
+    <port name="384" desc="A Remote Network Server System" />
+    <port name="387" desc="AURP (AppleTalk Update-based Routing Protocol)" />
+    <port name="388" desc="Unidata LDM near real-time data distribution protocol" />
+    <port name="389" desc="Lightweight Directory Access Protocol (LDAP)" />
+    <port name="399" desc="Digital Equipment Corporation DECnet+ (Phase V) over TCP/IP (RFC1859)" />
+    <port name="401" desc="Uninterruptible power supply (UPS)" />
+    <port name="427" desc="Service Location Protocol (SLP)" />
+    <port name="433" desc="NNSP, part of Network News Transfer Protocol" />
+    <port name="434" desc="Mobile IP Agent (RFC 5944)" />
+    <port name="443" desc="Quick UDP Internet Connections (QUIC), a transport protocol over UDP (still in draft as of April 2020), using stream multiplexing, encryption by default with TLS, and currently supporting HTTP/2." />
+    <port name="443" desc="Hypertext Transfer Protocol over TLS/SSL (HTTPS)" />
+    <port name="444" desc="Simple Network Paging Protocol (SNPP), RFC 1568" />
+    <port name="445" desc="Microsoft-DS (Directory Services) SMB file sharing" />
+    <port name="445" desc="Microsoft-DS (Directory Services) Active Directory, Windows shares" />
+    <port name="464" desc="Kerberos Change/Set password" />
+    <port name="465" desc="URL Rendezvous Directory for SSM (Cisco protocol)" />
+    <port name="465" desc="Authenticated SMTP over TLS/SSL (SMTPS)" />
+    <port name="475" desc="tcpnethaspsrv, Aladdin Knowledge Systems Hasp services" />
+    <port name="491" desc="GO-Global remote access and application publishing software" />
+    <port name="497" desc="Retrospect" />
+    <port name="500" desc="Internet Security Association and Key Management Protocol (ISAKMP) / Internet Key Exchange (IKE)" />
+    <port name="502" desc="Modbus Protocol" />
+    <port name="504" desc="Citadel, multiservice protocol for dedicated clients for the Citadel groupware system" />
+    <port name="510" desc="FirstClass Protocol (FCP), used by FirstClass client/server groupware system" />
+    <port name="512" desc="Rexec, Remote Process Execution" />
+    <port name="512" desc="comsat, together with biff" />
+    <port name="513" desc="Who" />
+    <port name="513" desc="rlogin" />
+    <port name="514" desc="Syslog, used for system logging" />
+    <port name="514" desc="Remote Shell, used to execute non-interactive commands on a remote system (Remote Shell, rsh, remsh)" />
+    <port name="515" desc="Line Printer Daemon (LPD), print service" />
+    <port name="517" desc="Talk" />
+    <port name="518" desc="NTalk" />
+    <port name="520" desc="Routing Information Protocol (RIP)" />
+    <port name="520" desc="efs, extended file name server" />
+    <port name="521" desc="Routing Information Protocol Next Generation (RIPng)" />
+    <port name="524" desc="NetWare Core Protocol (NCP) is used for a variety things such as access to primary NetWare server resources, Time Synchronization, etc." />
+    <port name="525" desc="Timed, Timeserver" />
+    <port name="530" desc="Remote procedure call (RPC)" />
+    <port name="532" desc="netnews" />
+    <port name="533" desc="netwall, For Emergency Broadcasts" />
+    <port name="540" desc="Unix-to-Unix Copy Protocol (UUCP)" />
+    <port name="542" desc="commerce (Commerce Applications)" />
+    <port name="543" desc="klogin, Kerberos login" />
+    <port name="544" desc="kshell, Kerberos Remote shell" />
+    <port name="546" desc="DHCPv6 client" />
+    <port name="547" desc="DHCPv6 server" />
+    <port name="548" desc="Apple Filing Protocol (AFP) over TCP" />
+    <port name="550" desc="new-rwho, new-who" />
+    <port name="554" desc="Real Time Streaming Protocol (RTSP)" />
+    <port name="556" desc="Remotefs, RFS, rfs_server" />
+    <port name="560" desc="rmonitor, Remote Monitor" />
+    <port name="561" desc="monitor" />
+    <port name="563" desc="NNTP over TLS/SSL (NNTPS)" />
+    <port name="564" desc="9P (Plan 9)" />
+    <port name="585" desc="Legacy use of Internet Message Access Protocol over TLS/SSL (IMAPS), now in use at port 993." />
+    <port name="587" desc="email message submission (SMTP)" />
+    <port name="591" desc="FileMaker 6.0 (and later) Web Sharing (HTTP Alternate, also see port 80)" />
+    <port name="593" desc="HTTP RPC Ep Map, Remote procedure call over Hypertext Transfer Protocol, often used by Distributed Component Object Model services and Microsoft Exchange Server" />
+    <port name="601" desc="Reliable Syslog Service — used for system logging" />
+    <port name="604" desc="TUNNEL profile, a protocol for BEEP peers to form an application layer tunnel" />
+    <port name="623" desc="ASF Remote Management and Control Protocol (ASF-RMCP) &amp; IPMI Remote Management Protocol" />
+    <port name="625" desc="Open Directory Proxy (ODProxy)" />
+    <port name="631" desc="Internet Printing Protocol (IPP)" />
+    <port name="631" desc="Common Unix Printing System (CUPS) administration console (extension to IPP)" />
+    <port name="635" desc="RLZ DBase" />
+    <port name="636" desc="Lightweight Directory Access Protocol over TLS/SSL (LDAPS)" />
+    <port name="639" desc="MSDP, Multicast Source Discovery Protocol" />
+    <port name="641" desc="SupportSoft Nexus Remote Command (control/listening), a proxy gateway connecting remote control traffic" />
+    <port name="643" desc="SANity" />
+    <port name="646" desc="Label Distribution Protocol (LDP), a routing protocol used in MPLS networks" />
+    <port name="647" desc="DHCP Failover protocol" />
+    <port name="648" desc="Registry Registrar Protocol (RRP)" />
+    <port name="651" desc="IEEE-MMS" />
+    <port name="653" desc="SupportSoft Nexus Remote Command (data), a proxy gateway connecting remote control traffic" />
+    <port name="654" desc="Media Management System (MMS) Media Management Protocol (MMP)" />
+    <port name="655" desc="Tinc VPN daemon" />
+    <port name="657" desc="IBM RMC (Remote monitoring and Control) protocol, used by System p5 AIX Integrated Virtualization Manager (IVM) and Hardware Management Console to connect managed logical partitions (LPAR) to enable dynamic partition reconfiguration" />
+    <port name="660" desc="Mac OS X Server administration, version 10.4 and earlier" />
+    <port name="666" desc="Doom, first online first-person shooter" />
+    <port name="666" desc="airserv-ng, aircrack-ng's server for remote-controlling wireless devices" />
+    <port name="674" desc="Application Configuration Access Protocol (ACAP)" />
+    <port name="688" desc="REALM-RUSD (ApplianceWare Server Appliance Management Protocol)" />
+    <port name="690" desc="Velneo Application Transfer Protocol (VATP)" />
+    <port name="691" desc="MS Exchange Routing" />
+    <port name="694" desc="Linux-HA high-availability heartbeat" />
+    <port name="695" desc="IEEE Media Management System over SSL (IEEE-MMS-SSL)" />
+    <port name="698" desc="Optimized Link State Routing (OLSR)" />
+    <port name="700" desc="Extensible Provisioning Protocol (EPP), a protocol for communication between domain name registries and registrars (RFC 5734)" />
+    <port name="701" desc="Link Management Protocol (LMP), a protocol that runs between a pair of nodes and is used to manage traffic engineering (TE) links" />
+    <port name="702" desc="IRIS (Internet Registry Information Service) over BEEP (Blocks Extensible Exchange Protocol) (RFC 3983)" />
+    <port name="706" desc="Secure Internet Live Conferencing (SILC)" />
+    <port name="711" desc="Cisco Tag Distribution Protocol—being replaced by the MPLS Label Distribution Protocol" />
+    <port name="712" desc="Topology Broadcast based on Reverse-Path Forwarding routing protocol (TBRPF; RFC 3684)" />
+    <port name="749" desc="Kerberos (protocol) administration" />
+    <port name="750" desc="kerberos-iv, Kerberos version IV" />
+    <port name="751" desc="kerberos_master, Kerberos authentication" />
+    <port name="752" desc="passwd_server, Kerberos password (kpasswd) server" />
+    <port name="753" desc="userreg_server, Kerberos userreg server" />
+    <port name="753" desc="Reverse Routing Header (RRH)" />
+    <port name="754" desc="tell send" />
+    <port name="754" desc="krb5_prop, Kerberos v5 slave propagation" />
+    <port name="760" desc="krbupdate , Kerberos registration" />
+    <port name="782" desc="Conserver serial-console management server" />
+    <port name="783" desc="SpamAssassin spamd daemon" />
+    <port name="800" desc="mdbs-daemon" />
+    <port name="802" desc="MODBUS/TCP Security" />
+    <port name="808" desc="Microsoft Net.TCP Port Sharing Service" />
+    <port name="829" desc="Certificate Management Protocol" />
+    <port name="830" desc="NETCONF over SSH" />
+    <port name="831" desc="NETCONF over BEEP" />
+    <port name="832" desc="NETCONF for SOAP over HTTPS" />
+    <port name="833" desc="NETCONF for SOAP over BEEP" />
+    <port name="843" desc="Adobe Flash" />
+    <port name="847" desc="DHCP Failover protocol" />
+    <port name="848" desc="Group Domain Of Interpretation (GDOI) protocol" />
+    <port name="853" desc="DNS over TLS (RFC 7858)" />
+    <port name="860" desc="iSCSI (RFC 3720)" />
+    <port name="861" desc="OWAMP control (RFC 4656)" />
+    <port name="862" desc="TWAMP control (RFC 5357)" />
+    <port name="873" desc="rsync file synchronization protocol" />
+    <port name="888" desc="IBM Endpoint Manager Remote Control" />
+    <port name="888" desc="cddbp, CD DataBase (CDDB) protocol (CDDBP)" />
+    <port name="897" desc="Brocade SMI-S RPC" />
+    <port name="898" desc="Brocade SMI-S RPC SSL" />
+    <port name="902" desc="VMware ESXi" />
+    <port name="903" desc="VMware ESXi" />
+    <port name="953" desc="BIND remote name daemon control (RNDC)" />
+    <port name="981" desc="Remote HTTPS management for firewall devices running embedded Check Point VPN-1 software" />
+    <port name="987" desc="Microsoft Remote Web Workplace, a feature of Windows Small Business Server" />
+    <port name="989" desc="FTPS Protocol (data), FTP over TLS/SSL" />
+    <port name="990" desc="FTPS Protocol (control), FTP over TLS/SSL" />
+    <port name="991" desc="Netnews Administration System (NAS)" />
+    <port name="992" desc="Telnet protocol over TLS/SSL" />
+    <port name="993" desc="Internet Message Access Protocol over TLS/SSL (IMAPS)" />
+    <port name="994" desc="Internet Relay Chat over TLS/SSL (IRCS). Previously assigned, but not used in common practice." />
+    <port name="995" desc="Post Office Protocol 3 over TLS/SSL (POP3S)" />
+    <port name="1010" desc="ThinLinc web-based administration interface" />
+</settings>	

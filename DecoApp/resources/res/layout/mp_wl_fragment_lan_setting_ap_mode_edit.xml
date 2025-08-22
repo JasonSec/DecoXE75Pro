@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/toolbar" layout="@layout/mp_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:id="@+id/sv_main" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintHeight_default="1" app:layout_constraintTop_toBottomOf="@+id/toolbar" app:layout_constraintVertical_bias="0">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.tplink.design.list.TPTwoLineItemView android:id="@+id/item_connection_type" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/tpds_all_dp_16" android:layout_marginTop="@dimen/tpds_card_view_spacing" android:layout_marginRight="@dimen/tpds_all_dp_16" android:layout_marginHorizontal="@dimen/tpds_all_dp_16" app:itemCardShapeEnable="true" app:itemDivider="false" app:itemEndIcon="@drawable/mp_svg_arrow_end" app:itemTitle="@string/mp_wl_connection_type"/>
+            <ViewStub android:id="@+id/viewstub_staticip" android:layout="@layout/mp_wl_setting_lan_staticip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_spacing"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

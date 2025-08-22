@@ -1,0 +1,111 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/re_disconnect_cloud.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  8
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.re_disconnect_cloud"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.controller"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.tools.debug"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.model.uci"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.sys"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETTABLE  R4 R2 K9     ; R4 := R2["cursor"]
+   18 [-]: CALL      R4 1 2       ; R4 := R4()
+   19 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_0)
+   20 [-]: MOVE      R0 R4        ; R0 := R4
+   21 [-]: MOVE      R0 R3        ; R0 := R3
+   22 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   23 [-]: NEWTABLE  R7 0 1       ; R7 := {} (size = 0,1)
+   24 [-]: SETTABLE  R7 K11 R5    ; R7["cb"] := R5
+   25 [-]: SETTABLE  R6 K10 R7    ; R6["notify"] := R7
+   26 [-]: CLOSURE   R7 1         ; R7 := closure(Function #0_1)
+   27 [-]: MOVE      R0 R0        ; R0 := R0
+   28 [-]: MOVE      R0 R6        ; R0 := R6
+   29 [-]: SETGLOBAL R7 K12       ; dispatch := R7
+   30 [-]: CLOSURE   R7 2         ; R7 := closure(Function #0_2)
+   31 [-]: SETGLOBAL R7 K13       ; index := R7
+   32 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 17
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["get"]
+    2 [-]: LOADK     R3 K1        ; R3 := "cloud_config"
+    3 [-]: LOADK     R4 K2        ; R4 := "device_status"
+    4 [-]: LOADK     R5 K3        ; R5 := "need_wait"
+    5 [-]: CALL      R1 5 2       ; R1 := R1(R2 to R5)
+    6 [-]: TEST      R1 0         ; if R1 then goto 8 else goto 28
+    7 [-]: JMP       20           ; PC += 20 (goto 28)
+    8 [-]: GETGLOBAL R2 K4        ; R2 := tonumber
+    9 [-]: MOVE      R3 R1        ; R3 := R1
+   10 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   11 [-]: EQ        0 R2 K5      ; if R2 == Unknown_Type_Error then goto 13 else goto 28
+   12 [-]: JMP       15           ; PC += 15 (goto 28)
+   13 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   14 [-]: SELF      R2 R2 K6     ; R3 := R2; R2 := R2["set"]
+   15 [-]: LOADK     R4 K1        ; R4 := "cloud_config"
+   16 [-]: LOADK     R5 K2        ; R5 := "device_status"
+   17 [-]: LOADK     R6 K3        ; R6 := "need_wait"
+   18 [-]: LOADK     R7 K7        ; R7 := "0"
+   19 [-]: CALL      R2 6 1       ;  := R2(R3 to R7)
+   20 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   21 [-]: SELF      R2 R2 K8     ; R3 := R2; R2 := R2["commit"]
+   22 [-]: LOADK     R4 K1        ; R4 := "cloud_config"
+   23 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   24 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   25 [-]: GETTABLE  R2 R2 K9     ; R2 := R2["fork_exec"]
+   26 [-]: LOADK     R3 K10       ; R3 := "/etc/init.d/cloud_brd restart"
+   27 [-]: CALL      R2 2 1       ;  := R2(R3)
+   28 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   29 [-]: RETURN    R2 2         ; return R2
+   30 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 31
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 35
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: RETURN    R0 1         ; return 
+
+

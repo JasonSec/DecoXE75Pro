@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <View android:id="@+id/empty_drop_down_space" android:background="#99000000" android:focusable="false" android:focusableInTouchMode="false" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/drop_down_container" android:background="?attr/colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentTop="true">
+        <FrameLayout android:gravity="center" android:id="@+id/drop_down_header" android:background="?attr/colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</merge>

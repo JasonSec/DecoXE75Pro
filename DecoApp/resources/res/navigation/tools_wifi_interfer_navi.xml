@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/sdn_admin_navi" app:startDestination="@+id/wifiInterferMainShareFragment">
+    <fragment android:label="WifiInterferMainShareFragment" android:name="com.tplink.lib.networktoolsbox.ui.wifi_interfer.view.WifiInterferMainShareFragment" android:id="@+id/wifiInterferMainShareFragment">
+        <action android:id="@+id/action_wifiInterferMainShareFragment_to_wifiInterferTestParamSettingShareFragment" app:destination="@+id/wifiInterferTestParamSettingShareFragment" app:enterAnim="@anim/nav_default_enter_anim" app:exitAnim="@anim/nav_default_exit_anim"/>
+        <action android:id="@+id/action_wifiInterferMainShareFragment_to_wifiInterferApTestFragment" app:destination="@+id/wifiInterferApTestFragment" app:enterAnim="@anim/nav_default_enter_anim" app:exitAnim="@anim/nav_default_exit_anim"/>
+    </fragment>
+    <fragment android:label="WifiInterferTestParamSettingShareFragment" android:name="com.tplink.lib.networktoolsbox.ui.wifi_interfer.view.WifiInterferTestParamSettingShareFragment" android:id="@+id/wifiInterferTestParamSettingShareFragment"/>
+    <fragment android:label="WifiInterferApTestFragment" android:name="com.tplink.lib.networktoolsbox.ui.wifi_interfer.view.WifiInterferApTestFragment" android:id="@+id/wifiInterferApTestFragment"/>
+</navigation>

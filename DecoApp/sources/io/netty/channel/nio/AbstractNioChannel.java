@@ -1,0 +1,436 @@
+package io.netty.channel.nio;
+
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.ByteBufAllocator;
+import io.netty.buffer.ByteBufUtil;
+import io.netty.buffer.Unpooled;
+import io.netty.channel.AbstractChannel;
+import io.netty.channel.Channel;
+import io.netty.channel.ChannelException;
+import io.netty.channel.ChannelFuture;
+import io.netty.channel.ChannelFutureListener;
+import io.netty.channel.ChannelPromise;
+import io.netty.channel.ConnectTimeoutException;
+import io.netty.channel.EventLoop;
+import io.netty.util.ReferenceCountUtil;
+import io.netty.util.ReferenceCounted;
+import io.netty.util.concurrent.Future;
+import io.netty.util.internal.logging.InternalLogger;
+import io.netty.util.internal.logging.InternalLoggerFactory;
+import java.io.IOException;
+import java.net.SocketAddress;
+import java.nio.channels.CancelledKeyException;
+import java.nio.channels.ClosedChannelException;
+import java.nio.channels.ConnectionPendingException;
+import java.nio.channels.SelectableChannel;
+import java.nio.channels.SelectionKey;
+import java.util.concurrent.TimeUnit;
+
+public abstract class AbstractNioChannel extends AbstractChannel {
+    static final /* synthetic */ boolean $assertionsDisabled = false;
+    private static final InternalLogger logger = InternalLoggerFactory.getInstance((Class<?>) AbstractNioChannel.class);
+
+    /* renamed from: ch  reason: collision with root package name */
+    private final SelectableChannel f33215ch;
+    private final Runnable clearReadPendingRunnable = new Runnable() {
+        public void run() {
+            AbstractNioChannel.this.clearReadPending0();
+        }
+    };
+    /* access modifiers changed from: private */
+    public ChannelPromise connectPromise;
+    /* access modifiers changed from: private */
+    public Future<?> connectTimeoutFuture;
+    protected final int readInterestOp;
+    boolean readPending;
+    /* access modifiers changed from: private */
+    public SocketAddress requestedRemoteAddress;
+    volatile SelectionKey selectionKey;
+
+    protected abstract class AbstractNioUnsafe extends AbstractChannel.AbstractUnsafe implements NioUnsafe {
+        static final /* synthetic */ boolean $assertionsDisabled = false;
+
+        protected AbstractNioUnsafe() {
+            super();
+        }
+
+        private void fulfillConnectPromise(ChannelPromise channelPromise, Throwable th2) {
+            if (channelPromise != null) {
+                channelPromise.tryFailure(th2);
+                closeIfClosed();
+            }
+        }
+
+        private void fulfillConnectPromise(ChannelPromise channelPromise, boolean z10) {
+            if (channelPromise != null) {
+                boolean isActive = AbstractNioChannel.this.isActive();
+                boolean trySuccess = channelPromise.trySuccess();
+                if (!z10 && isActive) {
+                    AbstractNioChannel.this.pipeline().fireChannelActive();
+                }
+                if (!trySuccess) {
+                    close(voidPromise());
+                }
+            }
+        }
+
+        private boolean isFlushPending() {
+            SelectionKey selectionKey = AbstractNioChannel.this.selectionKey();
+            return selectionKey.isValid() && (selectionKey.interestOps() & 4) != 0;
+        }
+
+        public final SelectableChannel ch() {
+            return AbstractNioChannel.this.javaChannel();
+        }
+
+        public final void connect(final SocketAddress socketAddress, SocketAddress socketAddress2, ChannelPromise channelPromise) {
+            if (!channelPromise.isDone() && ensureOpen(channelPromise)) {
+                try {
+                    if (AbstractNioChannel.this.connectPromise == null) {
+                        boolean isActive = AbstractNioChannel.this.isActive();
+                        if (AbstractNioChannel.this.doConnect(socketAddress, socketAddress2)) {
+                            fulfillConnectPromise(channelPromise, isActive);
+                            return;
+                        }
+                        ChannelPromise unused = AbstractNioChannel.this.connectPromise = channelPromise;
+                        SocketAddress unused2 = AbstractNioChannel.this.requestedRemoteAddress = socketAddress;
+                        final int connectTimeoutMillis = AbstractNioChannel.this.config().getConnectTimeoutMillis();
+                        if (connectTimeoutMillis > 0) {
+                            AbstractNioChannel abstractNioChannel = AbstractNioChannel.this;
+                            Future unused3 = abstractNioChannel.connectTimeoutFuture = abstractNioChannel.eventLoop().schedule((Runnable) new Runnable() {
+                                public void run() {
+                                    ChannelPromise access$200 = AbstractNioChannel.this.connectPromise;
+                                    if (access$200 != null && !access$200.isDone()) {
+                                        if (access$200.tryFailure(new ConnectTimeoutException("connection timed out after " + connectTimeoutMillis + " ms: " + socketAddress))) {
+                                            AbstractNioUnsafe abstractNioUnsafe = AbstractNioUnsafe.this;
+                                            abstractNioUnsafe.close(abstractNioUnsafe.voidPromise());
+                                        }
+                                    }
+                                }
+                            }, (long) connectTimeoutMillis, TimeUnit.MILLISECONDS);
+                        }
+                        channelPromise.addListener(new ChannelFutureListener() {
+                            public void operationComplete(ChannelFuture channelFuture) {
+                                if (channelFuture.isCancelled()) {
+                                    if (AbstractNioChannel.this.connectTimeoutFuture != null) {
+                                        AbstractNioChannel.this.connectTimeoutFuture.cancel(false);
+                                    }
+                                    ChannelPromise unused = AbstractNioChannel.this.connectPromise = null;
+                                    AbstractNioUnsafe abstractNioUnsafe = AbstractNioUnsafe.this;
+                                    abstractNioUnsafe.close(abstractNioUnsafe.voidPromise());
+                                }
+                            }
+                        });
+                        return;
+                    }
+                    throw new ConnectionPendingException();
+                } catch (Throwable th2) {
+                    channelPromise.tryFailure(annotateConnectException(th2, socketAddress));
+                    closeIfClosed();
+                }
+            }
+        }
+
+        /* JADX WARNING: Code restructure failed: missing block: B:11:0x0047, code lost:
+            if (io.netty.channel.nio.AbstractNioChannel.access$400(r5.this$0) == null) goto L_0x0027;
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:12:0x004a, code lost:
+            return;
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:4:0x001c, code lost:
+            if (io.netty.channel.nio.AbstractNioChannel.access$400(r5.this$0) != null) goto L_0x001e;
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:5:0x001e, code lost:
+            io.netty.channel.nio.AbstractNioChannel.access$400(r5.this$0).cancel(false);
+         */
+        /* JADX WARNING: Code restructure failed: missing block: B:6:0x0027, code lost:
+            io.netty.channel.nio.AbstractNioChannel.access$202(r5.this$0, (io.netty.channel.ChannelPromise) null);
+         */
+        /* Code decompiled incorrectly, please refer to instructions dump. */
+        public final void finishConnect() {
+            /*
+                r5 = this;
+                r0 = 0
+                r1 = 0
+                io.netty.channel.nio.AbstractNioChannel r2 = io.netty.channel.nio.AbstractNioChannel.this     // Catch:{ all -> 0x002d }
+                boolean r2 = r2.isActive()     // Catch:{ all -> 0x002d }
+                io.netty.channel.nio.AbstractNioChannel r3 = io.netty.channel.nio.AbstractNioChannel.this     // Catch:{ all -> 0x002d }
+                r3.doFinishConnect()     // Catch:{ all -> 0x002d }
+                io.netty.channel.nio.AbstractNioChannel r3 = io.netty.channel.nio.AbstractNioChannel.this     // Catch:{ all -> 0x002d }
+                io.netty.channel.ChannelPromise r3 = r3.connectPromise     // Catch:{ all -> 0x002d }
+                r5.fulfillConnectPromise((io.netty.channel.ChannelPromise) r3, (boolean) r2)     // Catch:{ all -> 0x002d }
+                io.netty.channel.nio.AbstractNioChannel r2 = io.netty.channel.nio.AbstractNioChannel.this
+                io.netty.util.concurrent.Future r2 = r2.connectTimeoutFuture
+                if (r2 == 0) goto L_0x0027
+            L_0x001e:
+                io.netty.channel.nio.AbstractNioChannel r2 = io.netty.channel.nio.AbstractNioChannel.this
+                io.netty.util.concurrent.Future r2 = r2.connectTimeoutFuture
+                r2.cancel(r0)
+            L_0x0027:
+                io.netty.channel.nio.AbstractNioChannel r0 = io.netty.channel.nio.AbstractNioChannel.this
+                io.netty.channel.ChannelPromise unused = r0.connectPromise = r1
+                goto L_0x004a
+            L_0x002d:
+                r2 = move-exception
+                io.netty.channel.nio.AbstractNioChannel r3 = io.netty.channel.nio.AbstractNioChannel.this     // Catch:{ all -> 0x004b }
+                io.netty.channel.ChannelPromise r3 = r3.connectPromise     // Catch:{ all -> 0x004b }
+                io.netty.channel.nio.AbstractNioChannel r4 = io.netty.channel.nio.AbstractNioChannel.this     // Catch:{ all -> 0x004b }
+                java.net.SocketAddress r4 = r4.requestedRemoteAddress     // Catch:{ all -> 0x004b }
+                java.lang.Throwable r2 = r5.annotateConnectException(r2, r4)     // Catch:{ all -> 0x004b }
+                r5.fulfillConnectPromise((io.netty.channel.ChannelPromise) r3, (java.lang.Throwable) r2)     // Catch:{ all -> 0x004b }
+                io.netty.channel.nio.AbstractNioChannel r2 = io.netty.channel.nio.AbstractNioChannel.this
+                io.netty.util.concurrent.Future r2 = r2.connectTimeoutFuture
+                if (r2 == 0) goto L_0x0027
+                goto L_0x001e
+            L_0x004a:
+                return
+            L_0x004b:
+                r2 = move-exception
+                io.netty.channel.nio.AbstractNioChannel r3 = io.netty.channel.nio.AbstractNioChannel.this
+                io.netty.util.concurrent.Future r3 = r3.connectTimeoutFuture
+                if (r3 == 0) goto L_0x005d
+                io.netty.channel.nio.AbstractNioChannel r3 = io.netty.channel.nio.AbstractNioChannel.this
+                io.netty.util.concurrent.Future r3 = r3.connectTimeoutFuture
+                r3.cancel(r0)
+            L_0x005d:
+                io.netty.channel.nio.AbstractNioChannel r0 = io.netty.channel.nio.AbstractNioChannel.this
+                io.netty.channel.ChannelPromise unused = r0.connectPromise = r1
+                throw r2
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.netty.channel.nio.AbstractNioChannel.AbstractNioUnsafe.finishConnect():void");
+        }
+
+        /* access modifiers changed from: protected */
+        public final void flush0() {
+            if (!isFlushPending()) {
+                super.flush0();
+            }
+        }
+
+        public final void forceFlush() {
+            super.flush0();
+        }
+
+        /* access modifiers changed from: protected */
+        public final void removeReadOp() {
+            SelectionKey selectionKey = AbstractNioChannel.this.selectionKey();
+            if (selectionKey.isValid()) {
+                int interestOps = selectionKey.interestOps();
+                int i10 = AbstractNioChannel.this.readInterestOp;
+                if ((interestOps & i10) != 0) {
+                    selectionKey.interestOps(interestOps & (~i10));
+                }
+            }
+        }
+    }
+
+    public interface NioUnsafe extends Channel.Unsafe {
+        SelectableChannel ch();
+
+        void finishConnect();
+
+        void forceFlush();
+
+        void read();
+    }
+
+    protected AbstractNioChannel(Channel channel, SelectableChannel selectableChannel, int i10) {
+        super(channel);
+        this.f33215ch = selectableChannel;
+        this.readInterestOp = i10;
+        try {
+            selectableChannel.configureBlocking(false);
+        } catch (IOException e10) {
+            try {
+                selectableChannel.close();
+            } catch (IOException e11) {
+                logger.warn("Failed to close a partially initialized socket.", (Throwable) e11);
+            }
+            throw new ChannelException("Failed to enter non-blocking mode.", e10);
+        }
+    }
+
+    /* access modifiers changed from: private */
+    public void clearReadPending0() {
+        this.readPending = false;
+        ((AbstractNioUnsafe) unsafe()).removeReadOp();
+    }
+
+    /* access modifiers changed from: private */
+    public void setReadPending0(boolean z10) {
+        this.readPending = z10;
+        if (!z10) {
+            ((AbstractNioUnsafe) unsafe()).removeReadOp();
+        }
+    }
+
+    /* access modifiers changed from: protected */
+    public final void clearReadPending() {
+        if (isRegistered()) {
+            NioEventLoop eventLoop = eventLoop();
+            if (eventLoop.inEventLoop()) {
+                clearReadPending0();
+            } else {
+                eventLoop.execute(this.clearReadPendingRunnable);
+            }
+        } else {
+            this.readPending = false;
+        }
+    }
+
+    /* access modifiers changed from: protected */
+    public void doBeginRead() throws Exception {
+        SelectionKey selectionKey2 = this.selectionKey;
+        if (selectionKey2.isValid()) {
+            this.readPending = true;
+            int interestOps = selectionKey2.interestOps();
+            int i10 = this.readInterestOp;
+            if ((interestOps & i10) == 0) {
+                selectionKey2.interestOps(interestOps | i10);
+            }
+        }
+    }
+
+    /* access modifiers changed from: protected */
+    public void doClose() throws Exception {
+        ChannelPromise channelPromise = this.connectPromise;
+        if (channelPromise != null) {
+            channelPromise.tryFailure(new ClosedChannelException());
+            this.connectPromise = null;
+        }
+        Future<?> future = this.connectTimeoutFuture;
+        if (future != null) {
+            future.cancel(false);
+            this.connectTimeoutFuture = null;
+        }
+    }
+
+    /* access modifiers changed from: protected */
+    public abstract boolean doConnect(SocketAddress socketAddress, SocketAddress socketAddress2) throws Exception;
+
+    /* access modifiers changed from: protected */
+    public void doDeregister() throws Exception {
+        eventLoop().cancel(selectionKey());
+    }
+
+    /* access modifiers changed from: protected */
+    public abstract void doFinishConnect() throws Exception;
+
+    /* access modifiers changed from: protected */
+    public void doRegister() throws Exception {
+        boolean z10 = false;
+        while (true) {
+            try {
+                this.selectionKey = javaChannel().register(eventLoop().unwrappedSelector(), 0, this);
+                return;
+            } catch (CancelledKeyException e10) {
+                if (!z10) {
+                    eventLoop().selectNow();
+                    z10 = true;
+                } else {
+                    throw e10;
+                }
+            }
+        }
+    }
+
+    public NioEventLoop eventLoop() {
+        return (NioEventLoop) super.eventLoop();
+    }
+
+    /* access modifiers changed from: protected */
+    public boolean isCompatible(EventLoop eventLoop) {
+        return eventLoop instanceof NioEventLoop;
+    }
+
+    public boolean isOpen() {
+        return this.f33215ch.isOpen();
+    }
+
+    /* access modifiers changed from: protected */
+    @Deprecated
+    public boolean isReadPending() {
+        return this.readPending;
+    }
+
+    /* access modifiers changed from: protected */
+    public SelectableChannel javaChannel() {
+        return this.f33215ch;
+    }
+
+    /* access modifiers changed from: protected */
+    public final ByteBuf newDirectBuffer(ByteBuf byteBuf) {
+        ByteBuf threadLocalDirectBuffer;
+        int readableBytes = byteBuf.readableBytes();
+        if (readableBytes == 0) {
+            ReferenceCountUtil.safeRelease(byteBuf);
+            return Unpooled.EMPTY_BUFFER;
+        }
+        ByteBufAllocator alloc = alloc();
+        if (alloc.isDirectBufferPooled()) {
+            threadLocalDirectBuffer = alloc.directBuffer(readableBytes);
+        } else {
+            threadLocalDirectBuffer = ByteBufUtil.threadLocalDirectBuffer();
+            if (threadLocalDirectBuffer == null) {
+                return byteBuf;
+            }
+        }
+        threadLocalDirectBuffer.writeBytes(byteBuf, byteBuf.readerIndex(), readableBytes);
+        ReferenceCountUtil.safeRelease(byteBuf);
+        return threadLocalDirectBuffer;
+    }
+
+    /* access modifiers changed from: protected */
+    public final ByteBuf newDirectBuffer(ReferenceCounted referenceCounted, ByteBuf byteBuf) {
+        ByteBuf threadLocalDirectBuffer;
+        int readableBytes = byteBuf.readableBytes();
+        if (readableBytes == 0) {
+            ReferenceCountUtil.safeRelease(referenceCounted);
+            return Unpooled.EMPTY_BUFFER;
+        }
+        ByteBufAllocator alloc = alloc();
+        if (alloc.isDirectBufferPooled()) {
+            threadLocalDirectBuffer = alloc.directBuffer(readableBytes);
+        } else {
+            threadLocalDirectBuffer = ByteBufUtil.threadLocalDirectBuffer();
+            if (threadLocalDirectBuffer == null) {
+                if (referenceCounted != byteBuf) {
+                    byteBuf.retain();
+                    ReferenceCountUtil.safeRelease(referenceCounted);
+                }
+                return byteBuf;
+            }
+        }
+        threadLocalDirectBuffer.writeBytes(byteBuf, byteBuf.readerIndex(), readableBytes);
+        ReferenceCountUtil.safeRelease(referenceCounted);
+        return threadLocalDirectBuffer;
+    }
+
+    /* access modifiers changed from: protected */
+    public SelectionKey selectionKey() {
+        return this.selectionKey;
+    }
+
+    /* access modifiers changed from: protected */
+    @Deprecated
+    public void setReadPending(final boolean z10) {
+        if (isRegistered()) {
+            NioEventLoop eventLoop = eventLoop();
+            if (eventLoop.inEventLoop()) {
+                setReadPending0(z10);
+            } else {
+                eventLoop.execute(new Runnable() {
+                    public void run() {
+                        AbstractNioChannel.this.setReadPending0(z10);
+                    }
+                });
+            }
+        } else {
+            this.readPending = z10;
+        }
+    }
+
+    public NioUnsafe unsafe() {
+        return (NioUnsafe) super.unsafe();
+    }
+}

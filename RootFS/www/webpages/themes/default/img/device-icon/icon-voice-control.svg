@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>SPF/ICON40*40/Voice Control</title>
+    <g id="SPF/ICON40*40/Voice-Control" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-2" transform="translate(10.909091, 5.000000)">
+            <rect id="矩形" stroke="#4ACBD6" stroke-width="2" x="4.09090909" y="1" width="10" height="18" rx="5"></rect>
+            <path d="M18.1818182,11.3202401 L18.1818182,14.4645091 C18.1818182,19.2744763 14.1116795,23.1737252 9.09090909,23.1737252 C4.07013864,23.1737252 0,19.2744763 0,14.4645091 L0,11.3893742 L0,11.3202401" id="路径" stroke="#4ACBD6" stroke-width="2"></path>
+            <path d="M9.07105011,23.6248174 L9.09090909,28.6248174 L3.96732399,28.6248174 L14.1747762,28.6248174" id="路径-18" stroke="#4ACBD6" stroke-width="2"></path>
+            <rect id="矩形" fill="#4ACBD6" x="11.0909091" y="6" width="4" height="2"></rect>
+            <rect id="矩形备份" fill="#4ACBD6" x="11.0909091" y="9" width="4" height="2"></rect>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="44dp" android:width="44dp" android:viewportWidth="44" android:viewportHeight="44">
+    <path android:fillColor="@color/svg_icon_universal_circle_bg_color" android:pathData="M22,0L22,0A22,22 0,0 1,44 22L44,22A22,22 0,0 1,22 44L22,44A22,22 0,0 1,0 22L0,22A22,22 0,0 1,22 0z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="@drawable/$mp_iot_svg_smart_shortcut_sports__0" android:pathData="M5,19L39,19A1,1 0,0 1,40 20L40,24A1,1 0,0 1,39 25L5,25A1,1 0,0 1,4 24L4,20A1,1 0,0 1,5 19z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="#73dffd" android:pathData="M12,13L14,13A1,1 0,0 1,15 14L15,30A1,1 0,0 1,14 31L12,31A1,1 0,0 1,11 30L11,14A1,1 0,0 1,12 13z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="#73dffd" android:pathData="M30,13L32,13A1,1 0,0 1,33 14L33,30A1,1 0,0 1,32 31L30,31A1,1 0,0 1,29 30L29,14A1,1 0,0 1,30 13z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="#73dffd" android:pathData="M7,17L9,17A1,1 0,0 1,10 18L10,27A1,1 0,0 1,9 28L7,28A1,1 0,0 1,6 27L6,18A1,1 0,0 1,7 17z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+    <path android:fillColor="#73dffd" android:pathData="M35,17L37,17A1,1 0,0 1,38 18L38,27A1,1 0,0 1,37 28L35,28A1,1 0,0 1,34 27L34,18A1,1 0,0 1,35 17z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="1"/>
+</vector>

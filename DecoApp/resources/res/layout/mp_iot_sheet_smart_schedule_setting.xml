@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:orientation="vertical" android:id="@+id/schedule_detail_ll" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.tplink.design.card.TPConstraintCardView android:id="@+id/schedule_effect_time_ccv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" style="@style/Widget.TPDesign.CardView">
+            <com.tplink.design.list.TPTwoLineItemView android:id="@+id/schedule_effect_time" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/mp_iot_smart_trigger_setting_time_at"/>
+        </com.tplink.design.card.TPConstraintCardView>
+        <com.tplink.design.list.TPListSectionView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:itemTitle="@string/mp_iot_smart_client_type_choose"/>
+        <com.tplink.design.card.TPConstraintCardView android:id="@+id/schedule_action_type_ccv" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.TPDesign.CardView">
+            <com.tplink.design.list.TPSingleLineItemView android:id="@+id/schedule_action_type_on" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemTitle="@string/common_on"/>
+            <com.tplink.design.list.TPSingleLineItemView android:id="@+id/schedule_action_type_off" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemActionMode="1" app:itemDivider="false" app:itemTitle="@string/common_off" app:layout_constraintTop_toBottomOf="@+id/schedule_action_type_on"/>
+        </com.tplink.design.card.TPConstraintCardView>
+        <com.tplink.design.card.TPConstraintCardView android:id="@+id/schedule_custom_light_ccv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" style="@style/Widget.TPDesign.CardView">
+            <com.tplink.design.list.TPTwoLineItemView android:id="@+id/schedule_custom_light" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemContent="@string/mp_iot_wireless_encryption_none" app:itemDivider="false" app:itemTitle="@string/mp_iot_smart_action_light_setting_custom_title"/>
+        </com.tplink.design.card.TPConstraintCardView>
+        <TextView android:id="@+id/schedule_custom_light_tip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_card_view_tip_spacing" android:text="@string/mp_iot_smart_action_light_setting_custom_tips" android:layout_marginStart="@dimen/tpds_card_view_tip_margin_horizontal" android:layout_marginEnd="@dimen/tpds_card_view_tip_margin_horizontal" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+        <com.tplink.design.list.TPListSectionView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:itemTitle="@string/mp_iot_m6_automation_add_new_task_repeat"/>
+        <include android:id="@+id/schedule_work_day_choose" layout="@layout/mp_iot_layout_work_day_check"/>
+        <TextView android:id="@+id/schedule_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_10" android:layout_marginStart="@dimen/tpds_all_dp_20" android:layout_marginEnd="@dimen/tpds_all_dp_20" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

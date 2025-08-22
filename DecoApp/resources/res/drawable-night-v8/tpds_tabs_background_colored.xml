@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:shape="rectangle">
+    <solid android:color="?attr/colorSurface"/>
+    <corners android:radius="@dimen/tpds_tabs_background_radius_colored"/>
+    <stroke android:width="@dimen/tpds_tabs_background_stroke_colored" android:color="#313135"/>
+</shape>

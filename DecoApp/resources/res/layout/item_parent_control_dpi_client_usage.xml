@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="148dp" android:layout_height="wrap_content" android:layout_marginStart="0dp" android:layout_marginEnd="10dp" android:backgroundTint="?attr/colorCardSheetBackground">
+    <com.tplink.design.list.TPTwoLineItemView android:id="@+id/client_item" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</com.google.android.material.card.MaterialCardView>

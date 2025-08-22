@@ -1,0 +1,73 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2008-2010 OpenWrt.org
+
+START=48
+
+USE_PROCD=1
+FT_LIBDIR=/lib/family_time
+crontab_cmd="0 0 \* \* \* \/sbin\/bonusTime_check"
+
+ft() {
+	. $FT_LIBDIR/core.sh
+	fw_$1
+}
+
+is_family_time_necessary()
+{
+	local ret="1"
+	config_load sysmode
+	config_get system_mode sysmode mode "Router"  #default is router
+	if [ "$system_mode" == "AP" ]; then
+		ret="0"
+	fi
+
+	config_load repacd
+    config_get device_type repacd DeviceType 'RE'	
+    if [ "$device_type" == 'RE' ]; then
+    	ret="0"
+    fi
+	echo "$ret"
+}
+
+start_service() {
+	
+	procd_open_instance
+	procd_set_param command echo "Family Time config trigger start!" > /dev/console
+	procd_close_instance
+
+	local ret=$(is_family_time_necessary)
+	if [ "$ret" == "0" ];then
+		return
+	fi
+
+	## Add crontab, clear todayBonusTime regularly
+	sed -i "/^${crontab_cmd}/d" /etc/crontabs/root
+	echo "0 0 * * * /sbin/bonusTime_check" >> /etc/crontabs/root
+
+	## Set default config
+	local enable=`uci -q get family_time.familytime.enable`
+	if [ x"$enable" == x"" ]; then
+		uci set family_time.familytime='global'
+		uci set family_time.familytime.enable='false'
+		uci set family_time.settings='global'
+		uci set family_time.settings.scan_count='0'
+		uci commit
+	fi
+	uci_toggle_state family_time core "" 1
+	ft start
+}
+
+stop_service() {
+	ft stop
+}
+
+restart_service() {
+	ft restart
+}
+
+reload_service() {
+	ft reload
+}
+service_triggers(){
+	procd_add_reload_trigger  "family_time" "client_mgmt"
+}

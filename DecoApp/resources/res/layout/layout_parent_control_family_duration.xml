@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:paddingTop="@dimen/tpds_all_dp_10" android:paddingBottom="@dimen/tpds_all_dp_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/parent_control_family_duration_description" android:layout_marginStart="@dimen/tpds_all_dp_16" android:layout_marginEnd="@dimen/tpds_all_dp_16" style="@style/Widget.TPDesign.TextView.Secondary.Body1"/>
+    <com.tplink.design.picker.TPWheelView android:id="@+id/duration_picker" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_30" app:wv_rightText="@string/common_hours" style="@style/Widget.TPDesign.Picker"/>
+</LinearLayout>

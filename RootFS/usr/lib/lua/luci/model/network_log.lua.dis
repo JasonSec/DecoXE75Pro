@@ -1,0 +1,72 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/network_log.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.network_log"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: LOADK     R0 K5        ; R0 := Unknown_Type_Error
+    6 [-]: SETGLOBAL R0 K4        ; ID := R0
+    7 [-]: LOADK     R0 K7        ; R0 := Unknown_Type_Error
+    8 [-]: SETGLOBAL R0 K6        ; UP_WAN := R0
+    9 [-]: LOADK     R0 K9        ; R0 := Unknown_Type_Error
+   10 [-]: SETGLOBAL R0 K8        ; DOWN_WAN := R0
+   11 [-]: LOADK     R0 K11       ; R0 := Unknown_Type_Error
+   12 [-]: SETGLOBAL R0 K10       ; CONNECT_WAN := R0
+   13 [-]: LOADK     R0 K13       ; R0 := Unknown_Type_Error
+   14 [-]: SETGLOBAL R0 K12       ; DISCONNECT_WAN := R0
+   15 [-]: LOADK     R0 K15       ; R0 := Unknown_Type_Error
+   16 [-]: SETGLOBAL R0 K14       ; RELOAD_WAN := R0
+   17 [-]: LOADK     R0 K17       ; R0 := Unknown_Type_Error
+   18 [-]: SETGLOBAL R0 K16       ; DDNS_IFACE_CHANGE := R0
+   19 [-]: LOADK     R0 K19       ; R0 := Unknown_Type_Error
+   20 [-]: SETGLOBAL R0 K18       ; RM_SESSION := R0
+   21 [-]: LOADK     R0 K21       ; R0 := Unknown_Type_Error
+   22 [-]: SETGLOBAL R0 K20       ; SET_IGMP := R0
+   23 [-]: LOADK     R0 K23       ; R0 := Unknown_Type_Error
+   24 [-]: SETGLOBAL R0 K22       ; UPDATE_TFSTATS := R0
+   25 [-]: LOADK     R0 K25       ; R0 := Unknown_Type_Error
+   26 [-]: SETGLOBAL R0 K24       ; SET_WAN_PROTO := R0
+   27 [-]: LOADK     R0 K27       ; R0 := Unknown_Type_Error
+   28 [-]: SETGLOBAL R0 K26       ; SET_XXTP_BPA := R0
+   29 [-]: LOADK     R0 K29       ; R0 := Unknown_Type_Error
+   30 [-]: SETGLOBAL R0 K28       ; SET_PPPOE := R0
+   31 [-]: LOADK     R0 K31       ; R0 := Unknown_Type_Error
+   32 [-]: SETGLOBAL R0 K30       ; SET_STATIC := R0
+   33 [-]: LOADK     R0 K33       ; R0 := Unknown_Type_Error
+   34 [-]: SETGLOBAL R0 K32       ; SET_STATICV6 := R0
+   35 [-]: LOADK     R0 K35       ; R0 := Unknown_Type_Error
+   36 [-]: SETGLOBAL R0 K34       ; SET_PPPOEV6 := R0
+   37 [-]: LOADK     R0 K37       ; R0 := Unknown_Type_Error
+   38 [-]: SETGLOBAL R0 K36       ; SET_MAC := R0
+   39 [-]: LOADK     R0 K39       ; R0 := Unknown_Type_Error
+   40 [-]: SETGLOBAL R0 K38       ; SET_IPV6 := R0
+   41 [-]: LOADK     R0 K41       ; R0 := Unknown_Type_Error
+   42 [-]: SETGLOBAL R0 K40       ; SET_LAN := R0
+   43 [-]: LOADK     R0 K43       ; R0 := Unknown_Type_Error
+   44 [-]: SETGLOBAL R0 K42       ; SET_MAC_CLONE := R0
+   45 [-]: LOADK     R0 K45       ; R0 := Unknown_Type_Error
+   46 [-]: SETGLOBAL R0 K44       ; RESTART := R0
+   47 [-]: LOADK     R0 K47       ; R0 := Unknown_Type_Error
+   48 [-]: SETGLOBAL R0 K46       ; INTERNET_CHANGE := R0
+   49 [-]: LOADK     R0 K49       ; R0 := Unknown_Type_Error
+   50 [-]: SETGLOBAL R0 K48       ; NO_CHANGED := R0
+   51 [-]: LOADK     R0 K51       ; R0 := Unknown_Type_Error
+   52 [-]: SETGLOBAL R0 K50       ; INVALID_ARGS := R0
+   53 [-]: LOADK     R0 K53       ; R0 := Unknown_Type_Error
+   54 [-]: SETGLOBAL R0 K52       ; CONFIG_SAVE_FAIL := R0
+   55 [-]: LOADK     R0 K55       ; R0 := Unknown_Type_Error
+   56 [-]: SETGLOBAL R0 K54       ; UBUS_CONN_FAILED := R0
+   57 [-]: LOADK     R0 K57       ; R0 := Unknown_Type_Error
+   58 [-]: SETGLOBAL R0 K56       ; CLOUD_UPDATE_DST := R0
+   59 [-]: RETURN    R0 1         ; return 
+
+

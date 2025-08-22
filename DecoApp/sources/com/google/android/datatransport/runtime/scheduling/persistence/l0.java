@@ -1,0 +1,23 @@
+package com.google.android.datatransport.runtime.scheduling.persistence;
+
+import android.database.sqlite.SQLiteDatabase;
+import com.google.android.datatransport.runtime.r;
+import com.google.android.datatransport.runtime.scheduling.persistence.n0;
+
+public final /* synthetic */ class l0 implements n0.b {
+
+    /* renamed from: a  reason: collision with root package name */
+    public final /* synthetic */ n0 f21368a;
+
+    /* renamed from: b  reason: collision with root package name */
+    public final /* synthetic */ r f21369b;
+
+    public /* synthetic */ l0(n0 n0Var, r rVar) {
+        this.f21368a = n0Var;
+        this.f21369b = rVar;
+    }
+
+    public final Object apply(Object obj) {
+        return this.f21368a.d3(this.f21369b, (SQLiteDatabase) obj);
+    }
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+
+if [ "$SRCMODE" = "RE" ] && [ "$DSTMODE" = "RE" ]; then
+    if [ "$POINT" = "PARENTCHANGE" ]; then
+        /usr/lib/lua/luci/tools/sync_device_info
+    fi
+    if [ "$POINT" = "LINKSTATUSCHANGE" ]; then
+        /usr/lib/lua/luci/tools/sync_device_info
+    fi
+fi

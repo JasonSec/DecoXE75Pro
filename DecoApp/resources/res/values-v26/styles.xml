@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.AppCompat">
+    </style>
+    <style name="Base.Theme.AppCompat.Light">
+    </style>
+    <style name="Base.V26.Theme.AppCompat">
+        <item name="colorError">?unknown_attr_ref: 1010543</item>
+    </style>
+    <style name="Base.V26.Theme.AppCompat.Light">
+        <item name="colorError">?unknown_attr_ref: 1010543</item>
+    </style>
+    <style name="Base.V26.Widget.AppCompat.Toolbar">
+        <item name="android:touchscreenBlocksFocus">true</item>
+        <item name="?0x1010540">true</item>
+    </style>
+    <style name="Base.Widget.AppCompat.Toolbar">
+    </style>
+    <style name="Widget.Design.AppBarLayout">
+        <item name="android:background">?attr/colorPrimary</item>
+        <item name="android:stateListAnimator">@animator/design_appbar_state_list_animator</item>
+        <item name="android:touchscreenBlocksFocus">true</item>
+        <item name="?0x1010540">true</item>
+    </style>
+    <style name="Widget.TPDesign.Button">
+        <item name="android:textAppearance">?attr/textAppearanceButton</item>
+        <item name="android:textColor">@color/tpds_btn_state_text_selector</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:paddingTop">@dimen/tpds_btn_padding_top</item>
+        <item name="android:paddingBottom">@dimen/tpds_btn_padding_bottom</item>
+        <item name="android:maxWidth">@dimen/tpds_btn_max_width</item>
+        <item name="android:minWidth">@dimen/tpds_text_btn_min_width</item>
+        <item name="android:minHeight">@dimen/tpds_btn_min_height</item>
+        <item name="android:insetTop">2dp</item>
+        <item name="android:insetBottom">2dp</item>
+        <item name="android:paddingStart">@dimen/tpds_btn_padding_start</item>
+        <item name="android:paddingEnd">@dimen/tpds_btn_padding_end</item>
+        <item name="android:layout_marginStart">@dimen/tpds_btn_layout_margin_start</item>
+        <item name="android:layout_marginEnd">@dimen/tpds_btn_layout_margin_end</item>
+        <item name="?0x1010535">1</item>
+        <item name="?0x1010538">@dimen/tpds_all_text_size_14</item>
+        <item name="?0x1010546">@dimen/tpds_all_text_size_16</item>
+        <item name="backgroundTint">@color/tpds_btn_state_background_selector</item>
+        <item name="rippleColor">@color/mtrl_btn_text_btn_ripple_color</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.TPDesign.Button</item>
+    </style>
+    <style name="Widget.TPDesign.Button.Iac">
+        <item name="android:textColor">#ffffff</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="?0x1010535">1</item>
+        <item name="?0x1010538">14sp</item>
+        <item name="?0x1010546">16sp</item>
+        <item name="backgroundTint">@color/iac_btn_state_selector</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.TPDesign.Button</item>
+    </style>
+    <style name="Widget.TPDesign.Button.OutlinedButton">
+        <item name="android:textAppearance">?attr/textAppearanceButton</item>
+        <item name="android:textColor">@color/tpds_btn_state_selector</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:paddingTop">@dimen/tpds_btn_padding_top</item>
+        <item name="android:paddingBottom">@dimen/tpds_btn_padding_bottom</item>
+        <item name="android:maxWidth">@dimen/tpds_btn_max_width</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">@dimen/tpds_btn_min_height</item>
+        <item name="android:insetTop">2dp</item>
+        <item name="android:insetBottom">2dp</item>
+        <item name="android:paddingStart">@dimen/tpds_btn_padding_start</item>
+        <item name="android:paddingEnd">@dimen/tpds_btn_padding_end</item>
+        <item name="android:layout_marginStart">@dimen/tpds_btn_layout_margin_start</item>
+        <item name="android:layout_marginEnd">@dimen/tpds_btn_layout_margin_end</item>
+        <item name="?0x1010535">1</item>
+        <item name="?0x1010538">@dimen/tpds_all_text_size_14</item>
+        <item name="backgroundTint">@color/mtrl_btn_text_btn_bg_color_selector</item>
+        <item name="rippleColor">@color/mtrl_btn_text_btn_ripple_color</item>
+        <item name="shapeAppearance">@style/ShapeAppearanceOverlay.TPDesign.Button</item>
+        <item name="strokeColor">@color/tpds_btn_state_selector</item>
+        <item name="strokeWidth">1.5dp</item>
+    </style>
+</resources>

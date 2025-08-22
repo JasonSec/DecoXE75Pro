@@ -1,0 +1,58 @@
+#!/usr/bin/lua
+
+local dbg = require "luci.tools.debug"
+local json = require "luci.json"
+local sync = require "luci.model.sync"
+
+local DEVICE_INFO_SYNC_LOCK = "/tmp/tipc_sync_device_info.lock"
+local OPCODE_SYNC_DEVICE = 0x400f
+
+local function check_tipc_status()
+    local cmd = "tipc-config -n | grep up | wc -l"
+    local ret = io.popen(cmd):read("*all")
+    if ret then
+        return tonumber(ret)
+    end
+    return 0
+end 
+
+local function main()
+    if sync.get_role() ~= "RE" then
+        return
+    end
+
+    --try to get lock, make sure only one process running
+    local RWLocker = require("luci.model.locker").RWLocker
+    local locker = RWLocker(DEVICE_INFO_SYNC_LOCK)
+    local ret = locker:tlock(true)
+    if not ret then
+        os.exit(1)
+    end
+
+    --等待切换完成,同时防止短时间内多次调用脚本
+    os.execute("sleep 8")
+
+    local tipc = require "tipc"
+    local RE_SERVICE_TYPE=8001
+    local INSTANCE = 100
+    local content = {}
+    content.opcode = tonumber(OPCODE_SYNC_DEVICE)
+    content.aciton = 1
+    
+    local connect_status = check_tipc_status()
+    local retry_times = 4
+    while connect_status == 0 and retry_times > 0 do 
+        os.execute("sleep 10")
+        connect_status = check_tipc_status()
+        retry_times = retry_times - 1
+    end
+    local device = require "luci.controller.admin.mobile_app.device"
+    local device_info = device.get_device_list()
+    content.data = device_info
+    tipc.notify(RE_SERVICE_TYPE, INSTANCE, json.encode(content))
+    dbg("sync my device info to AP!!")
+    locker:ulock()
+    return 1
+end
+
+main()

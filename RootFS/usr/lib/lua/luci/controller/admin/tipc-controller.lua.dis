@@ -1,0 +1,142 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/tipc-controller.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  7
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.tipc-controller"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "luci.model.controller"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.model.tipc_config"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: CLOSURE   R2 0         ; R2 := closure(Function #0_0)
+   12 [-]: MOVE      R0 R1        ; R0 := R1
+   13 [-]: CLOSURE   R3 1         ; R3 := closure(Function #0_1)
+   14 [-]: MOVE      R0 R1        ; R0 := R1
+   15 [-]: NEWTABLE  R4 0 1       ; R4 := {} (size = 0,1)
+   16 [-]: NEWTABLE  R5 0 2       ; R5 := {} (size = 0,2)
+   17 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   18 [-]: SETTABLE  R6 K9 R2     ; R6["cb"] := R2
+   19 [-]: SETTABLE  R5 K8 R6     ; R5["sync"] := R6
+   20 [-]: NEWTABLE  R6 0 1       ; R6 := {} (size = 0,1)
+   21 [-]: SETTABLE  R6 K9 R3     ; R6["cb"] := R3
+   22 [-]: SETTABLE  R5 K10 R6    ; R5["write"] := R6
+   23 [-]: SETTABLE  R4 K7 R5     ; R4["newdevice"] := R5
+   24 [-]: CLOSURE   R5 2         ; R5 := closure(Function #0_2)
+   25 [-]: MOVE      R0 R0        ; R0 := R0
+   26 [-]: MOVE      R0 R4        ; R0 := R4
+   27 [-]: SETGLOBAL R5 K11       ; dispatch := R5
+   28 [-]: CLOSURE   R5 3         ; R5 := closure(Function #0_3)
+   29 [-]: SETGLOBAL R5 K12       ; index := R5
+   30 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 9
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: LOADK     R1 K0        ; R1 := Unknown_Type_Error
+    3 [-]: LOADK     R2 K1        ; R2 := "params not found"
+    4 [-]: RETURN    R1 3         ; return R1 to R2
+    5 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["device_id"]
+    6 [-]: TEST      R1 1         ; if not R1 then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: LOADK     R1 K3        ; R1 := Unknown_Type_Error
+    9 [-]: LOADK     R2 K4        ; R2 := "invalid device_id"
+   10 [-]: RETURN    R1 3         ; return R1 to R2
+   11 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+   12 [-]: LOADK     R2 K5        ; R2 := "/var/run/tipc_config.lock"
+   13 [-]: GETGLOBAL R3 K6        ; R3 := require
+   14 [-]: LOADK     R4 K7        ; R4 := "luci.model.locker"
+   15 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   16 [-]: GETTABLE  R3 R3 K8     ; R3 := R3["RWLocker"]
+   17 [-]: MOVE      R4 R3        ; R4 := R3
+   18 [-]: MOVE      R5 R2        ; R5 := R2
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: SELF      R5 R4 K9     ; R6 := R4; R5 := R4["wlock"]
+   21 [-]: CALL      R5 2 1       ;  := R5(R6)
+   22 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   23 [-]: GETTABLE  R5 R5 K11    ; R5 := R5["get_next_tipc_config"]
+   24 [-]: GETTABLE  R6 R0 K2     ; R6 := R0["device_id"]
+   25 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   26 [-]: SETTABLE  R1 K10 R5    ; R1["tipc_config"] := R5
+   27 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   28 [-]: GETTABLE  R5 R5 K12    ; R5 := R5["commit_tipc_config"]
+   29 [-]: CALL      R5 1 1       ;  := R5()
+   30 [-]: SELF      R5 R4 K13    ; R6 := R4; R5 := R4["ulock"]
+   31 [-]: CALL      R5 2 1       ;  := R5(R6)
+   32 [-]: RETURN    R1 2         ; return R1
+   33 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 27
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 11
+    1 [-]: JMP       9            ; PC += 9 (goto 11)
+    2 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["cluster"]
+    3 [-]: TEST      R1 0         ; if R1 then goto 5 else goto 11
+    4 [-]: JMP       6            ; PC += 6 (goto 11)
+    5 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["zone"]
+    6 [-]: TEST      R1 0         ; if R1 then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: GETTABLE  R1 R0 K2     ; R1 := R0["node"]
+    9 [-]: TEST      R1 1         ; if not R1 then goto 11 else goto 14
+   10 [-]: JMP       3            ; PC += 3 (goto 14)
+   11 [-]: LOADK     R1 K3        ; R1 := Unknown_Type_Error
+   12 [-]: LOADK     R2 K4        ; R2 := "params not found"
+   13 [-]: RETURN    R1 3         ; return R1 to R2
+   14 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   15 [-]: GETTABLE  R1 R1 K5     ; R1 := R1["set_tipc_config"]
+   16 [-]: MOVE      R2 R0        ; R2 := R0
+   17 [-]: CALL      R1 2 1       ;  := R1(R2)
+   18 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   19 [-]: RETURN    R1 2         ; return R1
+   20 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 43
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 47
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: RETURN    R0 1         ; return 
+
+

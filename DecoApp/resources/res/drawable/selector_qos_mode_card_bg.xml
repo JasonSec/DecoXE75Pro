@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item android:state_selected="true" android:drawable="@drawable/shape_backup_mode_selected"/>
+    <item android:state_selected="false">
+        <shape>
+            <solid android:color="@color/tpds_color_bottom_sheet_card_background"/>
+            <corners android:radius="@dimen/tpds_card_view_corner_radius"/>
+        </shape>
+    </item>
+</selector>

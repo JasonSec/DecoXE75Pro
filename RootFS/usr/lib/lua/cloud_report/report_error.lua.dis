@@ -1,0 +1,110 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./cloud_report/report_error.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "cloud_report.report_error"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: NEWTABLE  R0 0 17      ; R0 := {} (size = 0,17)
+    6 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+    7 [-]: LOADK     R2 K6        ; R2 := Unknown_Type_Error
+    8 [-]: LOADK     R3 K7        ; R3 := "Everything is OK"
+    9 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   10 [-]: SETTABLE  R0 K5 R1     ; R0["ERROR_NONE"] := R1
+   11 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   12 [-]: LOADK     R2 K9        ; R2 := Unknown_Type_Error
+   13 [-]: LOADK     R3 K10       ; R3 := "General error"
+   14 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   15 [-]: SETTABLE  R0 K8 R1     ; R0["ERROR_GENERAL_ERROR"] := R1
+   16 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   17 [-]: LOADK     R2 K12       ; R2 := Unknown_Type_Error
+   18 [-]: LOADK     R3 K13       ; R3 := "Invalid user token"
+   19 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   20 [-]: SETTABLE  R0 K11 R1    ; R0["ERROR_INVALID_USER_TOKEN"] := R1
+   21 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   22 [-]: LOADK     R2 K15       ; R2 := Unknown_Type_Error
+   23 [-]: LOADK     R3 K16       ; R3 := "Parameter invalid or missed"
+   24 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   25 [-]: SETTABLE  R0 K14 R1    ; R0["ERROR_PARAMETER_INVALID_OR_MISSED"] := R1
+   26 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   27 [-]: LOADK     R2 K18       ; R2 := Unknown_Type_Error
+   28 [-]: LOADK     R3 K19       ; R3 := "Third-part service not available"
+   29 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   30 [-]: SETTABLE  R0 K17 R1    ; R0["ERROR_THIRDPART_SERVICE_ERROR"] := R1
+   31 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   32 [-]: LOADK     R2 K21       ; R2 := Unknown_Type_Error
+   33 [-]: LOADK     R3 K22       ; R3 := "Authorization missed"
+   34 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   35 [-]: SETTABLE  R0 K20 R1    ; R0["ERROR_AUTHORIZATION_MISSED"] := R1
+   36 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   37 [-]: LOADK     R2 K24       ; R2 := Unknown_Type_Error
+   38 [-]: LOADK     R3 K25       ; R3 := "Api key error"
+   39 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   40 [-]: SETTABLE  R0 K23 R1    ; R0["ERROR_API_KEY_ERROR"] := R1
+   41 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   42 [-]: LOADK     R2 K27       ; R2 := Unknown_Type_Error
+   43 [-]: LOADK     R3 K28       ; R3 := "Invalid device token"
+   44 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   45 [-]: SETTABLE  R0 K26 R1    ; R0["ERROR_INVALID_DEVICE_TOKEN"] := R1
+   46 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   47 [-]: LOADK     R2 K30       ; R2 := Unknown_Type_Error
+   48 [-]: LOADK     R3 K31       ; R3 := "Invalid device id"
+   49 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   50 [-]: SETTABLE  R0 K29 R1    ; R0["ERROR_INVALID_DEVICE_ID"] := R1
+   51 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   52 [-]: LOADK     R2 K33       ; R2 := Unknown_Type_Error
+   53 [-]: LOADK     R3 K34       ; R3 := "Device_id and account_id are not bound"
+   54 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   55 [-]: SETTABLE  R0 K32 R1    ; R0["ERROR_DEVICE_UNBOUND"] := R1
+   56 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   57 [-]: LOADK     R2 K36       ; R2 := Unknown_Type_Error
+   58 [-]: LOADK     R3 K37       ; R3 := "No data found for this device"
+   59 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   60 [-]: SETTABLE  R0 K35 R1    ; R0["ERROR_NO_DATA"] := R1
+   61 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   62 [-]: LOADK     R2 K39       ; R2 := Unknown_Type_Error
+   63 [-]: LOADK     R3 K40       ; R3 := "No device found for this token"
+   64 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   65 [-]: SETTABLE  R0 K38 R1    ; R0["ERROR_NO_DEVICE"] := R1
+   66 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   67 [-]: LOADK     R2 K42       ; R2 := Unknown_Type_Error
+   68 [-]: LOADK     R3 K43       ; R3 := "Device is already in expected state"
+   69 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   70 [-]: SETTABLE  R0 K41 R1    ; R0["ERROR_EXPECTED_STATE"] := R1
+   71 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   72 [-]: LOADK     R2 K45       ; R2 := Unknown_Type_Error
+   73 [-]: LOADK     R3 K46       ; R3 := "Insights data missing"
+   74 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   75 [-]: SETTABLE  R0 K44 R1    ; R0["ERROR_INSIGHTS_MISSED"] := R1
+   76 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   77 [-]: LOADK     R2 K48       ; R2 := Unknown_Type_Error
+   78 [-]: LOADK     R3 K49       ; R3 := "Monthly/Weekly report data missing"
+   79 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   80 [-]: SETTABLE  R0 K47 R1    ; R0["ERROR_MONTH_MISSED"] := R1
+   81 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   82 [-]: LOADK     R2 K51       ; R2 := Unknown_Type_Error
+   83 [-]: LOADK     R3 K52       ; R3 := "TimeZone missing"
+   84 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   85 [-]: SETTABLE  R0 K50 R1    ; R0["ERROR_TIMEZONE_MISSED"] := R1
+   86 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   87 [-]: LOADK     R2 K54       ; R2 := Unknown_Type_Error
+   88 [-]: LOADK     R3 K55       ; R3 := "Invalid time stamp"
+   89 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   90 [-]: SETTABLE  R0 K53 R1    ; R0["ERROR_INVALID_TIMESTAMP"] := R1
+   91 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+   92 [-]: LOADK     R2 K57       ; R2 := Unknown_Type_Error
+   93 [-]: GETGLOBAL R3 K58       ; R3 := NULL
+   94 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+   95 [-]: SETTABLE  R0 K56 R1    ; R0["ERROR_MSG_ID_MAX"] := R1
+   96 [-]: SETGLOBAL R0 K4        ; ERROR_MSG := R0
+   97 [-]: RETURN    R0 1         ; return 
+
+

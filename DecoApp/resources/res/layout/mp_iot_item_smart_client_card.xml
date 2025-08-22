@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.design.card.TPConstraintCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:layout_width="140dp" android:layout_height="85dp" android:layout_marginStart="0dp" android:layout_marginEnd="0dp" style="@style/Widget.TPDesign.CardView">
+    <LinearLayout android:orientation="vertical" android:id="@+id/smart_device_card_ll" android:background="@drawable/mp_iot_selector_network_smart_client_card_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include android:id="@+id/light_layout" android:visibility="visible" layout="@layout/mp_iot_layout_smart_client_light_card"/>
+        <include android:id="@+id/switch_layout" android:visibility="gone" layout="@layout/mp_iot_layout_smart_client_switch_card"/>
+        <include android:id="@+id/lock_layout" android:visibility="gone" layout="@layout/mp_iot_layout_smart_client_lock_card"/>
+        <include android:id="@+id/sensor_layout" android:visibility="gone" layout="@layout/mp_iot_layout_smart_client_sensor_card"/>
+        <include android:id="@+id/occupancy_tag_layout" android:visibility="gone" layout="@layout/mp_iot_layout_smart_client_occupancy_tag_card"/>
+    </LinearLayout>
+</com.tplink.design.card.TPConstraintCardView>

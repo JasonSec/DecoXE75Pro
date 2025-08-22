@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:id="@+id/mp_wl_nav_address_reservation" app:startDestination="@+id/mpWlAddressReservationFragment">
+    <fragment android:name="com.tplink.apps.feature.nat.addressreservation.view.AddressReservationFragment" android:id="@+id/mpWlAddressReservationFragment">
+        <action android:id="@+id/mp_wl_action_addressReservationFragment_to_deviceDetailFragment" app:destination="@+id/mpWlDeviceDetailFragment"/>
+    </fragment>
+    <fragment android:name="com.tplink.apps.feature.nat.addressreservation.view.DeviceDetailFragment" android:id="@+id/mpWlDeviceDetailFragment"/>
+</navigation>

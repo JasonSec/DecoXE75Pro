@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:paddingBottom="@dimen/tpds_all_dp_20" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tpds_all_dp_10" android:fillViewport="true" app:layout_constraintTop_toTopOf="0">
+    <com.tplink.design.card.TPConstraintCardView android:layout_width="match_parent" android:layout_height="wrap_content" style="?attr/materialCardViewStyle">
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/profile_name" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/cpe_profile_carrier" app:layout_constraintTop_toTopOf="0"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/profile_pdp_type" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/cpe_profile_pdp_type" app:layout_constraintTop_toBottomOf="@+id/profile_name"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/profile_apn_type" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/cpe_profile_apn_type" app:layout_constraintTop_toBottomOf="@+id/profile_pdp_type"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/profile_apn" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/cpe_profile_apn" app:layout_constraintTop_toBottomOf="@+id/profile_apn_type"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/profile_username" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/common_username" app:layout_constraintTop_toBottomOf="@+id/profile_apn"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/profile_password" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemTitle="@string/common_password" app:layout_constraintTop_toBottomOf="@+id/profile_username"/>
+        <com.tplink.design.list.TPTwoLineItemView android:id="@+id/profile_authentication_type" android:layout_width="match_parent" android:layout_height="wrap_content" app:itemDivider="false" app:itemTitle="@string/cpe_profile_authentication_type" app:layout_constraintTop_toBottomOf="@+id/profile_password"/>
+    </com.tplink.design.card.TPConstraintCardView>
+</androidx.core.widget.NestedScrollView>

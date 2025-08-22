@@ -1,0 +1,1564 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/controller/admin/mobile_app/nat.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  48
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.controller.admin.mobile_app.nat"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "nixio"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.model.nat"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.json"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.tools.datatypes"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "luci.util"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: GETGLOBAL R5 K4        ; R5 := require
+   21 [-]: LOADK     R6 K10       ; R6 := "luci.model.controller"
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: GETGLOBAL R6 K4        ; R6 := require
+   24 [-]: LOADK     R7 K11       ; R7 := "luci.tools.debug"
+   25 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   26 [-]: GETGLOBAL R7 K4        ; R7 := require
+   27 [-]: LOADK     R8 K12       ; R8 := "luci.model.vpn"
+   28 [-]: CALL      R7 2 2       ; R7 := R7(R8)
+   29 [-]: LOADK     R8 K13       ; R8 := Unknown_Type_Error
+   30 [-]: CLOSURE   R9 0         ; R9 := closure(Function #0_0)
+   31 [-]: CLOSURE   R10 1        ; R10 := closure(Function #0_1)
+   32 [-]: MOVE      R0 R2        ; R0 := R2
+   33 [-]: CLOSURE   R11 2        ; R11 := closure(Function #0_2)
+   34 [-]: MOVE      R0 R10       ; R0 := R10
+   35 [-]: MOVE      R0 R3        ; R0 := R3
+   36 [-]: MOVE      R0 R1        ; R0 := R1
+   37 [-]: MOVE      R0 R9        ; R0 := R9
+   38 [-]: CLOSURE   R12 3        ; R12 := closure(Function #0_3)
+   39 [-]: MOVE      R0 R10       ; R0 := R10
+   40 [-]: MOVE      R0 R3        ; R0 := R3
+   41 [-]: MOVE      R0 R9        ; R0 := R9
+   42 [-]: MOVE      R0 R1        ; R0 := R1
+   43 [-]: MOVE      R0 R4        ; R0 := R4
+   44 [-]: GETTABLE  R13 R1 K14   ; R13 := R1["NAT_INST"]
+   45 [-]: CALL      R13 1 2      ; R13 := R13()
+   46 [-]: CLOSURE   R14 4        ; R14 := closure(Function #0_4)
+   47 [-]: MOVE      R0 R13       ; R0 := R13
+   48 [-]: CLOSURE   R15 5        ; R15 := closure(Function #0_5)
+   49 [-]: MOVE      R0 R13       ; R0 := R13
+   50 [-]: CLOSURE   R16 6        ; R16 := closure(Function #0_6)
+   51 [-]: MOVE      R0 R13       ; R0 := R13
+   52 [-]: CLOSURE   R17 7        ; R17 := closure(Function #0_7)
+   53 [-]: MOVE      R0 R13       ; R0 := R13
+   54 [-]: CLOSURE   R18 8        ; R18 := closure(Function #0_8)
+   55 [-]: MOVE      R0 R11       ; R0 := R11
+   56 [-]: MOVE      R0 R13       ; R0 := R13
+   57 [-]: CLOSURE   R19 9        ; R19 := closure(Function #0_9)
+   58 [-]: MOVE      R0 R18       ; R0 := R18
+   59 [-]: CLOSURE   R20 10       ; R20 := closure(Function #0_10)
+   60 [-]: MOVE      R0 R18       ; R0 := R18
+   61 [-]: CLOSURE   R21 11       ; R21 := closure(Function #0_11)
+   62 [-]: MOVE      R0 R18       ; R0 := R18
+   63 [-]: CLOSURE   R22 12       ; R22 := closure(Function #0_12)
+   64 [-]: CLOSURE   R23 13       ; R23 := closure(Function #0_13)
+   65 [-]: CLOSURE   R24 14       ; R24 := closure(Function #0_14)
+   66 [-]: MOVE      R0 R8        ; R0 := R8
+   67 [-]: CLOSURE   R25 15       ; R25 := closure(Function #0_15)
+   68 [-]: MOVE      R0 R23       ; R0 := R23
+   69 [-]: MOVE      R0 R9        ; R0 := R9
+   70 [-]: MOVE      R0 R24       ; R0 := R24
+   71 [-]: MOVE      R0 R0        ; R0 := R0
+   72 [-]: MOVE      R0 R3        ; R0 := R3
+   73 [-]: MOVE      R0 R7        ; R0 := R7
+   74 [-]: CLOSURE   R26 16       ; R26 := closure(Function #0_16)
+   75 [-]: MOVE      R0 R13       ; R0 := R13
+   76 [-]: CLOSURE   R27 17       ; R27 := closure(Function #0_17)
+   77 [-]: MOVE      R0 R13       ; R0 := R13
+   78 [-]: MOVE      R0 R25       ; R0 := R25
+   79 [-]: CLOSURE   R28 18       ; R28 := closure(Function #0_18)
+   80 [-]: MOVE      R0 R25       ; R0 := R25
+   81 [-]: MOVE      R0 R13       ; R0 := R13
+   82 [-]: CLOSURE   R29 19       ; R29 := closure(Function #0_19)
+   83 [-]: MOVE      R0 R22       ; R0 := R22
+   84 [-]: MOVE      R0 R13       ; R0 := R13
+   85 [-]: CLOSURE   R30 20       ; R30 := closure(Function #0_20)
+   86 [-]: MOVE      R0 R6        ; R0 := R6
+   87 [-]: MOVE      R0 R2        ; R0 := R2
+   88 [-]: MOVE      R0 R22       ; R0 := R22
+   89 [-]: MOVE      R0 R13       ; R0 := R13
+   90 [-]: CLOSURE   R31 21       ; R31 := closure(Function #0_21)
+   91 [-]: MOVE      R0 R13       ; R0 := R13
+   92 [-]: CLOSURE   R32 22       ; R32 := closure(Function #0_22)
+   93 [-]: MOVE      R0 R13       ; R0 := R13
+   94 [-]: CLOSURE   R33 23       ; R33 := closure(Function #0_23)
+   95 [-]: MOVE      R0 R12       ; R0 := R12
+   96 [-]: MOVE      R0 R13       ; R0 := R13
+   97 [-]: CLOSURE   R34 24       ; R34 := closure(Function #0_24)
+   98 [-]: MOVE      R0 R33       ; R0 := R33
+   99 [-]: CLOSURE   R35 25       ; R35 := closure(Function #0_25)
+  100 [-]: MOVE      R0 R33       ; R0 := R33
+  101 [-]: CLOSURE   R36 26       ; R36 := closure(Function #0_26)
+  102 [-]: MOVE      R0 R33       ; R0 := R33
+  103 [-]: CLOSURE   R37 27       ; R37 := closure(Function #0_27)
+  104 [-]: MOVE      R0 R13       ; R0 := R13
+  105 [-]: CLOSURE   R38 28       ; R38 := closure(Function #0_28)
+  106 [-]: MOVE      R0 R37       ; R0 := R37
+  107 [-]: MOVE      R0 R3        ; R0 := R3
+  108 [-]: MOVE      R0 R1        ; R0 := R1
+  109 [-]: MOVE      R0 R13       ; R0 := R13
+  110 [-]: CLOSURE   R39 29       ; R39 := closure(Function #0_29)
+  111 [-]: MOVE      R0 R13       ; R0 := R13
+  112 [-]: CLOSURE   R40 30       ; R40 := closure(Function #0_30)
+  113 [-]: MOVE      R0 R39       ; R0 := R39
+  114 [-]: MOVE      R0 R13       ; R0 := R13
+  115 [-]: CLOSURE   R41 31       ; R41 := closure(Function #0_31)
+  116 [-]: CLOSURE   R42 32       ; R42 := closure(Function #0_32)
+  117 [-]: MOVE      R0 R13       ; R0 := R13
+  118 [-]: MOVE      R0 R6        ; R0 := R6
+  119 [-]: MOVE      R0 R41       ; R0 := R41
+  120 [-]: CLOSURE   R43 33       ; R43 := closure(Function #0_33)
+  121 [-]: MOVE      R0 R6        ; R0 := R6
+  122 [-]: MOVE      R0 R41       ; R0 := R41
+  123 [-]: MOVE      R0 R13       ; R0 := R13
+  124 [-]: CLOSURE   R44 34       ; R44 := closure(Function #0_34)
+  125 [-]: MOVE      R0 R42       ; R0 := R42
+  126 [-]: SETGLOBAL R44 K15      ; get_sip_alg_common := R44
+  127 [-]: CLOSURE   R44 35       ; R44 := closure(Function #0_35)
+  128 [-]: MOVE      R0 R43       ; R0 := R43
+  129 [-]: SETGLOBAL R44 K16      ; set_sip_alg_common := R44
+  130 [-]: CLOSURE   R44 36       ; R44 := closure(Function #0_36)
+  131 [-]: MOVE      R0 R13       ; R0 := R13
+  132 [-]: CLOSURE   R45 37       ; R45 := closure(Function #0_37)
+  133 [-]: SETGLOBAL R45 K17      ; index := R45
+  134 [-]: NEWTABLE  R45 0 6      ; R45 := {} (size = 0,6)
+  135 [-]: NEWTABLE  R46 0 2      ; R46 := {} (size = 0,2)
+  136 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  137 [-]: SETTABLE  R47 K20 R14  ; R47["cb"] := R14
+  138 [-]: SETTABLE  R46 K19 R47  ; R46["read"] := R47
+  139 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  140 [-]: SETTABLE  R47 K20 R15  ; R47["cb"] := R15
+  141 [-]: SETTABLE  R46 K21 R47  ; R46["write"] := R47
+  142 [-]: SETTABLE  R45 K18 R46  ; R45["setting"] := R46
+  143 [-]: NEWTABLE  R46 0 6      ; R46 := {} (size = 0,6)
+  144 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  145 [-]: SETTABLE  R47 K20 R17  ; R47["cb"] := R17
+  146 [-]: SETTABLE  R46 K19 R47  ; R46["read"] := R47
+  147 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  148 [-]: SETTABLE  R47 K20 R26  ; R47["cb"] := R26
+  149 [-]: SETTABLE  R46 K23 R47  ; R46["getlist"] := R47
+  150 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  151 [-]: SETTABLE  R47 K20 R27  ; R47["cb"] := R27
+  152 [-]: SETTABLE  R46 K24 R47  ; R46["add"] := R47
+  153 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  154 [-]: SETTABLE  R47 K20 R28  ; R47["cb"] := R28
+  155 [-]: SETTABLE  R46 K25 R47  ; R46["modify"] := R47
+  156 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  157 [-]: SETTABLE  R47 K20 R30  ; R47["cb"] := R30
+  158 [-]: SETTABLE  R46 K26 R47  ; R46["batch_remove"] := R47
+  159 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  160 [-]: SETTABLE  R47 K20 R29  ; R47["cb"] := R29
+  161 [-]: SETTABLE  R46 K27 R47  ; R46["remove"] := R47
+  162 [-]: SETTABLE  R45 K22 R46  ; R45["vs"] := R46
+  163 [-]: NEWTABLE  R46 0 4      ; R46 := {} (size = 0,4)
+  164 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  165 [-]: SETTABLE  R47 K20 R32  ; R47["cb"] := R32
+  166 [-]: SETTABLE  R46 K29 R47  ; R46["load"] := R47
+  167 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  168 [-]: SETTABLE  R47 K20 R34  ; R47["cb"] := R34
+  169 [-]: SETTABLE  R46 K30 R47  ; R46["insert"] := R47
+  170 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  171 [-]: SETTABLE  R47 K20 R35  ; R47["cb"] := R35
+  172 [-]: SETTABLE  R46 K31 R47  ; R46["update"] := R47
+  173 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  174 [-]: SETTABLE  R47 K20 R36  ; R47["cb"] := R36
+  175 [-]: SETTABLE  R46 K27 R47  ; R46["remove"] := R47
+  176 [-]: SETTABLE  R45 K28 R46  ; R45["pt"] := R46
+  177 [-]: NEWTABLE  R46 0 2      ; R46 := {} (size = 0,2)
+  178 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  179 [-]: SETTABLE  R47 K20 R37  ; R47["cb"] := R37
+  180 [-]: SETTABLE  R46 K19 R47  ; R46["read"] := R47
+  181 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  182 [-]: SETTABLE  R47 K20 R38  ; R47["cb"] := R38
+  183 [-]: SETTABLE  R46 K21 R47  ; R46["write"] := R47
+  184 [-]: SETTABLE  R45 K32 R46  ; R45["dmz"] := R46
+  185 [-]: NEWTABLE  R46 0 2      ; R46 := {} (size = 0,2)
+  186 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  187 [-]: SETTABLE  R47 K20 R39  ; R47["cb"] := R39
+  188 [-]: SETTABLE  R46 K19 R47  ; R46["read"] := R47
+  189 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  190 [-]: SETTABLE  R47 K20 R40  ; R47["cb"] := R40
+  191 [-]: SETTABLE  R46 K21 R47  ; R46["write"] := R47
+  192 [-]: SETTABLE  R45 K33 R46  ; R45["alg"] := R46
+  193 [-]: NEWTABLE  R46 0 2      ; R46 := {} (size = 0,2)
+  194 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  195 [-]: SETTABLE  R47 K20 R42  ; R47["cb"] := R42
+  196 [-]: SETTABLE  R46 K19 R47  ; R46["read"] := R47
+  197 [-]: NEWTABLE  R47 0 1      ; R47 := {} (size = 0,1)
+  198 [-]: SETTABLE  R47 K20 R43  ; R47["cb"] := R43
+  199 [-]: SETTABLE  R46 K21 R47  ; R46["write"] := R47
+  200 [-]: SETTABLE  R45 K34 R46  ; R45["sip_alg"] := R46
+  201 [-]: CLOSURE   R46 38       ; R46 := closure(Function #0_38)
+  202 [-]: MOVE      R0 R5        ; R0 := R5
+  203 [-]: MOVE      R0 R45       ; R0 := R45
+  204 [-]: SETGLOBAL R46 K35      ; dispatch := R46
+  205 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 26
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 4
+    1 [-]: JMP       2            ; PC += 2 (goto 4)
+    2 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    3 [-]: RETURN    R1 2         ; return R1
+    4 [-]: SELF      R1 R0 K0     ; R2 := R0; R1 := R0["lower"]
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: MOVE      R0 R1        ; R0 := R1
+    7 [-]: EQ        1 R0 K1      ; if R0 ~= "all" then goto 9 else goto 15
+    8 [-]: JMP       6            ; PC += 6 (goto 15)
+    9 [-]: EQ        1 R0 K2      ; if R0 ~= "tcp" then goto 11 else goto 15
+   10 [-]: JMP       4            ; PC += 4 (goto 15)
+   11 [-]: EQ        1 R0 K3      ; if R0 ~= "udp" then goto 13 else goto 15
+   12 [-]: JMP       2            ; PC += 2 (goto 15)
+   13 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   14 [-]: RETURN    R1 2         ; return R1
+   15 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   16 [-]: RETURN    R1 2         ; return R1
+   17 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 39
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: NEWTABLE  R1 0 3       ; R1 := {} (size = 0,3)
+    1 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    2 [-]: SETTABLE  R1 K0 R2     ; R1[Unknown_Type_Error] := R2
+    3 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    4 [-]: SETTABLE  R1 K1 R2     ; R1[Unknown_Type_Error] := R2
+    5 [-]: SETTABLE  R1 K2 K3     ; R1[Unknown_Type_Error] := false
+    6 [-]: GETTABLE  R2 R0 K4     ; R2 := R0["new"]
+    7 [-]: GETTABLE  R3 R0 K5     ; R3 := R0["old"]
+    8 [-]: TEST      R2 0         ; if R2 then goto 10 else goto 16
+    9 [-]: JMP       6            ; PC += 6 (goto 16)
+   10 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   11 [-]: GETTABLE  R4 R4 K6     ; R4 := R4["decode"]
+   12 [-]: MOVE      R5 R2        ; R5 := R2
+   13 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   14 [-]: TEST      R4 1         ; if not R4 then goto 16 else goto 17
+   15 [-]: JMP       1            ; PC += 1 (goto 17)
+   16 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   17 [-]: TEST      R3 0         ; if R3 then goto 19 else goto 25
+   18 [-]: JMP       6            ; PC += 6 (goto 25)
+   19 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   20 [-]: GETTABLE  R5 R5 K6     ; R5 := R5["decode"]
+   21 [-]: MOVE      R6 R3        ; R6 := R3
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: TEST      R5 1         ; if not R5 then goto 25 else goto 26
+   24 [-]: JMP       1            ; PC += 1 (goto 26)
+   25 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   26 [-]: TEST      R4 0         ; if R4 then goto 28 else goto 38
+   27 [-]: JMP       10           ; PC += 10 (goto 38)
+   28 [-]: TEST      R5 0         ; if R5 then goto 30 else goto 35
+   29 [-]: JMP       5            ; PC += 5 (goto 35)
+   30 [-]: EQ        1 R5 K7      ; if R5 ~= "add" then goto 32 else goto 35
+   31 [-]: JMP       3            ; PC += 3 (goto 35)
+   32 [-]: SETTABLE  R1 K0 R4     ; R1[Unknown_Type_Error] := R4
+   33 [-]: SETTABLE  R1 K1 R5     ; R1[Unknown_Type_Error] := R5
+   34 [-]: JMP       34           ; PC += 34 (goto 69)
+   35 [-]: SETTABLE  R1 K0 R4     ; R1[Unknown_Type_Error] := R4
+   36 [-]: SETTABLE  R1 K1 K7     ; R1[Unknown_Type_Error] := "add"
+   37 [-]: JMP       31           ; PC += 31 (goto 69)
+   38 [-]: GETTABLE  R6 R0 K8     ; R6 := R0["index"]
+   39 [-]: TEST      R6 1         ; if not R6 then goto 41 else goto 42
+   40 [-]: JMP       1            ; PC += 1 (goto 42)
+   41 [-]: NEWTABLE  R6 0 0       ; R6 := {} (size = 0,0)
+   42 [-]: GETTABLE  R7 R0 K9     ; R7 := R0["key"]
+   43 [-]: TEST      R7 1         ; if not R7 then goto 45 else goto 46
+   44 [-]: JMP       1            ; PC += 1 (goto 46)
+   45 [-]: NEWTABLE  R7 0 0       ; R7 := {} (size = 0,0)
+   46 [-]: GETGLOBAL R8 K10       ; R8 := type
+   47 [-]: MOVE      R9 R7        ; R9 := R7
+   48 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   49 [-]: EQ        0 R8 K11     ; if R8 == "table" then goto 51 else goto 53
+   50 [-]: JMP       2            ; PC += 2 (goto 53)
+   51 [-]: TESTSET   R8 R7 1      ; if R7 then R8 := R7 ; goto 56 else goto 53
+   52 [-]: JMP       3            ; PC += 3 (goto 56)
+   53 [-]: NEWTABLE  R8 1 0       ; R8 := {} (size = 1,0)
+   54 [-]: MOVE      R9 R7        ; R9 := R7
+   55 [-]: SETLIST   R8 1 1       ; R8[0] := R9 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=8, b=1, c=1, FPF=50
+   56 [-]: SETTABLE  R1 K0 R8     ; R1[Unknown_Type_Error] := R8
+   57 [-]: GETGLOBAL R8 K10       ; R8 := type
+   58 [-]: MOVE      R9 R6        ; R9 := R6
+   59 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   60 [-]: EQ        0 R8 K11     ; if R8 == "table" then goto 62 else goto 64
+   61 [-]: JMP       2            ; PC += 2 (goto 64)
+   62 [-]: TESTSET   R8 R6 1      ; if R6 then R8 := R6 ; goto 67 else goto 64
+   63 [-]: JMP       3            ; PC += 3 (goto 67)
+   64 [-]: NEWTABLE  R8 1 0       ; R8 := {} (size = 1,0)
+   65 [-]: MOVE      R9 R6        ; R9 := R6
+   66 [-]: SETLIST   R8 1 1       ; R8[0] := R9 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=8, b=1, c=1, FPF=50
+   67 [-]: SETTABLE  R1 K1 R8     ; R1[Unknown_Type_Error] := R8
+   68 [-]: SETTABLE  R1 K2 K12    ; R1[Unknown_Type_Error] := true
+   69 [-]: RETURN    R1 2         ; return R1
+   70 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 73
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    2 [-]: MOVE      R3 R0        ; R3 := R0
+    3 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    4 [-]: MOVE      R1 R2        ; R1 := R2
+    5 [-]: GETTABLE  R2 R1 K0     ; R2 := R1[Unknown_Type_Error]
+    6 [-]: TEST      R2 0         ; if R2 then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: LOADBOOL  R2 1 0       ; R2 := true
+    9 [-]: MOVE      R3 R1        ; R3 := R1
+   10 [-]: RETURN    R2 3         ; return R2 to R3
+   11 [-]: LOADNIL   R2 R2        ; R2 := nil
+   12 [-]: GETGLOBAL R3 K1        ; R3 := ipairs
+   13 [-]: MOVE      R4 R1        ; R4 := R1
+   14 [-]: CALL      R3 2 4       ; R3 to R5 := R3(R4)
+   15 [-]: JMP       75           ; PC += 75 (goto 91)
+   16 [-]: TEST      R7 0         ; if R7 then goto 18 else goto 93
+   17 [-]: JMP       75           ; PC += 75 (goto 93)
+   18 [-]: EQ        0 R7 K2      ; if R7 == "add" then goto 20 else goto 21
+   19 [-]: JMP       1            ; PC += 1 (goto 21)
+   20 [-]: JMP       72           ; PC += 72 (goto 93)
+   21 [-]: GETTABLE  R8 R7 K3     ; R8 := R7["external_port"]
+   22 [-]: TEST      R8 0         ; if R8 then goto 24 else goto 91
+   23 [-]: JMP       67           ; PC += 67 (goto 91)
+   24 [-]: GETTABLE  R8 R7 K4     ; R8 := R7["protocol"]
+   25 [-]: TEST      R8 0         ; if R8 then goto 27 else goto 91
+   26 [-]: JMP       64           ; PC += 64 (goto 91)
+   27 [-]: GETTABLE  R8 R7 K5     ; R8 := R7["enable"]
+   28 [-]: TEST      R8 0         ; if R8 then goto 30 else goto 91
+   29 [-]: JMP       61           ; PC += 61 (goto 91)
+   30 [-]: GETTABLE  R8 R7 K6     ; R8 := R7["name"]
+   31 [-]: TEST      R8 1         ; if not R8 then goto 33 else goto 34
+   32 [-]: JMP       1            ; PC += 1 (goto 34)
+   33 [-]: LOADK     R8 K7        ; R8 := ""
+   34 [-]: SETTABLE  R7 K6 R8     ; R7["name"] := R8
+   35 [-]: GETUPVAL  R8 U1        ; R8 := U1
+   36 [-]: GETTABLE  R8 R8 K8     ; R8 := R8["port"]
+   37 [-]: GETTABLE  R9 R7 K3     ; R9 := R7["external_port"]
+   38 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   39 [-]: TEST      R8 1         ; if not R8 then goto 41 else goto 54
+   40 [-]: JMP       13           ; PC += 13 (goto 54)
+   41 [-]: GETUPVAL  R8 U1        ; R8 := U1
+   42 [-]: GETTABLE  R8 R8 K9     ; R8 := R8["portrange"]
+   43 [-]: GETTABLE  R9 R7 K3     ; R9 := R7["external_port"]
+   44 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   45 [-]: TEST      R8 1         ; if not R8 then goto 47 else goto 54
+   46 [-]: JMP       7            ; PC += 7 (goto 54)
+   47 [-]: GETUPVAL  R8 U2        ; R8 := U2
+   48 [-]: GETTABLE  R8 R8 K10    ; R8 := R8["err"]
+   49 [-]: LOADK     R9 K11       ; R9 := "invalid external port."
+   50 [-]: CALL      R8 2 1       ;  := R8(R9)
+   51 [-]: LOADBOOL  R8 0 0       ; R8 := false
+   52 [-]: MOVE      R9 R7        ; R9 := R7
+   53 [-]: RETURN    R8 3         ; return R8 to R9
+   54 [-]: GETTABLE  R8 R7 K12    ; R8 := R7["internal_port"]
+   55 [-]: TEST      R8 0         ; if R8 then goto 57 else goto 63
+   56 [-]: JMP       6            ; PC += 6 (goto 63)
+   57 [-]: GETUPVAL  R8 U1        ; R8 := U1
+   58 [-]: GETTABLE  R8 R8 K8     ; R8 := R8["port"]
+   59 [-]: GETTABLE  R9 R7 K12    ; R9 := R7["internal_port"]
+   60 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   61 [-]: TEST      R8 1         ; if not R8 then goto 63 else goto 65
+   62 [-]: JMP       2            ; PC += 2 (goto 65)
+   63 [-]: GETTABLE  R8 R7 K3     ; R8 := R7["external_port"]
+   64 [-]: SETTABLE  R7 K12 R8    ; R7["internal_port"] := R8
+   65 [-]: GETUPVAL  R8 U1        ; R8 := U1
+   66 [-]: GETTABLE  R8 R8 K13    ; R8 := R8["ip4addr"]
+   67 [-]: GETTABLE  R9 R7 K14    ; R9 := R7["ipaddr"]
+   68 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   69 [-]: TEST      R8 1         ; if not R8 then goto 71 else goto 78
+   70 [-]: JMP       7            ; PC += 7 (goto 78)
+   71 [-]: GETUPVAL  R8 U2        ; R8 := U2
+   72 [-]: GETTABLE  R8 R8 K10    ; R8 := R8["err"]
+   73 [-]: LOADK     R9 K15       ; R9 := "invalid ipv4 address."
+   74 [-]: CALL      R8 2 1       ;  := R8(R9)
+   75 [-]: LOADBOOL  R8 0 0       ; R8 := false
+   76 [-]: MOVE      R9 R7        ; R9 := R7
+   77 [-]: RETURN    R8 3         ; return R8 to R9
+   78 [-]: GETUPVAL  R8 U3        ; R8 := U3
+   79 [-]: GETTABLE  R9 R7 K4     ; R9 := R7["protocol"]
+   80 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   81 [-]: TEST      R8 1         ; if not R8 then goto 83 else goto 90
+   82 [-]: JMP       7            ; PC += 7 (goto 90)
+   83 [-]: GETUPVAL  R8 U2        ; R8 := U2
+   84 [-]: GETTABLE  R8 R8 K10    ; R8 := R8["err"]
+   85 [-]: LOADK     R9 K16       ; R9 := "invalid protocol."
+   86 [-]: CALL      R8 2 1       ;  := R8(R9)
+   87 [-]: LOADBOOL  R8 0 0       ; R8 := false
+   88 [-]: MOVE      R9 R7        ; R9 := R7
+   89 [-]: RETURN    R8 3         ; return R8 to R9
+   90 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   91 [-]: TFORLOOP  R3 2         ; R6 to R7 := R3(R4,R5); if R6 ~= nil then R5 := R6 else goto 93
+   92 [-]: JMP       -77          ; PC += -77 (goto 16)
+   93 [-]: TEST      R2 0         ; if R2 then goto 95 else goto 99
+   94 [-]: JMP       4            ; PC += 4 (goto 99)
+   95 [-]: LOADBOOL  R3 1 0       ; R3 := true
+   96 [-]: MOVE      R4 R1        ; R4 := R1
+   97 [-]: RETURN    R3 3         ; return R3 to R4
+   98 [-]: JMP       3            ; PC += 3 (goto 102)
+   99 [-]: LOADBOOL  R3 0 0       ; R3 := false
+  100 [-]: MOVE      R4 R1        ; R4 := R1
+  101 [-]: RETURN    R3 3         ; return R3 to R4
+  102 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 129
+; #Upvalues:       5
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  14
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    2 [-]: MOVE      R3 R0        ; R3 := R0
+    3 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    4 [-]: MOVE      R1 R2        ; R1 := R2
+    5 [-]: GETTABLE  R2 R1 K0     ; R2 := R1[Unknown_Type_Error]
+    6 [-]: TEST      R2 0         ; if R2 then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: LOADBOOL  R2 1 0       ; R2 := true
+    9 [-]: MOVE      R3 R1        ; R3 := R1
+   10 [-]: RETURN    R2 3         ; return R2 to R3
+   11 [-]: LOADNIL   R2 R2        ; R2 := nil
+   12 [-]: GETGLOBAL R3 K1        ; R3 := ipairs
+   13 [-]: MOVE      R4 R1        ; R4 := R1
+   14 [-]: CALL      R3 2 4       ; R3 to R5 := R3(R4)
+   15 [-]: JMP       79           ; PC += 79 (goto 95)
+   16 [-]: TEST      R7 0         ; if R7 then goto 18 else goto 97
+   17 [-]: JMP       79           ; PC += 79 (goto 97)
+   18 [-]: EQ        0 R7 K2      ; if R7 == "add" then goto 20 else goto 21
+   19 [-]: JMP       1            ; PC += 1 (goto 21)
+   20 [-]: JMP       76           ; PC += 76 (goto 97)
+   21 [-]: GETTABLE  R8 R7 K3     ; R8 := R7["external_port"]
+   22 [-]: TEST      R8 0         ; if R8 then goto 24 else goto 95
+   23 [-]: JMP       71           ; PC += 71 (goto 95)
+   24 [-]: GETTABLE  R8 R7 K4     ; R8 := R7["trigger_port"]
+   25 [-]: TEST      R8 0         ; if R8 then goto 27 else goto 95
+   26 [-]: JMP       68           ; PC += 68 (goto 95)
+   27 [-]: GETUPVAL  R8 U1        ; R8 := U1
+   28 [-]: GETTABLE  R8 R8 K5     ; R8 := R8["port"]
+   29 [-]: GETTABLE  R9 R7 K4     ; R9 := R7["trigger_port"]
+   30 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   31 [-]: TEST      R8 1         ; if not R8 then goto 33 else goto 36
+   32 [-]: JMP       3            ; PC += 3 (goto 36)
+   33 [-]: LOADBOOL  R8 0 0       ; R8 := false
+   34 [-]: MOVE      R9 R7        ; R9 := R7
+   35 [-]: RETURN    R8 3         ; return R8 to R9
+   36 [-]: GETUPVAL  R8 U2        ; R8 := U2
+   37 [-]: GETTABLE  R9 R7 K6     ; R9 := R7["trigger_protocol"]
+   38 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   39 [-]: TEST      R8 0         ; if R8 then goto 41 else goto 46
+   40 [-]: JMP       5            ; PC += 5 (goto 46)
+   41 [-]: GETUPVAL  R8 U2        ; R8 := U2
+   42 [-]: GETTABLE  R9 R7 K7     ; R9 := R7["external_protocol"]
+   43 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   44 [-]: TEST      R8 1         ; if not R8 then goto 46 else goto 53
+   45 [-]: JMP       7            ; PC += 7 (goto 53)
+   46 [-]: GETUPVAL  R8 U3        ; R8 := U3
+   47 [-]: GETTABLE  R8 R8 K8     ; R8 := R8["err"]
+   48 [-]: LOADK     R9 K9        ; R9 := "invalid protocol."
+   49 [-]: CALL      R8 2 1       ;  := R8(R9)
+   50 [-]: LOADBOOL  R8 0 0       ; R8 := false
+   51 [-]: MOVE      R9 R7        ; R9 := R7
+   52 [-]: RETURN    R8 3         ; return R8 to R9
+   53 [-]: GETUPVAL  R8 U4        ; R8 := U4
+   54 [-]: GETTABLE  R8 R8 K10    ; R8 := R8["split"]
+   55 [-]: GETTABLE  R9 R7 K3     ; R9 := R7["external_port"]
+   56 [-]: LOADK     R10 K11      ; R10 := ","
+   57 [-]: CALL      R8 3 2       ; R8 := R8(R9 to R10)
+   58 [-]: SETTABLE  R7 K3 R8     ; R7["external_port"] := R8
+   59 [-]: LOADK     R8 K12       ; R8 := Unknown_Type_Error
+   60 [-]: LOADK     R9 K13       ; R9 := Unknown_Type_Error
+   61 [-]: LOADK     R10 K12      ; R10 := Unknown_Type_Error
+   62 [-]: FORPREP   R8 25        ; R8 -= R10; pc += 25 (goto 88)
+   63 [-]: GETTABLE  R12 R7 K3    ; R12 := R7["external_port"]
+   64 [-]: GETTABLE  R12 R12 R11  ; R12 := R12[R11]
+   65 [-]: TEST      R12 0        ; if R12 then goto 67 else goto 88
+   66 [-]: JMP       21           ; PC += 21 (goto 88)
+   67 [-]: GETUPVAL  R12 U1       ; R12 := U1
+   68 [-]: GETTABLE  R12 R12 K5   ; R12 := R12["port"]
+   69 [-]: GETTABLE  R13 R7 K3    ; R13 := R7["external_port"]
+   70 [-]: GETTABLE  R13 R13 R11  ; R13 := R13[R11]
+   71 [-]: CALL      R12 2 2      ; R12 := R12(R13)
+   72 [-]: TEST      R12 1        ; if not R12 then goto 74 else goto 88
+   73 [-]: JMP       14           ; PC += 14 (goto 88)
+   74 [-]: GETUPVAL  R12 U1       ; R12 := U1
+   75 [-]: GETTABLE  R12 R12 K14  ; R12 := R12["portrange"]
+   76 [-]: GETTABLE  R13 R7 K3    ; R13 := R7["external_port"]
+   77 [-]: GETTABLE  R13 R13 R11  ; R13 := R13[R11]
+   78 [-]: CALL      R12 2 2      ; R12 := R12(R13)
+   79 [-]: TEST      R12 1        ; if not R12 then goto 81 else goto 88
+   80 [-]: JMP       7            ; PC += 7 (goto 88)
+   81 [-]: GETUPVAL  R12 U3       ; R12 := U3
+   82 [-]: GETTABLE  R12 R12 K8   ; R12 := R12["err"]
+   83 [-]: LOADK     R13 K15      ; R13 := "invalid external port."
+   84 [-]: CALL      R12 2 1      ;  := R12(R13)
+   85 [-]: LOADBOOL  R12 0 0      ; R12 := false
+   86 [-]: MOVE      R13 R7       ; R13 := R7
+   87 [-]: RETURN    R12 3        ; return R12 to R13
+   88 [-]: FORLOOP   R8 -26       ; R8 += R10; if R8 <= R9 then R11 := R8; PC += -26 , goto 63 end
+   89 [-]: GETTABLE  R8 R7 K3     ; R8 := R7["external_port"]
+   90 [-]: GETTABLE  R9 R7 K3     ; R9 := R7["external_port"]
+   91 [-]: LEN       R9 R9        ; R9 := #R9
+   92 [-]: ADD       R9 R9 K12    ; R9 := R9 + Unknown_Type_Error
+   93 [-]: SETTABLE  R8 R9 K16    ; R8[R9] := ""
+   94 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   95 [-]: TFORLOOP  R3 2         ; R6 to R7 := R3(R4,R5); if R6 ~= nil then R5 := R6 else goto 97
+   96 [-]: JMP       -81          ; PC += -81 (goto 16)
+   97 [-]: TEST      R2 0         ; if R2 then goto 99 else goto 103
+   98 [-]: JMP       4            ; PC += 4 (goto 103)
+   99 [-]: LOADBOOL  R3 1 0       ; R3 := true
+  100 [-]: MOVE      R4 R1        ; R4 := R1
+  101 [-]: RETURN    R3 3         ; return R3 to R4
+  102 [-]: JMP       3            ; PC += 3 (goto 106)
+  103 [-]: LOADBOOL  R3 0 0       ; R3 := false
+  104 [-]: MOVE      R4 R1        ; R4 := R1
+  105 [-]: RETURN    R3 3         ; return R3 to R4
+  106 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 180
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: SELF      R0 R0 K0     ; R1 := R0; R0 := R0["get"]
+    2 [-]: LOADK     R2 K1        ; R2 := "global"
+    3 [-]: TAILCALL  R0 3 0       ; R0 to top := R0(R1 to R2)
+    4 [-]: RETURN    R0 0         ; return R0 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 200
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: NEWTABLE  R1 0 2       ; R1 := {} (size = 0,2)
+    1 [-]: SETTABLE  R1 K0 K1     ; R1["enable"] := ""
+    2 [-]: SETTABLE  R1 K2 K1     ; R1["hw_enable"] := ""
+    3 [-]: GETTABLE  R2 R0 K0     ; R2 := R0["enable"]
+    4 [-]: GETTABLE  R3 R0 K3     ; R3 := R0["boost_enable"]
+    5 [-]: TEST      R2 0         ; if R2 then goto 7 else goto 9
+    6 [-]: JMP       2            ; PC += 2 (goto 9)
+    7 [-]: TEST      R3 1         ; if not R3 then goto 9 else goto 12
+    8 [-]: JMP       3            ; PC += 3 (goto 12)
+    9 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   10 [-]: LOADK     R5 K4        ; R5 := "Invalid form value"
+   11 [-]: RETURN    R4 3         ; return R4 to R5
+   12 [-]: SETTABLE  R1 K0 R2     ; R1["enable"] := R2
+   13 [-]: SETTABLE  R1 K2 R3     ; R1["hw_enable"] := R3
+   14 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   15 [-]: SELF      R4 R4 K5     ; R5 := R4; R4 := R4["operate"]
+   16 [-]: LOADK     R6 K6        ; R6 := "global"
+   17 [-]: LOADK     R7 K7        ; R7 := "write"
+   18 [-]: MOVE      R8 R1        ; R8 := R1
+   19 [-]: TAILCALL  R4 5 0       ; R4 to top := R4(R5 to R8)
+   20 [-]: RETURN    R4 0         ; return R4 to top
+   21 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 219
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: NEWTABLE  R0 0 1       ; R0 := {} (size = 0,1)
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["max_rules"]
+    3 [-]: LOADK     R3 K1        ; R3 := "vs"
+    4 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+    5 [-]: SETTABLE  R0 K0 R1     ; R0["max_rules"] := R1
+    6 [-]: RETURN    R0 2         ; return R0
+    7 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 223
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: SELF      R0 R0 K0     ; R1 := R0; R0 := R0["get"]
+    2 [-]: LOADK     R2 K1        ; R2 := "vs"
+    3 [-]: TAILCALL  R0 3 0       ; R0 to top := R0(R1 to R2)
+    4 [-]: RETURN    R0 0         ; return R0 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_8
+; Defined at line: 227
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    1 [-]: MOVE      R3 R0        ; R3 := R0
+    2 [-]: CALL      R2 2 3       ; R2 to R3 := R2(R3)
+    3 [-]: TEST      R2 1         ; if not R2 then goto 5 else goto 8
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: LOADBOOL  R4 0 0       ; R4 := false
+    6 [-]: LOADK     R5 K0        ; R5 := "URL parsing fail"
+    7 [-]: RETURN    R4 3         ; return R4 to R5
+    8 [-]: GETUPVAL  R4 U1        ; R4 := U1
+    9 [-]: SELF      R4 R4 K1     ; R5 := R4; R4 := R4["operate"]
+   10 [-]: LOADK     R6 K2        ; R6 := "vs"
+   11 [-]: MOVE      R7 R1        ; R7 := R1
+   12 [-]: GETTABLE  R8 R3 K3     ; R8 := R3[Unknown_Type_Error]
+   13 [-]: GETTABLE  R9 R3 K4     ; R9 := R3[Unknown_Type_Error]
+   14 [-]: TAILCALL  R4 6 0       ; R4 to top := R4(R5 to R9)
+   15 [-]: RETURN    R4 0         ; return R4 to top
+   16 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_9
+; Defined at line: 235
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: LOADK     R3 K0        ; R3 := "insert"
+    3 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_10
+; Defined at line: 239
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: LOADK     R3 K0        ; R3 := "update"
+    3 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_11
+; Defined at line: 243
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: LOADK     R3 K0        ; R3 := "remove"
+    3 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_12
+; Defined at line: 249
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R0 K0        ; R0 := "invalid args"
+    3 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    4 [-]: MOVE      R2 R0        ; R2 := R0
+    5 [-]: RETURN    R1 3         ; return R1 to R2
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_13
+; Defined at line: 255
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  13
+
+    0 [-]: NEWTABLE  R1 11 0      ; R1 := {} (size = 11,0)
+    1 [-]: LOADK     R2 K0        ; R2 := "dns"
+    2 [-]: LOADK     R3 K1        ; R3 := "ftp"
+    3 [-]: LOADK     R4 K2        ; R4 := "gopher"
+    4 [-]: LOADK     R5 K3        ; R5 := "http"
+    5 [-]: LOADK     R6 K4        ; R6 := "nntp"
+    6 [-]: LOADK     R7 K5        ; R7 := "pop3"
+    7 [-]: LOADK     R8 K6        ; R8 := "pptp"
+    8 [-]: LOADK     R9 K7        ; R9 := "smtp"
+    9 [-]: LOADK     R10 K8       ; R10 := "sock"
+   10 [-]: LOADK     R11 K9       ; R11 := "telnet"
+   11 [-]: LOADK     R12 K10      ; R12 := "custom"
+   12 [-]: SETLIST   R1 11 1      ; R1[0] to R1[10] := R2 to R12 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=11, c=1, FPF=50
+   13 [-]: GETGLOBAL R2 K11       ; R2 := ipairs
+   14 [-]: MOVE      R3 R1        ; R3 := R1
+   15 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+   16 [-]: JMP       4            ; PC += 4 (goto 21)
+   17 [-]: EQ        0 R6 R0      ; if R6 == R0 then goto 19 else goto 21
+   18 [-]: JMP       2            ; PC += 2 (goto 21)
+   19 [-]: LOADBOOL  R7 1 0       ; R7 := true
+   20 [-]: RETURN    R7 2         ; return R7
+   21 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 23
+   22 [-]: JMP       -6           ; PC += -6 (goto 17)
+   23 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   24 [-]: RETURN    R2 2         ; return R2
+   25 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_14
+; Defined at line: 267
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := string
+    1 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["len"]
+    2 [-]: MOVE      R2 R0        ; R2 := R0
+    3 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    4 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    5 [-]: LT        0 R2 R1      ; if R2 < R1 then goto 7 else goto 10
+    6 [-]: JMP       3            ; PC += 3 (goto 10)
+    7 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    8 [-]: RETURN    R1 2         ; return R1
+    9 [-]: JMP       2            ; PC += 2 (goto 12)
+   10 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   11 [-]: RETURN    R1 2         ; return R1
+   12 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_15
+; Defined at line: 275
+; #Upvalues:       6
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := require
+    1 [-]: LOADK     R2 K1        ; R2 := "luci.model.mode"
+    2 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    3 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    4 [-]: GETTABLE  R3 R0 K2     ; R3 := R0["service_type"]
+    5 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    6 [-]: TEST      R2 1         ; if not R2 then goto 8 else goto 11
+    7 [-]: JMP       3            ; PC += 3 (goto 11)
+    8 [-]: LOADK     R2 K3        ; R2 := Unknown_Type_Error
+    9 [-]: LOADK     R3 K4        ; R3 := "Invalid Service Type."
+   10 [-]: RETURN    R2 3         ; return R2 to R3
+   11 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   12 [-]: GETTABLE  R3 R0 K5     ; R3 := R0["protocol"]
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: TEST      R2 1         ; if not R2 then goto 16 else goto 19
+   15 [-]: JMP       3            ; PC += 3 (goto 19)
+   16 [-]: LOADK     R2 K6        ; R2 := Unknown_Type_Error
+   17 [-]: LOADK     R3 K7        ; R3 := "Invalid protocol."
+   18 [-]: RETURN    R2 3         ; return R2 to R3
+   19 [-]: GETTABLE  R2 R0 K8     ; R2 := R0["service_name"]
+   20 [-]: TEST      R2 0         ; if R2 then goto 22 else goto 34
+   21 [-]: JMP       12           ; PC += 12 (goto 34)
+   22 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   23 [-]: GETUPVAL  R3 U3        ; R3 := U3
+   24 [-]: GETTABLE  R3 R3 K9     ; R3 := R3["bin"]
+   25 [-]: GETTABLE  R3 R3 K10    ; R3 := R3["b64decode"]
+   26 [-]: GETTABLE  R4 R0 K8     ; R4 := R0["service_name"]
+   27 [-]: CALL      R3 2 0       ; R3 to top := R3(R4)
+   28 [-]: CALL      R2 0 2       ; R2 := R2(R3 to top)
+   29 [-]: TEST      R2 1         ; if not R2 then goto 31 else goto 34
+   30 [-]: JMP       3            ; PC += 3 (goto 34)
+   31 [-]: LOADK     R2 K11       ; R2 := Unknown_Type_Error
+   32 [-]: LOADK     R3 K12       ; R3 := "The Service Name can not exceed 32 characters."
+   33 [-]: RETURN    R2 3         ; return R2 to R3
+   34 [-]: GETUPVAL  R2 U4        ; R2 := U4
+   35 [-]: GETTABLE  R2 R2 K13    ; R2 := R2["port"]
+   36 [-]: GETTABLE  R3 R0 K14    ; R3 := R0["external_port"]
+   37 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   38 [-]: TEST      R2 1         ; if not R2 then goto 40 else goto 49
+   39 [-]: JMP       9            ; PC += 9 (goto 49)
+   40 [-]: GETUPVAL  R2 U4        ; R2 := U4
+   41 [-]: GETTABLE  R2 R2 K15    ; R2 := R2["portrange"]
+   42 [-]: GETTABLE  R3 R0 K14    ; R3 := R0["external_port"]
+   43 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   44 [-]: TEST      R2 1         ; if not R2 then goto 46 else goto 49
+   45 [-]: JMP       3            ; PC += 3 (goto 49)
+   46 [-]: LOADK     R2 K16       ; R2 := Unknown_Type_Error
+   47 [-]: LOADK     R3 K17       ; R3 := "Invalid External Port."
+   48 [-]: RETURN    R2 3         ; return R2 to R3
+   49 [-]: GETUPVAL  R2 U5        ; R2 := U5
+   50 [-]: GETTABLE  R2 R2 K18    ; R2 := R2["check_port_used_by_vpnserver"]
+   51 [-]: GETTABLE  R3 R0 K5     ; R3 := R0["protocol"]
+   52 [-]: GETTABLE  R4 R0 K14    ; R4 := R0["external_port"]
+   53 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+   54 [-]: TEST      R2 0         ; if R2 then goto 56 else goto 59
+   55 [-]: JMP       3            ; PC += 3 (goto 59)
+   56 [-]: LOADK     R2 K19       ; R2 := Unknown_Type_Error
+   57 [-]: LOADK     R3 K20       ; R3 := "The External Port has been used by VPN."
+   58 [-]: RETURN    R2 3         ; return R2 to R3
+   59 [-]: GETTABLE  R2 R0 K21    ; R2 := R0["internal_port"]
+   60 [-]: TEST      R2 1         ; if not R2 then goto 62 else goto 71
+   61 [-]: JMP       9            ; PC += 9 (goto 71)
+   62 [-]: GETUPVAL  R2 U4        ; R2 := U4
+   63 [-]: GETTABLE  R2 R2 K13    ; R2 := R2["port"]
+   64 [-]: GETTABLE  R3 R0 K21    ; R3 := R0["internal_port"]
+   65 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   66 [-]: TEST      R2 1         ; if not R2 then goto 68 else goto 71
+   67 [-]: JMP       3            ; PC += 3 (goto 71)
+   68 [-]: LOADK     R2 K22       ; R2 := Unknown_Type_Error
+   69 [-]: LOADK     R3 K23       ; R3 := "Invalid Internal Port."
+   70 [-]: RETURN    R2 3         ; return R2 to R3
+   71 [-]: GETUPVAL  R2 U4        ; R2 := U4
+   72 [-]: GETTABLE  R2 R2 K24    ; R2 := R2["ip4addr"]
+   73 [-]: GETTABLE  R3 R0 K25    ; R3 := R0["internal_ip"]
+   74 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   75 [-]: TEST      R2 1         ; if not R2 then goto 77 else goto 80
+   76 [-]: JMP       3            ; PC += 3 (goto 80)
+   77 [-]: LOADK     R2 K26       ; R2 := Unknown_Type_Error
+   78 [-]: LOADK     R3 K27       ; R3 := "Invalid Internal IP."
+   79 [-]: RETURN    R2 3         ; return R2 to R3
+   80 [-]: GETTABLE  R2 R1 K28    ; R2 := R1["is_dcmp_device"]
+   81 [-]: CALL      R2 1 2       ; R2 := R2()
+   82 [-]: TEST      R2 0         ; if R2 then goto 84 else goto 120
+   83 [-]: JMP       36           ; PC += 36 (goto 120)
+   84 [-]: GETTABLE  R2 R0 K8     ; R2 := R0["service_name"]
+   85 [-]: TEST      R2 1         ; if not R2 then goto 87 else goto 90
+   86 [-]: JMP       3            ; PC += 3 (goto 90)
+   87 [-]: LOADK     R2 K3        ; R2 := Unknown_Type_Error
+   88 [-]: LOADK     R3 K4        ; R3 := "Invalid Service Type."
+   89 [-]: RETURN    R2 3         ; return R2 to R3
+   90 [-]: GETTABLE  R2 R0 K29    ; R2 := R0["external_ip"]
+   91 [-]: TEST      R2 0         ; if R2 then goto 93 else goto 105
+   92 [-]: JMP       12           ; PC += 12 (goto 105)
+   93 [-]: GETTABLE  R2 R0 K29    ; R2 := R0["external_ip"]
+   94 [-]: EQ        1 R2 K30     ; if R2 ~= "" then goto 96 else goto 105
+   95 [-]: JMP       9            ; PC += 9 (goto 105)
+   96 [-]: GETUPVAL  R2 U4        ; R2 := U4
+   97 [-]: GETTABLE  R2 R2 K24    ; R2 := R2["ip4addr"]
+   98 [-]: GETTABLE  R3 R0 K29    ; R3 := R0["external_ip"]
+   99 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+  100 [-]: TEST      R2 1         ; if not R2 then goto 102 else goto 105
+  101 [-]: JMP       3            ; PC += 3 (goto 105)
+  102 [-]: LOADK     R2 K31       ; R2 := Unknown_Type_Error
+  103 [-]: LOADK     R3 K32       ; R3 := "Invalid external IP"
+  104 [-]: RETURN    R2 3         ; return R2 to R3
+  105 [-]: GETTABLE  R2 R0 K33    ; R2 := R0["external_subnet"]
+  106 [-]: TEST      R2 0         ; if R2 then goto 108 else goto 120
+  107 [-]: JMP       12           ; PC += 12 (goto 120)
+  108 [-]: GETTABLE  R2 R0 K33    ; R2 := R0["external_subnet"]
+  109 [-]: EQ        1 R2 K30     ; if R2 ~= "" then goto 111 else goto 120
+  110 [-]: JMP       9            ; PC += 9 (goto 120)
+  111 [-]: GETUPVAL  R2 U4        ; R2 := U4
+  112 [-]: GETTABLE  R2 R2 K34    ; R2 := R2["subnet_range"]
+  113 [-]: GETTABLE  R3 R0 K33    ; R3 := R0["external_subnet"]
+  114 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+  115 [-]: TEST      R2 1         ; if not R2 then goto 117 else goto 120
+  116 [-]: JMP       3            ; PC += 3 (goto 120)
+  117 [-]: LOADK     R2 K19       ; R2 := Unknown_Type_Error
+  118 [-]: LOADK     R3 K35       ; R3 := "Invalid external_subnet"
+  119 [-]: RETURN    R2 3         ; return R2 to R3
+  120 [-]: LOADBOOL  R2 1 0       ; R2 := true
+  121 [-]: RETURN    R2 2         ; return R2
+  122 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_16
+; Defined at line: 322
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    2 [-]: SELF      R2 R2 K0     ; R3 := R2; R2 := R2["get"]
+    3 [-]: LOADK     R4 K1        ; R4 := "vs"
+    4 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+    5 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    6 [-]: SELF      R3 R3 K2     ; R4 := R3; R3 := R3["max_cnt_get"]
+    7 [-]: LOADK     R5 K3        ; R5 := "nat"
+    8 [-]: LOADK     R6 K4        ; R6 := "max_vs_rules"
+    9 [-]: CALL      R3 4 2       ; R3 := R3(R4 to R6)
+   10 [-]: SETTABLE  R1 K5 R2     ; R1["port_forwarding_list"] := R2
+   11 [-]: SETTABLE  R1 K6 R3     ; R1["port_forwarding_list_max_count"] := R3
+   12 [-]: RETURN    R1 2         ; return R1
+   13 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_17
+; Defined at line: 333
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: LOADNIL   R2 R2        ; R2 := nil
+    2 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    3 [-]: SELF      R3 R3 K0     ; R4 := R3; R3 := R3["max_rules_check"]
+    4 [-]: LOADK     R5 K1        ; R5 := "nat"
+    5 [-]: LOADK     R6 K2        ; R6 := "rule_vs"
+    6 [-]: LOADK     R7 K3        ; R7 := "max_vs_rules"
+    7 [-]: CALL      R3 5 2       ; R3 := R3(R4 to R7)
+    8 [-]: EQ        0 R3 K4      ; if R3 == false then goto 10 else goto 13
+    9 [-]: JMP       3            ; PC += 3 (goto 13)
+   10 [-]: LOADK     R4 K5        ; R4 := Unknown_Type_Error
+   11 [-]: LOADK     R5 K6        ; R5 := "The maximum number of port forwarding is 64."
+   12 [-]: RETURN    R4 3         ; return R4 to R5
+   13 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   14 [-]: MOVE      R5 R0        ; R5 := R0
+   15 [-]: CALL      R4 2 3       ; R4 to R5 := R4(R5)
+   16 [-]: EQ        1 R4 K7      ; if R4 ~= true then goto 18 else goto 21
+   17 [-]: JMP       3            ; PC += 3 (goto 21)
+   18 [-]: MOVE      R6 R4        ; R6 := R4
+   19 [-]: MOVE      R7 R5        ; R7 := R5
+   20 [-]: RETURN    R6 3         ; return R6 to R7
+   21 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   22 [-]: SELF      R6 R6 K8     ; R7 := R6; R6 := R6["fwd_vs_rule_add"]
+   23 [-]: MOVE      R8 R0        ; R8 := R0
+   24 [-]: CALL      R6 3 3       ; R6 to R7 := R6(R7 to R8)
+   25 [-]: MOVE      R2 R7        ; R2 := R7
+   26 [-]: MOVE      R4 R6        ; R4 := R6
+   27 [-]: EQ        1 R4 K7      ; if R4 ~= true then goto 29 else goto 32
+   28 [-]: JMP       3            ; PC += 3 (goto 32)
+   29 [-]: MOVE      R6 R4        ; R6 := R4
+   30 [-]: MOVE      R7 R2        ; R7 := R2
+   31 [-]: RETURN    R6 3         ; return R6 to R7
+   32 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   33 [-]: SELF      R6 R6 K9     ; R7 := R6; R6 := R6["apply"]
+   34 [-]: LOADK     R8 K10       ; R8 := "vs"
+   35 [-]: CALL      R6 3 1       ;  := R6(R7 to R8)
+   36 [-]: SETTABLE  R1 K11 R2    ; R1["port_forwarding_id"] := R2
+   37 [-]: RETURN    R1 2         ; return R1
+   38 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_18
+; Defined at line: 357
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    2 [-]: MOVE      R3 R0        ; R3 := R0
+    3 [-]: CALL      R2 2 3       ; R2 to R3 := R2(R3)
+    4 [-]: EQ        1 R2 K0      ; if R2 ~= true then goto 6 else goto 9
+    5 [-]: JMP       3            ; PC += 3 (goto 9)
+    6 [-]: MOVE      R4 R2        ; R4 := R2
+    7 [-]: MOVE      R5 R3        ; R5 := R3
+    8 [-]: RETURN    R4 3         ; return R4 to R5
+    9 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   10 [-]: SELF      R4 R4 K1     ; R5 := R4; R4 := R4["fwd_vs_rule_update"]
+   11 [-]: MOVE      R6 R0        ; R6 := R0
+   12 [-]: CALL      R4 3 3       ; R4 to R5 := R4(R5 to R6)
+   13 [-]: MOVE      R3 R5        ; R3 := R5
+   14 [-]: MOVE      R2 R4        ; R2 := R4
+   15 [-]: EQ        1 R2 K0      ; if R2 ~= true then goto 17 else goto 20
+   16 [-]: JMP       3            ; PC += 3 (goto 20)
+   17 [-]: MOVE      R4 R2        ; R4 := R2
+   18 [-]: MOVE      R5 R3        ; R5 := R3
+   19 [-]: RETURN    R4 3         ; return R4 to R5
+   20 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   21 [-]: SELF      R4 R4 K2     ; R5 := R4; R4 := R4["apply"]
+   22 [-]: LOADK     R6 K3        ; R6 := "vs"
+   23 [-]: CALL      R4 3 1       ;  := R4(R5 to R6)
+   24 [-]: LOADBOOL  R4 1 0       ; R4 := true
+   25 [-]: RETURN    R4 2         ; return R4
+   26 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_19
+; Defined at line: 374
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["port_forwarding_id"]
+    1 [-]: TEST      R1 1         ; if not R1 then goto 3 else goto 7
+    2 [-]: JMP       4            ; PC += 4 (goto 7)
+    3 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    4 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: JMP       9            ; PC += 9 (goto 16)
+    7 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    8 [-]: SELF      R1 R1 K1     ; R2 := R1; R1 := R1["fwd_vs_rule_remove"]
+    9 [-]: GETTABLE  R3 R0 K0     ; R3 := R0["port_forwarding_id"]
+   10 [-]: CALL      R1 3 3       ; R1 to R2 := R1(R2 to R3)
+   11 [-]: TEST      R1 1         ; if not R1 then goto 13 else goto 16
+   12 [-]: JMP       3            ; PC += 3 (goto 16)
+   13 [-]: MOVE      R3 R1        ; R3 := R1
+   14 [-]: MOVE      R4 R2        ; R4 := R2
+   15 [-]: RETURN    R3 3         ; return R3 to R4
+   16 [-]: GETUPVAL  R1 U1        ; R1 := U1
+   17 [-]: SELF      R1 R1 K2     ; R2 := R1; R1 := R1["apply"]
+   18 [-]: LOADK     R3 K3        ; R3 := "vs"
+   19 [-]: CALL      R1 3 1       ;  := R1(R2 to R3)
+   20 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   21 [-]: RETURN    R1 2         ; return R1
+   22 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_20
+; Defined at line: 389
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 5
+    1 [-]: JMP       3            ; PC += 3 (goto 5)
+    2 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["port_forwarding_list"]
+    3 [-]: TEST      R1 1         ; if not R1 then goto 5 else goto 15
+    4 [-]: JMP       10           ; PC += 10 (goto 15)
+    5 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    6 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    7 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["encode"]
+    8 [-]: MOVE      R3 R0        ; R3 := R0
+    9 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   10 [-]: MOD       R2 K1 R2     ; R2 := "params invalid of vs_rule_batch_remove:%s" % R2
+   11 [-]: CALL      R1 2 1       ;  := R1(R2)
+   12 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   13 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+   14 [-]: RETURN    R1 0         ; return R1 to top
+   15 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["port_forwarding_list"]
+   16 [-]: GETGLOBAL R2 K3        ; R2 := pairs
+   17 [-]: MOVE      R3 R1        ; R3 := R1
+   18 [-]: CALL      R2 2 4       ; R2 to R4 := R2(R3)
+   19 [-]: JMP       25           ; PC += 25 (goto 45)
+   20 [-]: TEST      R6 0         ; if R6 then goto 22 else goto 35
+   21 [-]: JMP       13           ; PC += 13 (goto 35)
+   22 [-]: GETTABLE  R7 R6 K4     ; R7 := R6["port_forwarding_id"]
+   23 [-]: TEST      R7 0         ; if R7 then goto 25 else goto 35
+   24 [-]: JMP       10           ; PC += 10 (goto 35)
+   25 [-]: GETUPVAL  R7 U3        ; R7 := U3
+   26 [-]: SELF      R7 R7 K5     ; R8 := R7; R7 := R7["fwd_vs_rule_remove"]
+   27 [-]: GETTABLE  R9 R6 K4     ; R9 := R6["port_forwarding_id"]
+   28 [-]: CALL      R7 3 3       ; R7 to R8 := R7(R8 to R9)
+   29 [-]: TEST      R7 1         ; if not R7 then goto 31 else goto 45
+   30 [-]: JMP       14           ; PC += 14 (goto 45)
+   31 [-]: MOVE      R9 R7        ; R9 := R7
+   32 [-]: MOVE      R10 R8       ; R10 := R8
+   33 [-]: RETURN    R9 3         ; return R9 to R10
+   34 [-]: JMP       10           ; PC += 10 (goto 45)
+   35 [-]: GETUPVAL  R7 U0        ; R7 := U0
+   36 [-]: GETUPVAL  R8 U1        ; R8 := U1
+   37 [-]: GETTABLE  R8 R8 K2     ; R8 := R8["encode"]
+   38 [-]: MOVE      R9 R0        ; R9 := R0
+   39 [-]: CALL      R8 2 2       ; R8 := R8(R9)
+   40 [-]: MOD       R8 K1 R8     ; R8 := "params invalid of vs_rule_batch_remove:%s" % R8
+   41 [-]: CALL      R7 2 1       ;  := R7(R8)
+   42 [-]: GETUPVAL  R7 U2        ; R7 := U2
+   43 [-]: TAILCALL  R7 1 0       ; R7 to top := R7()
+   44 [-]: RETURN    R7 0         ; return R7 to top
+   45 [-]: TFORLOOP  R2 2         ; R5 to R6 := R2(R3,R4); if R5 ~= nil then R4 := R5 else goto 47
+   46 [-]: JMP       -27          ; PC += -27 (goto 20)
+   47 [-]: GETUPVAL  R2 U3        ; R2 := U3
+   48 [-]: SELF      R2 R2 K6     ; R3 := R2; R2 := R2["apply"]
+   49 [-]: LOADK     R4 K7        ; R4 := "vs"
+   50 [-]: CALL      R2 3 1       ;  := R2(R3 to R4)
+   51 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   52 [-]: RETURN    R2 2         ; return R2
+   53 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_21
+; Defined at line: 410
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: NEWTABLE  R0 0 1       ; R0 := {} (size = 0,1)
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["max_rules"]
+    3 [-]: LOADK     R3 K1        ; R3 := "pt"
+    4 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+    5 [-]: SETTABLE  R0 K0 R1     ; R0["max_rules"] := R1
+    6 [-]: RETURN    R0 2         ; return R0
+    7 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_22
+; Defined at line: 414
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: SELF      R0 R0 K0     ; R1 := R0; R0 := R0["get"]
+    2 [-]: LOADK     R2 K1        ; R2 := "pt"
+    3 [-]: TAILCALL  R0 3 0       ; R0 to top := R0(R1 to R2)
+    4 [-]: RETURN    R0 0         ; return R0 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_23
+; Defined at line: 418
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    1 [-]: MOVE      R3 R0        ; R3 := R0
+    2 [-]: CALL      R2 2 3       ; R2 to R3 := R2(R3)
+    3 [-]: TEST      R2 1         ; if not R2 then goto 5 else goto 8
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: LOADBOOL  R4 0 0       ; R4 := false
+    6 [-]: LOADK     R5 K0        ; R5 := "URL parsing failed"
+    7 [-]: RETURN    R4 3         ; return R4 to R5
+    8 [-]: GETUPVAL  R4 U1        ; R4 := U1
+    9 [-]: SELF      R4 R4 K1     ; R5 := R4; R4 := R4["operate"]
+   10 [-]: LOADK     R6 K2        ; R6 := "pt"
+   11 [-]: MOVE      R7 R1        ; R7 := R1
+   12 [-]: GETTABLE  R8 R3 K3     ; R8 := R3[Unknown_Type_Error]
+   13 [-]: GETTABLE  R9 R3 K4     ; R9 := R3[Unknown_Type_Error]
+   14 [-]: TAILCALL  R4 6 0       ; R4 to top := R4(R5 to R9)
+   15 [-]: RETURN    R4 0         ; return R4 to top
+   16 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_24
+; Defined at line: 426
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: LOADK     R3 K0        ; R3 := "insert"
+    3 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_25
+; Defined at line: 430
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: LOADK     R3 K0        ; R3 := "update"
+    3 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_26
+; Defined at line: 434
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: LOADK     R3 K0        ; R3 := "remove"
+    3 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    4 [-]: RETURN    R1 0         ; return R1 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_27
+; Defined at line: 438
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: SELF      R0 R0 K0     ; R1 := R0; R0 := R0["get"]
+    2 [-]: LOADK     R2 K1        ; R2 := "dmz"
+    3 [-]: TAILCALL  R0 3 0       ; R0 to top := R0(R1 to R2)
+    4 [-]: RETURN    R0 0         ; return R0 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_28
+; Defined at line: 442
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: NEWTABLE  R1 0 2       ; R1 := {} (size = 0,2)
+    1 [-]: SETTABLE  R1 K0 K1     ; R1["enable"] := false
+    2 [-]: SETTABLE  R1 K2 K1     ; R1["ipaddr"] := false
+    3 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    4 [-]: CALL      R2 1 2       ; R2 := R2()
+    5 [-]: GETTABLE  R3 R0 K0     ; R3 := R0["enable"]
+    6 [-]: TEST      R3 1         ; if not R3 then goto 8 else goto 9
+    7 [-]: JMP       1            ; PC += 1 (goto 9)
+    8 [-]: GETTABLE  R3 R2 K0     ; R3 := R2["enable"]
+    9 [-]: GETTABLE  R4 R0 K2     ; R4 := R0["ipaddr"]
+   10 [-]: TEST      R4 1         ; if not R4 then goto 12 else goto 13
+   11 [-]: JMP       1            ; PC += 1 (goto 13)
+   12 [-]: GETTABLE  R4 R2 K2     ; R4 := R2["ipaddr"]
+   13 [-]: TEST      R4 0         ; if R4 then goto 15 else goto 30
+   14 [-]: JMP       15           ; PC += 15 (goto 30)
+   15 [-]: EQ        1 R4 K3      ; if R4 ~= "" then goto 17 else goto 30
+   16 [-]: JMP       13           ; PC += 13 (goto 30)
+   17 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   18 [-]: GETTABLE  R5 R5 K4     ; R5 := R5["ip4addr"]
+   19 [-]: MOVE      R6 R4        ; R6 := R4
+   20 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   21 [-]: TEST      R5 1         ; if not R5 then goto 23 else goto 30
+   22 [-]: JMP       7            ; PC += 7 (goto 30)
+   23 [-]: GETUPVAL  R5 U2        ; R5 := U2
+   24 [-]: GETTABLE  R5 R5 K5     ; R5 := R5["err"]
+   25 [-]: LOADK     R6 K6        ; R6 := "Invalid ipv4 address"
+   26 [-]: CALL      R5 2 1       ;  := R5(R6)
+   27 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   28 [-]: LOADK     R6 K7        ; R6 := "URL parsing failed"
+   29 [-]: RETURN    R5 3         ; return R5 to R6
+   30 [-]: TEST      R3 0         ; if R3 then goto 32 else goto 36
+   31 [-]: JMP       4            ; PC += 4 (goto 36)
+   32 [-]: TEST      R4 0         ; if R4 then goto 34 else goto 36
+   33 [-]: JMP       2            ; PC += 2 (goto 36)
+   34 [-]: SETTABLE  R1 K0 R3     ; R1["enable"] := R3
+   35 [-]: SETTABLE  R1 K2 R4     ; R1["ipaddr"] := R4
+   36 [-]: GETUPVAL  R5 U3        ; R5 := U3
+   37 [-]: SELF      R5 R5 K8     ; R6 := R5; R5 := R5["operate"]
+   38 [-]: LOADK     R7 K9        ; R7 := "dmz"
+   39 [-]: LOADK     R8 K10       ; R8 := "write"
+   40 [-]: MOVE      R9 R1        ; R9 := R1
+   41 [-]: TAILCALL  R5 5 0       ; R5 to top := R5(R6 to R9)
+   42 [-]: RETURN    R5 0         ; return R5 to top
+   43 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_29
+; Defined at line: 464
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R0 U0        ; R0 := U0
+    1 [-]: SELF      R0 R0 K0     ; R1 := R0; R0 := R0["get"]
+    2 [-]: LOADK     R2 K1        ; R2 := "alg"
+    3 [-]: TAILCALL  R0 3 0       ; R0 to top := R0(R1 to R2)
+    4 [-]: RETURN    R0 0         ; return R0 to top
+    5 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_30
+; Defined at line: 468
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  16
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: CALL      R1 1 2       ; R1 := R1()
+    2 [-]: TEST      R1 1         ; if not R1 then goto 4 else goto 7
+    3 [-]: JMP       3            ; PC += 3 (goto 7)
+    4 [-]: LOADBOOL  R2 0 0       ; R2 := false
+    5 [-]: LOADK     R3 K0        ; R3 := "Unknown error"
+    6 [-]: RETURN    R2 3         ; return R2 to R3
+    7 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["ftp"]
+    8 [-]: TEST      R2 1         ; if not R2 then goto 10 else goto 11
+    9 [-]: JMP       1            ; PC += 1 (goto 11)
+   10 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["ftp"]
+   11 [-]: GETTABLE  R3 R0 K2     ; R3 := R0["tftp"]
+   12 [-]: TEST      R3 1         ; if not R3 then goto 14 else goto 15
+   13 [-]: JMP       1            ; PC += 1 (goto 15)
+   14 [-]: GETTABLE  R3 R1 K2     ; R3 := R1["tftp"]
+   15 [-]: GETTABLE  R4 R0 K3     ; R4 := R0["h323"]
+   16 [-]: TEST      R4 1         ; if not R4 then goto 18 else goto 19
+   17 [-]: JMP       1            ; PC += 1 (goto 19)
+   18 [-]: GETTABLE  R4 R1 K3     ; R4 := R1["h323"]
+   19 [-]: GETTABLE  R5 R0 K4     ; R5 := R0["rtsp"]
+   20 [-]: TEST      R5 1         ; if not R5 then goto 22 else goto 23
+   21 [-]: JMP       1            ; PC += 1 (goto 23)
+   22 [-]: GETTABLE  R5 R1 K4     ; R5 := R1["rtsp"]
+   23 [-]: GETTABLE  R6 R0 K5     ; R6 := R0["sip"]
+   24 [-]: TEST      R6 1         ; if not R6 then goto 26 else goto 27
+   25 [-]: JMP       1            ; PC += 1 (goto 27)
+   26 [-]: GETTABLE  R6 R1 K5     ; R6 := R1["sip"]
+   27 [-]: GETTABLE  R7 R0 K6     ; R7 := R0["pptp"]
+   28 [-]: TEST      R7 1         ; if not R7 then goto 30 else goto 31
+   29 [-]: JMP       1            ; PC += 1 (goto 31)
+   30 [-]: GETTABLE  R7 R1 K6     ; R7 := R1["pptp"]
+   31 [-]: GETTABLE  R8 R0 K7     ; R8 := R0["l2tp"]
+   32 [-]: TEST      R8 1         ; if not R8 then goto 34 else goto 35
+   33 [-]: JMP       1            ; PC += 1 (goto 35)
+   34 [-]: GETTABLE  R8 R1 K7     ; R8 := R1["l2tp"]
+   35 [-]: GETTABLE  R9 R0 K8     ; R9 := R0["ipsec"]
+   36 [-]: TEST      R9 1         ; if not R9 then goto 38 else goto 39
+   37 [-]: JMP       1            ; PC += 1 (goto 39)
+   38 [-]: GETTABLE  R9 R1 K8     ; R9 := R1["ipsec"]
+   39 [-]: NEWTABLE  R10 0 8      ; R10 := {} (size = 0,8)
+   40 [-]: SETTABLE  R10 K1 R2    ; R10["ftp"] := R2
+   41 [-]: SETTABLE  R10 K2 R3    ; R10["tftp"] := R3
+   42 [-]: SETTABLE  R10 K3 R4    ; R10["h323"] := R4
+   43 [-]: SETTABLE  R10 K4 R5    ; R10["rtsp"] := R5
+   44 [-]: SETTABLE  R10 K5 R6    ; R10["sip"] := R6
+   45 [-]: SETTABLE  R10 K6 R7    ; R10["pptp"] := R7
+   46 [-]: SETTABLE  R10 K7 R8    ; R10["l2tp"] := R8
+   47 [-]: SETTABLE  R10 K8 R9    ; R10["ipsec"] := R9
+   48 [-]: GETUPVAL  R11 U1       ; R11 := U1
+   49 [-]: SELF      R11 R11 K9   ; R12 := R11; R11 := R11["operate"]
+   50 [-]: LOADK     R13 K10      ; R13 := "alg"
+   51 [-]: LOADK     R14 K11      ; R14 := "write"
+   52 [-]: MOVE      R15 R10      ; R15 := R10
+   53 [-]: TAILCALL  R11 5 0      ; R11 to top := R11(R12 to R15)
+   54 [-]: RETURN    R11 0        ; return R11 to top
+   55 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_31
+; Defined at line: 491
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: TEST      R0 1         ; if not R0 then goto 2 else goto 3
+    1 [-]: JMP       1            ; PC += 1 (goto 3)
+    2 [-]: LOADK     R0 K0        ; R0 := "invalid args"
+    3 [-]: LOADBOOL  R1 0 0       ; R1 := false
+    4 [-]: MOVE      R2 R0        ; R2 := R0
+    5 [-]: RETURN    R1 3         ; return R1 to R2
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_32
+; Defined at line: 497
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    2 [-]: SELF      R2 R2 K0     ; R3 := R2; R2 := R2["get"]
+    3 [-]: LOADK     R4 K1        ; R4 := "alg"
+    4 [-]: CALL      R2 3 2       ; R2 := R2(R3 to R4)
+    5 [-]: GETTABLE  R3 R2 K2     ; R3 := R2["sip"]
+    6 [-]: EQ        0 R3 K3      ; if R3 == "on" then goto 8 else goto 14
+    7 [-]: JMP       6            ; PC += 6 (goto 14)
+    8 [-]: SETTABLE  R1 K4 K5     ; R1["enable"] := true
+    9 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   10 [-]: GETTABLE  R3 R3 K6     ; R3 := R3["print"]
+   11 [-]: LOADK     R4 K7        ; R4 := "sip_alg is on"
+   12 [-]: CALL      R3 2 1       ;  := R3(R4)
+   13 [-]: JMP       12           ; PC += 12 (goto 26)
+   14 [-]: GETTABLE  R3 R2 K2     ; R3 := R2["sip"]
+   15 [-]: EQ        0 R3 K8      ; if R3 == "off" then goto 17 else goto 23
+   16 [-]: JMP       6            ; PC += 6 (goto 23)
+   17 [-]: SETTABLE  R1 K4 K9     ; R1["enable"] := false
+   18 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   19 [-]: GETTABLE  R3 R3 K6     ; R3 := R3["print"]
+   20 [-]: LOADK     R4 K10       ; R4 := "sip_alg is off"
+   21 [-]: CALL      R3 2 1       ;  := R3(R4)
+   22 [-]: JMP       3            ; PC += 3 (goto 26)
+   23 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   24 [-]: TAILCALL  R3 1 0       ; R3 to top := R3()
+   25 [-]: RETURN    R3 0         ; return R3 to top
+   26 [-]: RETURN    R1 2         ; return R1
+   27 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_33
+; Defined at line: 512
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  16
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["print"]
+    2 [-]: LOADK     R2 K1        ; R2 := "set sip_alg=== begin."
+    3 [-]: CALL      R1 2 1       ;  := R1(R2)
+    4 [-]: TEST      R0 1         ; if not R0 then goto 6 else goto 9
+    5 [-]: JMP       3            ; PC += 3 (goto 9)
+    6 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    7 [-]: TAILCALL  R1 1 0       ; R1 to top := R1()
+    8 [-]: RETURN    R1 0         ; return R1 to top
+    9 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   10 [-]: SELF      R1 R1 K2     ; R2 := R1; R1 := R1["get"]
+   11 [-]: LOADK     R3 K3        ; R3 := "alg"
+   12 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+   13 [-]: GETTABLE  R2 R0 K4     ; R2 := R0["enable"]
+   14 [-]: EQ        0 R2 K5      ; if R2 == true then goto 16 else goto 22
+   15 [-]: JMP       6            ; PC += 6 (goto 22)
+   16 [-]: SETTABLE  R1 K6 K7     ; R1["sip"] := "on"
+   17 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   18 [-]: GETTABLE  R2 R2 K0     ; R2 := R2["print"]
+   19 [-]: LOADK     R3 K8        ; R3 := "sip_alg = on"
+   20 [-]: CALL      R2 2 1       ;  := R2(R3)
+   21 [-]: JMP       8            ; PC += 8 (goto 30)
+   22 [-]: GETTABLE  R2 R0 K4     ; R2 := R0["enable"]
+   23 [-]: EQ        0 R2 K9      ; if R2 == false then goto 25 else goto 30
+   24 [-]: JMP       5            ; PC += 5 (goto 30)
+   25 [-]: SETTABLE  R1 K6 K10    ; R1["sip"] := "off"
+   26 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   27 [-]: GETTABLE  R2 R2 K0     ; R2 := R2["print"]
+   28 [-]: LOADK     R3 K11       ; R3 := "sip_alg = off"
+   29 [-]: CALL      R2 2 1       ;  := R2(R3)
+   30 [-]: GETTABLE  R2 R1 K6     ; R2 := R1["sip"]
+   31 [-]: GETTABLE  R3 R1 K12    ; R3 := R1["ftp"]
+   32 [-]: GETTABLE  R4 R1 K13    ; R4 := R1["tftp"]
+   33 [-]: GETTABLE  R5 R1 K14    ; R5 := R1["h323"]
+   34 [-]: GETTABLE  R6 R1 K15    ; R6 := R1["rtsp"]
+   35 [-]: GETTABLE  R7 R1 K16    ; R7 := R1["pptp"]
+   36 [-]: GETTABLE  R8 R1 K17    ; R8 := R1["l2tp"]
+   37 [-]: GETTABLE  R9 R1 K18    ; R9 := R1["ipsec"]
+   38 [-]: NEWTABLE  R10 0 8      ; R10 := {} (size = 0,8)
+   39 [-]: SETTABLE  R10 K12 R3   ; R10["ftp"] := R3
+   40 [-]: SETTABLE  R10 K13 R4   ; R10["tftp"] := R4
+   41 [-]: SETTABLE  R10 K14 R5   ; R10["h323"] := R5
+   42 [-]: SETTABLE  R10 K15 R6   ; R10["rtsp"] := R6
+   43 [-]: SETTABLE  R10 K6 R2    ; R10["sip"] := R2
+   44 [-]: SETTABLE  R10 K16 R7   ; R10["pptp"] := R7
+   45 [-]: SETTABLE  R10 K17 R8   ; R10["l2tp"] := R8
+   46 [-]: SETTABLE  R10 K18 R9   ; R10["ipsec"] := R9
+   47 [-]: GETUPVAL  R11 U2       ; R11 := U2
+   48 [-]: SELF      R11 R11 K19  ; R12 := R11; R11 := R11["operate"]
+   49 [-]: LOADK     R13 K3       ; R13 := "alg"
+   50 [-]: LOADK     R14 K20      ; R14 := "write"
+   51 [-]: MOVE      R15 R10      ; R15 := R10
+   52 [-]: CALL      R11 5 1      ;  := R11(R12 to R15)
+   53 [-]: GETUPVAL  R11 U2       ; R11 := U2
+   54 [-]: SELF      R11 R11 K21  ; R12 := R11; R11 := R11["apply"]
+   55 [-]: LOADK     R13 K3       ; R13 := "alg"
+   56 [-]: CALL      R11 3 1      ;  := R11(R12 to R13)
+   57 [-]: GETUPVAL  R11 U0       ; R11 := U0
+   58 [-]: GETTABLE  R11 R11 K0   ; R11 := R11["print"]
+   59 [-]: LOADK     R12 K22      ; R12 := "set sip_alg seccess"
+   60 [-]: CALL      R11 2 1      ;  := R11(R12)
+   61 [-]: LOADBOOL  R11 1 0      ; R11 := true
+   62 [-]: RETURN    R11 2        ; return R11
+   63 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_34
+; Defined at line: 544
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: TAILCALL  R1 2 0       ; R1 to top := R1(R2)
+    3 [-]: RETURN    R1 0         ; return R1 to top
+    4 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_35
+; Defined at line: 548
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: TAILCALL  R1 2 0       ; R1 to top := R1(R2)
+    3 [-]: RETURN    R1 0         ; return R1 to top
+    4 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_36
+; Defined at line: 552
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["apply"]
+    2 [-]: MOVE      R3 R0        ; R3 := R0
+    3 [-]: CALL      R1 3 1       ;  := R1(R2 to R3)
+    4 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_37
+; Defined at line: 556
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := entry
+    1 [-]: NEWTABLE  R1 2 0       ; R1 := {} (size = 2,0)
+    2 [-]: LOADK     R2 K1        ; R2 := "admin"
+    3 [-]: LOADK     R3 K2        ; R3 := "nat"
+    4 [-]: SETLIST   R1 2 1       ; R1[0] to R1[1] := R2 to R3 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=1, b=2, c=1, FPF=50
+    5 [-]: GETGLOBAL R2 K3        ; R2 := call
+    6 [-]: LOADK     R3 K4        ; R3 := "_index"
+    7 [-]: CALL      R2 2 0       ; R2 to top := R2(R3)
+    8 [-]: CALL      R0 0 2       ; R0 := R0(R1 to top)
+    9 [-]: SETTABLE  R0 K5 K6     ; R0["leaf"] := true
+   10 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_38
+; Defined at line: 602
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["simple_dispatch"]
+    2 [-]: GETUPVAL  R2 U1        ; R2 := U1
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: TAILCALL  R1 3 0       ; R1 to top := R1(R2 to R3)
+    5 [-]: RETURN    R1 0         ; return R1 to top
+    6 [-]: RETURN    R0 1         ; return 
+
+

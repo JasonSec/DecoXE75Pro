@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt">
+    <item>
+        <shape>
+            <solid android:color="@color/welcome_bg_color"/>
+        </shape>
+    </item>
+    <item android:gravity="top">
+        <bitmap android:src="@mipmap/ill_welcome_top_bg"/>
+    </item>
+</layer-list>

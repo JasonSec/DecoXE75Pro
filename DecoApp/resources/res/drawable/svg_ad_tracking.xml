@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="40dp" android:width="40dp" android:viewportWidth="40" android:viewportHeight="40">
+    <path android:fillColor="@drawable/$svg_ad_tracking__0" android:pathData="M8,0L32,0A8,8 0,0 1,40 8L40,32A8,8 0,0 1,32 40L8,40A8,8 0,0 1,0 32L0,8A8,8 0,0 1,8 0z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="0"/>
+    <path android:fillColor="#ffffff" android:pathData="M8,27L10.349,27L11.393,23.64L16.038,23.64L17.091,27L19.439,27L14.985,14L12.454,14L8,27ZM13.646,16.414L13.794,16.414L15.481,21.847L11.958,21.847L13.646,16.414Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="0"/>
+    <path android:fillColor="#ffffff" android:pathData="M21.387,27L26.093,27C29.851,27 32,24.613 32,20.45L32,20.432C32,16.36 29.825,14 26.093,14L21.387,14L21.387,27ZM23.631,25.045L23.631,15.955L25.798,15.955C28.259,15.955 29.712,17.613 29.712,20.468L29.712,20.486C29.712,23.405 28.294,25.045 25.798,25.045L23.631,25.045Z" android:strokeColor="#00000000" android:strokeWidth="1" android:fillType="0"/>
+</vector>

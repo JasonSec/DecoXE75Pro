@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>SPF/ICON40*40/Smart Fridge</title>
+    <g id="SPF/ICON40*40/Smart-Fridge" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组" transform="translate(10.000000, 6.000000)" stroke="#4ACBD6">
+            <path d="M17.2727273,1 C17.7497005,1 18.1815186,1.19333159 18.4940935,1.50590647 C18.8066684,1.81848135 19,2.25029953 19,2.72727273 L19,11 L1,11 L1,2.72727273 C1,2.25029953 1.19333159,1.81848135 1.50590647,1.50590647 C1.81848135,1.19333159 2.25029953,1 2.72727273,1 L17.2727273,1 Z" id="矩形" stroke-width="2"></path>
+            <rect id="矩形" fill="#4ACBD6" x="4.5" y="4.5" width="1" height="2"></rect>
+            <path d="M19,14 L19,25.2727273 C19,25.7497005 18.8066684,26.1815186 18.4940935,26.4940935 C18.1815186,26.8066684 17.7497005,27 17.2727273,27 L2.72727273,27 C2.25029953,27 1.81848135,26.8066684 1.50590647,26.4940935 C1.19333159,26.1815186 1,25.7497005 1,25.2727273 L1,14 L19,14 Z" id="矩形备份" stroke-width="2"></path>
+            <rect id="矩形备份-3" stroke-width="0.909090909" fill="#4ACBD6" x="12.4545455" y="26.4545455" width="3.09090909" height="2.09090909"></rect>
+            <rect id="矩形备份-4" stroke-width="0.909090909" fill="#4ACBD6" x="4.45454545" y="26.4545455" width="3.09090909" height="2.09090909"></rect>
+            <rect id="矩形备份-5" fill="#4ACBD6" x="4.5" y="17.5" width="1" height="4"></rect>
+        </g>
+    </g>
+</svg>

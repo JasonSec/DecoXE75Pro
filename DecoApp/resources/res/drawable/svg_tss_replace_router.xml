@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:aapt="http://schemas.android.com/aapt" android:height="72dp" android:width="72dp" android:viewportWidth="72" android:viewportHeight="72">
+    <path android:fillColor="@drawable/$svg_tss_replace_router__0" android:pathData="M63.558,36.961C64.149,36.565 64.149,35.694 63.558,35.298L51.409,27.17C50.744,26.726 49.853,27.202 49.853,28.002V32.13H8V40.13H49.853V44.257C49.853,45.057 50.744,45.533 51.409,45.089L63.558,36.961Z" android:fillType="1"/>
+</vector>

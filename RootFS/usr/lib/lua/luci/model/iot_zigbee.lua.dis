@@ -1,0 +1,2247 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./luci/model/iot_zigbee.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  52
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := module
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.model.iot_zigbee"
+    2 [-]: GETGLOBAL R2 K2        ; R2 := package
+    3 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["seeall"]
+    4 [-]: CALL      R0 3 1       ;  := R0(R1 to R2)
+    5 [-]: GETGLOBAL R0 K4        ; R0 := require
+    6 [-]: LOADK     R1 K5        ; R1 := "nixio"
+    7 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    8 [-]: GETGLOBAL R1 K4        ; R1 := require
+    9 [-]: LOADK     R2 K6        ; R2 := "luci.model.uci"
+   10 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+   11 [-]: GETGLOBAL R2 K4        ; R2 := require
+   12 [-]: LOADK     R3 K7        ; R3 := "luci.util"
+   13 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   14 [-]: GETGLOBAL R3 K4        ; R3 := require
+   15 [-]: LOADK     R4 K8        ; R4 := "luci.sys"
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: GETGLOBAL R4 K4        ; R4 := require
+   18 [-]: LOADK     R5 K9        ; R5 := "luci.tools.debug"
+   19 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   20 [-]: GETGLOBAL R5 K4        ; R5 := require
+   21 [-]: LOADK     R6 K10       ; R6 := "luci.json"
+   22 [-]: CALL      R5 2 2       ; R5 := R5(R6)
+   23 [-]: GETTABLE  R6 R1 K11    ; R6 := R1["cursor"]
+   24 [-]: CALL      R6 1 2       ; R6 := R6()
+   25 [-]: GETTABLE  R7 R0 K12    ; R7 := R0["fs"]
+   26 [-]: CLOSURE   R8 0         ; R8 := closure(Function #0_0)
+   27 [-]: MOVE      R0 R4        ; R0 := R4
+   28 [-]: SETGLOBAL R8 K13       ; _print_tbl := R8
+   29 [-]: CLOSURE   R8 1         ; R8 := closure(Function #0_1)
+   30 [-]: MOVE      R0 R4        ; R0 := R4
+   31 [-]: MOVE      R0 R7        ; R0 := R7
+   32 [-]: MOVE      R0 R3        ; R0 := R3
+   33 [-]: MOVE      R0 R6        ; R0 := R6
+   34 [-]: CLOSURE   R9 2         ; R9 := closure(Function #0_2)
+   35 [-]: MOVE      R0 R4        ; R0 := R4
+   36 [-]: MOVE      R0 R6        ; R0 := R6
+   37 [-]: CLOSURE   R10 3        ; R10 := closure(Function #0_3)
+   38 [-]: MOVE      R0 R4        ; R0 := R4
+   39 [-]: MOVE      R0 R8        ; R0 := R8
+   40 [-]: CLOSURE   R11 4        ; R11 := closure(Function #0_4)
+   41 [-]: MOVE      R0 R4        ; R0 := R4
+   42 [-]: MOVE      R0 R9        ; R0 := R9
+   43 [-]: CLOSURE   R12 5        ; R12 := closure(Function #0_5)
+   44 [-]: MOVE      R0 R6        ; R0 := R6
+   45 [-]: MOVE      R0 R4        ; R0 := R4
+   46 [-]: CLOSURE   R13 6        ; R13 := closure(Function #0_6)
+   47 [-]: MOVE      R0 R4        ; R0 := R4
+   48 [-]: MOVE      R0 R12       ; R0 := R12
+   49 [-]: CLOSURE   R14 7        ; R14 := closure(Function #0_7)
+   50 [-]: MOVE      R0 R4        ; R0 := R4
+   51 [-]: MOVE      R0 R6        ; R0 := R6
+   52 [-]: CLOSURE   R15 8        ; R15 := closure(Function #0_8)
+   53 [-]: MOVE      R0 R6        ; R0 := R6
+   54 [-]: CLOSURE   R16 9        ; R16 := closure(Function #0_9)
+   55 [-]: MOVE      R0 R4        ; R0 := R4
+   56 [-]: MOVE      R0 R9        ; R0 := R9
+   57 [-]: NEWTABLE  R17 0 6      ; R17 := {} (size = 0,6)
+   58 [-]: SETTABLE  R17 K14 K15  ; R17["INT"] := Unknown_Type_Error
+   59 [-]: SETTABLE  R17 K16 K17  ; R17["DOUBLE"] := Unknown_Type_Error
+   60 [-]: SETTABLE  R17 K18 K19  ; R17["STRING"] := Unknown_Type_Error
+   61 [-]: SETTABLE  R17 K20 K21  ; R17["BOOL"] := Unknown_Type_Error
+   62 [-]: SETTABLE  R17 K22 K23  ; R17["BASE64"] := Unknown_Type_Error
+   63 [-]: SETTABLE  R17 K24 K25  ; R17["ARRAY"] := Unknown_Type_Error
+   64 [-]: NEWTABLE  R18 0 2      ; R18 := {} (size = 0,2)
+   65 [-]: SETTABLE  R18 K26 K15  ; R18["FIXED"] := Unknown_Type_Error
+   66 [-]: SETTABLE  R18 K27 K17  ; R18["DETAIL"] := Unknown_Type_Error
+   67 [-]: NEWTABLE  R19 0 4      ; R19 := {} (size = 0,4)
+   68 [-]: NEWTABLE  R20 0 6      ; R20 := {} (size = 0,6)
+   69 [-]: SETTABLE  R20 K30 K31  ; R20["scan"] := nil
+   70 [-]: SETTABLE  R20 K32 R10  ; R20["add"] := R10
+   71 [-]: SETTABLE  R20 K33 R11  ; R20["update"] := R11
+   72 [-]: SETTABLE  R20 K34 R13  ; R20["delete"] := R13
+   73 [-]: SETTABLE  R20 K35 R14  ; R20["get"] := R14
+   74 [-]: SETTABLE  R20 K36 R15  ; R20["getlist"] := R15
+   75 [-]: SETTABLE  R19 K29 R20  ; R19["iotdevice"] := R20
+   76 [-]: NEWTABLE  R20 0 0      ; R20 := {} (size = 0,0)
+   77 [-]: SETTABLE  R19 K37 R20  ; R19["iotprofile"] := R20
+   78 [-]: NEWTABLE  R20 0 1      ; R20 := {} (size = 0,1)
+   79 [-]: SETTABLE  R20 K39 R16  ; R20["set"] := R16
+   80 [-]: SETTABLE  R19 K38 R20  ; R19["iotspace"] := R20
+   81 [-]: NEWTABLE  R20 0 0      ; R20 := {} (size = 0,0)
+   82 [-]: SETTABLE  R19 K40 R20  ; R19["iotowner"] := R20
+   83 [-]: SETGLOBAL R19 K28      ; iot_zigbee_updateFlashCfg := R19
+   84 [-]: CLOSURE   R19 10       ; R19 := closure(Function #0_10)
+   85 [-]: MOVE      R0 R6        ; R0 := R6
+   86 [-]: MOVE      R0 R4        ; R0 := R4
+   87 [-]: CLOSURE   R20 11       ; R20 := closure(Function #0_11)
+   88 [-]: MOVE      R0 R6        ; R0 := R6
+   89 [-]: MOVE      R0 R4        ; R0 := R4
+   90 [-]: CLOSURE   R21 12       ; R21 := closure(Function #0_12)
+   91 [-]: MOVE      R0 R6        ; R0 := R6
+   92 [-]: MOVE      R0 R4        ; R0 := R4
+   93 [-]: CLOSURE   R22 13       ; R22 := closure(Function #0_13)
+   94 [-]: MOVE      R0 R6        ; R0 := R6
+   95 [-]: MOVE      R0 R4        ; R0 := R4
+   96 [-]: CLOSURE   R23 14       ; R23 := closure(Function #0_14)
+   97 [-]: MOVE      R0 R6        ; R0 := R6
+   98 [-]: MOVE      R0 R4        ; R0 := R4
+   99 [-]: NEWTABLE  R24 0 5      ; R24 := {} (size = 0,5)
+  100 [-]: SETTABLE  R24 K42 R19  ; R24["light"] := R19
+  101 [-]: SETTABLE  R24 K43 R20  ; R24["switch"] := R20
+  102 [-]: SETTABLE  R24 K44 R21  ; R24["sensor"] := R21
+  103 [-]: SETTABLE  R24 K45 R22  ; R24["lock"] := R22
+  104 [-]: SETTABLE  R24 K46 R23  ; R24["occupancyTag"] := R23
+  105 [-]: SETGLOBAL R24 K41      ; iot_zigbee_getCategoryCount := R24
+  106 [-]: CLOSURE   R24 15       ; R24 := closure(Function #0_15)
+  107 [-]: SETGLOBAL R24 K47      ; zigbee_getTotalCount := R24
+  108 [-]: NEWTABLE  R24 0 6      ; R24 := {} (size = 0,6)
+  109 [-]: NEWTABLE  R25 13 0     ; R25 := {} (size = 13,0)
+  110 [-]: NEWTABLE  R26 0 3      ; R26 := {} (size = 0,3)
+  111 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  112 [-]: LOADK     R28 K50      ; R28 := "is_on"
+  113 [-]: GETTABLE  R29 R17 K20  ; R29 := R17["BOOL"]
+  114 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+  115 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  116 [-]: SETTABLE  R26 K49 R27  ; R26["tmpKeyAttr"] := R27
+  117 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  118 [-]: LOADK     R28 K52      ; R28 := "on"
+  119 [-]: GETTABLE  R29 R17 K20  ; R29 := R17["BOOL"]
+  120 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+  121 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  122 [-]: SETTABLE  R26 K51 R27  ; R26["iotKeyAttr"] := R27
+  123 [-]: NEWTABLE  R27 0 0      ; R27 := {} (size = 0,0)
+  124 [-]: SETTABLE  R26 K53 R27  ; R26["valMap"] := R27
+  125 [-]: NEWTABLE  R27 0 3      ; R27 := {} (size = 0,3)
+  126 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  127 [-]: LOADK     R29 K54      ; R29 := "diming_degree"
+  128 [-]: GETTABLE  R30 R17 K14  ; R30 := R17["INT"]
+  129 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+  130 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  131 [-]: SETTABLE  R27 K49 R28  ; R27["tmpKeyAttr"] := R28
+  132 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  133 [-]: LOADK     R29 K55      ; R29 := "bri"
+  134 [-]: GETTABLE  R30 R17 K14  ; R30 := R17["INT"]
+  135 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+  136 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  137 [-]: SETTABLE  R27 K51 R28  ; R27["iotKeyAttr"] := R28
+  138 [-]: NEWTABLE  R28 0 0      ; R28 := {} (size = 0,0)
+  139 [-]: SETTABLE  R27 K53 R28  ; R27["valMap"] := R28
+  140 [-]: NEWTABLE  R28 0 3      ; R28 := {} (size = 0,3)
+  141 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  142 [-]: LOADK     R30 K56      ; R30 := "color_temperature"
+  143 [-]: GETTABLE  R31 R17 K14  ; R31 := R17["INT"]
+  144 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+  145 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  146 [-]: SETTABLE  R28 K49 R29  ; R28["tmpKeyAttr"] := R29
+  147 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  148 [-]: LOADK     R30 K57      ; R30 := "ct"
+  149 [-]: GETTABLE  R31 R17 K14  ; R31 := R17["INT"]
+  150 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+  151 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  152 [-]: SETTABLE  R28 K51 R29  ; R28["iotKeyAttr"] := R29
+  153 [-]: NEWTABLE  R29 0 0      ; R29 := {} (size = 0,0)
+  154 [-]: SETTABLE  R28 K53 R29  ; R28["valMap"] := R29
+  155 [-]: NEWTABLE  R29 0 3      ; R29 := {} (size = 0,3)
+  156 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  157 [-]: LOADK     R31 K58      ; R31 := "color_temp_min"
+  158 [-]: GETTABLE  R32 R17 K14  ; R32 := R17["INT"]
+  159 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+  160 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  161 [-]: SETTABLE  R29 K49 R30  ; R29["tmpKeyAttr"] := R30
+  162 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  163 [-]: LOADK     R31 K59      ; R31 := "ctMin"
+  164 [-]: GETTABLE  R32 R17 K14  ; R32 := R17["INT"]
+  165 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+  166 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  167 [-]: SETTABLE  R29 K51 R30  ; R29["iotKeyAttr"] := R30
+  168 [-]: NEWTABLE  R30 0 0      ; R30 := {} (size = 0,0)
+  169 [-]: SETTABLE  R29 K53 R30  ; R29["valMap"] := R30
+  170 [-]: NEWTABLE  R30 0 3      ; R30 := {} (size = 0,3)
+  171 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  172 [-]: LOADK     R32 K60      ; R32 := "color_temp_max"
+  173 [-]: GETTABLE  R33 R17 K14  ; R33 := R17["INT"]
+  174 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+  175 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  176 [-]: SETTABLE  R30 K49 R31  ; R30["tmpKeyAttr"] := R31
+  177 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  178 [-]: LOADK     R32 K61      ; R32 := "ctMax"
+  179 [-]: GETTABLE  R33 R17 K14  ; R33 := R17["INT"]
+  180 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+  181 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  182 [-]: SETTABLE  R30 K51 R31  ; R30["iotKeyAttr"] := R31
+  183 [-]: NEWTABLE  R31 0 0      ; R31 := {} (size = 0,0)
+  184 [-]: SETTABLE  R30 K53 R31  ; R30["valMap"] := R31
+  185 [-]: NEWTABLE  R31 0 3      ; R31 := {} (size = 0,3)
+  186 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  187 [-]: LOADK     R33 K62      ; R33 := "color"
+  188 [-]: GETTABLE  R34 R17 K14  ; R34 := R17["INT"]
+  189 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+  190 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  191 [-]: SETTABLE  R31 K49 R32  ; R31["tmpKeyAttr"] := R32
+  192 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  193 [-]: LOADK     R33 K63      ; R33 := "rgb"
+  194 [-]: GETTABLE  R34 R17 K14  ; R34 := R17["INT"]
+  195 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+  196 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  197 [-]: SETTABLE  R31 K51 R32  ; R31["iotKeyAttr"] := R32
+  198 [-]: NEWTABLE  R32 0 0      ; R32 := {} (size = 0,0)
+  199 [-]: SETTABLE  R31 K53 R32  ; R31["valMap"] := R32
+  200 [-]: NEWTABLE  R32 0 3      ; R32 := {} (size = 0,3)
+  201 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  202 [-]: LOADK     R34 K64      ; R34 := "color_mode"
+  203 [-]: GETTABLE  R35 R17 K18  ; R35 := R17["STRING"]
+  204 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+  205 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  206 [-]: SETTABLE  R32 K49 R33  ; R32["tmpKeyAttr"] := R33
+  207 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  208 [-]: LOADK     R34 K65      ; R34 := "colorMode"
+  209 [-]: GETTABLE  R35 R17 K18  ; R35 := R17["STRING"]
+  210 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+  211 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  212 [-]: SETTABLE  R32 K51 R33  ; R32["iotKeyAttr"] := R33
+  213 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  214 [-]: SETTABLE  R32 K53 R33  ; R32["valMap"] := R33
+  215 [-]: NEWTABLE  R33 0 3      ; R33 := {} (size = 0,3)
+  216 [-]: NEWTABLE  R34 3 0      ; R34 := {} (size = 3,0)
+  217 [-]: LOADK     R35 K66      ; R35 := "end_pt_list"
+  218 [-]: GETTABLE  R36 R17 K18  ; R36 := R17["STRING"]
+  219 [-]: GETTABLE  R37 R18 K27  ; R37 := R18["DETAIL"]
+  220 [-]: SETLIST   R34 3 1      ; R34[0] to R34[2] := R35 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=3, c=1, FPF=50
+  221 [-]: SETTABLE  R33 K49 R34  ; R33["tmpKeyAttr"] := R34
+  222 [-]: NEWTABLE  R34 3 0      ; R34 := {} (size = 3,0)
+  223 [-]: LOADK     R35 K67      ; R35 := "endptList"
+  224 [-]: GETTABLE  R36 R17 K18  ; R36 := R17["STRING"]
+  225 [-]: GETTABLE  R37 R18 K27  ; R37 := R18["DETAIL"]
+  226 [-]: SETLIST   R34 3 1      ; R34[0] to R34[2] := R35 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=3, c=1, FPF=50
+  227 [-]: SETTABLE  R33 K51 R34  ; R33["iotKeyAttr"] := R34
+  228 [-]: NEWTABLE  R34 0 0      ; R34 := {} (size = 0,0)
+  229 [-]: SETTABLE  R33 K53 R34  ; R33["valMap"] := R34
+  230 [-]: NEWTABLE  R34 0 3      ; R34 := {} (size = 0,3)
+  231 [-]: NEWTABLE  R35 3 0      ; R35 := {} (size = 3,0)
+  232 [-]: LOADK     R36 K68      ; R36 := "profile_list"
+  233 [-]: GETTABLE  R37 R17 K18  ; R37 := R17["STRING"]
+  234 [-]: GETTABLE  R38 R18 K27  ; R38 := R18["DETAIL"]
+  235 [-]: SETLIST   R35 3 1      ; R35[0] to R35[2] := R36 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=3, c=1, FPF=50
+  236 [-]: SETTABLE  R34 K49 R35  ; R34["tmpKeyAttr"] := R35
+  237 [-]: NEWTABLE  R35 3 0      ; R35 := {} (size = 3,0)
+  238 [-]: LOADK     R36 K69      ; R36 := "profileList"
+  239 [-]: GETTABLE  R37 R17 K18  ; R37 := R17["STRING"]
+  240 [-]: GETTABLE  R38 R18 K27  ; R38 := R18["DETAIL"]
+  241 [-]: SETLIST   R35 3 1      ; R35[0] to R35[2] := R36 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=3, c=1, FPF=50
+  242 [-]: SETTABLE  R34 K51 R35  ; R34["iotKeyAttr"] := R35
+  243 [-]: NEWTABLE  R35 0 0      ; R35 := {} (size = 0,0)
+  244 [-]: SETTABLE  R34 K53 R35  ; R34["valMap"] := R35
+  245 [-]: NEWTABLE  R35 0 3      ; R35 := {} (size = 0,3)
+  246 [-]: NEWTABLE  R36 3 0      ; R36 := {} (size = 3,0)
+  247 [-]: LOADK     R37 K70      ; R37 := "dev_id_list"
+  248 [-]: GETTABLE  R38 R17 K18  ; R38 := R17["STRING"]
+  249 [-]: GETTABLE  R39 R18 K27  ; R39 := R18["DETAIL"]
+  250 [-]: SETLIST   R36 3 1      ; R36[0] to R36[2] := R37 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=3, c=1, FPF=50
+  251 [-]: SETTABLE  R35 K49 R36  ; R35["tmpKeyAttr"] := R36
+  252 [-]: NEWTABLE  R36 3 0      ; R36 := {} (size = 3,0)
+  253 [-]: LOADK     R37 K71      ; R37 := "devIdList"
+  254 [-]: GETTABLE  R38 R17 K18  ; R38 := R17["STRING"]
+  255 [-]: GETTABLE  R39 R18 K27  ; R39 := R18["DETAIL"]
+  256 [-]: SETLIST   R36 3 1      ; R36[0] to R36[2] := R37 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=3, c=1, FPF=50
+  257 [-]: SETTABLE  R35 K51 R36  ; R35["iotKeyAttr"] := R36
+  258 [-]: NEWTABLE  R36 0 0      ; R36 := {} (size = 0,0)
+  259 [-]: SETTABLE  R35 K53 R36  ; R35["valMap"] := R36
+  260 [-]: NEWTABLE  R36 0 3      ; R36 := {} (size = 0,3)
+  261 [-]: NEWTABLE  R37 3 0      ; R37 := {} (size = 3,0)
+  262 [-]: LOADK     R38 K72      ; R38 := "cluster_list"
+  263 [-]: GETTABLE  R39 R17 K18  ; R39 := R17["STRING"]
+  264 [-]: GETTABLE  R40 R18 K27  ; R40 := R18["DETAIL"]
+  265 [-]: SETLIST   R37 3 1      ; R37[0] to R37[2] := R38 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=3, c=1, FPF=50
+  266 [-]: SETTABLE  R36 K49 R37  ; R36["tmpKeyAttr"] := R37
+  267 [-]: NEWTABLE  R37 3 0      ; R37 := {} (size = 3,0)
+  268 [-]: LOADK     R38 K73      ; R38 := "clusterList"
+  269 [-]: GETTABLE  R39 R17 K18  ; R39 := R17["STRING"]
+  270 [-]: GETTABLE  R40 R18 K27  ; R40 := R18["DETAIL"]
+  271 [-]: SETLIST   R37 3 1      ; R37[0] to R37[2] := R38 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=3, c=1, FPF=50
+  272 [-]: SETTABLE  R36 K51 R37  ; R36["iotKeyAttr"] := R37
+  273 [-]: NEWTABLE  R37 0 0      ; R37 := {} (size = 0,0)
+  274 [-]: SETTABLE  R36 K53 R37  ; R36["valMap"] := R37
+  275 [-]: NEWTABLE  R37 0 3      ; R37 := {} (size = 0,3)
+  276 [-]: NEWTABLE  R38 3 0      ; R38 := {} (size = 3,0)
+  277 [-]: LOADK     R39 K74      ; R39 := "cluster_num_list"
+  278 [-]: GETTABLE  R40 R17 K18  ; R40 := R17["STRING"]
+  279 [-]: GETTABLE  R41 R18 K27  ; R41 := R18["DETAIL"]
+  280 [-]: SETLIST   R38 3 1      ; R38[0] to R38[2] := R39 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=3, c=1, FPF=50
+  281 [-]: SETTABLE  R37 K49 R38  ; R37["tmpKeyAttr"] := R38
+  282 [-]: NEWTABLE  R38 3 0      ; R38 := {} (size = 3,0)
+  283 [-]: LOADK     R39 K75      ; R39 := "clusterNumList"
+  284 [-]: GETTABLE  R40 R17 K18  ; R40 := R17["STRING"]
+  285 [-]: GETTABLE  R41 R18 K27  ; R41 := R18["DETAIL"]
+  286 [-]: SETLIST   R38 3 1      ; R38[0] to R38[2] := R39 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=3, c=1, FPF=50
+  287 [-]: SETTABLE  R37 K51 R38  ; R37["iotKeyAttr"] := R38
+  288 [-]: NEWTABLE  R38 0 0      ; R38 := {} (size = 0,0)
+  289 [-]: SETTABLE  R37 K53 R38  ; R37["valMap"] := R38
+  290 [-]: NEWTABLE  R38 0 3      ; R38 := {} (size = 0,3)
+  291 [-]: NEWTABLE  R39 3 0      ; R39 := {} (size = 3,0)
+  292 [-]: LOADK     R40 K76      ; R40 := "nwk_id"
+  293 [-]: GETTABLE  R41 R17 K14  ; R41 := R17["INT"]
+  294 [-]: GETTABLE  R42 R18 K27  ; R42 := R18["DETAIL"]
+  295 [-]: SETLIST   R39 3 1      ; R39[0] to R39[2] := R40 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=3, c=1, FPF=50
+  296 [-]: SETTABLE  R38 K49 R39  ; R38["tmpKeyAttr"] := R39
+  297 [-]: NEWTABLE  R39 3 0      ; R39 := {} (size = 3,0)
+  298 [-]: LOADK     R40 K77      ; R40 := "nwkId"
+  299 [-]: GETTABLE  R41 R17 K14  ; R41 := R17["INT"]
+  300 [-]: GETTABLE  R42 R18 K27  ; R42 := R18["DETAIL"]
+  301 [-]: SETLIST   R39 3 1      ; R39[0] to R39[2] := R40 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=3, c=1, FPF=50
+  302 [-]: SETTABLE  R38 K51 R39  ; R38["iotKeyAttr"] := R39
+  303 [-]: NEWTABLE  R39 0 0      ; R39 := {} (size = 0,0)
+  304 [-]: SETTABLE  R38 K53 R39  ; R38["valMap"] := R39
+  305 [-]: SETLIST   R25 13 1     ; R25[0] to R25[12] := R26 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=13, c=1, FPF=50
+  306 [-]: SETTABLE  R24 K42 R25  ; R24["light"] := R25
+  307 [-]: NEWTABLE  R25 8 0      ; R25 := {} (size = 8,0)
+  308 [-]: NEWTABLE  R26 0 3      ; R26 := {} (size = 0,3)
+  309 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  310 [-]: LOADK     R28 K50      ; R28 := "is_on"
+  311 [-]: GETTABLE  R29 R17 K20  ; R29 := R17["BOOL"]
+  312 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+  313 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  314 [-]: SETTABLE  R26 K49 R27  ; R26["tmpKeyAttr"] := R27
+  315 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  316 [-]: LOADK     R28 K52      ; R28 := "on"
+  317 [-]: GETTABLE  R29 R17 K20  ; R29 := R17["BOOL"]
+  318 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+  319 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  320 [-]: SETTABLE  R26 K51 R27  ; R26["iotKeyAttr"] := R27
+  321 [-]: NEWTABLE  R27 0 0      ; R27 := {} (size = 0,0)
+  322 [-]: SETTABLE  R26 K53 R27  ; R26["valMap"] := R27
+  323 [-]: NEWTABLE  R27 0 3      ; R27 := {} (size = 0,3)
+  324 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  325 [-]: LOADK     R29 K78      ; R29 := "power_level"
+  326 [-]: GETTABLE  R30 R17 K14  ; R30 := R17["INT"]
+  327 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+  328 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  329 [-]: SETTABLE  R27 K49 R28  ; R27["tmpKeyAttr"] := R28
+  330 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  331 [-]: LOADK     R29 K79      ; R29 := "swPower"
+  332 [-]: GETTABLE  R30 R17 K14  ; R30 := R17["INT"]
+  333 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+  334 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  335 [-]: SETTABLE  R27 K51 R28  ; R27["iotKeyAttr"] := R28
+  336 [-]: NEWTABLE  R28 0 0      ; R28 := {} (size = 0,0)
+  337 [-]: SETTABLE  R27 K53 R28  ; R27["valMap"] := R28
+  338 [-]: NEWTABLE  R28 0 3      ; R28 := {} (size = 0,3)
+  339 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  340 [-]: LOADK     R30 K66      ; R30 := "end_pt_list"
+  341 [-]: GETTABLE  R31 R17 K18  ; R31 := R17["STRING"]
+  342 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+  343 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  344 [-]: SETTABLE  R28 K49 R29  ; R28["tmpKeyAttr"] := R29
+  345 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  346 [-]: LOADK     R30 K67      ; R30 := "endptList"
+  347 [-]: GETTABLE  R31 R17 K18  ; R31 := R17["STRING"]
+  348 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+  349 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  350 [-]: SETTABLE  R28 K51 R29  ; R28["iotKeyAttr"] := R29
+  351 [-]: NEWTABLE  R29 0 0      ; R29 := {} (size = 0,0)
+  352 [-]: SETTABLE  R28 K53 R29  ; R28["valMap"] := R29
+  353 [-]: NEWTABLE  R29 0 3      ; R29 := {} (size = 0,3)
+  354 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  355 [-]: LOADK     R31 K68      ; R31 := "profile_list"
+  356 [-]: GETTABLE  R32 R17 K18  ; R32 := R17["STRING"]
+  357 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+  358 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  359 [-]: SETTABLE  R29 K49 R30  ; R29["tmpKeyAttr"] := R30
+  360 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  361 [-]: LOADK     R31 K69      ; R31 := "profileList"
+  362 [-]: GETTABLE  R32 R17 K18  ; R32 := R17["STRING"]
+  363 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+  364 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  365 [-]: SETTABLE  R29 K51 R30  ; R29["iotKeyAttr"] := R30
+  366 [-]: NEWTABLE  R30 0 0      ; R30 := {} (size = 0,0)
+  367 [-]: SETTABLE  R29 K53 R30  ; R29["valMap"] := R30
+  368 [-]: NEWTABLE  R30 0 3      ; R30 := {} (size = 0,3)
+  369 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  370 [-]: LOADK     R32 K70      ; R32 := "dev_id_list"
+  371 [-]: GETTABLE  R33 R17 K18  ; R33 := R17["STRING"]
+  372 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+  373 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  374 [-]: SETTABLE  R30 K49 R31  ; R30["tmpKeyAttr"] := R31
+  375 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  376 [-]: LOADK     R32 K71      ; R32 := "devIdList"
+  377 [-]: GETTABLE  R33 R17 K18  ; R33 := R17["STRING"]
+  378 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+  379 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  380 [-]: SETTABLE  R30 K51 R31  ; R30["iotKeyAttr"] := R31
+  381 [-]: NEWTABLE  R31 0 0      ; R31 := {} (size = 0,0)
+  382 [-]: SETTABLE  R30 K53 R31  ; R30["valMap"] := R31
+  383 [-]: NEWTABLE  R31 0 3      ; R31 := {} (size = 0,3)
+  384 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  385 [-]: LOADK     R33 K72      ; R33 := "cluster_list"
+  386 [-]: GETTABLE  R34 R17 K18  ; R34 := R17["STRING"]
+  387 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+  388 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  389 [-]: SETTABLE  R31 K49 R32  ; R31["tmpKeyAttr"] := R32
+  390 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  391 [-]: LOADK     R33 K73      ; R33 := "clusterList"
+  392 [-]: GETTABLE  R34 R17 K18  ; R34 := R17["STRING"]
+  393 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+  394 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  395 [-]: SETTABLE  R31 K51 R32  ; R31["iotKeyAttr"] := R32
+  396 [-]: NEWTABLE  R32 0 0      ; R32 := {} (size = 0,0)
+  397 [-]: SETTABLE  R31 K53 R32  ; R31["valMap"] := R32
+  398 [-]: NEWTABLE  R32 0 3      ; R32 := {} (size = 0,3)
+  399 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  400 [-]: LOADK     R34 K74      ; R34 := "cluster_num_list"
+  401 [-]: GETTABLE  R35 R17 K18  ; R35 := R17["STRING"]
+  402 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+  403 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  404 [-]: SETTABLE  R32 K49 R33  ; R32["tmpKeyAttr"] := R33
+  405 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  406 [-]: LOADK     R34 K75      ; R34 := "clusterNumList"
+  407 [-]: GETTABLE  R35 R17 K18  ; R35 := R17["STRING"]
+  408 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+  409 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  410 [-]: SETTABLE  R32 K51 R33  ; R32["iotKeyAttr"] := R33
+  411 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  412 [-]: SETTABLE  R32 K53 R33  ; R32["valMap"] := R33
+  413 [-]: NEWTABLE  R33 0 3      ; R33 := {} (size = 0,3)
+  414 [-]: NEWTABLE  R34 3 0      ; R34 := {} (size = 3,0)
+  415 [-]: LOADK     R35 K76      ; R35 := "nwk_id"
+  416 [-]: GETTABLE  R36 R17 K14  ; R36 := R17["INT"]
+  417 [-]: GETTABLE  R37 R18 K27  ; R37 := R18["DETAIL"]
+  418 [-]: SETLIST   R34 3 1      ; R34[0] to R34[2] := R35 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=3, c=1, FPF=50
+  419 [-]: SETTABLE  R33 K49 R34  ; R33["tmpKeyAttr"] := R34
+  420 [-]: NEWTABLE  R34 3 0      ; R34 := {} (size = 3,0)
+  421 [-]: LOADK     R35 K77      ; R35 := "nwkId"
+  422 [-]: GETTABLE  R36 R17 K14  ; R36 := R17["INT"]
+  423 [-]: GETTABLE  R37 R18 K27  ; R37 := R18["DETAIL"]
+  424 [-]: SETLIST   R34 3 1      ; R34[0] to R34[2] := R35 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=3, c=1, FPF=50
+  425 [-]: SETTABLE  R33 K51 R34  ; R33["iotKeyAttr"] := R34
+  426 [-]: NEWTABLE  R34 0 0      ; R34 := {} (size = 0,0)
+  427 [-]: SETTABLE  R33 K53 R34  ; R33["valMap"] := R34
+  428 [-]: SETLIST   R25 8 1      ; R25[0] to R25[7] := R26 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=8, c=1, FPF=50
+  429 [-]: SETTABLE  R24 K43 R25  ; R24["switch"] := R25
+  430 [-]: NEWTABLE  R25 19 0     ; R25 := {} (size = 19,0)
+  431 [-]: NEWTABLE  R26 0 3      ; R26 := {} (size = 0,3)
+  432 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  433 [-]: LOADK     R28 K80      ; R28 := "alarm"
+  434 [-]: GETTABLE  R29 R17 K18  ; R29 := R17["STRING"]
+  435 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+  436 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  437 [-]: SETTABLE  R26 K49 R27  ; R26["tmpKeyAttr"] := R27
+  438 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  439 [-]: LOADK     R28 K80      ; R28 := "alarm"
+  440 [-]: GETTABLE  R29 R17 K18  ; R29 := R17["STRING"]
+  441 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+  442 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  443 [-]: SETTABLE  R26 K51 R27  ; R26["iotKeyAttr"] := R27
+  444 [-]: NEWTABLE  R27 0 0      ; R27 := {} (size = 0,0)
+  445 [-]: SETTABLE  R26 K53 R27  ; R26["valMap"] := R27
+  446 [-]: NEWTABLE  R27 0 3      ; R27 := {} (size = 0,3)
+  447 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  448 [-]: LOADK     R29 K81      ; R29 := "presence"
+  449 [-]: GETTABLE  R30 R17 K18  ; R30 := R17["STRING"]
+  450 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+  451 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  452 [-]: SETTABLE  R27 K49 R28  ; R27["tmpKeyAttr"] := R28
+  453 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  454 [-]: LOADK     R29 K81      ; R29 := "presence"
+  455 [-]: GETTABLE  R30 R17 K18  ; R30 := R17["STRING"]
+  456 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+  457 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  458 [-]: SETTABLE  R27 K51 R28  ; R27["iotKeyAttr"] := R28
+  459 [-]: NEWTABLE  R28 0 0      ; R28 := {} (size = 0,0)
+  460 [-]: SETTABLE  R27 K53 R28  ; R27["valMap"] := R28
+  461 [-]: NEWTABLE  R28 0 3      ; R28 := {} (size = 0,3)
+  462 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  463 [-]: LOADK     R30 K82      ; R30 := "open"
+  464 [-]: GETTABLE  R31 R17 K18  ; R31 := R17["STRING"]
+  465 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+  466 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  467 [-]: SETTABLE  R28 K49 R29  ; R28["tmpKeyAttr"] := R29
+  468 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  469 [-]: LOADK     R30 K82      ; R30 := "open"
+  470 [-]: GETTABLE  R31 R17 K18  ; R31 := R17["STRING"]
+  471 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+  472 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  473 [-]: SETTABLE  R28 K51 R29  ; R28["iotKeyAttr"] := R29
+  474 [-]: NEWTABLE  R29 0 0      ; R29 := {} (size = 0,0)
+  475 [-]: SETTABLE  R28 K53 R29  ; R28["valMap"] := R29
+  476 [-]: NEWTABLE  R29 0 3      ; R29 := {} (size = 0,3)
+  477 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  478 [-]: LOADK     R31 K83      ; R31 := "fire"
+  479 [-]: GETTABLE  R32 R17 K18  ; R32 := R17["STRING"]
+  480 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+  481 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  482 [-]: SETTABLE  R29 K49 R30  ; R29["tmpKeyAttr"] := R30
+  483 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  484 [-]: LOADK     R31 K83      ; R31 := "fire"
+  485 [-]: GETTABLE  R32 R17 K18  ; R32 := R17["STRING"]
+  486 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+  487 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  488 [-]: SETTABLE  R29 K51 R30  ; R29["iotKeyAttr"] := R30
+  489 [-]: NEWTABLE  R30 0 0      ; R30 := {} (size = 0,0)
+  490 [-]: SETTABLE  R29 K53 R30  ; R29["valMap"] := R30
+  491 [-]: NEWTABLE  R30 0 3      ; R30 := {} (size = 0,3)
+  492 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  493 [-]: LOADK     R32 K84      ; R32 := "water"
+  494 [-]: GETTABLE  R33 R17 K18  ; R33 := R17["STRING"]
+  495 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+  496 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  497 [-]: SETTABLE  R30 K49 R31  ; R30["tmpKeyAttr"] := R31
+  498 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  499 [-]: LOADK     R32 K84      ; R32 := "water"
+  500 [-]: GETTABLE  R33 R17 K18  ; R33 := R17["STRING"]
+  501 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+  502 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  503 [-]: SETTABLE  R30 K51 R31  ; R30["iotKeyAttr"] := R31
+  504 [-]: NEWTABLE  R31 0 0      ; R31 := {} (size = 0,0)
+  505 [-]: SETTABLE  R30 K53 R31  ; R30["valMap"] := R31
+  506 [-]: NEWTABLE  R31 0 3      ; R31 := {} (size = 0,3)
+  507 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  508 [-]: LOADK     R33 K85      ; R33 := "smoke"
+  509 [-]: GETTABLE  R34 R17 K18  ; R34 := R17["STRING"]
+  510 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+  511 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  512 [-]: SETTABLE  R31 K49 R32  ; R31["tmpKeyAttr"] := R32
+  513 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  514 [-]: LOADK     R33 K85      ; R33 := "smoke"
+  515 [-]: GETTABLE  R34 R17 K18  ; R34 := R17["STRING"]
+  516 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+  517 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  518 [-]: SETTABLE  R31 K51 R32  ; R31["iotKeyAttr"] := R32
+  519 [-]: NEWTABLE  R32 0 0      ; R32 := {} (size = 0,0)
+  520 [-]: SETTABLE  R31 K53 R32  ; R31["valMap"] := R32
+  521 [-]: NEWTABLE  R32 0 3      ; R32 := {} (size = 0,3)
+  522 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  523 [-]: LOADK     R34 K86      ; R34 := "co"
+  524 [-]: GETTABLE  R35 R17 K18  ; R35 := R17["STRING"]
+  525 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+  526 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  527 [-]: SETTABLE  R32 K49 R33  ; R32["tmpKeyAttr"] := R33
+  528 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  529 [-]: LOADK     R34 K86      ; R34 := "co"
+  530 [-]: GETTABLE  R35 R17 K18  ; R35 := R17["STRING"]
+  531 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+  532 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  533 [-]: SETTABLE  R32 K51 R33  ; R32["iotKeyAttr"] := R33
+  534 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  535 [-]: SETTABLE  R32 K53 R33  ; R32["valMap"] := R33
+  536 [-]: NEWTABLE  R33 0 3      ; R33 := {} (size = 0,3)
+  537 [-]: NEWTABLE  R34 3 0      ; R34 := {} (size = 3,0)
+  538 [-]: LOADK     R35 K87      ; R35 := "battery"
+  539 [-]: GETTABLE  R36 R17 K18  ; R36 := R17["STRING"]
+  540 [-]: GETTABLE  R37 R18 K27  ; R37 := R18["DETAIL"]
+  541 [-]: SETLIST   R34 3 1      ; R34[0] to R34[2] := R35 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=3, c=1, FPF=50
+  542 [-]: SETTABLE  R33 K49 R34  ; R33["tmpKeyAttr"] := R34
+  543 [-]: NEWTABLE  R34 3 0      ; R34 := {} (size = 3,0)
+  544 [-]: LOADK     R35 K87      ; R35 := "battery"
+  545 [-]: GETTABLE  R36 R17 K18  ; R36 := R17["STRING"]
+  546 [-]: GETTABLE  R37 R18 K27  ; R37 := R18["DETAIL"]
+  547 [-]: SETLIST   R34 3 1      ; R34[0] to R34[2] := R35 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=3, c=1, FPF=50
+  548 [-]: SETTABLE  R33 K51 R34  ; R33["iotKeyAttr"] := R34
+  549 [-]: NEWTABLE  R34 0 0      ; R34 := {} (size = 0,0)
+  550 [-]: SETTABLE  R33 K53 R34  ; R33["valMap"] := R34
+  551 [-]: NEWTABLE  R34 0 3      ; R34 := {} (size = 0,3)
+  552 [-]: NEWTABLE  R35 3 0      ; R35 := {} (size = 3,0)
+  553 [-]: LOADK     R36 K88      ; R36 := "temp_get"
+  554 [-]: GETTABLE  R37 R17 K20  ; R37 := R17["BOOL"]
+  555 [-]: GETTABLE  R38 R18 K27  ; R38 := R18["DETAIL"]
+  556 [-]: SETLIST   R35 3 1      ; R35[0] to R35[2] := R36 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=3, c=1, FPF=50
+  557 [-]: SETTABLE  R34 K49 R35  ; R34["tmpKeyAttr"] := R35
+  558 [-]: NEWTABLE  R35 3 0      ; R35 := {} (size = 3,0)
+  559 [-]: LOADK     R36 K89      ; R36 := "tempGet"
+  560 [-]: GETTABLE  R37 R17 K20  ; R37 := R17["BOOL"]
+  561 [-]: GETTABLE  R38 R18 K27  ; R38 := R18["DETAIL"]
+  562 [-]: SETLIST   R35 3 1      ; R35[0] to R35[2] := R36 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=3, c=1, FPF=50
+  563 [-]: SETTABLE  R34 K51 R35  ; R34["iotKeyAttr"] := R35
+  564 [-]: NEWTABLE  R35 0 0      ; R35 := {} (size = 0,0)
+  565 [-]: SETTABLE  R34 K53 R35  ; R34["valMap"] := R35
+  566 [-]: NEWTABLE  R35 0 3      ; R35 := {} (size = 0,3)
+  567 [-]: NEWTABLE  R36 3 0      ; R36 := {} (size = 3,0)
+  568 [-]: LOADK     R37 K90      ; R37 := "temp_c"
+  569 [-]: GETTABLE  R38 R17 K16  ; R38 := R17["DOUBLE"]
+  570 [-]: GETTABLE  R39 R18 K27  ; R39 := R18["DETAIL"]
+  571 [-]: SETLIST   R36 3 1      ; R36[0] to R36[2] := R37 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=3, c=1, FPF=50
+  572 [-]: SETTABLE  R35 K49 R36  ; R35["tmpKeyAttr"] := R36
+  573 [-]: NEWTABLE  R36 3 0      ; R36 := {} (size = 3,0)
+  574 [-]: LOADK     R37 K91      ; R37 := "tempC"
+  575 [-]: GETTABLE  R38 R17 K16  ; R38 := R17["DOUBLE"]
+  576 [-]: GETTABLE  R39 R18 K27  ; R39 := R18["DETAIL"]
+  577 [-]: SETLIST   R36 3 1      ; R36[0] to R36[2] := R37 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=3, c=1, FPF=50
+  578 [-]: SETTABLE  R35 K51 R36  ; R35["iotKeyAttr"] := R36
+  579 [-]: NEWTABLE  R36 0 0      ; R36 := {} (size = 0,0)
+  580 [-]: SETTABLE  R35 K53 R36  ; R35["valMap"] := R36
+  581 [-]: NEWTABLE  R36 0 3      ; R36 := {} (size = 0,3)
+  582 [-]: NEWTABLE  R37 3 0      ; R37 := {} (size = 3,0)
+  583 [-]: LOADK     R38 K92      ; R38 := "temp_f"
+  584 [-]: GETTABLE  R39 R17 K16  ; R39 := R17["DOUBLE"]
+  585 [-]: GETTABLE  R40 R18 K27  ; R40 := R18["DETAIL"]
+  586 [-]: SETLIST   R37 3 1      ; R37[0] to R37[2] := R38 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=3, c=1, FPF=50
+  587 [-]: SETTABLE  R36 K49 R37  ; R36["tmpKeyAttr"] := R37
+  588 [-]: NEWTABLE  R37 3 0      ; R37 := {} (size = 3,0)
+  589 [-]: LOADK     R38 K93      ; R38 := "tempF"
+  590 [-]: GETTABLE  R39 R17 K16  ; R39 := R17["DOUBLE"]
+  591 [-]: GETTABLE  R40 R18 K27  ; R40 := R18["DETAIL"]
+  592 [-]: SETLIST   R37 3 1      ; R37[0] to R37[2] := R38 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=3, c=1, FPF=50
+  593 [-]: SETTABLE  R36 K51 R37  ; R36["iotKeyAttr"] := R37
+  594 [-]: NEWTABLE  R37 0 0      ; R37 := {} (size = 0,0)
+  595 [-]: SETTABLE  R36 K53 R37  ; R36["valMap"] := R37
+  596 [-]: NEWTABLE  R37 0 3      ; R37 := {} (size = 0,3)
+  597 [-]: NEWTABLE  R38 3 0      ; R38 := {} (size = 3,0)
+  598 [-]: LOADK     R39 K94      ; R39 := "temp_scale"
+  599 [-]: GETTABLE  R40 R17 K18  ; R40 := R17["STRING"]
+  600 [-]: GETTABLE  R41 R18 K27  ; R41 := R18["DETAIL"]
+  601 [-]: SETLIST   R38 3 1      ; R38[0] to R38[2] := R39 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=3, c=1, FPF=50
+  602 [-]: SETTABLE  R37 K49 R38  ; R37["tmpKeyAttr"] := R38
+  603 [-]: NEWTABLE  R38 3 0      ; R38 := {} (size = 3,0)
+  604 [-]: LOADK     R39 K95      ; R39 := "tempUnit"
+  605 [-]: GETTABLE  R40 R17 K18  ; R40 := R17["STRING"]
+  606 [-]: GETTABLE  R41 R18 K27  ; R41 := R18["DETAIL"]
+  607 [-]: SETLIST   R38 3 1      ; R38[0] to R38[2] := R39 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=3, c=1, FPF=50
+  608 [-]: SETTABLE  R37 K51 R38  ; R37["iotKeyAttr"] := R38
+  609 [-]: NEWTABLE  R38 0 0      ; R38 := {} (size = 0,0)
+  610 [-]: SETTABLE  R37 K53 R38  ; R37["valMap"] := R38
+  611 [-]: NEWTABLE  R38 0 3      ; R38 := {} (size = 0,3)
+  612 [-]: NEWTABLE  R39 3 0      ; R39 := {} (size = 3,0)
+  613 [-]: LOADK     R40 K96      ; R40 := "sensorType"
+  614 [-]: GETTABLE  R41 R17 K18  ; R41 := R17["STRING"]
+  615 [-]: GETTABLE  R42 R18 K27  ; R42 := R18["DETAIL"]
+  616 [-]: SETLIST   R39 3 1      ; R39[0] to R39[2] := R40 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=3, c=1, FPF=50
+  617 [-]: SETTABLE  R38 K49 R39  ; R38["tmpKeyAttr"] := R39
+  618 [-]: NEWTABLE  R39 3 0      ; R39 := {} (size = 3,0)
+  619 [-]: LOADK     R40 K96      ; R40 := "sensorType"
+  620 [-]: GETTABLE  R41 R17 K18  ; R41 := R17["STRING"]
+  621 [-]: GETTABLE  R42 R18 K27  ; R42 := R18["DETAIL"]
+  622 [-]: SETLIST   R39 3 1      ; R39[0] to R39[2] := R40 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=3, c=1, FPF=50
+  623 [-]: SETTABLE  R38 K51 R39  ; R38["iotKeyAttr"] := R39
+  624 [-]: NEWTABLE  R39 0 0      ; R39 := {} (size = 0,0)
+  625 [-]: SETTABLE  R38 K53 R39  ; R38["valMap"] := R39
+  626 [-]: NEWTABLE  R39 0 3      ; R39 := {} (size = 0,3)
+  627 [-]: NEWTABLE  R40 3 0      ; R40 := {} (size = 3,0)
+  628 [-]: LOADK     R41 K97      ; R41 := "zone_id"
+  629 [-]: GETTABLE  R42 R17 K14  ; R42 := R17["INT"]
+  630 [-]: GETTABLE  R43 R18 K27  ; R43 := R18["DETAIL"]
+  631 [-]: SETLIST   R40 3 1      ; R40[0] to R40[2] := R41 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=3, c=1, FPF=50
+  632 [-]: SETTABLE  R39 K49 R40  ; R39["tmpKeyAttr"] := R40
+  633 [-]: NEWTABLE  R40 3 0      ; R40 := {} (size = 3,0)
+  634 [-]: LOADK     R41 K98      ; R41 := "zoneId"
+  635 [-]: GETTABLE  R42 R17 K14  ; R42 := R17["INT"]
+  636 [-]: GETTABLE  R43 R18 K27  ; R43 := R18["DETAIL"]
+  637 [-]: SETLIST   R40 3 1      ; R40[0] to R40[2] := R41 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=3, c=1, FPF=50
+  638 [-]: SETTABLE  R39 K51 R40  ; R39["iotKeyAttr"] := R40
+  639 [-]: NEWTABLE  R40 0 0      ; R40 := {} (size = 0,0)
+  640 [-]: SETTABLE  R39 K53 R40  ; R39["valMap"] := R40
+  641 [-]: NEWTABLE  R40 0 3      ; R40 := {} (size = 0,3)
+  642 [-]: NEWTABLE  R41 3 0      ; R41 := {} (size = 3,0)
+  643 [-]: LOADK     R42 K99      ; R42 := "cie_last_trigger_time"
+  644 [-]: GETTABLE  R43 R17 K14  ; R43 := R17["INT"]
+  645 [-]: GETTABLE  R44 R18 K27  ; R44 := R18["DETAIL"]
+  646 [-]: SETLIST   R41 3 1      ; R41[0] to R41[2] := R42 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=3, c=1, FPF=50
+  647 [-]: SETTABLE  R40 K49 R41  ; R40["tmpKeyAttr"] := R41
+  648 [-]: NEWTABLE  R41 3 0      ; R41 := {} (size = 3,0)
+  649 [-]: LOADK     R42 K100     ; R42 := "alarmLastTrigTime"
+  650 [-]: GETTABLE  R43 R17 K14  ; R43 := R17["INT"]
+  651 [-]: GETTABLE  R44 R18 K27  ; R44 := R18["DETAIL"]
+  652 [-]: SETLIST   R41 3 1      ; R41[0] to R41[2] := R42 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=3, c=1, FPF=50
+  653 [-]: SETTABLE  R40 K51 R41  ; R40["iotKeyAttr"] := R41
+  654 [-]: NEWTABLE  R41 0 0      ; R41 := {} (size = 0,0)
+  655 [-]: SETTABLE  R40 K53 R41  ; R40["valMap"] := R41
+  656 [-]: NEWTABLE  R41 0 3      ; R41 := {} (size = 0,3)
+  657 [-]: NEWTABLE  R42 3 0      ; R42 := {} (size = 3,0)
+  658 [-]: LOADK     R43 K101     ; R43 := "motion_last_trigger_time"
+  659 [-]: GETTABLE  R44 R17 K14  ; R44 := R17["INT"]
+  660 [-]: GETTABLE  R45 R18 K27  ; R45 := R18["DETAIL"]
+  661 [-]: SETLIST   R42 3 1      ; R42[0] to R42[2] := R43 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=3, c=1, FPF=50
+  662 [-]: SETTABLE  R41 K49 R42  ; R41["tmpKeyAttr"] := R42
+  663 [-]: NEWTABLE  R42 3 0      ; R42 := {} (size = 3,0)
+  664 [-]: LOADK     R43 K102     ; R43 := "motionLastTrigTime"
+  665 [-]: GETTABLE  R44 R17 K14  ; R44 := R17["INT"]
+  666 [-]: GETTABLE  R45 R18 K27  ; R45 := R18["DETAIL"]
+  667 [-]: SETLIST   R42 3 1      ; R42[0] to R42[2] := R43 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=3, c=1, FPF=50
+  668 [-]: SETTABLE  R41 K51 R42  ; R41["iotKeyAttr"] := R42
+  669 [-]: NEWTABLE  R42 0 0      ; R42 := {} (size = 0,0)
+  670 [-]: SETTABLE  R41 K53 R42  ; R41["valMap"] := R42
+  671 [-]: NEWTABLE  R42 0 3      ; R42 := {} (size = 0,3)
+  672 [-]: NEWTABLE  R43 3 0      ; R43 := {} (size = 3,0)
+  673 [-]: LOADK     R44 K66      ; R44 := "end_pt_list"
+  674 [-]: GETTABLE  R45 R17 K18  ; R45 := R17["STRING"]
+  675 [-]: GETTABLE  R46 R18 K27  ; R46 := R18["DETAIL"]
+  676 [-]: SETLIST   R43 3 1      ; R43[0] to R43[2] := R44 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=3, c=1, FPF=50
+  677 [-]: SETTABLE  R42 K49 R43  ; R42["tmpKeyAttr"] := R43
+  678 [-]: NEWTABLE  R43 3 0      ; R43 := {} (size = 3,0)
+  679 [-]: LOADK     R44 K67      ; R44 := "endptList"
+  680 [-]: GETTABLE  R45 R17 K18  ; R45 := R17["STRING"]
+  681 [-]: GETTABLE  R46 R18 K27  ; R46 := R18["DETAIL"]
+  682 [-]: SETLIST   R43 3 1      ; R43[0] to R43[2] := R44 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=3, c=1, FPF=50
+  683 [-]: SETTABLE  R42 K51 R43  ; R42["iotKeyAttr"] := R43
+  684 [-]: NEWTABLE  R43 0 0      ; R43 := {} (size = 0,0)
+  685 [-]: SETTABLE  R42 K53 R43  ; R42["valMap"] := R43
+  686 [-]: NEWTABLE  R43 0 3      ; R43 := {} (size = 0,3)
+  687 [-]: NEWTABLE  R44 3 0      ; R44 := {} (size = 3,0)
+  688 [-]: LOADK     R45 K68      ; R45 := "profile_list"
+  689 [-]: GETTABLE  R46 R17 K18  ; R46 := R17["STRING"]
+  690 [-]: GETTABLE  R47 R18 K27  ; R47 := R18["DETAIL"]
+  691 [-]: SETLIST   R44 3 1      ; R44[0] to R44[2] := R45 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=3, c=1, FPF=50
+  692 [-]: SETTABLE  R43 K49 R44  ; R43["tmpKeyAttr"] := R44
+  693 [-]: NEWTABLE  R44 3 0      ; R44 := {} (size = 3,0)
+  694 [-]: LOADK     R45 K69      ; R45 := "profileList"
+  695 [-]: GETTABLE  R46 R17 K18  ; R46 := R17["STRING"]
+  696 [-]: GETTABLE  R47 R18 K27  ; R47 := R18["DETAIL"]
+  697 [-]: SETLIST   R44 3 1      ; R44[0] to R44[2] := R45 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=3, c=1, FPF=50
+  698 [-]: SETTABLE  R43 K51 R44  ; R43["iotKeyAttr"] := R44
+  699 [-]: NEWTABLE  R44 0 0      ; R44 := {} (size = 0,0)
+  700 [-]: SETTABLE  R43 K53 R44  ; R43["valMap"] := R44
+  701 [-]: NEWTABLE  R44 0 3      ; R44 := {} (size = 0,3)
+  702 [-]: NEWTABLE  R45 3 0      ; R45 := {} (size = 3,0)
+  703 [-]: LOADK     R46 K70      ; R46 := "dev_id_list"
+  704 [-]: GETTABLE  R47 R17 K18  ; R47 := R17["STRING"]
+  705 [-]: GETTABLE  R48 R18 K27  ; R48 := R18["DETAIL"]
+  706 [-]: SETLIST   R45 3 1      ; R45[0] to R45[2] := R46 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=3, c=1, FPF=50
+  707 [-]: SETTABLE  R44 K49 R45  ; R44["tmpKeyAttr"] := R45
+  708 [-]: NEWTABLE  R45 3 0      ; R45 := {} (size = 3,0)
+  709 [-]: LOADK     R46 K71      ; R46 := "devIdList"
+  710 [-]: GETTABLE  R47 R17 K18  ; R47 := R17["STRING"]
+  711 [-]: GETTABLE  R48 R18 K27  ; R48 := R18["DETAIL"]
+  712 [-]: SETLIST   R45 3 1      ; R45[0] to R45[2] := R46 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=3, c=1, FPF=50
+  713 [-]: SETTABLE  R44 K51 R45  ; R44["iotKeyAttr"] := R45
+  714 [-]: NEWTABLE  R45 0 0      ; R45 := {} (size = 0,0)
+  715 [-]: SETTABLE  R44 K53 R45  ; R44["valMap"] := R45
+  716 [-]: NEWTABLE  R45 0 3      ; R45 := {} (size = 0,3)
+  717 [-]: NEWTABLE  R46 3 0      ; R46 := {} (size = 3,0)
+  718 [-]: LOADK     R47 K72      ; R47 := "cluster_list"
+  719 [-]: GETTABLE  R48 R17 K18  ; R48 := R17["STRING"]
+  720 [-]: GETTABLE  R49 R18 K27  ; R49 := R18["DETAIL"]
+  721 [-]: SETLIST   R46 3 1      ; R46[0] to R46[2] := R47 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=3, c=1, FPF=50
+  722 [-]: SETTABLE  R45 K49 R46  ; R45["tmpKeyAttr"] := R46
+  723 [-]: NEWTABLE  R46 3 0      ; R46 := {} (size = 3,0)
+  724 [-]: LOADK     R47 K73      ; R47 := "clusterList"
+  725 [-]: GETTABLE  R48 R17 K18  ; R48 := R17["STRING"]
+  726 [-]: GETTABLE  R49 R18 K27  ; R49 := R18["DETAIL"]
+  727 [-]: SETLIST   R46 3 1      ; R46[0] to R46[2] := R47 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=3, c=1, FPF=50
+  728 [-]: SETTABLE  R45 K51 R46  ; R45["iotKeyAttr"] := R46
+  729 [-]: NEWTABLE  R46 0 0      ; R46 := {} (size = 0,0)
+  730 [-]: SETTABLE  R45 K53 R46  ; R45["valMap"] := R46
+  731 [-]: NEWTABLE  R46 0 3      ; R46 := {} (size = 0,3)
+  732 [-]: NEWTABLE  R47 3 0      ; R47 := {} (size = 3,0)
+  733 [-]: LOADK     R48 K74      ; R48 := "cluster_num_list"
+  734 [-]: GETTABLE  R49 R17 K18  ; R49 := R17["STRING"]
+  735 [-]: GETTABLE  R50 R18 K27  ; R50 := R18["DETAIL"]
+  736 [-]: SETLIST   R47 3 1      ; R47[0] to R47[2] := R48 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=3, c=1, FPF=50
+  737 [-]: SETTABLE  R46 K49 R47  ; R46["tmpKeyAttr"] := R47
+  738 [-]: NEWTABLE  R47 3 0      ; R47 := {} (size = 3,0)
+  739 [-]: LOADK     R48 K75      ; R48 := "clusterNumList"
+  740 [-]: GETTABLE  R49 R17 K18  ; R49 := R17["STRING"]
+  741 [-]: GETTABLE  R50 R18 K27  ; R50 := R18["DETAIL"]
+  742 [-]: SETLIST   R47 3 1      ; R47[0] to R47[2] := R48 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=3, c=1, FPF=50
+  743 [-]: SETTABLE  R46 K51 R47  ; R46["iotKeyAttr"] := R47
+  744 [-]: NEWTABLE  R47 0 0      ; R47 := {} (size = 0,0)
+  745 [-]: SETTABLE  R46 K53 R47  ; R46["valMap"] := R47
+  746 [-]: NEWTABLE  R47 0 3      ; R47 := {} (size = 0,3)
+  747 [-]: NEWTABLE  R48 3 0      ; R48 := {} (size = 3,0)
+  748 [-]: LOADK     R49 K76      ; R49 := "nwk_id"
+  749 [-]: GETTABLE  R50 R17 K14  ; R50 := R17["INT"]
+  750 [-]: GETTABLE  R51 R18 K27  ; R51 := R18["DETAIL"]
+  751 [-]: SETLIST   R48 3 1      ; R48[0] to R48[2] := R49 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=3, c=1, FPF=50
+  752 [-]: SETTABLE  R47 K49 R48  ; R47["tmpKeyAttr"] := R48
+  753 [-]: NEWTABLE  R48 3 0      ; R48 := {} (size = 3,0)
+  754 [-]: LOADK     R49 K77      ; R49 := "nwkId"
+  755 [-]: GETTABLE  R50 R17 K14  ; R50 := R17["INT"]
+  756 [-]: GETTABLE  R51 R18 K27  ; R51 := R18["DETAIL"]
+  757 [-]: SETLIST   R48 3 1      ; R48[0] to R48[2] := R49 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=3, c=1, FPF=50
+  758 [-]: SETTABLE  R47 K51 R48  ; R47["iotKeyAttr"] := R48
+  759 [-]: NEWTABLE  R48 0 0      ; R48 := {} (size = 0,0)
+  760 [-]: SETTABLE  R47 K53 R48  ; R47["valMap"] := R48
+  761 [-]: SETLIST   R25 22 1     ; R25[0] to R25[21] := R26 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=22, c=1, FPF=50
+  762 [-]: SETTABLE  R24 K44 R25  ; R24["sensor"] := R25
+  763 [-]: NEWTABLE  R25 7 0      ; R25 := {} (size = 7,0)
+  764 [-]: NEWTABLE  R26 0 3      ; R26 := {} (size = 0,3)
+  765 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  766 [-]: LOADK     R28 K103     ; R28 := "lock_status"
+  767 [-]: GETTABLE  R29 R17 K18  ; R29 := R17["STRING"]
+  768 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+  769 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  770 [-]: SETTABLE  R26 K49 R27  ; R26["tmpKeyAttr"] := R27
+  771 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  772 [-]: LOADK     R28 K104     ; R28 := "lockStatus"
+  773 [-]: GETTABLE  R29 R17 K18  ; R29 := R17["STRING"]
+  774 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+  775 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  776 [-]: SETTABLE  R26 K51 R27  ; R26["iotKeyAttr"] := R27
+  777 [-]: NEWTABLE  R27 0 0      ; R27 := {} (size = 0,0)
+  778 [-]: SETTABLE  R26 K53 R27  ; R26["valMap"] := R27
+  779 [-]: NEWTABLE  R27 0 3      ; R27 := {} (size = 0,3)
+  780 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  781 [-]: LOADK     R29 K66      ; R29 := "end_pt_list"
+  782 [-]: GETTABLE  R30 R17 K18  ; R30 := R17["STRING"]
+  783 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+  784 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  785 [-]: SETTABLE  R27 K49 R28  ; R27["tmpKeyAttr"] := R28
+  786 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  787 [-]: LOADK     R29 K67      ; R29 := "endptList"
+  788 [-]: GETTABLE  R30 R17 K18  ; R30 := R17["STRING"]
+  789 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+  790 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  791 [-]: SETTABLE  R27 K51 R28  ; R27["iotKeyAttr"] := R28
+  792 [-]: NEWTABLE  R28 0 0      ; R28 := {} (size = 0,0)
+  793 [-]: SETTABLE  R27 K53 R28  ; R27["valMap"] := R28
+  794 [-]: NEWTABLE  R28 0 3      ; R28 := {} (size = 0,3)
+  795 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  796 [-]: LOADK     R30 K68      ; R30 := "profile_list"
+  797 [-]: GETTABLE  R31 R17 K18  ; R31 := R17["STRING"]
+  798 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+  799 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  800 [-]: SETTABLE  R28 K49 R29  ; R28["tmpKeyAttr"] := R29
+  801 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  802 [-]: LOADK     R30 K69      ; R30 := "profileList"
+  803 [-]: GETTABLE  R31 R17 K18  ; R31 := R17["STRING"]
+  804 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+  805 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  806 [-]: SETTABLE  R28 K51 R29  ; R28["iotKeyAttr"] := R29
+  807 [-]: NEWTABLE  R29 0 0      ; R29 := {} (size = 0,0)
+  808 [-]: SETTABLE  R28 K53 R29  ; R28["valMap"] := R29
+  809 [-]: NEWTABLE  R29 0 3      ; R29 := {} (size = 0,3)
+  810 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  811 [-]: LOADK     R31 K70      ; R31 := "dev_id_list"
+  812 [-]: GETTABLE  R32 R17 K18  ; R32 := R17["STRING"]
+  813 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+  814 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  815 [-]: SETTABLE  R29 K49 R30  ; R29["tmpKeyAttr"] := R30
+  816 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  817 [-]: LOADK     R31 K71      ; R31 := "devIdList"
+  818 [-]: GETTABLE  R32 R17 K18  ; R32 := R17["STRING"]
+  819 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+  820 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  821 [-]: SETTABLE  R29 K51 R30  ; R29["iotKeyAttr"] := R30
+  822 [-]: NEWTABLE  R30 0 0      ; R30 := {} (size = 0,0)
+  823 [-]: SETTABLE  R29 K53 R30  ; R29["valMap"] := R30
+  824 [-]: NEWTABLE  R30 0 3      ; R30 := {} (size = 0,3)
+  825 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  826 [-]: LOADK     R32 K72      ; R32 := "cluster_list"
+  827 [-]: GETTABLE  R33 R17 K18  ; R33 := R17["STRING"]
+  828 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+  829 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  830 [-]: SETTABLE  R30 K49 R31  ; R30["tmpKeyAttr"] := R31
+  831 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  832 [-]: LOADK     R32 K73      ; R32 := "clusterList"
+  833 [-]: GETTABLE  R33 R17 K18  ; R33 := R17["STRING"]
+  834 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+  835 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  836 [-]: SETTABLE  R30 K51 R31  ; R30["iotKeyAttr"] := R31
+  837 [-]: NEWTABLE  R31 0 0      ; R31 := {} (size = 0,0)
+  838 [-]: SETTABLE  R30 K53 R31  ; R30["valMap"] := R31
+  839 [-]: NEWTABLE  R31 0 3      ; R31 := {} (size = 0,3)
+  840 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  841 [-]: LOADK     R33 K74      ; R33 := "cluster_num_list"
+  842 [-]: GETTABLE  R34 R17 K18  ; R34 := R17["STRING"]
+  843 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+  844 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  845 [-]: SETTABLE  R31 K49 R32  ; R31["tmpKeyAttr"] := R32
+  846 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  847 [-]: LOADK     R33 K75      ; R33 := "clusterNumList"
+  848 [-]: GETTABLE  R34 R17 K18  ; R34 := R17["STRING"]
+  849 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+  850 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  851 [-]: SETTABLE  R31 K51 R32  ; R31["iotKeyAttr"] := R32
+  852 [-]: NEWTABLE  R32 0 0      ; R32 := {} (size = 0,0)
+  853 [-]: SETTABLE  R31 K53 R32  ; R31["valMap"] := R32
+  854 [-]: NEWTABLE  R32 0 3      ; R32 := {} (size = 0,3)
+  855 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  856 [-]: LOADK     R34 K76      ; R34 := "nwk_id"
+  857 [-]: GETTABLE  R35 R17 K14  ; R35 := R17["INT"]
+  858 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+  859 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  860 [-]: SETTABLE  R32 K49 R33  ; R32["tmpKeyAttr"] := R33
+  861 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  862 [-]: LOADK     R34 K77      ; R34 := "nwkId"
+  863 [-]: GETTABLE  R35 R17 K14  ; R35 := R17["INT"]
+  864 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+  865 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  866 [-]: SETTABLE  R32 K51 R33  ; R32["iotKeyAttr"] := R33
+  867 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  868 [-]: SETTABLE  R32 K53 R33  ; R32["valMap"] := R33
+  869 [-]: SETLIST   R25 7 1      ; R25[0] to R25[6] := R26 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=7, c=1, FPF=50
+  870 [-]: SETTABLE  R24 K45 R25  ; R24["lock"] := R25
+  871 [-]: NEWTABLE  R25 7 0      ; R25 := {} (size = 7,0)
+  872 [-]: NEWTABLE  R26 0 3      ; R26 := {} (size = 0,3)
+  873 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  874 [-]: LOADK     R28 K105     ; R28 := "is_arrival"
+  875 [-]: GETTABLE  R29 R17 K20  ; R29 := R17["BOOL"]
+  876 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+  877 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  878 [-]: SETTABLE  R26 K49 R27  ; R26["tmpKeyAttr"] := R27
+  879 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  880 [-]: LOADK     R28 K106     ; R28 := "ocpyTagStatus"
+  881 [-]: GETTABLE  R29 R17 K18  ; R29 := R17["STRING"]
+  882 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+  883 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  884 [-]: SETTABLE  R26 K51 R27  ; R26["iotKeyAttr"] := R27
+  885 [-]: NEWTABLE  R27 2 0      ; R27 := {} (size = 2,0)
+  886 [-]: NEWTABLE  R28 2 0      ; R28 := {} (size = 2,0)
+  887 [-]: LOADK     R29 K107     ; R29 := "true"
+  888 [-]: LOADK     R30 K108     ; R30 := "home"
+  889 [-]: SETLIST   R28 2 1      ; R28[0] to R28[1] := R29 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=2, c=1, FPF=50
+  890 [-]: NEWTABLE  R29 2 0      ; R29 := {} (size = 2,0)
+  891 [-]: LOADK     R30 K109     ; R30 := "false"
+  892 [-]: LOADK     R31 K110     ; R31 := "away"
+  893 [-]: SETLIST   R29 2 1      ; R29[0] to R29[1] := R30 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=2, c=1, FPF=50
+  894 [-]: SETLIST   R27 2 1      ; R27[0] to R27[1] := R28 to R29 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=2, c=1, FPF=50
+  895 [-]: SETTABLE  R26 K53 R27  ; R26["valMap"] := R27
+  896 [-]: NEWTABLE  R27 0 3      ; R27 := {} (size = 0,3)
+  897 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  898 [-]: LOADK     R29 K66      ; R29 := "end_pt_list"
+  899 [-]: GETTABLE  R30 R17 K18  ; R30 := R17["STRING"]
+  900 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+  901 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  902 [-]: SETTABLE  R27 K49 R28  ; R27["tmpKeyAttr"] := R28
+  903 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+  904 [-]: LOADK     R29 K67      ; R29 := "endptList"
+  905 [-]: GETTABLE  R30 R17 K18  ; R30 := R17["STRING"]
+  906 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+  907 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+  908 [-]: SETTABLE  R27 K51 R28  ; R27["iotKeyAttr"] := R28
+  909 [-]: NEWTABLE  R28 0 0      ; R28 := {} (size = 0,0)
+  910 [-]: SETTABLE  R27 K53 R28  ; R27["valMap"] := R28
+  911 [-]: NEWTABLE  R28 0 3      ; R28 := {} (size = 0,3)
+  912 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  913 [-]: LOADK     R30 K68      ; R30 := "profile_list"
+  914 [-]: GETTABLE  R31 R17 K18  ; R31 := R17["STRING"]
+  915 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+  916 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  917 [-]: SETTABLE  R28 K49 R29  ; R28["tmpKeyAttr"] := R29
+  918 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+  919 [-]: LOADK     R30 K69      ; R30 := "profileList"
+  920 [-]: GETTABLE  R31 R17 K18  ; R31 := R17["STRING"]
+  921 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+  922 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+  923 [-]: SETTABLE  R28 K51 R29  ; R28["iotKeyAttr"] := R29
+  924 [-]: NEWTABLE  R29 0 0      ; R29 := {} (size = 0,0)
+  925 [-]: SETTABLE  R28 K53 R29  ; R28["valMap"] := R29
+  926 [-]: NEWTABLE  R29 0 3      ; R29 := {} (size = 0,3)
+  927 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  928 [-]: LOADK     R31 K70      ; R31 := "dev_id_list"
+  929 [-]: GETTABLE  R32 R17 K18  ; R32 := R17["STRING"]
+  930 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+  931 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  932 [-]: SETTABLE  R29 K49 R30  ; R29["tmpKeyAttr"] := R30
+  933 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+  934 [-]: LOADK     R31 K71      ; R31 := "devIdList"
+  935 [-]: GETTABLE  R32 R17 K18  ; R32 := R17["STRING"]
+  936 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+  937 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+  938 [-]: SETTABLE  R29 K51 R30  ; R29["iotKeyAttr"] := R30
+  939 [-]: NEWTABLE  R30 0 0      ; R30 := {} (size = 0,0)
+  940 [-]: SETTABLE  R29 K53 R30  ; R29["valMap"] := R30
+  941 [-]: NEWTABLE  R30 0 3      ; R30 := {} (size = 0,3)
+  942 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  943 [-]: LOADK     R32 K72      ; R32 := "cluster_list"
+  944 [-]: GETTABLE  R33 R17 K18  ; R33 := R17["STRING"]
+  945 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+  946 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  947 [-]: SETTABLE  R30 K49 R31  ; R30["tmpKeyAttr"] := R31
+  948 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+  949 [-]: LOADK     R32 K73      ; R32 := "clusterList"
+  950 [-]: GETTABLE  R33 R17 K18  ; R33 := R17["STRING"]
+  951 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+  952 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+  953 [-]: SETTABLE  R30 K51 R31  ; R30["iotKeyAttr"] := R31
+  954 [-]: NEWTABLE  R31 0 0      ; R31 := {} (size = 0,0)
+  955 [-]: SETTABLE  R30 K53 R31  ; R30["valMap"] := R31
+  956 [-]: NEWTABLE  R31 0 3      ; R31 := {} (size = 0,3)
+  957 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  958 [-]: LOADK     R33 K74      ; R33 := "cluster_num_list"
+  959 [-]: GETTABLE  R34 R17 K18  ; R34 := R17["STRING"]
+  960 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+  961 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  962 [-]: SETTABLE  R31 K49 R32  ; R31["tmpKeyAttr"] := R32
+  963 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+  964 [-]: LOADK     R33 K75      ; R33 := "clusterNumList"
+  965 [-]: GETTABLE  R34 R17 K18  ; R34 := R17["STRING"]
+  966 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+  967 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+  968 [-]: SETTABLE  R31 K51 R32  ; R31["iotKeyAttr"] := R32
+  969 [-]: NEWTABLE  R32 0 0      ; R32 := {} (size = 0,0)
+  970 [-]: SETTABLE  R31 K53 R32  ; R31["valMap"] := R32
+  971 [-]: NEWTABLE  R32 0 3      ; R32 := {} (size = 0,3)
+  972 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  973 [-]: LOADK     R34 K76      ; R34 := "nwk_id"
+  974 [-]: GETTABLE  R35 R17 K14  ; R35 := R17["INT"]
+  975 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+  976 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  977 [-]: SETTABLE  R32 K49 R33  ; R32["tmpKeyAttr"] := R33
+  978 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+  979 [-]: LOADK     R34 K77      ; R34 := "nwkId"
+  980 [-]: GETTABLE  R35 R17 K14  ; R35 := R17["INT"]
+  981 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+  982 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+  983 [-]: SETTABLE  R32 K51 R33  ; R32["iotKeyAttr"] := R33
+  984 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+  985 [-]: SETTABLE  R32 K53 R33  ; R32["valMap"] := R33
+  986 [-]: SETLIST   R25 7 1      ; R25[0] to R25[6] := R26 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=7, c=1, FPF=50
+  987 [-]: SETTABLE  R24 K46 R25  ; R24["occupancyTag"] := R25
+  988 [-]: NEWTABLE  R25 19 0     ; R25 := {} (size = 19,0)
+  989 [-]: NEWTABLE  R26 0 3      ; R26 := {} (size = 0,3)
+  990 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  991 [-]: LOADK     R28 K112     ; R28 := "hvac_mode"
+  992 [-]: GETTABLE  R29 R17 K18  ; R29 := R17["STRING"]
+  993 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+  994 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+  995 [-]: SETTABLE  R26 K49 R27  ; R26["tmpKeyAttr"] := R27
+  996 [-]: NEWTABLE  R27 3 0      ; R27 := {} (size = 3,0)
+  997 [-]: LOADK     R28 K112     ; R28 := "hvac_mode"
+  998 [-]: GETTABLE  R29 R17 K18  ; R29 := R17["STRING"]
+  999 [-]: GETTABLE  R30 R18 K27  ; R30 := R18["DETAIL"]
+ 1000 [-]: SETLIST   R27 3 1      ; R27[0] to R27[2] := R28 to R30 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=27, b=3, c=1, FPF=50
+ 1001 [-]: SETTABLE  R26 K51 R27  ; R26["iotKeyAttr"] := R27
+ 1002 [-]: NEWTABLE  R27 0 0      ; R27 := {} (size = 0,0)
+ 1003 [-]: SETTABLE  R26 K53 R27  ; R26["valMap"] := R27
+ 1004 [-]: NEWTABLE  R27 0 3      ; R27 := {} (size = 0,3)
+ 1005 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+ 1006 [-]: LOADK     R29 K113     ; R29 := "hvac_mode_list"
+ 1007 [-]: GETTABLE  R30 R17 K24  ; R30 := R17["ARRAY"]
+ 1008 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+ 1009 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+ 1010 [-]: SETTABLE  R27 K49 R28  ; R27["tmpKeyAttr"] := R28
+ 1011 [-]: NEWTABLE  R28 3 0      ; R28 := {} (size = 3,0)
+ 1012 [-]: LOADK     R29 K114     ; R29 := "hvac_mode_opts"
+ 1013 [-]: GETTABLE  R30 R17 K24  ; R30 := R17["ARRAY"]
+ 1014 [-]: GETTABLE  R31 R18 K27  ; R31 := R18["DETAIL"]
+ 1015 [-]: SETLIST   R28 3 1      ; R28[0] to R28[2] := R29 to R31 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=28, b=3, c=1, FPF=50
+ 1016 [-]: SETTABLE  R27 K51 R28  ; R27["iotKeyAttr"] := R28
+ 1017 [-]: NEWTABLE  R28 0 0      ; R28 := {} (size = 0,0)
+ 1018 [-]: SETTABLE  R27 K53 R28  ; R27["valMap"] := R28
+ 1019 [-]: NEWTABLE  R28 0 3      ; R28 := {} (size = 0,3)
+ 1020 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+ 1021 [-]: LOADK     R30 K115     ; R30 := "hvac_state"
+ 1022 [-]: GETTABLE  R31 R17 K18  ; R31 := R17["STRING"]
+ 1023 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+ 1024 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+ 1025 [-]: SETTABLE  R28 K49 R29  ; R28["tmpKeyAttr"] := R29
+ 1026 [-]: NEWTABLE  R29 3 0      ; R29 := {} (size = 3,0)
+ 1027 [-]: LOADK     R30 K115     ; R30 := "hvac_state"
+ 1028 [-]: GETTABLE  R31 R17 K18  ; R31 := R17["STRING"]
+ 1029 [-]: GETTABLE  R32 R18 K27  ; R32 := R18["DETAIL"]
+ 1030 [-]: SETLIST   R29 3 1      ; R29[0] to R29[2] := R30 to R32 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=29, b=3, c=1, FPF=50
+ 1031 [-]: SETTABLE  R28 K51 R29  ; R28["iotKeyAttr"] := R29
+ 1032 [-]: NEWTABLE  R29 0 0      ; R29 := {} (size = 0,0)
+ 1033 [-]: SETTABLE  R28 K53 R29  ; R28["valMap"] := R29
+ 1034 [-]: NEWTABLE  R29 0 3      ; R29 := {} (size = 0,3)
+ 1035 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+ 1036 [-]: LOADK     R31 K116     ; R31 := "is_energy_saving_state"
+ 1037 [-]: GETTABLE  R32 R17 K20  ; R32 := R17["BOOL"]
+ 1038 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+ 1039 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+ 1040 [-]: SETTABLE  R29 K49 R30  ; R29["tmpKeyAttr"] := R30
+ 1041 [-]: NEWTABLE  R30 3 0      ; R30 := {} (size = 3,0)
+ 1042 [-]: LOADK     R31 K117     ; R31 := "has_leaf"
+ 1043 [-]: GETTABLE  R32 R17 K20  ; R32 := R17["BOOL"]
+ 1044 [-]: GETTABLE  R33 R18 K27  ; R33 := R18["DETAIL"]
+ 1045 [-]: SETLIST   R30 3 1      ; R30[0] to R30[2] := R31 to R33 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=30, b=3, c=1, FPF=50
+ 1046 [-]: SETTABLE  R29 K51 R30  ; R29["iotKeyAttr"] := R30
+ 1047 [-]: NEWTABLE  R30 0 0      ; R30 := {} (size = 0,0)
+ 1048 [-]: SETTABLE  R29 K53 R30  ; R29["valMap"] := R30
+ 1049 [-]: NEWTABLE  R30 0 3      ; R30 := {} (size = 0,3)
+ 1050 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+ 1051 [-]: LOADK     R32 K94      ; R32 := "temp_scale"
+ 1052 [-]: GETTABLE  R33 R17 K18  ; R33 := R17["STRING"]
+ 1053 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+ 1054 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+ 1055 [-]: SETTABLE  R30 K49 R31  ; R30["tmpKeyAttr"] := R31
+ 1056 [-]: NEWTABLE  R31 3 0      ; R31 := {} (size = 3,0)
+ 1057 [-]: LOADK     R32 K94      ; R32 := "temp_scale"
+ 1058 [-]: GETTABLE  R33 R17 K18  ; R33 := R17["STRING"]
+ 1059 [-]: GETTABLE  R34 R18 K27  ; R34 := R18["DETAIL"]
+ 1060 [-]: SETLIST   R31 3 1      ; R31[0] to R31[2] := R32 to R34 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=31, b=3, c=1, FPF=50
+ 1061 [-]: SETTABLE  R30 K51 R31  ; R30["iotKeyAttr"] := R31
+ 1062 [-]: NEWTABLE  R31 0 0      ; R31 := {} (size = 0,0)
+ 1063 [-]: SETTABLE  R30 K53 R31  ; R30["valMap"] := R31
+ 1064 [-]: NEWTABLE  R31 0 3      ; R31 := {} (size = 0,3)
+ 1065 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+ 1066 [-]: LOADK     R33 K118     ; R33 := "valid_temp_range_c_max"
+ 1067 [-]: GETTABLE  R34 R17 K16  ; R34 := R17["DOUBLE"]
+ 1068 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+ 1069 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+ 1070 [-]: SETTABLE  R31 K49 R32  ; R31["tmpKeyAttr"] := R32
+ 1071 [-]: NEWTABLE  R32 3 0      ; R32 := {} (size = 3,0)
+ 1072 [-]: LOADK     R33 K119     ; R33 := "temp_upper_limit_c"
+ 1073 [-]: GETTABLE  R34 R17 K16  ; R34 := R17["DOUBLE"]
+ 1074 [-]: GETTABLE  R35 R18 K27  ; R35 := R18["DETAIL"]
+ 1075 [-]: SETLIST   R32 3 1      ; R32[0] to R32[2] := R33 to R35 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=32, b=3, c=1, FPF=50
+ 1076 [-]: SETTABLE  R31 K51 R32  ; R31["iotKeyAttr"] := R32
+ 1077 [-]: NEWTABLE  R32 0 0      ; R32 := {} (size = 0,0)
+ 1078 [-]: SETTABLE  R31 K53 R32  ; R31["valMap"] := R32
+ 1079 [-]: NEWTABLE  R32 0 3      ; R32 := {} (size = 0,3)
+ 1080 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+ 1081 [-]: LOADK     R34 K120     ; R34 := "valid_temp_range_c_min"
+ 1082 [-]: GETTABLE  R35 R17 K16  ; R35 := R17["DOUBLE"]
+ 1083 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+ 1084 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+ 1085 [-]: SETTABLE  R32 K49 R33  ; R32["tmpKeyAttr"] := R33
+ 1086 [-]: NEWTABLE  R33 3 0      ; R33 := {} (size = 3,0)
+ 1087 [-]: LOADK     R34 K121     ; R34 := "temp_lower_limit_c"
+ 1088 [-]: GETTABLE  R35 R17 K16  ; R35 := R17["DOUBLE"]
+ 1089 [-]: GETTABLE  R36 R18 K27  ; R36 := R18["DETAIL"]
+ 1090 [-]: SETLIST   R33 3 1      ; R33[0] to R33[2] := R34 to R36 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=33, b=3, c=1, FPF=50
+ 1091 [-]: SETTABLE  R32 K51 R33  ; R32["iotKeyAttr"] := R33
+ 1092 [-]: NEWTABLE  R33 0 0      ; R33 := {} (size = 0,0)
+ 1093 [-]: SETTABLE  R32 K53 R33  ; R32["valMap"] := R33
+ 1094 [-]: NEWTABLE  R33 0 3      ; R33 := {} (size = 0,3)
+ 1095 [-]: NEWTABLE  R34 3 0      ; R34 := {} (size = 3,0)
+ 1096 [-]: LOADK     R35 K122     ; R35 := "valid_temp_range_f_max"
+ 1097 [-]: GETTABLE  R36 R17 K16  ; R36 := R17["DOUBLE"]
+ 1098 [-]: GETTABLE  R37 R18 K27  ; R37 := R18["DETAIL"]
+ 1099 [-]: SETLIST   R34 3 1      ; R34[0] to R34[2] := R35 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=3, c=1, FPF=50
+ 1100 [-]: SETTABLE  R33 K49 R34  ; R33["tmpKeyAttr"] := R34
+ 1101 [-]: NEWTABLE  R34 3 0      ; R34 := {} (size = 3,0)
+ 1102 [-]: LOADK     R35 K123     ; R35 := "temp_upper_limit_f"
+ 1103 [-]: GETTABLE  R36 R17 K16  ; R36 := R17["DOUBLE"]
+ 1104 [-]: GETTABLE  R37 R18 K27  ; R37 := R18["DETAIL"]
+ 1105 [-]: SETLIST   R34 3 1      ; R34[0] to R34[2] := R35 to R37 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=34, b=3, c=1, FPF=50
+ 1106 [-]: SETTABLE  R33 K51 R34  ; R33["iotKeyAttr"] := R34
+ 1107 [-]: NEWTABLE  R34 0 0      ; R34 := {} (size = 0,0)
+ 1108 [-]: SETTABLE  R33 K53 R34  ; R33["valMap"] := R34
+ 1109 [-]: NEWTABLE  R34 0 3      ; R34 := {} (size = 0,3)
+ 1110 [-]: NEWTABLE  R35 3 0      ; R35 := {} (size = 3,0)
+ 1111 [-]: LOADK     R36 K124     ; R36 := "valid_temp_range_f_min"
+ 1112 [-]: GETTABLE  R37 R17 K16  ; R37 := R17["DOUBLE"]
+ 1113 [-]: GETTABLE  R38 R18 K27  ; R38 := R18["DETAIL"]
+ 1114 [-]: SETLIST   R35 3 1      ; R35[0] to R35[2] := R36 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=3, c=1, FPF=50
+ 1115 [-]: SETTABLE  R34 K49 R35  ; R34["tmpKeyAttr"] := R35
+ 1116 [-]: NEWTABLE  R35 3 0      ; R35 := {} (size = 3,0)
+ 1117 [-]: LOADK     R36 K125     ; R36 := "temp_lower_limit_f"
+ 1118 [-]: GETTABLE  R37 R17 K16  ; R37 := R17["DOUBLE"]
+ 1119 [-]: GETTABLE  R38 R18 K27  ; R38 := R18["DETAIL"]
+ 1120 [-]: SETLIST   R35 3 1      ; R35[0] to R35[2] := R36 to R38 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=35, b=3, c=1, FPF=50
+ 1121 [-]: SETTABLE  R34 K51 R35  ; R34["iotKeyAttr"] := R35
+ 1122 [-]: NEWTABLE  R35 0 0      ; R35 := {} (size = 0,0)
+ 1123 [-]: SETTABLE  R34 K53 R35  ; R34["valMap"] := R35
+ 1124 [-]: NEWTABLE  R35 0 3      ; R35 := {} (size = 0,3)
+ 1125 [-]: NEWTABLE  R36 3 0      ; R36 := {} (size = 3,0)
+ 1126 [-]: LOADK     R37 K126     ; R37 := "fan_mode_list"
+ 1127 [-]: GETTABLE  R38 R17 K24  ; R38 := R17["ARRAY"]
+ 1128 [-]: GETTABLE  R39 R18 K27  ; R39 := R18["DETAIL"]
+ 1129 [-]: SETLIST   R36 3 1      ; R36[0] to R36[2] := R37 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=3, c=1, FPF=50
+ 1130 [-]: SETTABLE  R35 K49 R36  ; R35["tmpKeyAttr"] := R36
+ 1131 [-]: NEWTABLE  R36 3 0      ; R36 := {} (size = 3,0)
+ 1132 [-]: LOADK     R37 K127     ; R37 := "fanModeList"
+ 1133 [-]: GETTABLE  R38 R17 K24  ; R38 := R17["ARRAY"]
+ 1134 [-]: GETTABLE  R39 R18 K27  ; R39 := R18["DETAIL"]
+ 1135 [-]: SETLIST   R36 3 1      ; R36[0] to R36[2] := R37 to R39 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=36, b=3, c=1, FPF=50
+ 1136 [-]: SETTABLE  R35 K51 R36  ; R35["iotKeyAttr"] := R36
+ 1137 [-]: NEWTABLE  R36 0 0      ; R36 := {} (size = 0,0)
+ 1138 [-]: SETTABLE  R35 K53 R36  ; R35["valMap"] := R36
+ 1139 [-]: NEWTABLE  R36 0 3      ; R36 := {} (size = 0,3)
+ 1140 [-]: NEWTABLE  R37 3 0      ; R37 := {} (size = 3,0)
+ 1141 [-]: LOADK     R38 K128     ; R38 := "fan_mode"
+ 1142 [-]: GETTABLE  R39 R17 K18  ; R39 := R17["STRING"]
+ 1143 [-]: GETTABLE  R40 R18 K27  ; R40 := R18["DETAIL"]
+ 1144 [-]: SETLIST   R37 3 1      ; R37[0] to R37[2] := R38 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=3, c=1, FPF=50
+ 1145 [-]: SETTABLE  R36 K49 R37  ; R36["tmpKeyAttr"] := R37
+ 1146 [-]: NEWTABLE  R37 3 0      ; R37 := {} (size = 3,0)
+ 1147 [-]: LOADK     R38 K129     ; R38 := "fanMode"
+ 1148 [-]: GETTABLE  R39 R17 K18  ; R39 := R17["STRING"]
+ 1149 [-]: GETTABLE  R40 R18 K27  ; R40 := R18["DETAIL"]
+ 1150 [-]: SETLIST   R37 3 1      ; R37[0] to R37[2] := R38 to R40 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=37, b=3, c=1, FPF=50
+ 1151 [-]: SETTABLE  R36 K51 R37  ; R36["iotKeyAttr"] := R37
+ 1152 [-]: NEWTABLE  R37 0 0      ; R37 := {} (size = 0,0)
+ 1153 [-]: SETTABLE  R36 K53 R37  ; R36["valMap"] := R37
+ 1154 [-]: NEWTABLE  R37 0 3      ; R37 := {} (size = 0,3)
+ 1155 [-]: NEWTABLE  R38 3 0      ; R38 := {} (size = 3,0)
+ 1156 [-]: LOADK     R39 K130     ; R39 := "tgt_temp"
+ 1157 [-]: GETTABLE  R40 R17 K16  ; R40 := R17["DOUBLE"]
+ 1158 [-]: GETTABLE  R41 R18 K27  ; R41 := R18["DETAIL"]
+ 1159 [-]: SETLIST   R38 3 1      ; R38[0] to R38[2] := R39 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=3, c=1, FPF=50
+ 1160 [-]: SETTABLE  R37 K49 R38  ; R37["tmpKeyAttr"] := R38
+ 1161 [-]: NEWTABLE  R38 3 0      ; R38 := {} (size = 3,0)
+ 1162 [-]: LOADK     R39 K130     ; R39 := "tgt_temp"
+ 1163 [-]: GETTABLE  R40 R17 K16  ; R40 := R17["DOUBLE"]
+ 1164 [-]: GETTABLE  R41 R18 K27  ; R41 := R18["DETAIL"]
+ 1165 [-]: SETLIST   R38 3 1      ; R38[0] to R38[2] := R39 to R41 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=38, b=3, c=1, FPF=50
+ 1166 [-]: SETTABLE  R37 K51 R38  ; R37["iotKeyAttr"] := R38
+ 1167 [-]: NEWTABLE  R38 0 0      ; R38 := {} (size = 0,0)
+ 1168 [-]: SETTABLE  R37 K53 R38  ; R37["valMap"] := R38
+ 1169 [-]: NEWTABLE  R38 0 3      ; R38 := {} (size = 0,3)
+ 1170 [-]: NEWTABLE  R39 3 0      ; R39 := {} (size = 3,0)
+ 1171 [-]: LOADK     R40 K131     ; R40 := "tgt_temp_max"
+ 1172 [-]: GETTABLE  R41 R17 K16  ; R41 := R17["DOUBLE"]
+ 1173 [-]: GETTABLE  R42 R18 K27  ; R42 := R18["DETAIL"]
+ 1174 [-]: SETLIST   R39 3 1      ; R39[0] to R39[2] := R40 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=3, c=1, FPF=50
+ 1175 [-]: SETTABLE  R38 K49 R39  ; R38["tmpKeyAttr"] := R39
+ 1176 [-]: NEWTABLE  R39 3 0      ; R39 := {} (size = 3,0)
+ 1177 [-]: LOADK     R40 K132     ; R40 := "tgt_temp_high"
+ 1178 [-]: GETTABLE  R41 R17 K16  ; R41 := R17["DOUBLE"]
+ 1179 [-]: GETTABLE  R42 R18 K27  ; R42 := R18["DETAIL"]
+ 1180 [-]: SETLIST   R39 3 1      ; R39[0] to R39[2] := R40 to R42 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=39, b=3, c=1, FPF=50
+ 1181 [-]: SETTABLE  R38 K51 R39  ; R38["iotKeyAttr"] := R39
+ 1182 [-]: NEWTABLE  R39 0 0      ; R39 := {} (size = 0,0)
+ 1183 [-]: SETTABLE  R38 K53 R39  ; R38["valMap"] := R39
+ 1184 [-]: NEWTABLE  R39 0 3      ; R39 := {} (size = 0,3)
+ 1185 [-]: NEWTABLE  R40 3 0      ; R40 := {} (size = 3,0)
+ 1186 [-]: LOADK     R41 K133     ; R41 := "tgt_temp_min"
+ 1187 [-]: GETTABLE  R42 R17 K16  ; R42 := R17["DOUBLE"]
+ 1188 [-]: GETTABLE  R43 R18 K27  ; R43 := R18["DETAIL"]
+ 1189 [-]: SETLIST   R40 3 1      ; R40[0] to R40[2] := R41 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=3, c=1, FPF=50
+ 1190 [-]: SETTABLE  R39 K49 R40  ; R39["tmpKeyAttr"] := R40
+ 1191 [-]: NEWTABLE  R40 3 0      ; R40 := {} (size = 3,0)
+ 1192 [-]: LOADK     R41 K134     ; R41 := "tgt_temp_low"
+ 1193 [-]: GETTABLE  R42 R17 K16  ; R42 := R17["DOUBLE"]
+ 1194 [-]: GETTABLE  R43 R18 K27  ; R43 := R18["DETAIL"]
+ 1195 [-]: SETLIST   R40 3 1      ; R40[0] to R40[2] := R41 to R43 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=40, b=3, c=1, FPF=50
+ 1196 [-]: SETTABLE  R39 K51 R40  ; R39["iotKeyAttr"] := R40
+ 1197 [-]: NEWTABLE  R40 0 0      ; R40 := {} (size = 0,0)
+ 1198 [-]: SETTABLE  R39 K53 R40  ; R39["valMap"] := R40
+ 1199 [-]: NEWTABLE  R40 0 3      ; R40 := {} (size = 0,3)
+ 1200 [-]: NEWTABLE  R41 3 0      ; R41 := {} (size = 3,0)
+ 1201 [-]: LOADK     R42 K135     ; R42 := "humidity"
+ 1202 [-]: GETTABLE  R43 R17 K14  ; R43 := R17["INT"]
+ 1203 [-]: GETTABLE  R44 R18 K27  ; R44 := R18["DETAIL"]
+ 1204 [-]: SETLIST   R41 3 1      ; R41[0] to R41[2] := R42 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=3, c=1, FPF=50
+ 1205 [-]: SETTABLE  R40 K49 R41  ; R40["tmpKeyAttr"] := R41
+ 1206 [-]: NEWTABLE  R41 3 0      ; R41 := {} (size = 3,0)
+ 1207 [-]: LOADK     R42 K135     ; R42 := "humidity"
+ 1208 [-]: GETTABLE  R43 R17 K14  ; R43 := R17["INT"]
+ 1209 [-]: GETTABLE  R44 R18 K27  ; R44 := R18["DETAIL"]
+ 1210 [-]: SETLIST   R41 3 1      ; R41[0] to R41[2] := R42 to R44 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=41, b=3, c=1, FPF=50
+ 1211 [-]: SETTABLE  R40 K51 R41  ; R40["iotKeyAttr"] := R41
+ 1212 [-]: NEWTABLE  R41 0 0      ; R41 := {} (size = 0,0)
+ 1213 [-]: SETTABLE  R40 K53 R41  ; R40["valMap"] := R41
+ 1214 [-]: NEWTABLE  R41 0 3      ; R41 := {} (size = 0,3)
+ 1215 [-]: NEWTABLE  R42 3 0      ; R42 := {} (size = 3,0)
+ 1216 [-]: LOADK     R43 K136     ; R43 := "amb_temp"
+ 1217 [-]: GETTABLE  R44 R17 K16  ; R44 := R17["DOUBLE"]
+ 1218 [-]: GETTABLE  R45 R18 K27  ; R45 := R18["DETAIL"]
+ 1219 [-]: SETLIST   R42 3 1      ; R42[0] to R42[2] := R43 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=3, c=1, FPF=50
+ 1220 [-]: SETTABLE  R41 K49 R42  ; R41["tmpKeyAttr"] := R42
+ 1221 [-]: NEWTABLE  R42 3 0      ; R42 := {} (size = 3,0)
+ 1222 [-]: LOADK     R43 K136     ; R43 := "amb_temp"
+ 1223 [-]: GETTABLE  R44 R17 K16  ; R44 := R17["DOUBLE"]
+ 1224 [-]: GETTABLE  R45 R18 K27  ; R45 := R18["DETAIL"]
+ 1225 [-]: SETLIST   R42 3 1      ; R42[0] to R42[2] := R43 to R45 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=42, b=3, c=1, FPF=50
+ 1226 [-]: SETTABLE  R41 K51 R42  ; R41["iotKeyAttr"] := R42
+ 1227 [-]: NEWTABLE  R42 0 0      ; R42 := {} (size = 0,0)
+ 1228 [-]: SETTABLE  R41 K53 R42  ; R41["valMap"] := R42
+ 1229 [-]: NEWTABLE  R42 0 3      ; R42 := {} (size = 0,3)
+ 1230 [-]: NEWTABLE  R43 3 0      ; R43 := {} (size = 3,0)
+ 1231 [-]: LOADK     R44 K66      ; R44 := "end_pt_list"
+ 1232 [-]: GETTABLE  R45 R17 K18  ; R45 := R17["STRING"]
+ 1233 [-]: GETTABLE  R46 R18 K27  ; R46 := R18["DETAIL"]
+ 1234 [-]: SETLIST   R43 3 1      ; R43[0] to R43[2] := R44 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=3, c=1, FPF=50
+ 1235 [-]: SETTABLE  R42 K49 R43  ; R42["tmpKeyAttr"] := R43
+ 1236 [-]: NEWTABLE  R43 3 0      ; R43 := {} (size = 3,0)
+ 1237 [-]: LOADK     R44 K67      ; R44 := "endptList"
+ 1238 [-]: GETTABLE  R45 R17 K18  ; R45 := R17["STRING"]
+ 1239 [-]: GETTABLE  R46 R18 K27  ; R46 := R18["DETAIL"]
+ 1240 [-]: SETLIST   R43 3 1      ; R43[0] to R43[2] := R44 to R46 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=43, b=3, c=1, FPF=50
+ 1241 [-]: SETTABLE  R42 K51 R43  ; R42["iotKeyAttr"] := R43
+ 1242 [-]: NEWTABLE  R43 0 0      ; R43 := {} (size = 0,0)
+ 1243 [-]: SETTABLE  R42 K53 R43  ; R42["valMap"] := R43
+ 1244 [-]: NEWTABLE  R43 0 3      ; R43 := {} (size = 0,3)
+ 1245 [-]: NEWTABLE  R44 3 0      ; R44 := {} (size = 3,0)
+ 1246 [-]: LOADK     R45 K68      ; R45 := "profile_list"
+ 1247 [-]: GETTABLE  R46 R17 K18  ; R46 := R17["STRING"]
+ 1248 [-]: GETTABLE  R47 R18 K27  ; R47 := R18["DETAIL"]
+ 1249 [-]: SETLIST   R44 3 1      ; R44[0] to R44[2] := R45 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=3, c=1, FPF=50
+ 1250 [-]: SETTABLE  R43 K49 R44  ; R43["tmpKeyAttr"] := R44
+ 1251 [-]: NEWTABLE  R44 3 0      ; R44 := {} (size = 3,0)
+ 1252 [-]: LOADK     R45 K69      ; R45 := "profileList"
+ 1253 [-]: GETTABLE  R46 R17 K18  ; R46 := R17["STRING"]
+ 1254 [-]: GETTABLE  R47 R18 K27  ; R47 := R18["DETAIL"]
+ 1255 [-]: SETLIST   R44 3 1      ; R44[0] to R44[2] := R45 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=44, b=3, c=1, FPF=50
+ 1256 [-]: SETTABLE  R43 K51 R44  ; R43["iotKeyAttr"] := R44
+ 1257 [-]: NEWTABLE  R44 0 0      ; R44 := {} (size = 0,0)
+ 1258 [-]: SETTABLE  R43 K53 R44  ; R43["valMap"] := R44
+ 1259 [-]: NEWTABLE  R44 0 3      ; R44 := {} (size = 0,3)
+ 1260 [-]: NEWTABLE  R45 3 0      ; R45 := {} (size = 3,0)
+ 1261 [-]: LOADK     R46 K70      ; R46 := "dev_id_list"
+ 1262 [-]: GETTABLE  R47 R17 K18  ; R47 := R17["STRING"]
+ 1263 [-]: GETTABLE  R48 R18 K27  ; R48 := R18["DETAIL"]
+ 1264 [-]: SETLIST   R45 3 1      ; R45[0] to R45[2] := R46 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=3, c=1, FPF=50
+ 1265 [-]: SETTABLE  R44 K49 R45  ; R44["tmpKeyAttr"] := R45
+ 1266 [-]: NEWTABLE  R45 3 0      ; R45 := {} (size = 3,0)
+ 1267 [-]: LOADK     R46 K71      ; R46 := "devIdList"
+ 1268 [-]: GETTABLE  R47 R17 K18  ; R47 := R17["STRING"]
+ 1269 [-]: GETTABLE  R48 R18 K27  ; R48 := R18["DETAIL"]
+ 1270 [-]: SETLIST   R45 3 1      ; R45[0] to R45[2] := R46 to R48 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=45, b=3, c=1, FPF=50
+ 1271 [-]: SETTABLE  R44 K51 R45  ; R44["iotKeyAttr"] := R45
+ 1272 [-]: NEWTABLE  R45 0 0      ; R45 := {} (size = 0,0)
+ 1273 [-]: SETTABLE  R44 K53 R45  ; R44["valMap"] := R45
+ 1274 [-]: NEWTABLE  R45 0 3      ; R45 := {} (size = 0,3)
+ 1275 [-]: NEWTABLE  R46 3 0      ; R46 := {} (size = 3,0)
+ 1276 [-]: LOADK     R47 K72      ; R47 := "cluster_list"
+ 1277 [-]: GETTABLE  R48 R17 K18  ; R48 := R17["STRING"]
+ 1278 [-]: GETTABLE  R49 R18 K27  ; R49 := R18["DETAIL"]
+ 1279 [-]: SETLIST   R46 3 1      ; R46[0] to R46[2] := R47 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=3, c=1, FPF=50
+ 1280 [-]: SETTABLE  R45 K49 R46  ; R45["tmpKeyAttr"] := R46
+ 1281 [-]: NEWTABLE  R46 3 0      ; R46 := {} (size = 3,0)
+ 1282 [-]: LOADK     R47 K73      ; R47 := "clusterList"
+ 1283 [-]: GETTABLE  R48 R17 K18  ; R48 := R17["STRING"]
+ 1284 [-]: GETTABLE  R49 R18 K27  ; R49 := R18["DETAIL"]
+ 1285 [-]: SETLIST   R46 3 1      ; R46[0] to R46[2] := R47 to R49 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=46, b=3, c=1, FPF=50
+ 1286 [-]: SETTABLE  R45 K51 R46  ; R45["iotKeyAttr"] := R46
+ 1287 [-]: NEWTABLE  R46 0 0      ; R46 := {} (size = 0,0)
+ 1288 [-]: SETTABLE  R45 K53 R46  ; R45["valMap"] := R46
+ 1289 [-]: NEWTABLE  R46 0 3      ; R46 := {} (size = 0,3)
+ 1290 [-]: NEWTABLE  R47 3 0      ; R47 := {} (size = 3,0)
+ 1291 [-]: LOADK     R48 K74      ; R48 := "cluster_num_list"
+ 1292 [-]: GETTABLE  R49 R17 K18  ; R49 := R17["STRING"]
+ 1293 [-]: GETTABLE  R50 R18 K27  ; R50 := R18["DETAIL"]
+ 1294 [-]: SETLIST   R47 3 1      ; R47[0] to R47[2] := R48 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=3, c=1, FPF=50
+ 1295 [-]: SETTABLE  R46 K49 R47  ; R46["tmpKeyAttr"] := R47
+ 1296 [-]: NEWTABLE  R47 3 0      ; R47 := {} (size = 3,0)
+ 1297 [-]: LOADK     R48 K75      ; R48 := "clusterNumList"
+ 1298 [-]: GETTABLE  R49 R17 K18  ; R49 := R17["STRING"]
+ 1299 [-]: GETTABLE  R50 R18 K27  ; R50 := R18["DETAIL"]
+ 1300 [-]: SETLIST   R47 3 1      ; R47[0] to R47[2] := R48 to R50 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=47, b=3, c=1, FPF=50
+ 1301 [-]: SETTABLE  R46 K51 R47  ; R46["iotKeyAttr"] := R47
+ 1302 [-]: NEWTABLE  R47 0 0      ; R47 := {} (size = 0,0)
+ 1303 [-]: SETTABLE  R46 K53 R47  ; R46["valMap"] := R47
+ 1304 [-]: NEWTABLE  R47 0 3      ; R47 := {} (size = 0,3)
+ 1305 [-]: NEWTABLE  R48 3 0      ; R48 := {} (size = 3,0)
+ 1306 [-]: LOADK     R49 K76      ; R49 := "nwk_id"
+ 1307 [-]: GETTABLE  R50 R17 K14  ; R50 := R17["INT"]
+ 1308 [-]: GETTABLE  R51 R18 K27  ; R51 := R18["DETAIL"]
+ 1309 [-]: SETLIST   R48 3 1      ; R48[0] to R48[2] := R49 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=3, c=1, FPF=50
+ 1310 [-]: SETTABLE  R47 K49 R48  ; R47["tmpKeyAttr"] := R48
+ 1311 [-]: NEWTABLE  R48 3 0      ; R48 := {} (size = 3,0)
+ 1312 [-]: LOADK     R49 K77      ; R49 := "nwkId"
+ 1313 [-]: GETTABLE  R50 R17 K14  ; R50 := R17["INT"]
+ 1314 [-]: GETTABLE  R51 R18 K27  ; R51 := R18["DETAIL"]
+ 1315 [-]: SETLIST   R48 3 1      ; R48[0] to R48[2] := R49 to R51 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=48, b=3, c=1, FPF=50
+ 1316 [-]: SETTABLE  R47 K51 R48  ; R47["iotKeyAttr"] := R48
+ 1317 [-]: NEWTABLE  R48 0 0      ; R48 := {} (size = 0,0)
+ 1318 [-]: SETTABLE  R47 K53 R48  ; R47["valMap"] := R48
+ 1319 [-]: SETLIST   R25 22 1     ; R25[0] to R25[21] := R26 to R47 ; R(a)[(c-1)*FPF+i] := R(a+i), 1 <= i <= b, a=25, b=22, c=1, FPF=50
+ 1320 [-]: SETTABLE  R24 K111 R25 ; R24["thermostat"] := R25
+ 1321 [-]: SETGLOBAL R24 K48      ; iot_zigbee_devKeyValMap := R24
+ 1322 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 22
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+
+    0 [-]: GETGLOBAL R1 K0        ; R1 := type
+    1 [-]: MOVE      R2 R0        ; R2 := R0
+    2 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    3 [-]: EQ        0 R1 K1      ; if R1 == "table" then goto 5 else goto 28
+    4 [-]: JMP       23           ; PC += 23 (goto 28)
+    5 [-]: GETGLOBAL R1 K2        ; R1 := pairs
+    6 [-]: MOVE      R2 R0        ; R2 := R0
+    7 [-]: CALL      R1 2 4       ; R1 to R3 := R1(R2)
+    8 [-]: JMP       17           ; PC += 17 (goto 26)
+    9 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   10 [-]: GETTABLE  R6 R6 K3     ; R6 := R6["print"]
+   11 [-]: MOVE      R7 R4        ; R7 := R4
+   12 [-]: LOADK     R8 K4        ; R8 := " = "
+   13 [-]: GETGLOBAL R9 K5        ; R9 := tostring
+   14 [-]: GETTABLE  R10 R0 R4    ; R10 := R0[R4]
+   15 [-]: CALL      R9 2 2       ; R9 := R9(R10)
+   16 [-]: CONCAT    R7 R7 R9     ; R7 := concat(R7 to R9)
+   17 [-]: CALL      R6 2 1       ;  := R6(R7)
+   18 [-]: GETGLOBAL R6 K0        ; R6 := type
+   19 [-]: GETTABLE  R7 R0 R4     ; R7 := R0[R4]
+   20 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   21 [-]: EQ        0 R6 K1      ; if R6 == "table" then goto 23 else goto 26
+   22 [-]: JMP       3            ; PC += 3 (goto 26)
+   23 [-]: GETGLOBAL R6 K6        ; R6 := _print_tbl
+   24 [-]: GETTABLE  R7 R0 R4     ; R7 := R0[R4]
+   25 [-]: CALL      R6 2 1       ;  := R6(R7)
+   26 [-]: TFORLOOP  R1 2         ; R4 to R5 := R1(R2,R3); if R4 ~= nil then R3 := R4 else goto 28
+   27 [-]: JMP       -19          ; PC += -19 (goto 9)
+   28 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 33
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    2 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 4 else goto 23
+    3 [-]: JMP       19           ; PC += 19 (goto 23)
+    4 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+    5 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 7 else goto 23
+    6 [-]: JMP       16           ; PC += 16 (goto 23)
+    7 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+    8 [-]: GETTABLE  R3 R3 K2     ; R3 := R3["id"]
+    9 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 11 else goto 23
+   10 [-]: JMP       12           ; PC += 12 (goto 23)
+   11 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   12 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["module"]
+   13 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 15 else goto 23
+   14 [-]: JMP       8            ; PC += 8 (goto 23)
+   15 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   16 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["category"]
+   17 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 19 else goto 23
+   18 [-]: JMP       4            ; PC += 4 (goto 23)
+   19 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   20 [-]: GETTABLE  R3 R3 K5     ; R3 := R3["subcategory"]
+   21 [-]: EQ        0 R3 K0      ; if R3 == nil then goto 23 else goto 29
+   22 [-]: JMP       6            ; PC += 6 (goto 29)
+   23 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   24 [-]: GETTABLE  R3 R3 K6     ; R3 := R3["print"]
+   25 [-]: LOADK     R4 K7        ; R4 := "invalid fixed parameter."
+   26 [-]: CALL      R3 2 1       ;  := R3(R4)
+   27 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   28 [-]: RETURN    R3 2         ; return R3
+   29 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 31 else goto 54
+   30 [-]: JMP       23           ; PC += 23 (goto 54)
+   31 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   32 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 34 else goto 54
+   33 [-]: JMP       20           ; PC += 20 (goto 54)
+   34 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   35 [-]: GETTABLE  R3 R3 K9     ; R3 := R3["endptList"]
+   36 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 38 else goto 54
+   37 [-]: JMP       16           ; PC += 16 (goto 54)
+   38 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   39 [-]: GETTABLE  R3 R3 K10    ; R3 := R3["profileList"]
+   40 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 42 else goto 54
+   41 [-]: JMP       12           ; PC += 12 (goto 54)
+   42 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   43 [-]: GETTABLE  R3 R3 K11    ; R3 := R3["devIdList"]
+   44 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 46 else goto 54
+   45 [-]: JMP       8            ; PC += 8 (goto 54)
+   46 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   47 [-]: GETTABLE  R3 R3 K12    ; R3 := R3["clusterList"]
+   48 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 50 else goto 54
+   49 [-]: JMP       4            ; PC += 4 (goto 54)
+   50 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   51 [-]: GETTABLE  R3 R3 K13    ; R3 := R3["clusterNumList"]
+   52 [-]: EQ        0 R3 K0      ; if R3 == nil then goto 54 else goto 60
+   53 [-]: JMP       6            ; PC += 6 (goto 60)
+   54 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   55 [-]: GETTABLE  R3 R3 K6     ; R3 := R3["print"]
+   56 [-]: LOADK     R4 K14       ; R4 := "invalid detail parameter."
+   57 [-]: CALL      R3 2 1       ;  := R3(R4)
+   58 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   59 [-]: RETURN    R3 2         ; return R3
+   60 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   61 [-]: GETTABLE  R3 R3 K15    ; R3 := R3["model"]
+   62 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 64 else goto 72
+   63 [-]: JMP       8            ; PC += 8 (goto 72)
+   64 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   65 [-]: GETTABLE  R3 R3 K16    ; R3 := R3["name"]
+   66 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 68 else goto 72
+   67 [-]: JMP       4            ; PC += 4 (goto 72)
+   68 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   69 [-]: GETTABLE  R3 R3 K17    ; R3 := R3["nwkId"]
+   70 [-]: EQ        0 R3 K0      ; if R3 == nil then goto 72 else goto 78
+   71 [-]: JMP       6            ; PC += 6 (goto 78)
+   72 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   73 [-]: GETTABLE  R3 R3 K6     ; R3 := R3["print"]
+   74 [-]: LOADK     R4 K18       ; R4 := "invalid detail parameter, without model or name."
+   75 [-]: CALL      R3 2 1       ;  := R3(R4)
+   76 [-]: LOADBOOL  R3 0 0       ; R3 := false
+   77 [-]: RETURN    R3 2         ; return R3
+   78 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   79 [-]: GETTABLE  R3 R3 K19    ; R3 := R3["tempUnit"]
+   80 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 82 else goto 85
+   81 [-]: JMP       3            ; PC += 3 (goto 85)
+   82 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   83 [-]: GETTABLE  R3 R3 K19    ; R3 := R3["tempUnit"]
+   84 [-]: SETTABLE  R2 K19 R3    ; R2["tempUnit"] := R3
+   85 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   86 [-]: GETTABLE  R3 R3 K20    ; R3 := R3["zoneId"]
+   87 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 89 else goto 92
+   88 [-]: JMP       3            ; PC += 3 (goto 92)
+   89 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["detail"]
+   90 [-]: GETTABLE  R3 R3 K20    ; R3 := R3["zoneId"]
+   91 [-]: SETTABLE  R2 K20 R3    ; R2["zoneId"] := R3
+   92 [-]: LOADK     R3 K21       ; R3 := "0"
+   93 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   94 [-]: GETTABLE  R4 R4 K22    ; R4 := R4["access"]
+   95 [-]: LOADK     R5 K23       ; R5 := "/tmp/zigbee_coordinator_eui64"
+   96 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   97 [-]: TEST      R4 0         ; if R4 then goto 99 else goto 107
+   98 [-]: JMP       8            ; PC += 8 (goto 107)
+   99 [-]: GETUPVAL  R4 U2        ; R4 := U2
+  100 [-]: GETTABLE  R4 R4 K24    ; R4 := R4["exec"]
+  101 [-]: LOADK     R5 K25       ; R5 := "cat /tmp/zigbee_coordinator_eui64"
+  102 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+  103 [-]: SELF      R4 R4 K26    ; R5 := R4; R4 := R4["trim"]
+  104 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+  105 [-]: MOVE      R3 R4        ; R3 := R4
+  106 [-]: JMP       7            ; PC += 7 (goto 114)
+  107 [-]: GETUPVAL  R4 U3        ; R4 := U3
+  108 [-]: SELF      R4 R4 K27    ; R5 := R4; R4 := R4["get"]
+  109 [-]: LOADK     R6 K28       ; R6 := "zigbee_network"
+  110 [-]: LOADK     R7 K28       ; R7 := "zigbee_network"
+  111 [-]: LOADK     R8 K29       ; R8 := "co_eui64"
+  112 [-]: CALL      R4 5 2       ; R4 := R4(R5 to R8)
+  113 [-]: MOVE      R3 R4        ; R3 := R4
+  114 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 116 else goto 118
+  115 [-]: JMP       2            ; PC += 2 (goto 118)
+  116 [-]: EQ        0 R3 K30     ; if R3 == "" then goto 118 else goto 119
+  117 [-]: JMP       1            ; PC += 1 (goto 119)
+  118 [-]: LOADK     R3 K21       ; R3 := "0"
+  119 [-]: GETTABLE  R4 R0 K1     ; R4 := R0["fixed"]
+  120 [-]: GETTABLE  R4 R4 K2     ; R4 := R4["id"]
+  121 [-]: SETTABLE  R2 K2 R4     ; R2["id"] := R4
+  122 [-]: GETTABLE  R4 R0 K1     ; R4 := R0["fixed"]
+  123 [-]: GETTABLE  R4 R4 K3     ; R4 := R4["module"]
+  124 [-]: SETTABLE  R2 K3 R4     ; R2["module"] := R4
+  125 [-]: GETTABLE  R4 R0 K1     ; R4 := R0["fixed"]
+  126 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["category"]
+  127 [-]: SETTABLE  R2 K4 R4     ; R2["category"] := R4
+  128 [-]: GETTABLE  R4 R0 K1     ; R4 := R0["fixed"]
+  129 [-]: GETTABLE  R4 R4 K5     ; R4 := R4["subcategory"]
+  130 [-]: SETTABLE  R2 K5 R4     ; R2["subcategory"] := R4
+  131 [-]: GETTABLE  R4 R0 K8     ; R4 := R0["detail"]
+  132 [-]: GETTABLE  R4 R4 K9     ; R4 := R4["endptList"]
+  133 [-]: SETTABLE  R2 K9 R4     ; R2["endptList"] := R4
+  134 [-]: GETTABLE  R4 R0 K8     ; R4 := R0["detail"]
+  135 [-]: GETTABLE  R4 R4 K10    ; R4 := R4["profileList"]
+  136 [-]: SETTABLE  R2 K10 R4    ; R2["profileList"] := R4
+  137 [-]: GETTABLE  R4 R0 K8     ; R4 := R0["detail"]
+  138 [-]: GETTABLE  R4 R4 K11    ; R4 := R4["devIdList"]
+  139 [-]: SETTABLE  R2 K11 R4    ; R2["devIdList"] := R4
+  140 [-]: GETTABLE  R4 R0 K8     ; R4 := R0["detail"]
+  141 [-]: GETTABLE  R4 R4 K12    ; R4 := R4["clusterList"]
+  142 [-]: SETTABLE  R2 K12 R4    ; R2["clusterList"] := R4
+  143 [-]: GETTABLE  R4 R0 K8     ; R4 := R0["detail"]
+  144 [-]: GETTABLE  R4 R4 K13    ; R4 := R4["clusterNumList"]
+  145 [-]: SETTABLE  R2 K13 R4    ; R2["clusterNumList"] := R4
+  146 [-]: GETTABLE  R4 R0 K8     ; R4 := R0["detail"]
+  147 [-]: GETTABLE  R4 R4 K16    ; R4 := R4["name"]
+  148 [-]: SETTABLE  R2 K16 R4    ; R2["name"] := R4
+  149 [-]: GETTABLE  R4 R0 K8     ; R4 := R0["detail"]
+  150 [-]: GETTABLE  R4 R4 K15    ; R4 := R4["model"]
+  151 [-]: SETTABLE  R2 K15 R4    ; R2["model"] := R4
+  152 [-]: GETTABLE  R4 R0 K8     ; R4 := R0["detail"]
+  153 [-]: GETTABLE  R4 R4 K17    ; R4 := R4["nwkId"]
+  154 [-]: SETTABLE  R2 K17 R4    ; R2["nwkId"] := R4
+  155 [-]: SETTABLE  R2 K29 R3    ; R2["co_eui64"] := R3
+  156 [-]: SETTABLE  R2 K31 K32   ; R2["spaceId"] := Unknown_Type_Error
+  157 [-]: GETUPVAL  R4 U3        ; R4 := U3
+  158 [-]: SELF      R4 R4 K33    ; R5 := R4; R4 := R4["section"]
+  159 [-]: LOADK     R6 K34       ; R6 := "zigbee"
+  160 [-]: LOADK     R7 K35       ; R7 := "device"
+  161 [-]: GETTABLE  R8 R2 K2     ; R8 := R2["id"]
+  162 [-]: MOVE      R9 R2        ; R9 := R2
+  163 [-]: CALL      R4 6 2       ; R4 := R4(R5 to R9)
+  164 [-]: TEST      R4 1         ; if not R4 then goto 166 else goto 172
+  165 [-]: JMP       6            ; PC += 6 (goto 172)
+  166 [-]: GETUPVAL  R5 U0        ; R5 := U0
+  167 [-]: GETTABLE  R5 R5 K6     ; R5 := R5["print"]
+  168 [-]: LOADK     R6 K36       ; R6 := "failed to set zigbee uci."
+  169 [-]: CALL      R5 2 1       ;  := R5(R6)
+  170 [-]: LOADBOOL  R5 0 0       ; R5 := false
+  171 [-]: RETURN    R5 2         ; return R5
+  172 [-]: GETUPVAL  R5 U3        ; R5 := U3
+  173 [-]: SELF      R5 R5 K37    ; R6 := R5; R5 := R5["commit"]
+  174 [-]: LOADK     R7 K34       ; R7 := "zigbee"
+  175 [-]: CALL      R5 3 2       ; R5 := R5(R6 to R7)
+  176 [-]: MOVE      R4 R5        ; R4 := R5
+  177 [-]: TEST      R4 1         ; if not R4 then goto 179 else goto 185
+  178 [-]: JMP       6            ; PC += 6 (goto 185)
+  179 [-]: GETUPVAL  R5 U0        ; R5 := U0
+  180 [-]: GETTABLE  R5 R5 K6     ; R5 := R5["print"]
+  181 [-]: LOADK     R6 K38       ; R6 := "failed to commit zigbee uci."
+  182 [-]: CALL      R5 2 1       ;  := R5(R6)
+  183 [-]: LOADBOOL  R5 0 0       ; R5 := false
+  184 [-]: RETURN    R5 2         ; return R5
+  185 [-]: LOADBOOL  R5 1 0       ; R5 := true
+  186 [-]: RETURN    R5 2         ; return R5
+  187 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_2
+; Defined at line: 104
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    2 [-]: LOADK     R3 K0        ; R3 := Unknown_Type_Error
+    3 [-]: EQ        1 R0 K1      ; if R0 ~= nil then goto 5 else goto 12
+    4 [-]: JMP       7            ; PC += 7 (goto 12)
+    5 [-]: GETTABLE  R4 R0 K2     ; R4 := R0["fixed"]
+    6 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 8 else goto 12
+    7 [-]: JMP       4            ; PC += 4 (goto 12)
+    8 [-]: GETTABLE  R4 R0 K2     ; R4 := R0["fixed"]
+    9 [-]: GETTABLE  R4 R4 K3     ; R4 := R4["id"]
+   10 [-]: EQ        0 R4 K1      ; if R4 == nil then goto 12 else goto 18
+   11 [-]: JMP       6            ; PC += 6 (goto 18)
+   12 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   13 [-]: GETTABLE  R4 R4 K4     ; R4 := R4["print"]
+   14 [-]: LOADK     R5 K5        ; R5 := "invalid fixed parameter."
+   15 [-]: CALL      R4 2 1       ;  := R4(R5)
+   16 [-]: LOADBOOL  R4 0 0       ; R4 := false
+   17 [-]: RETURN    R4 2         ; return R4
+   18 [-]: GETTABLE  R4 R0 K2     ; R4 := R0["fixed"]
+   19 [-]: GETTABLE  R4 R4 K3     ; R4 := R4["id"]
+   20 [-]: SETTABLE  R2 K3 R4     ; R2["id"] := R4
+   21 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   22 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 24 else goto 32
+   23 [-]: JMP       8            ; PC += 8 (goto 32)
+   24 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   25 [-]: GETTABLE  R4 R4 K7     ; R4 := R4["spaceId"]
+   26 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 28 else goto 32
+   27 [-]: JMP       4            ; PC += 4 (goto 32)
+   28 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   29 [-]: GETTABLE  R4 R4 K7     ; R4 := R4["spaceId"]
+   30 [-]: SETTABLE  R2 K7 R4     ; R2["spaceId"] := R4
+   31 [-]: LOADK     R3 K8        ; R3 := Unknown_Type_Error
+   32 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   33 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 35 else goto 43
+   34 [-]: JMP       8            ; PC += 8 (goto 43)
+   35 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   36 [-]: GETTABLE  R4 R4 K9     ; R4 := R4["name"]
+   37 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 39 else goto 43
+   38 [-]: JMP       4            ; PC += 4 (goto 43)
+   39 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   40 [-]: GETTABLE  R4 R4 K9     ; R4 := R4["name"]
+   41 [-]: SETTABLE  R2 K9 R4     ; R2["name"] := R4
+   42 [-]: LOADK     R3 K8        ; R3 := Unknown_Type_Error
+   43 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   44 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 46 else goto 54
+   45 [-]: JMP       8            ; PC += 8 (goto 54)
+   46 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   47 [-]: GETTABLE  R4 R4 K10    ; R4 := R4["alexa_enable"]
+   48 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 50 else goto 54
+   49 [-]: JMP       4            ; PC += 4 (goto 54)
+   50 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   51 [-]: GETTABLE  R4 R4 K10    ; R4 := R4["alexa_enable"]
+   52 [-]: SETTABLE  R2 K10 R4    ; R2["alexa_enable"] := R4
+   53 [-]: LOADK     R3 K8        ; R3 := Unknown_Type_Error
+   54 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   55 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 57 else goto 65
+   56 [-]: JMP       8            ; PC += 8 (goto 65)
+   57 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   58 [-]: GETTABLE  R4 R4 K11    ; R4 := R4["tempUnit"]
+   59 [-]: EQ        1 R4 K1      ; if R4 ~= nil then goto 61 else goto 65
+   60 [-]: JMP       4            ; PC += 4 (goto 65)
+   61 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["detail"]
+   62 [-]: GETTABLE  R4 R4 K11    ; R4 := R4["tempUnit"]
+   63 [-]: SETTABLE  R2 K11 R4    ; R2["tempUnit"] := R4
+   64 [-]: LOADK     R3 K8        ; R3 := Unknown_Type_Error
+   65 [-]: EQ        0 R3 K8      ; if R3 == Unknown_Type_Error then goto 67 else goto 95
+   66 [-]: JMP       28           ; PC += 28 (goto 95)
+   67 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   68 [-]: SELF      R4 R4 K12    ; R5 := R4; R4 := R4["section"]
+   69 [-]: LOADK     R6 K13       ; R6 := "zigbee"
+   70 [-]: LOADK     R7 K14       ; R7 := "device"
+   71 [-]: GETTABLE  R8 R2 K3     ; R8 := R2["id"]
+   72 [-]: MOVE      R9 R2        ; R9 := R2
+   73 [-]: CALL      R4 6 2       ; R4 := R4(R5 to R9)
+   74 [-]: TEST      R4 1         ; if not R4 then goto 76 else goto 82
+   75 [-]: JMP       6            ; PC += 6 (goto 82)
+   76 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   77 [-]: GETTABLE  R5 R5 K4     ; R5 := R5["print"]
+   78 [-]: LOADK     R6 K15       ; R6 := "failed to set zigbee uci."
+   79 [-]: CALL      R5 2 1       ;  := R5(R6)
+   80 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   81 [-]: RETURN    R5 2         ; return R5
+   82 [-]: GETUPVAL  R5 U1        ; R5 := U1
+   83 [-]: SELF      R5 R5 K16    ; R6 := R5; R5 := R5["commit"]
+   84 [-]: LOADK     R7 K13       ; R7 := "zigbee"
+   85 [-]: CALL      R5 3 2       ; R5 := R5(R6 to R7)
+   86 [-]: MOVE      R4 R5        ; R4 := R5
+   87 [-]: TEST      R4 1         ; if not R4 then goto 89 else goto 95
+   88 [-]: JMP       6            ; PC += 6 (goto 95)
+   89 [-]: GETUPVAL  R5 U0        ; R5 := U0
+   90 [-]: GETTABLE  R5 R5 K4     ; R5 := R5["print"]
+   91 [-]: LOADK     R6 K17       ; R6 := "failed to commit zigbee uci."
+   92 [-]: CALL      R5 2 1       ;  := R5(R6)
+   93 [-]: LOADBOOL  R5 0 0       ; R5 := false
+   94 [-]: RETURN    R5 2         ; return R5
+   95 [-]: LOADBOOL  R4 1 0       ; R4 := true
+   96 [-]: RETURN    R4 2         ; return R4
+   97 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_3
+; Defined at line: 152
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 13
+    1 [-]: JMP       11           ; PC += 11 (goto 13)
+    2 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    3 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 5 else goto 13
+    4 [-]: JMP       8            ; PC += 8 (goto 13)
+    5 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    6 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["id"]
+    7 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 9 else goto 13
+    8 [-]: JMP       4            ; PC += 4 (goto 13)
+    9 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+   10 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["category"]
+   11 [-]: EQ        0 R2 K0      ; if R2 == nil then goto 13 else goto 19
+   12 [-]: JMP       6            ; PC += 6 (goto 19)
+   13 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   14 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["print"]
+   15 [-]: LOADK     R3 K5        ; R3 := "invalid parameter."
+   16 [-]: CALL      R2 2 1       ;  := R2(R3)
+   17 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   18 [-]: RETURN    R2 2         ; return R2
+   19 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+   20 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["category"]
+   21 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   22 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["print"]
+   23 [-]: LOADK     R4 K6        ; R4 := "[zigbee]into addDev, category="
+   24 [-]: MOVE      R5 R2        ; R5 := R2
+   25 [-]: CONCAT    R4 R4 R5     ; R4 := concat(R4 to R5)
+   26 [-]: CALL      R3 2 1       ;  := R3(R4)
+   27 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   28 [-]: MOVE      R4 R0        ; R4 := R0
+   29 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   30 [-]: MOVE      R1 R3        ; R1 := R3
+   31 [-]: RETURN    R1 2         ; return R1
+   32 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_4
+; Defined at line: 169
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 9
+    1 [-]: JMP       7            ; PC += 7 (goto 9)
+    2 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    3 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 5 else goto 9
+    4 [-]: JMP       4            ; PC += 4 (goto 9)
+    5 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    6 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["id"]
+    7 [-]: EQ        0 R2 K0      ; if R2 == nil then goto 9 else goto 15
+    8 [-]: JMP       6            ; PC += 6 (goto 15)
+    9 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   10 [-]: GETTABLE  R2 R2 K3     ; R2 := R2["print"]
+   11 [-]: LOADK     R3 K4        ; R3 := "invalid parameter."
+   12 [-]: CALL      R2 2 1       ;  := R2(R3)
+   13 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   14 [-]: RETURN    R2 2         ; return R2
+   15 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+   16 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["category"]
+   17 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   18 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["print"]
+   19 [-]: LOADK     R4 K6        ; R4 := "[zigbee]into updateDev, category="
+   20 [-]: MOVE      R5 R2        ; R5 := R2
+   21 [-]: CONCAT    R4 R4 R5     ; R4 := concat(R4 to R5)
+   22 [-]: CALL      R3 2 1       ;  := R3(R4)
+   23 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   24 [-]: MOVE      R4 R0        ; R4 := R0
+   25 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   26 [-]: MOVE      R1 R3        ; R1 := R3
+   27 [-]: RETURN    R1 2         ; return R1
+   28 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_5
+; Defined at line: 187
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 9
+    1 [-]: JMP       7            ; PC += 7 (goto 9)
+    2 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+    3 [-]: EQ        1 R1 K0      ; if R1 ~= nil then goto 5 else goto 9
+    4 [-]: JMP       4            ; PC += 4 (goto 9)
+    5 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+    6 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["id"]
+    7 [-]: EQ        0 R1 K0      ; if R1 == nil then goto 9 else goto 11
+    8 [-]: JMP       2            ; PC += 2 (goto 11)
+    9 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   10 [-]: RETURN    R1 2         ; return R1
+   11 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   12 [-]: SELF      R1 R1 K3     ; R2 := R1; R1 := R1["delete"]
+   13 [-]: LOADK     R3 K4        ; R3 := "zigbee"
+   14 [-]: GETTABLE  R4 R0 K1     ; R4 := R0["fixed"]
+   15 [-]: GETTABLE  R4 R4 K2     ; R4 := R4["id"]
+   16 [-]: CALL      R1 4 1       ;  := R1(R2 to R4)
+   17 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   18 [-]: SELF      R1 R1 K5     ; R2 := R1; R1 := R1["commit"]
+   19 [-]: LOADK     R3 K4        ; R3 := "zigbee"
+   20 [-]: CALL      R1 3 2       ; R1 := R1(R2 to R3)
+   21 [-]: TEST      R1 1         ; if not R1 then goto 23 else goto 29
+   22 [-]: JMP       6            ; PC += 6 (goto 29)
+   23 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   24 [-]: GETTABLE  R2 R2 K6     ; R2 := R2["print"]
+   25 [-]: LOADK     R3 K7        ; R3 := "failed to commit zigbee uci."
+   26 [-]: CALL      R2 2 1       ;  := R2(R3)
+   27 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   28 [-]: RETURN    R2 2         ; return R2
+   29 [-]: LOADBOOL  R2 1 0       ; R2 := true
+   30 [-]: RETURN    R2 2         ; return R2
+   31 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_6
+; Defined at line: 204
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 13
+    1 [-]: JMP       11           ; PC += 11 (goto 13)
+    2 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+    3 [-]: EQ        1 R1 K0      ; if R1 ~= nil then goto 5 else goto 13
+    4 [-]: JMP       8            ; PC += 8 (goto 13)
+    5 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+    6 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["id"]
+    7 [-]: EQ        1 R1 K0      ; if R1 ~= nil then goto 9 else goto 13
+    8 [-]: JMP       4            ; PC += 4 (goto 13)
+    9 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+   10 [-]: GETTABLE  R1 R1 K3     ; R1 := R1["category"]
+   11 [-]: EQ        0 R1 K0      ; if R1 == nil then goto 13 else goto 19
+   12 [-]: JMP       6            ; PC += 6 (goto 19)
+   13 [-]: GETUPVAL  R1 U0        ; R1 := U0
+   14 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["print"]
+   15 [-]: LOADK     R2 K5        ; R2 := "paramter is missing."
+   16 [-]: CALL      R1 2 1       ;  := R1(R2)
+   17 [-]: LOADBOOL  R1 0 0       ; R1 := false
+   18 [-]: RETURN    R1 2         ; return R1
+   19 [-]: GETTABLE  R1 R0 K1     ; R1 := R0["fixed"]
+   20 [-]: GETTABLE  R1 R1 K3     ; R1 := R1["category"]
+   21 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   22 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["print"]
+   23 [-]: LOADK     R3 K6        ; R3 := "[zigbee]into deleteDev, category="
+   24 [-]: MOVE      R4 R1        ; R4 := R1
+   25 [-]: CONCAT    R3 R3 R4     ; R3 := concat(R3 to R4)
+   26 [-]: CALL      R2 2 1       ;  := R2(R3)
+   27 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   28 [-]: MOVE      R3 R0        ; R3 := R0
+   29 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   30 [-]: SETGLOBAL R2 K7        ; res := R2
+   31 [-]: GETGLOBAL R2 K7        ; R2 := res
+   32 [-]: RETURN    R2 2         ; return R2
+   33 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7
+; Defined at line: 217
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+
+    0 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 2 else goto 13
+    1 [-]: JMP       11           ; PC += 11 (goto 13)
+    2 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+    3 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 5 else goto 13
+    4 [-]: JMP       8            ; PC += 8 (goto 13)
+    5 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+    6 [-]: GETTABLE  R3 R3 K2     ; R3 := R3["id"]
+    7 [-]: EQ        1 R3 K0      ; if R3 ~= nil then goto 9 else goto 13
+    8 [-]: JMP       4            ; PC += 4 (goto 13)
+    9 [-]: GETTABLE  R3 R0 K1     ; R3 := R0["fixed"]
+   10 [-]: GETTABLE  R3 R3 K3     ; R3 := R3["category"]
+   11 [-]: EQ        0 R3 K0      ; if R3 == nil then goto 13 else goto 19
+   12 [-]: JMP       6            ; PC += 6 (goto 19)
+   13 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   14 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["print"]
+   15 [-]: LOADK     R4 K5        ; R4 := "invalid parameter."
+   16 [-]: CALL      R3 2 1       ;  := R3(R4)
+   17 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   18 [-]: RETURN    R3 2         ; return R3
+   19 [-]: MOVE      R1 R0        ; R1 := R0
+   20 [-]: NEWTABLE  R3 0 0       ; R3 := {} (size = 0,0)
+   21 [-]: SETTABLE  R1 K6 R3     ; R1["detail"] := R3
+   22 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   23 [-]: SELF      R3 R3 K7     ; R4 := R3; R3 := R3["foreach"]
+   24 [-]: LOADK     R5 K8        ; R5 := "zigbee"
+   25 [-]: LOADK     R6 K9        ; R6 := "device"
+   26 [-]: CLOSURE   R7 0         ; R7 := closure(Function #0_7_0)
+   27 [-]: MOVE      R0 R2        ; R0 := R2
+   28 [-]: MOVE      R0 R0        ; R0 := R0
+   29 [-]: MOVE      R0 R1        ; R0 := R1
+   30 [-]: CALL      R3 5 1       ;  := R3(R4 to R7)
+   31 [-]: RETURN    R1 2         ; return R1
+   32 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_7_0
+; Defined at line: 230
+; #Upvalues:       3
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+
+    0 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    1 [-]: TEST      R1 1         ; if not R1 then goto 3 else goto 19
+    2 [-]: JMP       16           ; PC += 16 (goto 19)
+    3 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    4 [-]: GETTABLE  R1 R1 K0     ; R1 := R1["fixed"]
+    5 [-]: GETTABLE  R1 R1 K1     ; R1 := R1["id"]
+    6 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["id"]
+    7 [-]: EQ        0 R1 R2      ; if R1 == R2 then goto 9 else goto 19
+    8 [-]: JMP       10           ; PC += 10 (goto 19)
+    9 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   10 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["detail"]
+   11 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["name"]
+   12 [-]: SETTABLE  R1 K3 R2     ; R1["name"] := R2
+   13 [-]: GETUPVAL  R1 U2        ; R1 := U2
+   14 [-]: GETTABLE  R1 R1 K2     ; R1 := R1["detail"]
+   15 [-]: GETTABLE  R2 R0 K4     ; R2 := R0["spaceId"]
+   16 [-]: SETTABLE  R1 K4 R2     ; R1["spaceId"] := R2
+   17 [-]: LOADBOOL  R1 1 0       ; R1 := true
+   18 [-]: SETUPVAL  R1 U0        ; U0 := R1
+   19 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_8
+; Defined at line: 242
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: NEWTABLE  R0 0 0       ; R0 := {} (size = 0,0)
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K0     ; R2 := R1; R1 := R1["foreach"]
+    3 [-]: LOADK     R3 K1        ; R3 := "zigbee"
+    4 [-]: LOADK     R4 K2        ; R4 := "device"
+    5 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_8_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    8 [-]: RETURN    R0 2         ; return R0
+    9 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_8_0
+; Defined at line: 246
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    2 [-]: SETTABLE  R1 K0 R2     ; R1["fixed"] := R2
+    3 [-]: NEWTABLE  R2 0 0       ; R2 := {} (size = 0,0)
+    4 [-]: SETTABLE  R1 K1 R2     ; R1["detail"] := R2
+    5 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["fixed"]
+    6 [-]: GETTABLE  R3 R0 K2     ; R3 := R0["id"]
+    7 [-]: SETTABLE  R2 K2 R3     ; R2["id"] := R3
+    8 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["fixed"]
+    9 [-]: SETTABLE  R2 K3 K4     ; R2["module"] := "zigbee"
+   10 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["fixed"]
+   11 [-]: GETTABLE  R3 R0 K5     ; R3 := R0["category"]
+   12 [-]: SETTABLE  R2 K5 R3     ; R2["category"] := R3
+   13 [-]: GETTABLE  R2 R1 K0     ; R2 := R1["fixed"]
+   14 [-]: GETGLOBAL R3 K7        ; R3 := tonumber
+   15 [-]: GETTABLE  R4 R0 K6     ; R4 := R0["subcategory"]
+   16 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   17 [-]: SETTABLE  R2 K6 R3     ; R2["subcategory"] := R3
+   18 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["detail"]
+   19 [-]: GETTABLE  R3 R0 K8     ; R3 := R0["name"]
+   20 [-]: SETTABLE  R2 K8 R3     ; R2["name"] := R3
+   21 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["detail"]
+   22 [-]: SETTABLE  R2 K9 K10    ; R2["isOnline"] := "online"
+   23 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["detail"]
+   24 [-]: GETTABLE  R3 R0 K11    ; R3 := R0["model"]
+   25 [-]: SETTABLE  R2 K11 R3    ; R2["model"] := R3
+   26 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["detail"]
+   27 [-]: GETTABLE  R3 R0 K12    ; R3 := R0["spaceId"]
+   28 [-]: SETTABLE  R2 K12 R3    ; R2["spaceId"] := R3
+   29 [-]: GETTABLE  R2 R1 K1     ; R2 := R1["detail"]
+   30 [-]: GETGLOBAL R3 K7        ; R3 := tonumber
+   31 [-]: GETTABLE  R4 R0 K13    ; R4 := R0["alexa_enable"]
+   32 [-]: TEST      R4 1         ; if not R4 then goto 34 else goto 35
+   33 [-]: JMP       1            ; PC += 1 (goto 35)
+   34 [-]: LOADK     R4 K14       ; R4 := "1"
+   35 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   36 [-]: SETTABLE  R2 K13 R3    ; R2["alexa_enable"] := R3
+   37 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   38 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   39 [-]: LEN       R3 R3        ; R3 := #R3
+   40 [-]: ADD       R3 R3 K15    ; R3 := R3 + Unknown_Type_Error
+   41 [-]: SETTABLE  R2 R3 R1     ; R2[R3] := R1
+   42 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_9
+; Defined at line: 268
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+
+    0 [-]: NEWTABLE  R1 0 0       ; R1 := {} (size = 0,0)
+    1 [-]: EQ        1 R0 K0      ; if R0 ~= nil then goto 3 else goto 17
+    2 [-]: JMP       14           ; PC += 14 (goto 17)
+    3 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    4 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 6 else goto 17
+    5 [-]: JMP       11           ; PC += 11 (goto 17)
+    6 [-]: GETTABLE  R2 R0 K1     ; R2 := R0["fixed"]
+    7 [-]: GETTABLE  R2 R2 K2     ; R2 := R2["id"]
+    8 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 10 else goto 17
+    9 [-]: JMP       7            ; PC += 7 (goto 17)
+   10 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["detail"]
+   11 [-]: EQ        1 R2 K0      ; if R2 ~= nil then goto 13 else goto 17
+   12 [-]: JMP       4            ; PC += 4 (goto 17)
+   13 [-]: GETTABLE  R2 R0 K3     ; R2 := R0["detail"]
+   14 [-]: GETTABLE  R2 R2 K4     ; R2 := R2["spaceId"]
+   15 [-]: EQ        0 R2 K0      ; if R2 == nil then goto 17 else goto 23
+   16 [-]: JMP       6            ; PC += 6 (goto 23)
+   17 [-]: GETUPVAL  R2 U0        ; R2 := U0
+   18 [-]: GETTABLE  R2 R2 K5     ; R2 := R2["print"]
+   19 [-]: LOADK     R3 K6        ; R3 := "paramter is missing."
+   20 [-]: CALL      R2 2 1       ;  := R2(R3)
+   21 [-]: LOADBOOL  R2 0 0       ; R2 := false
+   22 [-]: RETURN    R2 2         ; return R2
+   23 [-]: GETUPVAL  R2 U1        ; R2 := U1
+   24 [-]: MOVE      R3 R0        ; R3 := R0
+   25 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+   26 [-]: MOVE      R1 R2        ; R1 := R2
+   27 [-]: RETURN    R1 2         ; return R1
+   28 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_10
+; Defined at line: 307
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: LOADK     R0 K0        ; R0 := Unknown_Type_Error
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K1     ; R2 := R1; R1 := R1["foreach"]
+    3 [-]: LOADK     R3 K2        ; R3 := "zigbee"
+    4 [-]: LOADK     R4 K3        ; R4 := "device"
+    5 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_10_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["print"]
+   10 [-]: LOADK     R2 K5        ; R2 := "count = "
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+   13 [-]: CALL      R1 2 1       ;  := R1(R2)
+   14 [-]: RETURN    R0 2         ; return R0
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_10_0
+; Defined at line: 311
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["category"]
+    1 [-]: EQ        0 R1 K1      ; if R1 == "light" then goto 3 else goto 6
+    2 [-]: JMP       3            ; PC += 3 (goto 6)
+    3 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    4 [-]: ADD       R1 R1 K2     ; R1 := R1 + Unknown_Type_Error
+    5 [-]: SETUPVAL  R1 U0        ; U0 := R1
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_11
+; Defined at line: 321
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: LOADK     R0 K0        ; R0 := Unknown_Type_Error
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K1     ; R2 := R1; R1 := R1["foreach"]
+    3 [-]: LOADK     R3 K2        ; R3 := "zigbee"
+    4 [-]: LOADK     R4 K3        ; R4 := "device"
+    5 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_11_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["print"]
+   10 [-]: LOADK     R2 K5        ; R2 := "count = "
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+   13 [-]: CALL      R1 2 1       ;  := R1(R2)
+   14 [-]: RETURN    R0 2         ; return R0
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_11_0
+; Defined at line: 325
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["category"]
+    1 [-]: EQ        0 R1 K1      ; if R1 == "switch" then goto 3 else goto 6
+    2 [-]: JMP       3            ; PC += 3 (goto 6)
+    3 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    4 [-]: ADD       R1 R1 K2     ; R1 := R1 + Unknown_Type_Error
+    5 [-]: SETUPVAL  R1 U0        ; U0 := R1
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_12
+; Defined at line: 335
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: LOADK     R0 K0        ; R0 := Unknown_Type_Error
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K1     ; R2 := R1; R1 := R1["foreach"]
+    3 [-]: LOADK     R3 K2        ; R3 := "zigbee"
+    4 [-]: LOADK     R4 K3        ; R4 := "device"
+    5 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_12_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["print"]
+   10 [-]: LOADK     R2 K5        ; R2 := "count = "
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+   13 [-]: CALL      R1 2 1       ;  := R1(R2)
+   14 [-]: RETURN    R0 2         ; return R0
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_12_0
+; Defined at line: 339
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["category"]
+    1 [-]: EQ        0 R1 K1      ; if R1 == "sensor" then goto 3 else goto 6
+    2 [-]: JMP       3            ; PC += 3 (goto 6)
+    3 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    4 [-]: ADD       R1 R1 K2     ; R1 := R1 + Unknown_Type_Error
+    5 [-]: SETUPVAL  R1 U0        ; U0 := R1
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_13
+; Defined at line: 349
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: LOADK     R0 K0        ; R0 := Unknown_Type_Error
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K1     ; R2 := R1; R1 := R1["foreach"]
+    3 [-]: LOADK     R3 K2        ; R3 := "zigbee"
+    4 [-]: LOADK     R4 K3        ; R4 := "device"
+    5 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_13_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["print"]
+   10 [-]: LOADK     R2 K5        ; R2 := "count = "
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+   13 [-]: CALL      R1 2 1       ;  := R1(R2)
+   14 [-]: RETURN    R0 2         ; return R0
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_13_0
+; Defined at line: 353
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["category"]
+    1 [-]: EQ        0 R1 K1      ; if R1 == "lock" then goto 3 else goto 6
+    2 [-]: JMP       3            ; PC += 3 (goto 6)
+    3 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    4 [-]: ADD       R1 R1 K2     ; R1 := R1 + Unknown_Type_Error
+    5 [-]: SETUPVAL  R1 U0        ; U0 := R1
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_14
+; Defined at line: 363
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  6
+
+    0 [-]: LOADK     R0 K0        ; R0 := Unknown_Type_Error
+    1 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    2 [-]: SELF      R1 R1 K1     ; R2 := R1; R1 := R1["foreach"]
+    3 [-]: LOADK     R3 K2        ; R3 := "zigbee"
+    4 [-]: LOADK     R4 K3        ; R4 := "device"
+    5 [-]: CLOSURE   R5 0         ; R5 := closure(Function #0_14_0)
+    6 [-]: MOVE      R0 R0        ; R0 := R0
+    7 [-]: CALL      R1 5 1       ;  := R1(R2 to R5)
+    8 [-]: GETUPVAL  R1 U1        ; R1 := U1
+    9 [-]: GETTABLE  R1 R1 K4     ; R1 := R1["print"]
+   10 [-]: LOADK     R2 K5        ; R2 := "count = "
+   11 [-]: MOVE      R3 R0        ; R3 := R0
+   12 [-]: CONCAT    R2 R2 R3     ; R2 := concat(R2 to R3)
+   13 [-]: CALL      R1 2 1       ;  := R1(R2)
+   14 [-]: RETURN    R0 2         ; return R0
+   15 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_14_0
+; Defined at line: 367
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+
+    0 [-]: GETTABLE  R1 R0 K0     ; R1 := R0["category"]
+    1 [-]: EQ        0 R1 K1      ; if R1 == "occupancyTag" then goto 3 else goto 6
+    2 [-]: JMP       3            ; PC += 3 (goto 6)
+    3 [-]: GETUPVAL  R1 U0        ; R1 := U0
+    4 [-]: ADD       R1 R1 K2     ; R1 := R1 + Unknown_Type_Error
+    5 [-]: SETUPVAL  R1 U0        ; U0 := R1
+    6 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_15
+; Defined at line: 385
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: LOADK     R0 K0        ; R0 := Unknown_Type_Error
+    1 [-]: GETGLOBAL R1 K1        ; R1 := pairs
+    2 [-]: GETGLOBAL R2 K2        ; R2 := iot_zigbee_getCategoryCount
+    3 [-]: CALL      R1 2 4       ; R1 to R3 := R1(R2)
+    4 [-]: JMP       3            ; PC += 3 (goto 8)
+    5 [-]: MOVE      R6 R5        ; R6 := R5
+    6 [-]: CALL      R6 1 2       ; R6 := R6()
+    7 [-]: ADD       R0 R0 R6     ; R0 := R0 + R6
+    8 [-]: TFORLOOP  R1 2         ; R4 to R5 := R1(R2,R3); if R4 ~= nil then R3 := R4 else goto 10
+    9 [-]: JMP       -5           ; PC += -5 (goto 5)
+   10 [-]: RETURN    R0 2         ; return R0
+   11 [-]: RETURN    R0 1         ; return 
+
+

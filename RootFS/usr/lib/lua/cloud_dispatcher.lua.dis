@@ -1,0 +1,215 @@
+; Disassembled using luadec 2.2 rev: 7e8ee49 for Lua 5.1 from https://github.com/viruscamp/luadec
+; Command line: -dis ./cloud_dispatcher.lua 
+
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       0
+; #Parameters:     0
+; Is_vararg:       2
+; Max Stack Size:  6
+
+    0 [-]: GETGLOBAL R0 K0        ; R0 := require
+    1 [-]: LOADK     R1 K1        ; R1 := "luci.json"
+    2 [-]: CALL      R0 2 2       ; R0 := R0(R1)
+    3 [-]: GETGLOBAL R1 K0        ; R1 := require
+    4 [-]: LOADK     R2 K2        ; R2 := "luci.tools.debug"
+    5 [-]: CALL      R1 2 2       ; R1 := R1(R2)
+    6 [-]: LOADK     R2 K3        ; R2 := "{\"error_code\":-20103,\"msg\":\"no response method\"}"
+    7 [-]: LOADK     R3 K4        ; R3 := ""
+    8 [-]: CLOSURE   R4 0         ; R4 := closure(Function #0_0)
+    9 [-]: MOVE      R0 R1        ; R0 := R1
+   10 [-]: MOVE      R0 R3        ; R0 := R3
+   11 [-]: MOVE      R0 R2        ; R0 := R2
+   12 [-]: MOVE      R0 R0        ; R0 := R0
+   13 [-]: CLOSURE   R5 1         ; R5 := closure(Function #0_1)
+   14 [-]: MOVE      R0 R1        ; R0 := R1
+   15 [-]: MOVE      R0 R2        ; R0 := R2
+   16 [-]: MOVE      R0 R0        ; R0 := R0
+   17 [-]: MOVE      R0 R3        ; R0 := R3
+   18 [-]: MOVE      R0 R4        ; R0 := R4
+   19 [-]: SETGLOBAL R5 K5        ; dispatcher := R5
+   20 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_0
+; Defined at line: 8
+; #Upvalues:       4
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+
+    0 [-]: TEST      R0 0         ; if R0 then goto 2 else goto 7
+    1 [-]: JMP       5            ; PC += 5 (goto 7)
+    2 [-]: GETGLOBAL R2 K0        ; R2 := type
+    3 [-]: MOVE      R3 R0        ; R3 := R0
+    4 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    5 [-]: EQ        1 R2 K1      ; if R2 ~= "string" then goto 7 else goto 15
+    6 [-]: JMP       8            ; PC += 8 (goto 15)
+    7 [-]: GETUPVAL  R2 U0        ; R2 := U0
+    8 [-]: LOADK     R3 K2        ; R3 := "Connot find register record for method \""
+    9 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   10 [-]: LOADK     R5 K3        ; R5 := "\""
+   11 [-]: CONCAT    R3 R3 R5     ; R3 := concat(R3 to R5)
+   12 [-]: CALL      R2 2 1       ;  := R2(R3)
+   13 [-]: GETUPVAL  R2 U2        ; R2 := U2
+   14 [-]: RETURN    R2 2         ; return R2
+   15 [-]: GETGLOBAL R2 K4        ; R2 := pcall
+   16 [-]: GETGLOBAL R3 K5        ; R3 := require
+   17 [-]: MOVE      R4 R0        ; R4 := R0
+   18 [-]: CALL      R2 3 3       ; R2 to R3 := R2(R3 to R4)
+   19 [-]: TEST      R2 1         ; if not R2 then goto 21 else goto 32
+   20 [-]: JMP       11           ; PC += 11 (goto 32)
+   21 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   22 [-]: LOADK     R5 K6        ; R5 := "Load file \""
+   23 [-]: MOVE      R6 R0        ; R6 := R0
+   24 [-]: LOADK     R7 K7        ; R7 := "\" failed"
+   25 [-]: CONCAT    R5 R5 R7     ; R5 := concat(R5 to R7)
+   26 [-]: CALL      R4 2 1       ;  := R4(R5)
+   27 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   28 [-]: MOVE      R5 R3        ; R5 := R3
+   29 [-]: CALL      R4 2 1       ;  := R4(R5)
+   30 [-]: GETUPVAL  R4 U2        ; R4 := U2
+   31 [-]: RETURN    R4 2         ; return R4
+   32 [-]: GETGLOBAL R4 K8        ; R4 := run
+   33 [-]: TEST      R4 0         ; if R4 then goto 35 else goto 40
+   34 [-]: JMP       5            ; PC += 5 (goto 40)
+   35 [-]: GETGLOBAL R4 K0        ; R4 := type
+   36 [-]: GETGLOBAL R5 K8        ; R5 := run
+   37 [-]: CALL      R4 2 2       ; R4 := R4(R5)
+   38 [-]: EQ        1 R4 K9      ; if R4 ~= "function" then goto 40 else goto 48
+   39 [-]: JMP       8            ; PC += 8 (goto 48)
+   40 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   41 [-]: LOADK     R5 K10       ; R5 := "Connot find function \"run()\" in file \""
+   42 [-]: MOVE      R6 R0        ; R6 := R0
+   43 [-]: LOADK     R7 K3        ; R7 := "\""
+   44 [-]: CONCAT    R5 R5 R7     ; R5 := concat(R5 to R7)
+   45 [-]: CALL      R4 2 1       ;  := R4(R5)
+   46 [-]: GETUPVAL  R4 U2        ; R4 := U2
+   47 [-]: RETURN    R4 2         ; return R4
+   48 [-]: GETGLOBAL R4 K4        ; R4 := pcall
+   49 [-]: GETGLOBAL R5 K8        ; R5 := run
+   50 [-]: MOVE      R6 R1        ; R6 := R1
+   51 [-]: CALL      R4 3 3       ; R4 to R5 := R4(R5 to R6)
+   52 [-]: TEST      R4 1         ; if not R4 then goto 54 else goto 65
+   53 [-]: JMP       11           ; PC += 11 (goto 65)
+   54 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   55 [-]: LOADK     R7 K11       ; R7 := "Something wrong happened in \""
+   56 [-]: MOVE      R8 R0        ; R8 := R0
+   57 [-]: LOADK     R9 K12       ; R9 := ":run()\""
+   58 [-]: CONCAT    R7 R7 R9     ; R7 := concat(R7 to R9)
+   59 [-]: CALL      R6 2 1       ;  := R6(R7)
+   60 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   61 [-]: MOVE      R7 R5        ; R7 := R5
+   62 [-]: CALL      R6 2 1       ;  := R6(R7)
+   63 [-]: GETUPVAL  R6 U2        ; R6 := U2
+   64 [-]: RETURN    R6 2         ; return R6
+   65 [-]: GETGLOBAL R6 K0        ; R6 := type
+   66 [-]: MOVE      R7 R5        ; R7 := R5
+   67 [-]: CALL      R6 2 2       ; R6 := R6(R7)
+   68 [-]: EQ        1 R6 K13     ; if R6 ~= "table" then goto 70 else goto 78
+   69 [-]: JMP       8            ; PC += 8 (goto 78)
+   70 [-]: GETUPVAL  R6 U0        ; R6 := U0
+   71 [-]: LOADK     R7 K14       ; R7 := "the return value of \""
+   72 [-]: MOVE      R8 R0        ; R8 := R0
+   73 [-]: LOADK     R9 K15       ; R9 := ":run()\" isn\'t a table"
+   74 [-]: CONCAT    R7 R7 R9     ; R7 := concat(R7 to R9)
+   75 [-]: CALL      R6 2 1       ;  := R6(R7)
+   76 [-]: GETUPVAL  R6 U2        ; R6 := U2
+   77 [-]: RETURN    R6 2         ; return R6
+   78 [-]: GETUPVAL  R6 U3        ; R6 := U3
+   79 [-]: GETTABLE  R6 R6 K16    ; R6 := R6["encode"]
+   80 [-]: MOVE      R7 R5        ; R7 := R5
+   81 [-]: TAILCALL  R6 2 0       ; R6 to top := R6(R7)
+   82 [-]: RETURN    R6 0         ; return R6 to top
+   83 [-]: RETURN    R0 1         ; return 
+
+
+; Function:        0_1
+; Defined at line: 40
+; #Upvalues:       5
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+
+    0 [-]: GETGLOBAL R2 K0        ; R2 := require
+    1 [-]: LOADK     R3 K1        ; R3 := "cloud.cloud_cfg"
+    2 [-]: CALL      R2 2 2       ; R2 := R2(R3)
+    3 [-]: TEST      R2 1         ; if not R2 then goto 5 else goto 10
+    4 [-]: JMP       5            ; PC += 5 (goto 10)
+    5 [-]: GETUPVAL  R3 U0        ; R3 := U0
+    6 [-]: LOADK     R4 K2        ; R4 := "Connot find \"/cloud/cloud_cfg.lua\""
+    7 [-]: CALL      R3 2 1       ;  := R3(R4)
+    8 [-]: GETUPVAL  R3 U1        ; R3 := U1
+    9 [-]: RETURN    R3 2         ; return R3
+   10 [-]: EQ        0 R0 K3      ; if R0 == Unknown_Type_Error then goto 12 else goto 38
+   11 [-]: JMP       26           ; PC += 26 (goto 38)
+   12 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   13 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["decode"]
+   14 [-]: MOVE      R4 R1        ; R4 := R1
+   15 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   16 [-]: TEST      R3 0         ; if R3 then goto 18 else goto 21
+   17 [-]: JMP       3            ; PC += 3 (goto 21)
+   18 [-]: GETTABLE  R4 R3 K5     ; R4 := R3["method"]
+   19 [-]: TEST      R4 1         ; if not R4 then goto 21 else goto 28
+   20 [-]: JMP       7            ; PC += 7 (goto 28)
+   21 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   22 [-]: LOADK     R5 K6        ; R5 := "Connot parse request from server:\n"
+   23 [-]: MOVE      R6 R1        ; R6 := R1
+   24 [-]: CONCAT    R5 R5 R6     ; R5 := concat(R5 to R6)
+   25 [-]: CALL      R4 2 1       ;  := R4(R5)
+   26 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   27 [-]: RETURN    R4 2         ; return R4
+   28 [-]: GETTABLE  R4 R3 K5     ; R4 := R3["method"]
+   29 [-]: SETUPVAL  R4 U3        ; U3 := R4
+   30 [-]: GETUPVAL  R4 U4        ; R4 := U4
+   31 [-]: GETGLOBAL R5 K7        ; R5 := response_tbl
+   32 [-]: GETTABLE  R6 R3 K5     ; R6 := R3["method"]
+   33 [-]: GETTABLE  R5 R5 R6     ; R5 := R5[R6]
+   34 [-]: MOVE      R6 R3        ; R6 := R3
+   35 [-]: TAILCALL  R4 3 0       ; R4 to top := R4(R5 to R6)
+   36 [-]: RETURN    R4 0         ; return R4 to top
+   37 [-]: JMP       41           ; PC += 41 (goto 79)
+   38 [-]: EQ        0 R0 K8      ; if R0 == Unknown_Type_Error then goto 40 else goto 48
+   39 [-]: JMP       8            ; PC += 8 (goto 48)
+   40 [-]: LOADK     R3 K9        ; R3 := "build_request_of_hello_cloud"
+   41 [-]: SETUPVAL  R3 U3        ; U3 := R3
+   42 [-]: GETUPVAL  R3 U4        ; R3 := U4
+   43 [-]: GETGLOBAL R4 K10       ; R4 := hello_tbl
+   44 [-]: GETTABLE  R4 R4 K11    ; R4 := R4["request"]
+   45 [-]: TAILCALL  R3 2 0       ; R3 to top := R3(R4)
+   46 [-]: RETURN    R3 0         ; return R3 to top
+   47 [-]: JMP       31           ; PC += 31 (goto 79)
+   48 [-]: EQ        0 R0 K12     ; if R0 == Unknown_Type_Error then goto 50 else goto 72
+   49 [-]: JMP       22           ; PC += 22 (goto 72)
+   50 [-]: GETUPVAL  R3 U2        ; R3 := U2
+   51 [-]: GETTABLE  R3 R3 K4     ; R3 := R3["decode"]
+   52 [-]: MOVE      R4 R1        ; R4 := R1
+   53 [-]: CALL      R3 2 2       ; R3 := R3(R4)
+   54 [-]: TEST      R3 1         ; if not R3 then goto 56 else goto 63
+   55 [-]: JMP       7            ; PC += 7 (goto 63)
+   56 [-]: GETUPVAL  R4 U0        ; R4 := U0
+   57 [-]: LOADK     R5 K6        ; R5 := "Connot parse request from server:\n"
+   58 [-]: MOVE      R6 R1        ; R6 := R1
+   59 [-]: CONCAT    R5 R5 R6     ; R5 := concat(R5 to R6)
+   60 [-]: CALL      R4 2 1       ;  := R4(R5)
+   61 [-]: GETUPVAL  R4 U1        ; R4 := U1
+   62 [-]: RETURN    R4 2         ; return R4
+   63 [-]: LOADK     R4 K13       ; R4 := "recv_response_of_hello_cloud"
+   64 [-]: SETUPVAL  R4 U3        ; U3 := R4
+   65 [-]: GETUPVAL  R4 U4        ; R4 := U4
+   66 [-]: GETGLOBAL R5 K10       ; R5 := hello_tbl
+   67 [-]: GETTABLE  R5 R5 K14    ; R5 := R5["response"]
+   68 [-]: MOVE      R6 R3        ; R6 := R3
+   69 [-]: TAILCALL  R4 3 0       ; R4 to top := R4(R5 to R6)
+   70 [-]: RETURN    R4 0         ; return R4 to top
+   71 [-]: JMP       7            ; PC += 7 (goto 79)
+   72 [-]: GETUPVAL  R3 U0        ; R3 := U0
+   73 [-]: LOADK     R4 K15       ; R4 := "Connot dispatch the function number: "
+   74 [-]: MOVE      R5 R0        ; R5 := R0
+   75 [-]: CONCAT    R4 R4 R5     ; R4 := concat(R4 to R5)
+   76 [-]: CALL      R3 2 1       ;  := R3(R4)
+   77 [-]: GETUPVAL  R3 U1        ; R3 := U1
+   78 [-]: RETURN    R3 2         ; return R3
+   79 [-]: RETURN    R0 1         ; return 
+
+
